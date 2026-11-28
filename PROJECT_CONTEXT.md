@@ -69,6 +69,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-28 | `fbb877e` | tests: the parrot layout test reads its numbers from the file itself (the test machine has no numpy, so the reel file cannot be imported there) |
+| 2026-11-28 | `ac53234` | stories shared / Instagram pause |
 | 2026-11-28 | `d98354d` | parrot rasipalan reel: the whole scene fits the area that is free on Instagram, Facebook and YouTube Shorts (owner 28 Nov) - the row of 12 cards the parrot picks from was at y 1650-1800, under the caption, and the page name under the top bar; the scene is drawn a little smaller and lower, positions unchanged |
 | 2026-11-28 | `6721ecb` | stories shared / Instagram pause |
 | 2026-11-28 | `b335a28` | stories shared / Instagram pause |
@@ -97,6 +99,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-11-28 | `4765816` | stories shared / Instagram pause |
 | 2026-11-28 | `9b79b24` | stories shared / Instagram pause |
 | 2026-11-28 | `81dc11b` | stories shared / Instagram pause |
-| 2026-11-28 | `7c99e58` | stories shared / Instagram pause |
-| 2026-11-28 | `bf7b6eb` | powercut: notices written |
 <!-- recent-changes:end -->
