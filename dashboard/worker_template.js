@@ -11,7 +11,7 @@ const PAGE = __HTML__;
 
 const HEAD = {
   'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
-    "font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    "font-src https://fonts.gstatic.com; img-src 'self' data:; media-src https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
   'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY',
   'X-Robots-Tag': 'noindex, nofollow, noarchive',      // owner 26 Nov: a private dashboard is never indexed
 };
@@ -37,7 +37,9 @@ export default {
     }
     // owner 28 Nov: "Add news" - /api/manual (add one news, may carry one picture), /api/manual_list, /api/manual_cancel. The store checks
     // the login and whether this login may post; the Worker only limits the size and passes the known fields on.
-    const API = {'/api/login': 2000, '/api/data': 2000, '/api/manual_list': 2000, '/api/manual_cancel': 2000, '/api/manual': 6500000};
+    // owner 28 Nov: news campaigns - /api/camp (add one, may carry one picture), /api/camp_list, /api/camp_decide (approve / reject / retry sample / pause)
+    const API = {'/api/login': 2000, '/api/data': 2000, '/api/manual_list': 2000, '/api/manual_cancel': 2000, '/api/manual': 6500000,
+                 '/api/camp_list': 2000, '/api/camp_decide': 5000, '/api/camp': 6500000};
     if (request.method === 'POST' && API[url.pathname]) {
       if (!env.DASH_URL) return json({ok: false, error: 'The dashboard is not connected yet (DASH_URL is missing).'}, 500);
       let b;
@@ -53,6 +55,12 @@ export default {
         else if (url.pathname === '/api/data') ask = {action: 'data', token: token};
         else if (url.pathname === '/api/manual_list') ask = {action: 'manual_list', token: token};
         else if (url.pathname === '/api/manual_cancel') ask = {action: 'manual_cancel', token: token, id: str(b.id, 40)};
+        else if (url.pathname === '/api/camp_list') ask = {action: 'camp_list', token: token};
+        else if (url.pathname === '/api/camp_decide') ask = {action: 'camp_decide', token: token, id: str(b.id, 40), decision: str(b.decision, 12), points: str(b.points, 1500)};
+        else if (url.pathname === '/api/camp') ask = {action: 'camp_add', token: token, brand: str(b.brand, 60), title: str(b.title, 40), message: str(b.message, 80),
+                    pages: (Array.isArray(b.pages) ? b.pages : []).slice(0, 10).map(p => str(p, 20)), start: str(b.start, 10), end: str(b.end, 10), mode: str(b.mode, 10),
+                    count: Number(b.count) || 0, news: str(b.news, 10), note: str(b.note, 1500),
+                    image: b.image && typeof b.image.data === 'string' && b.image.data ? {type: str(b.image.type, 20), data: b.image.data} : null};
         else ask = {action: 'manual_add', token: token, page: str(b.page, 20), kind: b.kind === 'followup' ? 'followup' : 'new',
                     format: ['post', 'carousel'].indexOf(b.format) >= 0 ? b.format : 'reel', text: str(b.text, 6000),
                     details: str(b.details, 3000), link: str(b.link, 500), old: str(b.old, 500), note: str(b.note, 1500),

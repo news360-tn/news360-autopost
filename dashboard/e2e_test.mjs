@@ -87,3 +87,47 @@ t('a cancelled news is never taken', storeAsk({action: 'manual_take', key: KEY, 
 r = await W.fetch(new Request('https://x/api/manual_list', {method: 'POST', body: 'x'.repeat(3000)}), env); t('oversized list request refused', r.status === 413);
 r = await W.fetch(new Request('https://x/api/manual', {method: 'POST', body: JSON.stringify({token: siva, page: 'erode', text: NEWS, image: {type: 'image/jpeg', data: 'A'.repeat(6600000)}})}), env); t('a picture that is too large is refused by the website', r.status === 413);
 d = await (await call('/api/data', {token: siva})).json(); t('the numbers are untouched by the news requests', d.posts && d.posts.length === 1);
+// ---------------------------------------------------------------- owner 28 Nov: NEWS CAMPAIGNS (sample first, published only after Approve)
+const istToday = (() => { const p = istParts(new Date()); return `${p.yyyy}-${p.MM}-${p.dd}`; })(), far = '2099-12-31';
+const CAMPAIGN = {token: siva, brand: 'Sri Lakshmi Silks', title: 'தீபாவளி சிறப்பு விற்பனை', message: 'ஈரோடு பெருந்துறை ரோடு', pages: ['erode', 'salem', 'chennai'], start: istToday, end: far,
+                  mode: 'per_day', count: 3, news: 'normal', note: 'only shop name', image: {type: 'image/png', data: PIC}};
+j = await (await call('/api/camp_list', {token: team})).json(); t('a view-only login sees no campaigns', j.ok && j.can_post === false && j.items.length === 0);
+j = await (await call('/api/camp', Object.assign({}, CAMPAIGN, {token: team}))).json(); t('a view-only login cannot add a campaign', !j.ok);
+j = await (await call('/api/camp', Object.assign({}, CAMPAIGN, {brand: ''}))).json(); t('a campaign needs the sponsor name', !j.ok);
+j = await (await call('/api/camp', Object.assign({}, CAMPAIGN, {pages: ['chennai']}))).json(); t('a campaign needs one of the 7 pages', !j.ok);
+j = await (await call('/api/camp', Object.assign({}, CAMPAIGN, {end: '2020-01-01', start: '2019-12-01'}))).json(); t('a campaign that is already over is refused', !j.ok);
+j = await (await call('/api/camp', Object.assign({}, CAMPAIGN, {start: far, end: istToday}))).json(); t('the end date cannot be before the start date', !j.ok);
+j = await (await call('/api/camp', Object.assign({}, CAMPAIGN, {count: 0}))).json(); t('a news count is needed when not every news', !j.ok);
+j = await (await call('/api/camp', CAMPAIGN)).json(); const CP = j.id; t('the owner adds a campaign', j.ok && /^CP-\d{6}-\d{6}-\d{3}$/.test(CP));
+j = await (await call('/api/camp_list', {token: siva})).json();
+t('it waits for its sample; unknown pages are dropped', j.items.length === 1 && j.items[0].status === 'sample_needed' && j.items[0].pages.join() === 'erode,salem' && j.items[0].count === 3 && j.items[0].news === 'normal' && j.items[0].image === 1 && !('image_id' in j.items[0]));
+j = await (await call('/api/camp_decide', {token: siva, id: CP, decision: 'approve'})).json(); t('nothing can be approved before its sample is ready', !j.ok);
+r = await call('/api/camp_feed', {key: KEY}); t('the website never passes the campaign pipeline calls on', r.status === 404);
+t('the campaign pipeline calls need the key', storeAsk({action: 'camp_feed', key: 'wrong'}).error === 'refused' && storeAsk({action: 'camp_sample', id: CP, video_url: 'https://v/x.mp4'}).error === 'refused');
+t('quick check: the first page makes the sample', storeAsk({action: 'manual_take', key: KEY, pages: ['erode'], peek: true}).camp === 1 && storeAsk({action: 'manual_take', key: KEY, pages: ['salem'], peek: true}).camp === 0);
+j = storeAsk({action: 'camp_feed', key: KEY});
+t('the pipeline reads it as a promotion row', j.promos.length === 1 && j.promos[0].id === CP && j.promos[0].status === 'sample_needed' && j.promos[0].pages === 'erode,salem' && j.promos[0].per_day === '3' && j.promos[0].total === '' &&
+  j.promos[0].news === 'normal' && j.promos[0].brand === 'Sri Lakshmi Silks' && j.promos[0].file_ids === CP);
+j = storeAsk({action: 'camp_file', key: KEY, id: CP}); t('the pipeline reads the ad picture', j.ok && j.data === PIC && j.mime === 'image/png');
+t('a sample link must be https', !storeAsk({action: 'camp_sample', key: KEY, id: CP, video_url: 'javascript:alert(1)'}).ok);
+t('the sample arrives', storeAsk({action: 'camp_sample', key: KEY, id: CP, page: 'erode', video_url: 'https://media.example/s1.mp4', headline: 'ஒரு செய்தி'}).ok);
+j = await (await call('/api/camp_list', {token: siva})).json(); t('the owner sees the sample and decides', j.items[0].status === 'sample_ready' && j.items[0].sample.url === 'https://media.example/s1.mp4' && j.items[0].sample.page === 'erode');
+t('a sample that is ready is not offered to the news reels', storeAsk({action: 'camp_feed', key: KEY}).promos.length === 0 && storeAsk({action: 'manual_take', key: KEY, pages: ['erode'], peek: true}).camp === 0);
+j = await (await call('/api/camp_decide', {token: siva, id: CP, decision: 'changes'})).json(); t('a retry needs the points', !j.ok);
+j = await (await call('/api/camp_decide', {token: team, id: CP, decision: 'approve'})).json(); t('a view-only login cannot approve', !j.ok);
+j = await (await call('/api/camp_decide', {token: siva, id: CP, decision: 'changes', points: 'shorter title'})).json(); t('retry sample with points', j.ok && j.status === 'changes');
+j = storeAsk({action: 'camp_feed', key: KEY}); t('the points reach the pipeline', j.promos[0].status === 'changes' && j.promos[0].owner_points === 'shorter title');
+storeAsk({action: 'camp_update', key: KEY, id: CP, title: 'தீபாவளி விற்பனை', message: 'ஈரோடு', status: 'sample_needed'});
+storeAsk({action: 'camp_sample', key: KEY, id: CP, page: 'erode', video_url: 'https://media.example/s2.mp4', headline: 'x', not_applied: 'colour change'});
+j = await (await call('/api/camp_list', {token: siva})).json(); t('the new sample replaces the old one', j.items[0].status === 'sample_ready' && j.items[0].title === 'தீபாவளி விற்பனை' && j.items[0].sample.url === 'https://media.example/s2.mp4' && j.items[0].sample.not_applied === 'colour change');
+j = await (await call('/api/camp_decide', {token: siva, id: CP, decision: 'approve'})).json(); t('approved by the owner', j.ok && j.status === 'approved');
+j = storeAsk({action: 'camp_feed', key: KEY}); t('only now it is offered to the news reels', j.promos.length === 1 && j.promos[0].status === 'approved');
+storeAsk({action: 'camp_used', key: KEY, id: CP, page: 'erode', date: istToday, story: 'RN-1'}); storeAsk({action: 'camp_used', key: KEY, id: CP, page: 'erode', date: istToday, story: 'RN-2'}); storeAsk({action: 'camp_used', key: KEY, id: CP, page: 'salem', date: istToday, story: 'RN-9'});
+j = storeAsk({action: 'camp_feed', key: KEY}); t('uses are counted per page and day, and in total', j.used[CP + '|erode|' + istToday] === 2 && j.used[CP + '|salem|' + istToday] === 1 && j.used[CP + '|total'] === 3);
+j = await (await call('/api/camp_list', {token: siva})).json(); t('the backend shows how often it ran', j.items[0].used_total === 3 && j.items[0].used_today === 3);
+j = await (await call('/api/camp_decide', {token: siva, id: CP, decision: 'pause'})).json(); t('a running campaign can be paused', j.ok && storeAsk({action: 'camp_feed', key: KEY}).promos.length === 0);
+j = await (await call('/api/camp_decide', {token: siva, id: CP, decision: 'resume'})).json(); t('and resumed', j.ok && storeAsk({action: 'camp_feed', key: KEY}).promos.length === 1);
+j = await (await call('/api/camp_decide', {token: siva, id: CP, decision: 'reject'})).json(); t('and stopped for good', j.ok && storeAsk({action: 'camp_feed', key: KEY}).promos.length === 0);
+j = await (await call('/api/camp', Object.assign({}, CAMPAIGN, {mode: 'total', count: 50, news: 'priority', pages: ['trichy'], image: null}))).json();
+j = storeAsk({action: 'camp_feed', key: KEY}); t('a total-count campaign for priority news', j.promos.length === 1 && j.promos[0].total === '50' && j.promos[0].per_day === 'all' && j.promos[0].news === 'priority' && j.promos[0].file_ids === '');
+r = await call('/', null, 'GET'); t('sample videos may play in the page (and nothing else is loosened)', /media-src https:;/.test(r.headers.get('content-security-policy')) && /default-src 'self'/.test(r.headers.get('content-security-policy')));

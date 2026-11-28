@@ -97,6 +97,14 @@ function doPost(e) {
     if (b.action === 'manual_add') return out_(manualAdd_(b));
     if (b.action === 'manual_list') return out_(manualList_(b));
     if (b.action === 'manual_cancel') return out_(manualCancel_(b));
+    // owner 28 Nov: news campaigns (a sponsor's ad on news reels: sample first, published only after the owner approves)
+    if (b.action === 'camp_add') return out_(campAdd_(b));
+    if (b.action === 'camp_list') return out_(campList_(b));
+    if (b.action === 'camp_decide') return out_(campDecide_(b));
+    if (['camp_feed', 'camp_used', 'camp_update', 'camp_sample', 'camp_file', 'camp_problem'].indexOf(b.action) >= 0) {
+      if (!prop_('DASH_WRITE_KEY') || !same_(b.key || '', prop_('DASH_WRITE_KEY'))) return out_({ ok: false, error: 'refused' });
+      return out_(campPipe_(b));
+    }
     if (b.action === 'manual_take' || b.action === 'manual_done') {
       if (!prop_('DASH_WRITE_KEY') || !same_(b.key || '', prop_('DASH_WRITE_KEY'))) return out_({ ok: false, error: 'refused' });
       return out_(b.action === 'manual_take' ? manualTake_(b) : manualDone_(b));
@@ -230,9 +238,12 @@ function manualTake_(b) {
   if (b.peek) {
     var pend = {};
     try { pend = JSON.parse(prop_('REQ_PENDING') || '{}'); } catch (e) { }
-    if (!pages.some(function (p) { return pend[p]; })) return { ok: true, waiting: 0, open: [] };      // nothing for this page: no Drive read
+    var camp = 0, cpend = {};      // campaigns whose sample this page's repository has to make (their first page)
+    try { cpend = JSON.parse(prop_('CAMP_PENDING') || '{}'); } catch (e2) { }
+    pages.forEach(function (p) { camp += cpend[p] || 0; });
+    if (!pages.some(function (p) { return pend[p]; })) return { ok: true, waiting: 0, open: [], camp: camp };      // nothing for this page: no Drive read
     var all = reqRead_().filter(function (r) { return pages.indexOf(r.page) >= 0; });
-    return { ok: true, waiting: all.filter(waiting_).length,
+    return { ok: true, camp: camp, waiting: all.filter(waiting_).length,
              open: all.filter(function (r) { return r.story && reqOpen_(r) && r.status !== 'waiting' && r.status !== 'taken'; })
                       .map(function (r) { return { id: r.id, page: r.page, story: r.story, status: r.status, links: r.links || {} }; }) };
   }
@@ -275,6 +286,171 @@ function manualDone_(b) {
     return { ok: true };
   });
 }
+
+/* ------------------------------------------------------------------ owner 28 Nov: NEWS CAMPAIGNS (a sponsor's ad in the bottom space of news reels)
+ * The owner adds a campaign in the backend: sponsor, ad title and message, picture, pages, start and end date, on every news / a number
+ * of news a day / a number of news in total, on normal / priority / all news, notes. The page's own job (poster/promo.py, promo.yml)
+ * makes a SAMPLE reel - a real news reel of the page with the ad in its place - and sends its link here. Nothing is published until
+ * the owner presses Approve: "sample_needed" -> "sample_ready" -> "approved" | "rejected"; "Retry sample" with points = "changes"
+ * (the points are applied, a new sample is made); an approved campaign can be paused and resumed. Same logins as Add news (DASH_POSTERS). */
+var CAMP_FILE = 'news360-campaigns.json';
+var CAMP_KEEP = 150;
+var CAMP_NEWS = ['mixed', 'normal', 'priority'];
+var CAMP_MODES = ['all', 'per_day', 'total'];
+
+function campFile_() { var it = DriveApp.getFilesByName(CAMP_FILE); return it.hasNext() ? it.next() : null; }
+function campRead_() {
+  var f = campFile_();
+  if (!f) return [];
+  try { var l = JSON.parse(f.getBlob().getDataAsString()); return Array.isArray(l) ? l : []; } catch (e) { return []; }
+}
+function campWrite_(list) {
+  list = list.slice(-CAMP_KEEP);
+  var text = JSON.stringify(list), f = campFile_();
+  if (f) f.setContent(text); else DriveApp.createFile(CAMP_FILE, text, MimeType.PLAIN_TEXT);
+  var pend = {};                       // first page -> campaigns that wait for a sample; the cheap answer for the 5-minute check
+  list.forEach(function (c) { if ((c.status === 'sample_needed' || c.status === 'changes') && c.pages[0]) pend[c.pages[0]] = (pend[c.pages[0]] || 0) + 1; });
+  PropertiesService.getScriptProperties().setProperty('CAMP_PENDING', JSON.stringify(pend));
+}
+function istDay_() { return Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd'); }
+function campPublic_(c) {
+  var today = istDay_(), u = c.used || {}, n = 0;
+  Object.keys(u).forEach(function (k) { if (k.slice(-10) === today) n += u[k]; });
+  return { id: c.id, at: c.at, by: c.by, brand: c.brand, title: c.title, message: c.message, pages: c.pages, start: c.start, end: c.end, mode: c.mode, count: c.count,
+           news: c.news, note: c.note || '', image: c.image_id ? 1 : 0, status: (c.status === 'approved' && today > c.end) ? 'ended' : c.status, points: c.points || '',
+           sample: c.sample || null, used_total: c.used_total || 0, used_today: n, msg: c.msg || '' };
+}
+function campWho_(b) {
+  var user = checkToken_(b.token);
+  if (!user) return { error: 'login' };
+  if (!canPost_(user)) return { error: 'This login can only view. The owner adds logins that may post in the DASH_POSTERS setting.' };
+  return { user: user };
+}
+
+/** the page: {token, brand, title, message, pages:[..], start, end, mode, count, news, note, image:{type, data}} -> {ok, id} */
+function campAdd_(b) {
+  var who = campWho_(b);
+  if (who.error) return { ok: false, error: who.error };
+  var brand = clip_(b.brand, 60), title = clip_(b.title, 40), message = clip_(b.message, 80), note = clip_(b.note, 1500);
+  var pages = (Array.isArray(b.pages) ? b.pages : []).map(function (p) { return String(p).toLowerCase(); }).filter(function (p, i, a) { return REQ_PAGES.indexOf(p) >= 0 && a.indexOf(p) === i; });
+  var start = clip_(b.start, 10), end = clip_(b.end, 10), day = /^\d{4}-\d{2}-\d{2}$/;
+  var mode = CAMP_MODES.indexOf(b.mode) >= 0 ? b.mode : 'all', news = CAMP_NEWS.indexOf(b.news) >= 0 ? b.news : 'mixed', count = Math.floor(Number(b.count) || 0);
+  if (!brand) return { ok: false, error: 'Give the sponsor name.' };
+  if (!title) return { ok: false, error: 'Give the ad title (the big line, at most 40 characters).' };
+  if (!pages.length) return { ok: false, error: 'Choose at least one page.' };
+  if (!day.test(start) || !day.test(end)) return { ok: false, error: 'Give the start date and the end date.' };
+  if (end < start) return { ok: false, error: 'The end date is before the start date.' };
+  if (end < istDay_()) return { ok: false, error: 'The end date is already over.' };
+  if (mode !== 'all' && (count < 1 || count > 1000)) return { ok: false, error: 'Give the number of news (1 to 1000).' };
+  var bytes = null, type = '';
+  if (b.image && b.image.data) {
+    type = String(b.image.type || '').toLowerCase();
+    if (['image/jpeg', 'image/png', 'image/webp'].indexOf(type) < 0) return { ok: false, error: 'The picture must be a JPG, PNG or WEBP file.' };
+    try { bytes = Utilities.base64Decode(String(b.image.data)); } catch (e) { return { ok: false, error: 'The picture could not be read.' }; }
+    if (!bytes.length || bytes.length > REQ_IMG_MAX) return { ok: false, error: 'The picture is larger than 4 MB.' };
+  }
+  return locked_(function () {
+    var list = campRead_(), now = new Date();
+    var id = 'CP-' + Utilities.formatDate(now, 'Asia/Kolkata', 'yyMMdd-HHmmss') + '-' + Math.floor(100 + Math.random() * 900);
+    var imageId = bytes ? DriveApp.createFile(Utilities.newBlob(bytes, type, 'news360-campaign-' + id)).getId() : '';
+    list.push({ id: id, at: now.toISOString(), by: who.user, brand: brand, title: title, message: message, pages: pages, start: start, end: end, mode: mode,
+                count: mode === 'all' ? 0 : count, news: news, note: note, image_id: imageId, image_type: type, status: 'sample_needed', points: '', sample: null,
+                used: {}, used_total: 0, msg: '' });
+    campWrite_(list);
+    return { ok: true, id: id };
+  });
+}
+
+/** the page: {token} -> {ok, can_post, items: campaigns, newest first} */
+function campList_(b) {
+  var user = checkToken_(b.token);
+  if (!user) return { ok: false, error: 'login' };
+  var can = canPost_(user);
+  return { ok: true, can_post: can, pages: REQ_PAGES, items: can ? campRead_().slice(-40).reverse().map(campPublic_) : [] };
+}
+
+/** the page: {token, id, decision: approve | reject | changes (with points) | pause | resume} */
+function campDecide_(b) {
+  var who = campWho_(b);
+  if (who.error) return { ok: false, error: who.error };
+  var want = String(b.decision || ''), points = clip_(b.points, 1500);
+  return locked_(function () {
+    var list = campRead_(), c = list.filter(function (x) { return x.id === String(b.id || ''); })[0];
+    if (!c) return { ok: false, error: 'Not found.' };
+    var s = c.status;
+    if (want === 'approve') {
+      if (s !== 'sample_ready') return { ok: false, error: 'Only a campaign whose sample is ready can be approved.' };
+      if (c.end < istDay_()) return { ok: false, error: 'The end date is already over.' };
+      c.status = 'approved'; c.approved_by = who.user; c.approved_at = new Date().toISOString();
+    } else if (want === 'reject') {
+      if (s === 'rejected') return { ok: true };
+      c.status = 'rejected';
+    } else if (want === 'changes') {
+      if (s !== 'sample_ready' && s !== 'rejected') return { ok: false, error: 'A new sample can be asked for once the first sample is ready.' };
+      if (!points) return { ok: false, error: 'Write the points to improve.' };
+      c.status = 'changes'; c.points = points;
+    } else if (want === 'pause') {
+      if (s !== 'approved') return { ok: false, error: 'Only a running campaign can be paused.' };
+      c.status = 'paused';
+    } else if (want === 'resume') {
+      if (s !== 'paused') return { ok: false, error: 'Only a paused campaign can be resumed.' };
+      c.status = 'approved';
+    } else return { ok: false, error: 'bad decision' };
+    c.updated = new Date().toISOString(); c.msg = '';
+    campWrite_(list);
+    return { ok: true, status: c.status };
+  });
+}
+
+/** the pipeline (key): the campaigns as poster/promo.py reads promotions - {promos:[...], used:{"id|page|day": n, "id|total": n}} */
+function campFeed_() {
+  var today = istDay_(), used = {}, rows = [];
+  campRead_().forEach(function (c) {
+    if (['approved', 'sample_needed', 'changes'].indexOf(c.status) < 0 || c.end < today) return;
+    rows.push({ id: c.id, brand: c.brand, title: c.title, message: c.message, pages: c.pages.join(','), start: c.start, end: c.end,
+                per_day: c.mode === 'per_day' ? String(c.count) : 'all', total: c.mode === 'total' ? String(c.count) : '', news: c.news,
+                status: c.status, owner_points: c.points || '', note: c.note || '', file_ids: c.image_id ? c.id : '' });
+    Object.keys(c.used || {}).forEach(function (k) { used[c.id + '|' + k] = c.used[k]; });
+    used[c.id + '|total'] = c.used_total || 0;
+  });
+  return { ok: true, promos: rows, used: used };
+}
+function campOne_(list, id) { return list.filter(function (x) { return x.id === String(id || ''); })[0]; }
+
+/** the pipeline (key): camp_used {id, page, date, story} | camp_update {id, title, message, status} | camp_sample {id, page, video_url, ...} | camp_file {id} */
+function campPipe_(b) {
+  if (b.action === 'camp_feed') return campFeed_();
+  if (b.action === 'camp_file') {
+    var c0 = campOne_(campRead_(), b.id);
+    if (!c0 || !c0.image_id) return { ok: false, error: 'no picture' };
+    try { return { ok: true, mime: c0.image_type, data: Utilities.base64Encode(DriveApp.getFileById(c0.image_id).getBlob().getBytes()) }; } catch (e) { return { ok: false, error: 'picture not readable' }; }
+  }
+  return locked_(function () {
+    var list = campRead_(), c = campOne_(list, b.id);
+    if (!c) return { ok: false, error: 'not found' };
+    if (b.action === 'camp_used') {
+      var k = clip_(b.page, 20) + '|' + clip_(b.date, 10);
+      c.used = c.used || {}; c.used[k] = (c.used[k] || 0) + 1; c.used_total = (c.used_total || 0) + 1;
+    } else if (b.action === 'camp_update') {
+      if (b.title) c.title = clip_(b.title, 40);
+      if (b.message !== undefined && b.message !== null) c.message = clip_(b.message, 80);
+      if (b.status === 'sample_needed' && c.status === 'changes') c.status = 'sample_needed';
+    } else if (b.action === 'camp_sample') {
+      if (!/^https:\/\//.test(String(b.video_url || ''))) return { ok: false, error: 'bad link' };
+      c.sample = { url: clip_(b.video_url, 500), page: clip_(b.page, 20), headline: clip_(b.headline, 200), at: new Date().toISOString(), not_applied: clip_(b.not_applied, 500) };
+      if (c.status === 'sample_needed' || c.status === 'changes') c.status = 'sample_ready';
+    } else if (b.action === 'camp_problem') {
+      c.msg = clip_(b.msg, 400);
+    } else return { ok: false, error: 'bad action' };
+    c.updated = new Date().toISOString();
+    campWrite_(list);
+    return { ok: true };
+  });
+}
+
+function campList(token) { return campList_({ token: token }); }
+function campAdd(req) { return campAdd_(req || {}); }
+function campDecide(req) { return campDecide_(req || {}); }
 
 /* the same three questions for the page when it runs inside Apps Script (google.script.run) */
 function manualList(token) { return manualList_({ token: token }); }

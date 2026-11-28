@@ -237,6 +237,29 @@ table.mini tr:last-child td{border-bottom:0}
 .fmt td:last-child{white-space:nowrap}
 .pill.bad{background:var(--wait-bg);color:var(--wait)}
 @media(max-width:700px){.fmt thead{display:none}.fmt tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.fmt td{display:block;padding:2px 0;border:0}.fmt td:last-child{white-space:normal}}
+
+/* owner 28 Nov: news campaigns */
+.cks{display:flex;flex-wrap:wrap;gap:8px}
+.ck{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;background:var(--surface);font-weight:500;font-size:14px;cursor:pointer;min-height:40px}
+.ck input{width:17px;height:17px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cgrid .fmrow{margin-bottom:0}
+.fm input[type=date],.fm input[type=number]{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit}
+.ccount{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ccount input{max-width:130px}
+.camp{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;margin-top:12px;max-width:980px}
+.camp h3{font-size:17px;margin:0 0 4px}
+.camp .adline{font-weight:600}
+.camp dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0;font-size:14px}
+.camp dt{color:var(--mute)}
+.camp dd{margin:0}
+.camp video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;display:block}
+.cact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.cact button{min-height:40px;padding:8px 14px}
+.cact .danger{color:var(--wait)}
+.camp textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit;margin-top:10px}
+.cwait{padding:10px 12px;border-radius:10px;background:var(--wait-bg);color:var(--wait);font-size:14px;margin-top:10px}
+@media(max-width:760px){.camp{grid-template-columns:1fr}.camp .cvid{max-width:260px}.cgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -276,6 +299,7 @@ table.mini tr:last-child td{border-bottom:0}
       <div class="lbl">News</div>
       <a href="#posts" data-r="posts"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>Posts</a>
       <a href="#addnews" data-r="addnews" id="navAdd" class="hide"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Add news</a>
+      <a href="#campaigns" data-r="campaigns" id="navCamp" class="hide"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>Campaigns</a>
     </nav>
     <div class="foot"><span id="upd">&nbsp;</span><span>Signed in as <b id="who"></b></span><button id="out" type="button">Sign out</button></div>
   </aside>
@@ -309,6 +333,7 @@ var SCREENS = {
   facebook: ['Facebook', 'Which reels went out on each page. Views, likes and comments need the Meta read_insights permission.'],
   youtube: ['YouTube', 'Views, likes and comments of every Short, read from YouTube.'],
   posts: ['Posts', 'Every post in one list. Sort by views, likes, comments or new comments.'],
+  campaigns: ['Campaigns', 'A sponsor\'s ad in the bottom space of news reels. A sample reel is made first; nothing is published until you approve it.'],
   addnews: ['Add news', 'Type a news here and choose reel, post or carousel. The page\'s own pipeline writes it, checks it and posts it.']
 };
 function $(id) { return document.getElementById(id); }
@@ -415,6 +440,7 @@ function load() {
     if (store('cmt_' + USER) === null) snapshot();
     render();
     manLoad();
+    campLoad();
   }, function () { $('upd').textContent = 'Could not load. Press Refresh.'; });
 }
 
@@ -651,12 +677,161 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('submit', function (e) { if (e.target.id === 'manForm') { e.preventDefault(); if (!MAN.busy) manSend(); } });
 
+/* owner 28 Nov: NEWS CAMPAIGNS - a sponsor's ad in the bottom space of the news reels of the chosen pages, between the start and end date,
+   on every news / a number of news a day / a number of news in total, on normal / priority / all news. The page's pipeline makes a SAMPLE
+   reel first (a real news reel with the ad in its place); the ad is published only after Approve. Reject, or Retry sample with points. */
+var CAMP = {known: false, can: false, items: [], busy: false, msg: '', ok: false, img: null, pts: {},
+            f: {brand: '', title: '', message: '', pages: [], start: '', end: '', mode: 'all', count: '', news: 'mixed', note: ''}};
+var CSTAT = {sample_needed: ['Sample is being made', 'wait'], changes: ['New sample is being made', 'wait'], sample_ready: ['Sample ready - decide', 'new'],
+             approved: ['Running', 'new'], paused: ['Paused', 'wait'], rejected: ['Rejected', 'bad'], ended: ['Ended', '']};
+var CWAIT = 'The sample is usually ready in 10-20 minutes (when GitHub is slow, up to 45 minutes). Press Refresh to see it here.';
+function campLoad() {
+  api('camp_list', ['campList', [TOKEN]], {token: TOKEN}, function (d) {
+    if (d && d.error === 'login') { store('n360_token', ''); location.reload(); return; }
+    CAMP.known = true; CAMP.can = !!(d && d.can_post); CAMP.items = (d && d.items) || [];
+    $('navCamp').classList.toggle('hide', !CAMP.can);
+    if (routeNow() === 'campaigns') render();
+  }, function () { CAMP.known = true; if (routeNow() === 'campaigns') render(); });
+}
+function campWhen(x) { return new Date(x).toLocaleString('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}); }
+function campCard(c) {
+  var s = CSTAT[c.status] || [c.status, ''], id = esc(c.id);
+  var rule = c.mode === 'all' ? 'every news' : c.mode === 'per_day' ? c.count + ' news a day (each page)' : c.count + ' news in total';
+  var kind = {mixed: 'normal and priority news', normal: 'normal news only', priority: 'priority news only'}[c.news] || c.news;
+  var ok = c.sample && /^https:\/\//.test(c.sample.url || '');
+  var vid = ok ? '<div class="cvid"><video controls preload="metadata" playsinline src="' + esc(c.sample.url) + '"></video><div class="mute" style="font-size:12px;margin-top:6px">Sample of ' +
+      esc(campWhen(c.sample.at)) + ' on a real ' + esc(pageName(c.sample.page)) + ' news · <a href="' + esc(c.sample.url) + '" target="_blank" rel="noopener noreferrer">open the video</a></div></div>' : '<div></div>';
+  var act = '';
+  if (c.status === 'sample_needed' || c.status === 'changes') act = '<div class="cwait">' + CWAIT + (c.msg ? '<br>' + esc(c.msg) : '') + '</div><div class="cact"><button type="button" class="danger" data-cdec="reject" data-id="' + id + '">Cancel this campaign</button></div>';
+  else if (c.status === 'sample_ready') act = (c.sample && c.sample.not_applied ? '<div class="cwait">Not changed automatically: ' + esc(c.sample.not_applied) + '</div>' : '') +
+      '<div class="cact"><button type="button" class="primary" data-cdec="approve" data-id="' + id + '">Approve and publish</button><button type="button" class="danger" data-cdec="reject" data-id="' + id + '">Reject</button></div>' +
+      '<textarea id="cPts-' + id + '" rows="2" maxlength="1500" placeholder="Points to improve - for example: shorter title, use the shop name first">' + esc(CAMP.pts[c.id] || '') + '</textarea>' +
+      '<div class="cact"><button type="button" data-cdec="changes" data-id="' + id + '">Retry sample with these points</button></div>';
+  else if (c.status === 'approved') act = '<div class="cact"><button type="button" data-cdec="pause" data-id="' + id + '">Pause</button><button type="button" class="danger" data-cdec="reject" data-id="' + id + '">Stop for good</button></div>';
+  else if (c.status === 'paused') act = '<div class="cact"><button type="button" class="primary" data-cdec="resume" data-id="' + id + '">Resume</button><button type="button" class="danger" data-cdec="reject" data-id="' + id + '">Stop for good</button></div>';
+  else if (c.status === 'rejected' && ok) act = '<textarea id="cPts-' + id + '" rows="2" maxlength="1500" placeholder="Points to improve">' + esc(CAMP.pts[c.id] || '') + '</textarea><div class="cact"><button type="button" data-cdec="changes" data-id="' + id + '">Retry sample with these points</button></div>';
+  return '<div class="card camp"><div><h3>' + esc(c.brand) + ' <span class="pill ' + s[1] + '">' + esc(s[0]) + '</span></h3>' +
+    '<div class="adline">' + esc(c.title) + '</div><div class="mute">' + esc(c.message) + '</div>' +
+    '<dl><dt>Pages</dt><dd>' + c.pages.map(function (k) { return esc(pageName(k)); }).join(', ') + '</dd><dt>Dates</dt><dd>' + esc(c.start) + ' to ' + esc(c.end) + '</dd>' +
+    '<dt>On</dt><dd>' + esc(rule) + ' · ' + esc(kind) + '</dd><dt>Shown</dt><dd>' + Number(c.used_total || 0) + ' news so far · ' + Number(c.used_today || 0) + ' today</dd>' +
+    (c.note ? '<dt>Notes</dt><dd>' + esc(c.note) + '</dd>' : '') + (c.points ? '<dt>Points</dt><dd>' + esc(c.points) + '</dd>' : '') + '</dl>' + act + '</div>' + vid + '</div>';
+}
+function campView() {
+  if (!CAMP.known) return '<div class="sk"></div><div class="sk"></div>';
+  if (!CAMP.can) return '<div class="card"><div class="empty"><b>This login can only view.</b><br>The owner chooses which logins may add campaigns (the DASH_POSTERS setting of the store).</div></div>';
+  var f = CAMP.f, on = function (a, k) { return ' aria-pressed="' + (a === k ? 'true' : 'false') + '"'; };
+  var seg = function (attr, cur, list) { return '<div class="seg" role="group">' + list.map(function (x) { return '<button type="button" ' + attr + '="' + x[0] + '"' + on(cur, x[0]) + '>' + x[1] + '</button>'; }).join('') + '</div>'; };
+  var pages = '<div class="cks">' + DISTRICTS.map(function (d) { return '<label class="ck"><input type="checkbox" data-cpage="' + d[0] + '"' + (f.pages.indexOf(d[0]) >= 0 ? ' checked' : '') + '>' + d[1] + '</label>'; }).join('') +
+    '<button type="button" id="cAll">' + (f.pages.length === DISTRICTS.length ? 'Clear all' : 'All pages') + '</button></div>';
+  var count = f.mode === 'all' ? '' : '<div class="ccount"><input id="cCount" type="number" min="1" max="1000" inputmode="numeric" value="' + esc(f.count) + '" aria-label="Number of news"><span class="mute">' +
+    (f.mode === 'per_day' ? 'news a day on each page' : 'news in total, all pages together') + '</span></div>';
+  return '<form class="card fm" id="campForm" autocomplete="off" novalidate>' +
+    manField('cBrand', 'Sponsor name', 'shown in the caption as "Sponsored: name"', '<input id="cBrand" type="text" maxlength="60" value="' + esc(f.brand) + '">') +
+    manField('cTitle', 'Ad title', 'the big line in the box - at most 40 characters', '<input id="cTitle" type="text" maxlength="40" value="' + esc(f.title) + '">') +
+    manField('cMsg', 'Ad message', 'the small line - at most 80 characters', '<input id="cMsg" type="text" maxlength="80" value="' + esc(f.message) + '">') +
+    '<div class="fmrow"><label for="cImg">Ad picture <span class="hint">optional - the logo or product picture shown on the left of the box (JPG, PNG or WEBP)</span></label>' +
+      (CAMP.img ? '' : '<input id="cImg" type="file" accept="image/jpeg,image/png,image/webp">') +
+      (CAMP.img ? '<div class="fmimg"><img src="' + CAMP.img.url + '" alt="" style="height:54px"><span>' + esc(CAMP.img.name) + ' · ' + Math.round(CAMP.img.bytes / 1024) + ' KB</span><button type="button" id="cImgX">Remove</button></div>' : '') + '</div>' +
+    '<div class="fmrow"><label>Pages</label>' + pages + '</div>' +
+    '<div class="cgrid">' + manField('cStart', 'Start date', '', '<input id="cStart" type="date" value="' + esc(f.start) + '">') + manField('cEnd', 'End date', '', '<input id="cEnd" type="date" value="' + esc(f.end) + '">') + '</div>' +
+    '<div class="fmrow" style="margin-top:14px"><label>Show the ad on</label>' + seg('data-cmode', f.mode, [['all', 'Every news'], ['per_day', 'A number of news a day'], ['total', 'A number of news in total']]) + count + '</div>' +
+    '<div class="fmrow"><label>Kind of news</label>' + seg('data-cnews', f.news, [['mixed', 'Normal and priority'], ['normal', 'Normal news only'], ['priority', 'Priority news only']]) + '</div>' +
+    manField('cNote', 'Notes', 'optional - anything to remember about this campaign', '<textarea id="cNote" rows="3" maxlength="1500">' + esc(f.note) + '</textarea>') +
+    (CAMP.msg ? '<p class="fmmsg' + (CAMP.ok ? ' good' : '') + '" role="status">' + esc(CAMP.msg) + '</p>' : '') +
+    '<div class="fmact"><button class="primary" type="submit"' + (CAMP.busy ? ' disabled' : '') + '>' + (CAMP.busy ? 'Sending…' : 'Make the sample') + '</button>' +
+      '<span class="hint">A sample reel is made first. Nothing is published until you approve it.</span></div></form>' +
+    '<div class="chead" style="margin-top:22px;max-width:980px"><h2>Campaigns</h2><span class="hint">newest first</span><button type="button" id="campRefresh" style="margin-left:auto">Refresh</button></div>' +
+    (CAMP.items.length ? CAMP.items.map(campCard).join('') : '<div class="card fmlist"><div class="empty">No campaign yet.</div></div>');
+}
+function campImage(file) {
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { CAMP.msg = 'The picture must be a JPG, PNG or WEBP file.'; CAMP.ok = false; render(); return; }
+  var rd = new FileReader();
+  rd.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var url = rd.result, type = file.type, m = Math.max(img.width, img.height);
+      if (file.size > 1500000 || m > 1200) {      // the box shows it at 248 px: a small copy is enough
+        var k = Math.min(1, 1200 / m), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        type = file.type === 'image/png' ? 'image/png' : 'image/jpeg'; url = c.toDataURL(type, 0.92);
+      }
+      var data = url.slice(url.indexOf(',') + 1);
+      CAMP.img = {name: file.name, type: type, data: data, url: url, bytes: Math.round(data.length * 0.75)};
+      CAMP.msg = ''; render();
+    };
+    img.onerror = function () { CAMP.msg = 'The picture could not be opened.'; CAMP.ok = false; render(); };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function campSend() {
+  var f = CAMP.f, n = Math.floor(Number(f.count) || 0);
+  var err = !f.brand.trim() ? 'Give the sponsor name.' : !f.title.trim() ? 'Give the ad title.' : !f.pages.length ? 'Choose at least one page.' :
+    (!f.start || !f.end) ? 'Give the start date and the end date.' : f.end < f.start ? 'The end date is before the start date.' :
+    (f.mode !== 'all' && (n < 1 || n > 1000)) ? 'Give the number of news (1 to 1000).' : '';
+  if (err) { CAMP.msg = err; CAMP.ok = false; render(); return; }
+  CAMP.busy = true; CAMP.msg = ''; render();
+  var body = {token: TOKEN, brand: f.brand, title: f.title, message: f.message, pages: f.pages, start: f.start, end: f.end, mode: f.mode, count: f.mode === 'all' ? 0 : n,
+              news: f.news, note: f.note, image: CAMP.img ? {type: CAMP.img.type, data: CAMP.img.data} : null};
+  api('camp', ['campAdd', [body]], body, function (d) {
+    CAMP.busy = false;
+    if (d && d.error === 'login') { store('n360_token', ''); location.reload(); return; }
+    if (d && d.ok) {
+      CAMP.ok = true; CAMP.msg = 'Sent (' + d.id + '). ' + CWAIT;
+      CAMP.f = {brand: '', title: '', message: '', pages: [], start: '', end: '', mode: 'all', count: '', news: 'mixed', note: ''}; CAMP.img = null; campLoad();
+    } else { CAMP.ok = false; CAMP.msg = (d && d.error) || 'Could not send. Try again.'; }
+    render();
+  }, function () { CAMP.busy = false; CAMP.ok = false; CAMP.msg = 'Could not send. Check the connection and try again.'; render(); });
+}
+function campDecide(id, what) {
+  var ask = {approve: 'Approve this campaign? Its ad then goes on the news reels of the chosen pages.', reject: 'Stop this campaign? Its ad will not be shown.',
+             changes: 'Make a new sample with these points?', pause: 'Pause this campaign?', resume: 'Resume this campaign?'}[what];
+  var pts = (CAMP.pts[id] || '').trim();
+  if (what === 'changes' && !pts) { CAMP.ok = false; CAMP.msg = 'Write the points to improve first.'; render(); return; }
+  if (!window.confirm(ask)) return;
+  var body = {token: TOKEN, id: id, decision: what, points: what === 'changes' ? pts : ''};
+  api('camp_decide', ['campDecide', [body]], body, function (d) {
+    CAMP.ok = !!(d && d.ok);
+    CAMP.msg = d && d.ok ? {approve: 'Approved. The ad goes on the next news reels.', reject: 'Stopped.', changes: 'A new sample is being made. ' + CWAIT, pause: 'Paused.', resume: 'Running again.'}[what]
+                         : ((d && d.error) || 'Could not save. Try again.');
+    if (d && d.ok && what === 'changes') delete CAMP.pts[id];
+    campLoad(); render();
+  }, function () { CAMP.ok = false; CAMP.msg = 'Could not save. Try again.'; render(); });
+}
+document.addEventListener('input', function (e) {
+  var k = {cBrand: 'brand', cTitle: 'title', cMsg: 'message', cStart: 'start', cEnd: 'end', cCount: 'count', cNote: 'note'}[e.target.id];
+  if (k) CAMP.f[k] = e.target.value;
+  if (e.target.id && e.target.id.indexOf('cPts-') === 0) CAMP.pts[e.target.id.slice(5)] = e.target.value;
+});
+document.addEventListener('change', function (e) {
+  if (e.target.id === 'cImg') campImage(e.target.files && e.target.files[0]);
+  if (e.target.hasAttribute && e.target.hasAttribute('data-cpage')) {
+    var k = e.target.getAttribute('data-cpage'), i = CAMP.f.pages.indexOf(k);
+    if (e.target.checked && i < 0) CAMP.f.pages.push(k); else if (!e.target.checked && i >= 0) CAMP.f.pages.splice(i, 1);
+    render();
+  }
+});
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('button[data-cmode],button[data-cnews],button[data-cdec],#cAll,#cImgX,#campRefresh') : null;
+  if (!t) return;
+  if (t.hasAttribute('data-cmode')) { CAMP.f.mode = t.getAttribute('data-cmode'); render(); }
+  else if (t.hasAttribute('data-cnews')) { CAMP.f.news = t.getAttribute('data-cnews'); render(); }
+  else if (t.hasAttribute('data-cdec')) campDecide(t.getAttribute('data-id'), t.getAttribute('data-cdec'));
+  else if (t.id === 'cAll') { CAMP.f.pages = CAMP.f.pages.length === DISTRICTS.length ? [] : DISTRICTS.map(function (d) { return d[0]; }); render(); }
+  else if (t.id === 'cImgX') { CAMP.img = null; render(); }
+  else if (t.id === 'campRefresh') campLoad();
+});
+document.addEventListener('submit', function (e) { if (e.target.id === 'campForm') { e.preventDefault(); if (!CAMP.busy) campSend(); } });
+
 /* screens */
 function render() {
   if (!DATA) return;
   var r = routeNow(), pageKey = (DATA.pages || {})[r] ? r : '';
   if (!SCREENS[r] && !pageKey) r = 'home';
   if (r === 'addnews' && MAN.known && !MAN.can) r = 'home';      // a view-only login never sees the form
+  if (r === 'campaigns' && CAMP.known && !CAMP.can) r = 'home';
   document.querySelectorAll('.nav a').forEach(function (a) { if (a.getAttribute('data-r') === (pageKey || r)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   var seen = seenMap(), allNew = 0; (DATA.posts || []).forEach(function (p) { allNew += newOf(p, seen); });
   $('belln').textContent = allNew; $('belln').classList.toggle('hide', !allNew);
@@ -698,6 +873,9 @@ function render() {
             PL.map(function (pl) { var x = onPlat(mine, pl); return '<tr><td>' + logo(pl) + ' ' + NAMES[pl] + '</td><td class="n">' + x.length + '</td><td class="n">' + fmt(sum(x, 'views')) + '</td><td class="n">' + fmt(folOf(pl, k) ? folOf(pl, k).n : null) + '</td></tr>'; }).join('') + '</tbody></table>' +
             '<div class="go">Open ' + esc(DATA.pages[k].name) + ' page →</div></a>';
         }).join('') + '</div>';
+  } else if (r === 'campaigns') {
+    $('h1').textContent = SCREENS[r][0]; $('hp').textContent = SCREENS[r][1];
+    v = campView();
   } else if (r === 'addnews') {
     $('h1').textContent = SCREENS[r][0]; $('hp').textContent = SCREENS[r][1];
     v = addNewsView();
@@ -706,7 +884,7 @@ function render() {
     bar = filterBar({plat: true, page: true, sort: true, search: true});
     v = postsTable(pick({plat: S.plat, page: S.page, days: S.period, q: S.q}), {plat: true, page: true, ig: true, title: 'All posts'});
   }
-  if (r !== 'addnews' && !(DATA.posts || []).length) v = '<div class="card"><div class="empty"><b>No numbers yet.</b><br>The collector sends them every hour. Press Refresh later.</div></div>';
+  if (r !== 'addnews' && r !== 'campaigns' && !(DATA.posts || []).length) v = '<div class="card"><div class="empty"><b>No numbers yet.</b><br>The collector sends them every hour. Press Refresh later.</div></div>';
   $('bar').innerHTML = bar; $('view').innerHTML = v;
   var key = IS_GAS ? location.hash : location.pathname;      // the soft fade only when the SCREEN changes (not on every filter click or key press)
   if (key !== lastScreen) { lastScreen = key; var vw = $('view'); vw.classList.remove('swap'); void vw.offsetWidth; vw.classList.add('swap'); }

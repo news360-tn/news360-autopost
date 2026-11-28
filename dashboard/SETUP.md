@@ -43,6 +43,19 @@ How it runs: the request waits in the store -> the page's posting job (every few
 picture, saves it in the page's Sheet -> the posting job posts it through every usual check. The screen shows the status:
 waiting -> being written -> written -> posted (with the links), or held by a check / problem with the reason. A waiting news can be cancelled.
 
+## 5. Campaigns (owner 28 Nov) - a sponsor's ad in the bottom space of news reels, sample first
+Screen **Campaigns** (https://news360-backend.pages.dev/campaigns): sponsor name, ad title (40 characters), ad message (80), ad picture,
+pages, start and end date, on every news / a number of news a day (each page) / a number of news in total, on normal / priority / all
+news, notes. Same logins as Add news (`DASH_POSTERS`) and the same one-time setup as section 4 (store, website, the two secrets).
+
+How it runs: Submit -> the repository of the campaign's FIRST page makes a sample (its latest posted news reel with the ad in its
+place; `poster/promo.py samples`, `promo.yml` - started by that page's posting job, usually ready in 10-20 minutes) -> the sample
+video shows on the screen -> **Approve and publish**, **Reject**, or **Retry sample** with points (the title / message are changed
+as asked and a new sample is made). Only an approved campaign reaches posted reels: the ad box at the bottom during the news, and
+"🤝 Sponsored: <name>" under the first line of the caption. A running campaign can be paused, resumed or stopped; the screen counts
+the news it ran on. The sample video is kept about 2 days (the page's media store is cleaned) - Retry sample makes a new one.
+The older Google Form promotions (Promo Hub) keep working beside it.
+
 ## Updating the website later
 After a change to `dashboard/Index.html`: `python dashboard/build_worker.py`, commit, then in Cloudflare upload the new zip
 (Deployments -> Create deployment).
