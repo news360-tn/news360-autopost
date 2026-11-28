@@ -70,6 +70,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-29 | `e2e9503` | Backend Campaigns (owner 28-29 Nov): a sponsor ad in the bottom space of news reels, added in the News360 Backend - pages, dates, every news or a number a day or in total, normal / priority / all news; a sample reel first, published only after Approve, Reject or Retry sample with points; the ad starts at the 5th second, never at the start of the video |
+| 2026-11-28 | `a110e8b` | stories shared / Instagram pause |
 | 2026-11-29 | `ae5f812` | history reel: every picture prompt says where it is (owner 29 Nov) - the first pictures made on GitHub looked European (a castle for the Rock Fort, hooded monks, tiled roofs); now South India, Tamil Nadu, palm trees, Tamil village houses and dress |
 | 2026-11-28 | `390844d` | stories shared / Instagram pause |
 | 2026-11-28 | `2fe0a1e` | stories shared / Instagram pause |
@@ -98,6 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-11-28 | `1d9ea4d` | stories shared / Instagram pause |
 | 2026-11-28 | `e16f8de` | stories shared / Instagram pause |
 | 2026-11-28 | `db9f1a4` | stories shared / Instagram pause |
-| 2026-11-28 | `c351866` | powercut: notices written |
-| 2026-11-28 | `7d7153a` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
