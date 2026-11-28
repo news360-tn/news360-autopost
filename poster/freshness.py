@@ -240,10 +240,18 @@ FOLLOW = re.compile(r"கைது|சிறை|தீர்ப்பு|மீ�
                     r"arrest|held|nabbed|sentenc|verdict|convict|rescued|recovered|seized|compensation|bail|surrender|died|dead", re.I)
 
 
+def owner_follow_up(row):
+    """owner 28 Nov: a news the owner added in the News360 Backend as a FOLLOW-UP of an earlier post (research_free/backend_news.py
+    writes 'backend follow-up' in the Sheet row's notes) is never held as a duplicate of the news it continues"""
+    return "backend follow-up" in str((row or {}).get("notes") or "").lower()
+
+
 def follow_up(old, new, days=2):
     """28 Oct (RN-159 '3 arrested for stealing laptops' was blocked as a duplicate of RN-42 'laptops stolen', 6 days earlier):
     a later report that brings a new development (arrest, verdict, rescue, seizure ...) about a story filed more than `days`
     days before is new news, not a duplicate"""
+    if owner_follow_up(new):
+        return True
     o, n = pub_date(old.get("researched")), pub_date(new.get("researched"))
     if not o or not n or (n - o).days <= days:
         return False

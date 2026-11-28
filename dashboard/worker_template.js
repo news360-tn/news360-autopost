@@ -35,18 +35,29 @@ export default {
     if (request.method === 'GET' && (url.pathname === '/' || /^\/[a-z]{2,20}\/?$/.test(url.pathname))) {
       return new Response(PAGE, {headers: Object.assign({'Content-Type': 'text/html;charset=utf-8', 'Cache-Control': 'no-cache'}, HEAD)});
     }
-    if (request.method === 'POST' && (url.pathname === '/api/login' || url.pathname === '/api/data')) {
+    // owner 28 Nov: "Add news" - /api/manual (add one news, may carry one picture), /api/manual_list, /api/manual_cancel. The store checks
+    // the login and whether this login may post; the Worker only limits the size and passes the known fields on.
+    const API = {'/api/login': 2000, '/api/data': 2000, '/api/manual_list': 2000, '/api/manual_cancel': 2000, '/api/manual': 6500000};
+    if (request.method === 'POST' && API[url.pathname]) {
       if (!env.DASH_URL) return json({ok: false, error: 'The dashboard is not connected yet (DASH_URL is missing).'}, 500);
       let b;
       try {
         const text = await request.text();
-        if (text.length > 2000) return json({ok: false, error: 'Request too large.'}, 413);
+        if (text.length > API[url.pathname]) return json({ok: false, error: url.pathname === '/api/manual' ? 'Too large - use a smaller picture (at most 4 MB).' : 'Request too large.'}, 413);
         b = JSON.parse(text);
       } catch (e) { return json({ok: false, error: 'Bad request.'}, 400); }
       try {
-        const login = url.pathname === '/api/login';
-        const r = await store(env, login ? {action: 'login', user: String(b.user || '').slice(0, 80), pass: String(b.pass || '').slice(0, 200)}
-                                         : {action: 'data', token: String(b.token || '').slice(0, 600)});
+        const token = String(b.token || '').slice(0, 600), str = (v, n) => String(v === null || v === undefined ? '' : v).slice(0, n);
+        let ask;
+        if (url.pathname === '/api/login') ask = {action: 'login', user: str(b.user, 80), pass: str(b.pass, 200)};
+        else if (url.pathname === '/api/data') ask = {action: 'data', token: token};
+        else if (url.pathname === '/api/manual_list') ask = {action: 'manual_list', token: token};
+        else if (url.pathname === '/api/manual_cancel') ask = {action: 'manual_cancel', token: token, id: str(b.id, 40)};
+        else ask = {action: 'manual_add', token: token, page: str(b.page, 20), kind: b.kind === 'followup' ? 'followup' : 'new',
+                    format: ['post', 'carousel'].indexOf(b.format) >= 0 ? b.format : 'reel', text: str(b.text, 6000),
+                    details: str(b.details, 3000), link: str(b.link, 500), old: str(b.old, 500), note: str(b.note, 1500),
+                    image: b.image && typeof b.image.data === 'string' && b.image.data ? {type: str(b.image.type, 20), data: b.image.data} : null};
+        const r = await store(env, ask);
         const text = await r.text();
         try { JSON.parse(text); } catch (e) { return json({ok: false, error: 'The store did not answer. Try again in a moment.'}, 502); }
         return new Response(text, {status: 200, headers: Object.assign({'Content-Type': 'application/json', 'Cache-Control': 'no-store'}, HEAD)});

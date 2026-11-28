@@ -23,6 +23,26 @@ How it fits: website (Cloudflare Pages, `pages/_worker.js`) -> private store + l
 ## 3. GitHub secrets (repository `news360-autopost`) - already added
 `DASH_URL`, `DASH_WRITE_KEY`, `YT_API_KEY`. Actions -> dashboard -> Run workflow sends the first numbers.
 
+## 4. Add news (owner 28 Nov) - type a news in the backend, the page's pipeline writes and posts it
+Screen **Add news** (https://news360-backend.pages.dev/addnews): district page, format (Reel / Post = one poster / Carousel = 2 or more
+slides), new news or follow-up of an earlier post, news content, extra details, news link, news picture, note with extra instructions.
+A reel goes to Instagram, Facebook and YouTube; a post or carousel goes to Instagram and Facebook (YouTube takes only reels).
+
+One-time setup (until all three are done nothing changes anywhere):
+1. **Store**: script.google.com -> News360 Dashboard -> replace `Code.gs` with `dashboard/Code.gs` -> Deploy -> Manage deployments ->
+   pencil -> Version: **New version** -> Deploy. Then Project Settings -> Script properties -> add `DASH_POSTERS` = the usernames
+   that may add news, separated by commas (for example `siva`). Every other login stays view-only and never sees the screen.
+2. **Website**: Cloudflare -> Workers & Pages -> news360-backend -> Deployments -> Create deployment -> upload the new
+   `dashboard/pages/news360-backend.zip`.
+3. **GitHub**: in each of the six district repositories (coimbatore360, erode360, karur360, salem360, tirupur360, trichy360 `-autopost`)
+   add the secrets `DASH_URL` and `DASH_WRITE_KEY` with the same values `news360-autopost` already has
+   (Settings -> Secrets and variables -> Actions -> New repository secret).
+
+How it runs: the request waits in the store -> the page's posting job (every few minutes) sees it and starts `backend_news.yml` ->
+`research_free/backend_news.py` writes the story with the usual writer chain and your instructions, uses your picture or makes an AI
+picture, saves it in the page's Sheet -> the posting job posts it through every usual check. The screen shows the status:
+waiting -> being written -> written -> posted (with the links), or held by a check / problem with the reason. A waiting news can be cancelled.
+
 ## Updating the website later
 After a change to `dashboard/Index.html`: `python dashboard/build_worker.py`, commit, then in Cloudflare upload the new zip
 (Deployments -> Create deployment).

@@ -215,6 +215,28 @@ table.mini tr:last-child td{border-bottom:0}
   .sk{animation:shim 1.2s ease-in-out infinite}
   @keyframes shim{50%{opacity:.45}}
 }
+
+/* owner 28 Nov: the Add news form */
+.fm,.fmlist{max-width:980px}
+.fmrow{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fmrow label{font-weight:600;font-size:14px}
+.fmrow label .hint{font-weight:400;font-size:12px;color:var(--mute)}
+.fm input[type=text],.fm input[type=url],.fm select,.fm textarea{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit}
+.fm textarea{resize:vertical;line-height:1.5}
+.fm input:focus-visible,.fm select:focus-visible,.fm textarea:focus-visible{outline:2px solid var(--ig);outline-offset:1px}
+.fm input[type=file]{font:inherit;max-width:100%}
+.fmimg{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-top:6px}
+.fmimg img{width:54px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.fmmsg{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--wait-bg);color:var(--wait);font-size:14px}
+.fmmsg.good{background:var(--new-bg);color:var(--new)}
+.fmact{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fmact .primary{padding:10px 16px;min-height:42px}
+.fmact .hint{font-size:12px;color:var(--mute)}
+.fmwhy{font-size:12px;margin-top:3px}
+.fmt td{vertical-align:top}
+.fmt td:last-child{white-space:nowrap}
+.pill.bad{background:var(--wait-bg);color:var(--wait)}
+@media(max-width:700px){.fmt thead{display:none}.fmt tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.fmt td{display:block;padding:2px 0;border:0}.fmt td:last-child{white-space:normal}}
 </style>
 </head>
 <body>
@@ -253,6 +275,7 @@ table.mini tr:last-child td{border-bottom:0}
       <div id="distNav" class="nav"></div>
       <div class="lbl">News</div>
       <a href="#posts" data-r="posts"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>Posts</a>
+      <a href="#addnews" data-r="addnews" id="navAdd" class="hide"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Add news</a>
     </nav>
     <div class="foot"><span id="upd">&nbsp;</span><span>Signed in as <b id="who"></b></span><button id="out" type="button">Sign out</button></div>
   </aside>
@@ -285,7 +308,8 @@ var SCREENS = {
   instagram: ['Instagram', 'Views, reach, saves and shares of every post. Likes and comment counts come in a later update.'],
   facebook: ['Facebook', 'Which reels went out on each page. Views, likes and comments need the Meta read_insights permission.'],
   youtube: ['YouTube', 'Views, likes and comments of every Short, read from YouTube.'],
-  posts: ['Posts', 'Every post in one list. Sort by views, likes, comments or new comments.']
+  posts: ['Posts', 'Every post in one list. Sort by views, likes, comments or new comments.'],
+  addnews: ['Add news', 'Type a news here and choose reel, post or carousel. The page\'s own pipeline writes it, checks it and posts it.']
 };
 function $(id) { return document.getElementById(id); }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
@@ -390,6 +414,7 @@ function load() {
     $('upd').style.fontWeight = ageH > 4 ? '600' : '';
     if (store('cmt_' + USER) === null) snapshot();
     render();
+    manLoad();
   }, function () { $('upd').textContent = 'Could not load. Press Refresh.'; });
 }
 
@@ -494,11 +519,144 @@ function note(pl) {
   return n ? '<div class="help"><span class="pill wait">Note</span><span>' + esc(n) + '</span></div>' : '';
 }
 
+/* owner 28 Nov: ADD NEWS - a news typed here (content, extra details, a follow-up of an earlier post, a link, a picture, a note with extra
+   instructions) is taken by the page's own pipeline within 5-10 minutes, written, checked and posted on Instagram, Facebook and YouTube.
+   Only the logins the owner lists in the store setting DASH_POSTERS see this screen; the store checks it again on every request. */
+var MAN = {can: false, known: false, items: [], busy: false, msg: '', ok: false, img: null,
+           f: {page: '', kind: 'new', format: 'reel', text: '', details: '', link: '', old: '', note: ''}};
+var MFORMAT = {reel: ['Reel', 'the normal news reel - Instagram, Facebook and YouTube'], post: ['Post', 'ONE poster picture - Instagram and Facebook'],
+               carousel: ['Carousel', '2 or more slides in one post - Instagram and Facebook']};
+var MSTAT = {waiting: ['Waiting for the pipeline', 'wait'], taken: ['Being written', 'wait'], filed: ['Written - posting soon', 'wait'], posted: ['Posted', 'new'],
+             held: ['Held by a check', 'wait'], problem: ['Problem', 'bad'], cancelled: ['Cancelled', '']};
+function api(path, gas, body, ok, fail) {
+  if (IS_GAS) { var r = google.script.run.withSuccessHandler(ok).withFailureHandler(fail); r[gas[0]].apply(r, gas[1]); return; }
+  fetch('/api/' + path, {method: 'POST', headers: {'Content-Type': 'application/json'}, cache: 'no-store', body: JSON.stringify(body)})
+    .then(function (r) { return r.json(); }).then(ok).catch(fail);
+}
+function manLoad() {
+  api('manual_list', ['manualList', [TOKEN]], {token: TOKEN}, function (d) {
+    if (d && d.error === 'login') { store('n360_token', ''); location.reload(); return; }
+    MAN.known = true; MAN.can = !!(d && d.can_post); MAN.items = (d && d.items) || [];
+    $('navAdd').classList.toggle('hide', !MAN.can);
+    if (routeNow() === 'addnews') render();
+  }, function () { MAN.known = true; if (routeNow() === 'addnews') render(); });
+}
+function manField(id, label, hint, html) {
+  return '<div class="fmrow"><label for="' + id + '">' + label + (hint ? ' <span class="hint">' + hint + '</span>' : '') + '</label>' + html + '</div>';
+}
+function manList() {
+  var rows = MAN.items.map(function (r) {
+    var s = MSTAT[r.status] || [r.status, ''], l = r.links || {};
+    var links = PL.filter(function (p) { return /^https:\/\//.test(l[p] || ''); }).map(function (p) {
+      return '<a href="' + esc(l[p]) + '" target="_blank" rel="noopener noreferrer" title="Open on ' + NAMES[p] + '">' + logo(p) + '</a>'; }).join(' ');
+    return '<tr><td>' + esc(new Date(r.at).toLocaleString('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})) + '</td>' +
+      '<td>' + plogo(r.page) + ' ' + esc(pageName(r.page)) + '</td>' +
+      '<td>' + (r.format && r.format !== 'reel' && MFORMAT[r.format] ? '<span class="pill wait">' + MFORMAT[r.format][0] + '</span> ' : '') + (r.kind === 'followup' ? '<span class="pill wait">Follow-up</span> ' : '') + esc(r.head) + (r.msg ? '<div class="mute fmwhy">' + esc(r.msg) + '</div>' : '') + '</td>' +
+      '<td><span class="pill ' + s[1] + '">' + esc(s[0]) + '</span>' + (r.story ? ' <span class="mute">' + esc(r.story) + '</span>' : '') + '</td>' +
+      '<td>' + links + (r.status === 'waiting' ? ' <button type="button" data-cancel="' + esc(r.id) + '">Cancel</button>' : '') + '</td></tr>';
+  }).join('');
+  return '<div class="card sec fmlist"><div class="chead"><h2>Added news</h2><span class="hint">the last 30 · newest first</span><button type="button" id="manRefresh" style="margin-left:auto">Refresh status</button></div>' +
+    (rows ? '<div class="scroll"><table class="mini fmt"><thead><tr><th>Added</th><th>Page</th><th>News</th><th>Status</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+          : '<div class="empty">Nothing added yet.</div>') + '</div>';
+}
+function addNewsView() {
+  if (!MAN.known) return '<div class="sk"></div><div class="sk"></div>';
+  if (!MAN.can) return '<div class="card"><div class="empty"><b>This login can only view.</b><br>The owner chooses which logins may add news (the DASH_POSTERS setting of the store).</div></div>';
+  var f = MAN.f, pressed = function (k) { return ' aria-pressed="' + (f.kind === k ? 'true' : 'false') + '"'; };
+  var fmt = '<div class="fmrow"><label>Format <span class="hint">' + MFORMAT[f.format][1] + '</span></label><div class="seg" role="group" aria-label="Format">' +
+    ['reel', 'post', 'carousel'].map(function (k) { return '<button type="button" data-format="' + k + '" aria-pressed="' + (f.format === k ? 'true' : 'false') + '">' + MFORMAT[k][0] + '</button>'; }).join('') + '</div></div>';
+  var opt = '<option value="">Choose the page…</option>' + DISTRICTS.map(function (d) { return '<option value="' + d[0] + '"' + (f.page === d[0] ? ' selected' : '') + '>' + d[1] + ' 360 · ' + d[2] + '</option>'; }).join('');
+  return '<form class="card fm" id="manForm" autocomplete="off" novalidate>' +
+    manField('mPage', 'District page', '', '<select id="mPage">' + opt + '</select>') + fmt +
+    '<div class="fmrow"><label>Kind of news</label><div class="seg" role="group" aria-label="Kind of news"><button type="button" data-kind="new"' + pressed('new') + '>New news</button>' +
+      '<button type="button" data-kind="followup"' + pressed('followup') + '>Follow-up of an earlier post</button></div></div>' +
+    (f.kind === 'followup' ? manField('mOld', 'Earlier post', 'its Instagram link or its RN number - the new post says it continues that news',
+      '<input id="mOld" type="text" maxlength="500" value="' + esc(f.old) + '" placeholder="https://www.instagram.com/reel/…   or   RN-661">') : '') +
+    manField('mText', 'News content', 'Tamil is best. Give every fact: who, where, when, what happened', '<textarea id="mText" rows="8" maxlength="6000">' + esc(f.text) + '</textarea>') +
+    manField('mDetails', 'Extra details', 'optional', '<textarea id="mDetails" rows="3" maxlength="3000">' + esc(f.details) + '</textarea>') +
+    manField('mLink', 'News link', 'optional - the article is read too and named as the source', '<input id="mLink" type="url" maxlength="500" value="' + esc(f.link) + '" placeholder="https://…">') +
+    '<div class="fmrow"><label for="mImg">News picture <span class="hint">optional - JPG, PNG or WEBP. Without a picture the pipeline makes an AI picture</span></label>' +
+      (MAN.img ? '' : '<input id="mImg" type="file" accept="image/jpeg,image/png,image/webp">') +
+      (MAN.img ? '<div class="fmimg"><img src="' + MAN.img.url + '" alt=""><span>' + esc(MAN.img.name) + ' · ' + Math.round(MAN.img.bytes / 1024) + ' KB</span><button type="button" id="mImgX">Remove</button></div>' : '') + '</div>' +
+    manField('mNote', 'Note and extra instructions', 'optional - for example "do not name the worker" or "say the earlier post was removed"', '<textarea id="mNote" rows="3" maxlength="1500">' + esc(f.note) + '</textarea>') +
+    (MAN.msg ? '<p class="fmmsg' + (MAN.ok ? ' good' : '') + '" role="status">' + esc(MAN.msg) + '</p>' : '') +
+    '<div class="fmact"><button class="primary" type="submit"' + (MAN.busy ? ' disabled' : '') + '>' + (MAN.busy ? 'Sending…' : f.format === 'reel' ? 'Post on Instagram, Facebook and YouTube' : 'Post on Instagram and Facebook') + '</button>' +
+      '<span class="hint">The pipeline starts within 5-10 minutes. The usual checks still run; a news held by a check shows its reason below.</span></div></form>' + manList();
+}
+function manImage(file) {
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { MAN.msg = 'The picture must be a JPG, PNG or WEBP file.'; MAN.ok = false; render(); return; }
+  var rd = new FileReader();
+  rd.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var url = rd.result, type = file.type, m = Math.max(img.width, img.height);
+      if (file.size > 3000000 || m > 2160) {      // a phone photo is made smaller here so it sends quickly (the reel is 1080 x 1920)
+        var k = Math.min(1, 2160 / m), c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        url = c.toDataURL('image/jpeg', 0.9); type = 'image/jpeg';
+      }
+      var data = url.slice(url.indexOf(',') + 1);
+      MAN.img = {name: file.name, type: type, data: data, url: url, bytes: Math.round(data.length * 0.75)};
+      MAN.msg = ''; render();
+    };
+    img.onerror = function () { MAN.msg = 'The picture could not be opened.'; MAN.ok = false; render(); };
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function manSend() {
+  var f = MAN.f, name = (DISTRICTS.filter(function (d) { return d[0] === f.page; })[0] || [])[1], text = f.text.trim(), link = f.link.trim();
+  var err = !f.page ? 'Choose the district page.' : (!text && !link) ? 'Give the news content or a news link.' :
+    (!link && text.length < 80) ? 'The news content is too short - give the full details (at least 80 characters).' :
+    (link && !/^https?:\/\/\S+$/i.test(link)) ? 'The news link must start with http:// or https://' :
+    (f.kind === 'followup' && !f.old.trim()) ? 'For a follow-up, give the link or the RN number of the earlier post.' :
+    (MAN.img && MAN.img.bytes > 4 * 1024 * 1024) ? 'The picture is larger than 4 MB.' : '';
+  if (err) { MAN.msg = err; MAN.ok = false; render(); return; }
+  if (!window.confirm('Post this news as a ' + MFORMAT[f.format][0].toLowerCase() + ' on ' + name + ' 360 - ' + (f.format === 'reel' ? 'Instagram, Facebook and YouTube' : 'Instagram and Facebook') + '?')) return;
+  MAN.busy = true; MAN.msg = ''; render();
+  var body = {token: TOKEN, page: f.page, kind: f.kind, format: f.format, text: f.text, details: f.details, link: link, old: f.kind === 'followup' ? f.old.trim() : '', note: f.note,
+              image: MAN.img ? {type: MAN.img.type, data: MAN.img.data} : null};
+  api('manual', ['manualAdd', [body]], body, function (d) {
+    MAN.busy = false;
+    if (d && d.error === 'login') { store('n360_token', ''); location.reload(); return; }
+    if (d && d.ok) {
+      MAN.ok = true; MAN.msg = 'Sent (' + d.id + '). The pipeline takes it within 5-10 minutes; its status shows below.';
+      MAN.f = {page: f.page, kind: 'new', format: f.format, text: '', details: '', link: '', old: '', note: ''}; MAN.img = null; manLoad();
+    } else { MAN.ok = false; MAN.msg = (d && d.error) || 'Could not send. Try again.'; }
+    render();
+  }, function () { MAN.busy = false; MAN.ok = false; MAN.msg = 'Could not send. Check the connection and try again.'; render(); });
+}
+document.addEventListener('input', function (e) {
+  var k = {mText: 'text', mDetails: 'details', mLink: 'link', mOld: 'old', mNote: 'note'}[e.target.id];
+  if (k) MAN.f[k] = e.target.value;      // kept while you type, so a refresh of the screen never loses the text
+});
+document.addEventListener('change', function (e) {
+  if (e.target.id === 'mPage') MAN.f.page = e.target.value;
+  if (e.target.id === 'mImg') manImage(e.target.files && e.target.files[0]);
+});
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('button[data-kind],button[data-format],button[data-cancel],#mImgX,#manRefresh') : null;
+  if (!t) return;
+  if (t.hasAttribute('data-kind')) { MAN.f.kind = t.getAttribute('data-kind'); render(); }
+  else if (t.hasAttribute('data-format')) { MAN.f.format = t.getAttribute('data-format'); render(); }
+  else if (t.id === 'mImgX') { MAN.img = null; render(); }
+  else if (t.id === 'manRefresh') { manLoad(); }
+  else if (window.confirm('Cancel this news? It will not be posted.')) {
+    api('manual_cancel', ['manualCancel', [TOKEN, t.getAttribute('data-cancel')]], {token: TOKEN, id: t.getAttribute('data-cancel')}, function (d) {
+      MAN.ok = !!(d && d.ok); MAN.msg = d && d.ok ? 'Cancelled.' : ((d && d.error) || 'Could not cancel.'); manLoad(); render();
+    }, function () { MAN.ok = false; MAN.msg = 'Could not cancel. Try again.'; render(); });
+  }
+});
+document.addEventListener('submit', function (e) { if (e.target.id === 'manForm') { e.preventDefault(); if (!MAN.busy) manSend(); } });
+
 /* screens */
 function render() {
   if (!DATA) return;
   var r = routeNow(), pageKey = (DATA.pages || {})[r] ? r : '';
   if (!SCREENS[r] && !pageKey) r = 'home';
+  if (r === 'addnews' && MAN.known && !MAN.can) r = 'home';      // a view-only login never sees the form
   document.querySelectorAll('.nav a').forEach(function (a) { if (a.getAttribute('data-r') === (pageKey || r)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   var seen = seenMap(), allNew = 0; (DATA.posts || []).forEach(function (p) { allNew += newOf(p, seen); });
   $('belln').textContent = allNew; $('belln').classList.toggle('hide', !allNew);
@@ -540,12 +698,15 @@ function render() {
             PL.map(function (pl) { var x = onPlat(mine, pl); return '<tr><td>' + logo(pl) + ' ' + NAMES[pl] + '</td><td class="n">' + x.length + '</td><td class="n">' + fmt(sum(x, 'views')) + '</td><td class="n">' + fmt(folOf(pl, k) ? folOf(pl, k).n : null) + '</td></tr>'; }).join('') + '</tbody></table>' +
             '<div class="go">Open ' + esc(DATA.pages[k].name) + ' page →</div></a>';
         }).join('') + '</div>';
+  } else if (r === 'addnews') {
+    $('h1').textContent = SCREENS[r][0]; $('hp').textContent = SCREENS[r][1];
+    v = addNewsView();
   } else if (r === 'posts') {
     $('h1').textContent = SCREENS[r][0]; $('hp').textContent = SCREENS[r][1];
     bar = filterBar({plat: true, page: true, sort: true, search: true});
     v = postsTable(pick({plat: S.plat, page: S.page, days: S.period, q: S.q}), {plat: true, page: true, ig: true, title: 'All posts'});
   }
-  if (!(DATA.posts || []).length) v = '<div class="card"><div class="empty"><b>No numbers yet.</b><br>The collector sends them every hour. Press Refresh later.</div></div>';
+  if (r !== 'addnews' && !(DATA.posts || []).length) v = '<div class="card"><div class="empty"><b>No numbers yet.</b><br>The collector sends them every hour. Press Refresh later.</div></div>';
   $('bar').innerHTML = bar; $('view').innerHTML = v;
   var key = IS_GAS ? location.hash : location.pathname;      // the soft fade only when the SCREEN changes (not on every filter click or key press)
   if (key !== lastScreen) { lastScreen = key; var vw = $('view'); vw.classList.remove('swap'); void vw.offsetWidth; vw.classList.add('swap'); }
