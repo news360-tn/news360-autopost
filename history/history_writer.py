@@ -109,7 +109,11 @@ def scene_prompts(topic, n=PICTURES):
     hints = [("stone pillars and carved hall of an old Tamil Nadu temple, oil lamps, soft light" if DEITY.search(h) else h)
              for h in topic.get("scene_hints", []) if h][:8]
     base = f"{topic.get('town_ta', '')} {topic.get('title_ta', '')}"
-    style = ", warm sepia heritage illustration, soft painterly light, vertical composition, no text, no real people, no deity figure"
+    # owner 29 Nov: the first pictures made on GitHub looked European (a castle for the Rock Fort, hooded monks, tiled Italian roofs) -
+    # every prompt now says where it is and how the place is built
+    style = (", South India, Tamil Nadu, Indian landscape with palm trees, Tamil village houses, people in Tamil dress (veshti, saree) "
+             "seen from behind, warm sepia heritage illustration, soft painterly light, vertical composition, no text, no real people, "
+             "no deity figure, not a European town, no castle, no monks")
     out = [h + style for h in hints]
     out = out[:max(PICTURES, min(n, 8))]
     while len(out) < max(PICTURES, min(n, 8)):

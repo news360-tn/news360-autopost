@@ -125,6 +125,7 @@ class HistoryWriterTest(unittest.TestCase):
         self.assertNotIn("Shiva", " ".join(god))      # the picture model never draws a deity: the temple's own stone hall instead
         self.assertIn("stone pillars and carved hall", god[0])
         self.assertTrue(all("no deity figure" in x for x in god))
+        self.assertTrue(all("South India, Tamil Nadu" in x and "not a European town" in x for x in god))      # 29 Nov: the pictures must look like this land
         with self.assertRaises(ValueError):
             hw.scene_prompts(dict(TOPIC, scene_hints=["Tipu Sultan on a horse"]))
 
