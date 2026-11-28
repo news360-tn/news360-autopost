@@ -69,6 +69,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-28 | `d98354d` | parrot rasipalan reel: the whole scene fits the area that is free on Instagram, Facebook and YouTube Shorts (owner 28 Nov) - the row of 12 cards the parrot picks from was at y 1650-1800, under the caption, and the page name under the top bar; the scene is drawn a little smaller and lower, positions unchanged |
+| 2026-11-28 | `6721ecb` | stories shared / Instagram pause |
+| 2026-11-28 | `b335a28` | stories shared / Instagram pause |
+| 2026-11-28 | `f3da555` | stories shared / Instagram pause |
 | 2026-11-28 | `26a6b3c` | posting: one common posting day for every page (owner 28 Nov) - normal news 06:00-13:00 and 16:00-22:00 IST, the weakest hours 13:00-16:00 left out (time-sensitive and urgent news still post), the best news kept for 08:00-10:00 and 18:00-20:00, and the gap shrinks so every written news posts the same day; a news that waited 12 hours goes first; a news the owner starts by hand posts at once. YouTube also takes a news reel left from yesterday; the dashboard shows written / posted / waiting / not posting with the reason (the Facebook count stayed 0). Top 5: the watchdog starts it when GitHub does not (it ran on no page on its first evening). News reader: a small circle on 1 news in 4, after the headline, not on news about a death. History reel: one story a day for every page - sourced topics for all 8 pages (the districts own Government pages), the layout inside the area free on Instagram, Facebook and Shorts, the first picture from the first frame, five pictures a story, no deity drawn |
 | 2026-11-28 | `753fab3` | stories shared / Instagram pause |
 | 2026-11-28 | `cf6949d` | stories shared / Instagram pause |
@@ -95,8 +99,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-11-28 | `81dc11b` | stories shared / Instagram pause |
 | 2026-11-28 | `7c99e58` | stories shared / Instagram pause |
 | 2026-11-28 | `bf7b6eb` | powercut: notices written |
-| 2026-11-28 | `33287f4` | stories shared / Instagram pause |
-| 2026-11-28 | `3754556` | posted report sent |
-| 2026-11-28 | `fa5d1ac` | stories shared / Instagram pause |
-| 2026-11-28 | `4e74d21` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
