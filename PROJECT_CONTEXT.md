@@ -69,6 +69,24 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-28 | `b391037` | Backend Add news (owner 28 Nov): a news typed in the News360 Backend - content, extra details, follow-up, link, picture, note with instructions, format reel / post / carousel - is taken by the page job, written by the usual writer and posted through every usual check; only DASH_POSTERS logins may add |
+| 2026-11-28 | `4765816` | stories shared / Instagram pause |
+| 2026-11-28 | `9b79b24` | stories shared / Instagram pause |
+| 2026-11-28 | `81dc11b` | stories shared / Instagram pause |
+| 2026-11-28 | `7c99e58` | stories shared / Instagram pause |
+| 2026-11-28 | `bf7b6eb` | powercut: notices written |
+| 2026-11-28 | `33287f4` | stories shared / Instagram pause |
+| 2026-11-28 | `3754556` | posted report sent |
+| 2026-11-28 | `fa5d1ac` | stories shared / Instagram pause |
+| 2026-11-28 | `4e74d21` | stories shared / Instagram pause |
+| 2026-11-28 | `092b6b0` | stories shared / Instagram pause |
+| 2026-11-28 | `a2fd46e` | stories shared / Instagram pause |
+| 2026-11-28 | `edb8f25` | autofix: corrected held news |
+| 2026-11-28 | `472638e` | comments: normal comments recorded (not e-mailed) |
+| 2026-11-28 | `bac3689` | posted report sent |
+| 2026-11-28 | `c5ea335` | stories shared / Instagram pause |
+| 2026-11-28 | `6b6fad6` | stories shared / Instagram pause |
+| 2026-11-28 | `4e19216` | stories shared / Instagram pause |
 | 2026-11-28 | `843c526` | Facebook: a block with no stated time waits 24 hours again (owner 28 Nov) - with 2 hours five pages retried every 2 hours, were refused each time (368) and stayed blocked |
 | 2026-11-28 | `35f6b84` | stories shared / Instagram pause |
 | 2026-11-28 | `c1a19a4` | stories shared / Instagram pause |
@@ -81,22 +99,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-11-28 | `6df8af1` | stories shared / Instagram pause |
 | 2026-11-28 | `5645cd7` | stories shared / Instagram pause |
 | 2026-11-28 | `1a38353` | stories shared / Instagram pause |
-| 2026-11-28 | `b6dd836` | stories shared / Instagram pause |
-| 2026-11-28 | `6b9f1f8` | stories shared / Instagram pause |
-| 2026-11-28 | `6fb70fc` | stories shared / Instagram pause |
-| 2026-11-28 | `4f2538f` | stories shared / Instagram pause |
-| 2026-11-28 | `c902f43` | stories shared / Instagram pause |
-| 2026-11-28 | `5fbf526` | stories shared / Instagram pause |
-| 2026-11-28 | `69b65ab` | stories shared / Instagram pause |
-| 2026-11-28 | `cb56efd` | stories shared / Instagram pause |
-| 2026-11-28 | `e31414a` | facebook RN-887 |
-| 2026-11-28 | `065e412` | posted RN-887 |
-| 2026-11-28 | `2f6b4fc` | stories shared / Instagram pause |
-| 2026-11-28 | `3ef8943` | stories shared / Instagram pause |
-| 2026-11-28 | `07808e8` | stories shared / Instagram pause |
-| 2026-11-28 | `792000b` | posted report sent |
-| 2026-11-28 | `2b659db` | stories shared / Instagram pause |
-| 2026-11-28 | `2dde6a8` | stories shared / Instagram pause |
-| 2026-11-28 | `1220a69` | stories shared / Instagram pause |
-| 2026-11-28 | `e5111b2` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
