@@ -85,9 +85,20 @@ class HistoryWriterTest(unittest.TestCase):
         self.assertIn("source", hw.eligible(dict(TOPIC, sources=[])))
         self.assertIn("facts", hw.eligible(dict(TOPIC, facts=TOPIC["facts"][:2])))
         self.assertEqual(hw.eligible(dict(TOPIC, verified=False), allow_unverified=True), "")      # previews only
-        for k in pages.PAGES:      # the shipped banks: nothing is verified yet, and no topic is verified without sources
+        told = 0
+        for k in pages.PAGES:      # owner 28 Nov: the shipped banks - a verified topic has its source page and passes the fact gate
             for t in hw.load_bank(k):
-                self.assertFalse(t.get("verified"), f"{k}/{t['id']} must not be verified before sources are added")
+                if not t.get("verified"):
+                    self.assertNotEqual(hw.eligible(t), "", f"{k}/{t['id']}")      # not verified: never posted
+                    continue
+                told += 1
+                self.assertEqual(hw.eligible(t), "", f"{k}/{t['id']} is verified but has no source / fewer than 3 facts")
+                self.assertTrue(all(str(x.get("url", "")).startswith("https://") for x in t["sources"]), f"{k}/{t['id']}")
+                lines, how = hw.write(t, ask=None, log=lambda *a: None)
+                self.assertEqual(hw.gate(lines, t), [], f"{k}/{t['id']}")
+                self.assertEqual(len(hw.scene_prompts(t)), 5, f"{k}/{t['id']}")
+            self.assertGreaterEqual(sum(1 for t in hw.load_bank(k) if t.get("verified")), 5, f"{k}: at least five stories to tell")
+        self.assertGreaterEqual(told, 50)
 
     def test_pick_goes_in_order_and_cycles(self):
         a, b = dict(TOPIC, id="a", order=2), dict(TOPIC, id="b", order=1)
@@ -109,7 +120,11 @@ class HistoryWriterTest(unittest.TestCase):
         self.assertEqual(hw.write(TOPIC, ask=mock.Mock(side_effect=RuntimeError("down")), log=lambda *a: None)[1], "plain")
 
     def test_pictures_never_name_a_real_person(self):
-        self.assertEqual(len(hw.scene_prompts(TOPIC)), 6)
+        self.assertEqual(len(hw.scene_prompts(TOPIC)), 5)      # owner 28 Nov: five pictures tell one story (was 6)
+        god = hw.scene_prompts(dict(TOPIC, scene_hints=["the form of Lord Shiva as a stone carving", "a hill temple at sunrise"]))
+        self.assertNotIn("Shiva", " ".join(god))      # the picture model never draws a deity: the temple's own stone hall instead
+        self.assertIn("stone pillars and carved hall", god[0])
+        self.assertTrue(all("no deity figure" in x for x in god))
         with self.assertRaises(ValueError):
             hw.scene_prompts(dict(TOPIC, scene_hints=["Tipu Sultan on a horse"]))
 
@@ -147,7 +162,7 @@ class HistoryRenderAndDailyTest(unittest.TestCase):
             self.assertEqual(hd.run_page("namakkal", day, dry=False), "already posted today")
 
     def test_with_no_verified_topic_nothing_is_built(self):
-        with mock.patch.object(hd, "config", return_value={"enabled_pages": ["namakkal"]}):
+        with mock.patch.object(hd, "config", return_value={"enabled_pages": ["namakkal"]}),                 mock.patch.object(hw, "load_bank", return_value=[dict(TOPIC, verified=False)]):      # 28 Nov: every page has topics now - an unverified bank here
             self.assertIn("no verified topic", hd.run_page("salem", date(2026, 12, 1), dry=True))
 
     def test_voice_timing_and_providers(self):

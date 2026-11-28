@@ -93,7 +93,7 @@ def build(page_key, topic, outdir, cfg=None, ask=None, generate=None, voice=None
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     lines, how = writer.write(topic, ask=ask, log=log)
-    prompts = writer.scene_prompts(topic, n=len(lines))
+    prompts = writer.scene_prompts(topic)      # owner 28 Nov: five pictures a story (they take turns when there are more lines)
     uris, ai = history_images.make_scenes(prompts, outdir / "scenes", seed=sum(map(ord, topic["id"])) % 9973, generate=generate, log=log)
     provider = voice if voice is not None else cfg.get("voice", "none")
     clips, voiced = [], False

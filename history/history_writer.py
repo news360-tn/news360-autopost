@@ -99,18 +99,25 @@ def write(topic, ask=None, log=print):
     return lines, "plain"
 
 
-def scene_prompts(topic, n=6):
+DEITY = re.compile(r"\b(lord|god|goddess|deity|deities|idol|shiva|vishnu|murugan|hanuman|anjaneya\w*|ganesha?|amman|perumal|narasimha\w*|ranganatha\w*)\b", re.I)
+PICTURES = 5      # owner 28 Nov: five pictures tell one story (the place, how it began, its time, the special detail, the place today)
+
+
+def scene_prompts(topic, n=PICTURES):
     """6-8 picture prompts for the story's own scenes (history-telling visuals); the topic's scene_hints first. No real people."""
-    hints = [h for h in topic.get("scene_hints", []) if h][:8]
+    # owner 28 Nov: the picture model must not draw a deity (it can draw one wrongly) - such a hint becomes the temple's own stone hall
+    hints = [("stone pillars and carved hall of an old Tamil Nadu temple, oil lamps, soft light" if DEITY.search(h) else h)
+             for h in topic.get("scene_hints", []) if h][:8]
     base = f"{topic.get('town_ta', '')} {topic.get('title_ta', '')}"
-    style = ", warm sepia heritage illustration, soft painterly light, vertical composition, no text, no real people"
+    style = ", warm sepia heritage illustration, soft painterly light, vertical composition, no text, no real people, no deity figure"
     out = [h + style for h in hints]
-    while len(out) < max(6, min(n, 8)):
+    out = out[:max(PICTURES, min(n, 8))]
+    while len(out) < max(PICTURES, min(n, 8)):
         out.append(f"Tamil Nadu temple town heritage scene, {len(out) + 1}" + style)
     bad = factgate.check_scene_prompts(out, topic)
     if bad:
         raise ValueError("; ".join(bad))
-    return out[:max(6, min(len(out), 8))]
+    return out[:max(PICTURES, min(len(out), 8))]
 
 
 def hashtag(s):
