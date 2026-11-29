@@ -36,7 +36,7 @@ class SwitchTest(unittest.TestCase):
                 self.assertEqual(common.is_dry(), want, env)
 
     def test_no_page_is_enabled_yet_and_every_page_is_configured(self):
-        self.assertEqual(json.loads((ROOT / "history" / "config.json").read_text(encoding="utf-8"))["enabled_pages"], [])
+        self.assertEqual(json.loads((ROOT / "history" / "config.json").read_text(encoding="utf-8"))["enabled_pages"], ["namakkal", "rasipuram"])      # owner 29 Nov: the history reel is live on the pages this repository posts to
         self.assertEqual(json.loads((ROOT / "jobs" / "config.json").read_text(encoding="utf-8"))["enabled_pages"], [])
         for k, p in pages.PAGES.items():
             self.assertTrue(all(p.get(f) for f in ("town", "district_ta", "district_en", "handle", "tag", "official_site", "aliases")), k)
@@ -153,7 +153,7 @@ class HistoryRenderAndDailyTest(unittest.TestCase):
 
     def test_live_run_needs_an_enabled_page_and_posts_once_a_day_and_holds_for_approval(self):
         day = date(2026, 12, 1)
-        self.assertIn("not enabled", hd.run_page("namakkal", day, dry=False))
+        self.assertIn("not enabled", hd.run_page("salem", day, dry=False))      # a page that is not in enabled_pages here
         cfg = {"enabled_pages": ["namakkal"], "hold_until": "2026-12-14"}
         self.assertTrue(hd.hold_active(cfg, "namakkal", day))
         self.assertFalse(hd.hold_active(cfg, "namakkal", date(2026, 12, 15)))

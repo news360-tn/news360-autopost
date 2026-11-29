@@ -14,7 +14,8 @@ on:
       approve:
         description: "optional: approve a held story, e.g.  namakkal:tiruchengode-ardhanareeswarar  (space separated)"
         default: ""
-  # schedule: add it here only after the owner has approved the dry-run reels, e.g.  schedule: [{cron: "30 7 * * *"}]
+  schedule:
+    - cron: "45 1 * * *"      # owner 29 Nov: 07:15 IST every day, one story per enabled page (poster/watchdog.py starts it when GitHub does not)
 permissions:
   contents: write
 concurrency:
@@ -25,10 +26,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      DRY_RUN: ${{ inputs.dry }}
+      DRY_RUN: ${{ github.event_name == 'schedule' && '0' || inputs.dry }}      # the daily run posts; a run started by hand is a dry run unless dry=0
       HISTORY_PAGES: ${{ inputs.pages }}
       HISTORY_ALLOW_UNVERIFIED: "1"      # dry runs only: preview the starter topics (a live post still needs verified + sourced topics)
-      LANE_POST: ""      # the owner sets this to "1" (a repository variable or here) when the lane is allowed to post
+      LANE_POST: "1"      # owner 29 Nov: the history lane may post (only the pages in history/config.json "enabled_pages")
       GH_MEDIA_TOKEN: ${{ github.token }}      # the file is kept in this repository when R2 / Cloudinary refuse (poster/githost.py)
       BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
       BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}

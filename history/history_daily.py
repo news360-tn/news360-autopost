@@ -99,7 +99,7 @@ def build(page_key, topic, outdir, cfg=None, ask=None, generate=None, voice=None
     clips, voiced = [], False
     if provider and provider != "none":
         try:
-            clips = history_voice.synth(lines, provider, outdir / "voice", log=log)
+            clips = history_voice.synth(lines, provider, outdir / "voice", voice=cfg.get("voice_name") or None, log=log)
             voiced = bool(clips)
         except Exception as e:      # a voice problem never blocks the story: subtitles + music
             log("voice not used:", str(e)[:150])
