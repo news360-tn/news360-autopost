@@ -1,17 +1,17 @@
-04:05:40 hold lifted: RN-284 - not grounded: location 'பரமத்தி' is not in the article - the location IS in the article (checked again)
-04:05:46 hold lifted: RN-326 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:05:46 hold lifted: RN-329 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:05:51 hold lifted: RN-394 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:05:54 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:05:57 hold lifted: RN-434 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:06:00 hold lifted: RN-461 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:06:03 hold lifted: RN-469 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:06:03 hold lifted: RN-485 - not grounded: place word 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
-04:06:03 hold lifted: RN-485 - not grounded: location 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
-04:06:21 hold lifted: RN-553 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:06:26 hold lifted: RN-697 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:06:31 hold lifted: RN-806 - not grounded: place word 'நகர்' is not in the article - the location IS in the article (checked again)
-04:06:32 1 held news to fix: ['RN-890']
+09:25:16 hold lifted: RN-284 - not grounded: location 'பரமத்தி' is not in the article - the location IS in the article (checked again)
+09:25:22 hold lifted: RN-326 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:25:23 hold lifted: RN-329 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:25:27 hold lifted: RN-394 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:25:30 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:25:33 hold lifted: RN-434 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:25:36 hold lifted: RN-461 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:25:39 hold lifted: RN-469 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:25:39 hold lifted: RN-485 - not grounded: place word 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
+09:25:39 hold lifted: RN-485 - not grounded: location 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
+09:25:54 hold lifted: RN-553 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:25:58 hold lifted: RN-697 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:26:04 hold lifted: RN-806 - not grounded: place word 'நகர்' is not in the article - the location IS in the article (checked again)
+09:26:06 4 held news to fix: ['RN-892', 'RN-898', 'RN-900', 'RN-907']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -24,38 +24,117 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+dead for this round: groq/qwen/qwen3.8-27b
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
   hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  slide 3 line 2 is cut off mid-phrase ('ியம், பீ.ஏ. சித்திக்') - write a complete short phrase
+  known issue card_cut_mid_phrase: card cut off mid-phrase ('்ரமணியம், பீ.ஏ. சித்திக்') - rewrite so it does not happen again
+hl1 shortened at a natural break: 'நாமக்கல்லில் ஒற்றுமைப் பேரணி, ஆர்ப்பாட்டம்' -> 'நாமக்கல்லில் பேரணி, ஆர்ப்பாட்டம்'
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (11s)
-attempt 2 gemini/gemini-3-flash-preview: 1 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+proofread skipped: no free model answered: None
+09:26:33 RN-892 FIXED - posts with the corrected text: நாமக்கல்லில் மதநல்லிணக்க மக்கள் ஒற்றுமைப் பேரணி, ஆர்ப்பாட்டம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: None
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  slide 3 line 1 is cut off mid-phrase ('அமைப்பாளர் விஸ்வநாத்') - write a complete short phrase
+  known issue card_cut_mid_phrase: card cut off mid-phrase ('ட்ட அமைப்பாளர் விஸ்வநாத்') - rewrite so it does not happen again
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The article states Udhayanidhi is the Tamil Nadu opposition leader, but the draft never mentions this; this is an omission, not an invented fact, so not a violation — however the reel_script omits the event date (27th) which is a key fact of the article
+  The reel_script says the programme was arranged by 'the Namakkal East District DMK Youth Wing' which matches the article, but the slide 'யார் ஏற்பாடு?' is fine; no problem here
+  The reel_script omits the key facts that Udhayanidhi's birthday celebration was held on the 27th across the state and that the event was held in the old-age home's premises as a mid-day meal distribution to elderly residents; the omission of the date is an important missing fact
+  Caption lists 'மாநகராட்சி மாமன்ற உறுப்பினர் டாக்டர் விஜய் ஆனந்த்' and 'முன்னாள் தலைமை செயற்குழு உறுப்பினர் இளஞ்செழியன்' as attendees, which the article supports; no invented detail found in caption body
+claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The article states Udhayanidhi is the Tamil Nadu opposition leader, but the draft never mentions this; this is an omission, not an invented fact, so not a violation — however the reel_script omits the event date (27th) which is a key fact of the article
+  fact-check: The reel_script says the programme was arranged by 'the Namakkal East District DMK Youth Wing' which matches the article, but the slide 'யார் ஏற்பாடு?' is fine; no problem here
+  fact-check: The reel_script omits the key facts that Udhayanidhi's birthday celebration was held on the 27th across the state and that the event was held in the old-age home's premises as a mid-day meal distribution to elderly residents; the omission of the date is an important missing fact
+  fact-check: Caption lists 'மாநகராட்சி மாமன்ற உறுப்பினர் டாக்டர் விஜய் ஆனந்த்' and 'முன்னாள் தலைமை செயற்குழு உறுப்பினர் இளஞ்செழியன்' as attendees, which the article supports; no invented detail found in caption body
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The article says the birthday celebration was held on the 27th but does not give the month; the draft's reel_script and caption say "27ஆம் தேதி" without a month, which is acceptable only if read as the article's date, so this is a minor ambiguity rather than a clear error
+  reel_script says the 27th celebration was held 'by party members across the state' — the article supports this, so no issue there; however the slides_spec 'என்ன நடந்தது' line uses '<b>27</b>' HTML markup inside a Tamil text line, which is not a claim problem but is a formatting artifact
+  reel_script omits the fact that the event was held at the Sivabhagyam old-age home (named in the article) — it is included, so not missing; the reel_script omits the names of the 'ஆனந்தகுமார' (state deputy secretary) who presided, which is an important participant fact of the article
+  The caption's list of participants is truncated: 'டாக்டர் விஜய் ஆனந்த்' is included but the article's 'மாவட்ட, ஒன்றிய நிர்வாகிகள், உறுப்பினர்கள்' is summarized as 'உள்பட பலர்' — acceptable paraphrase
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The article says the birthday celebration was held on the 27th but does not give the month; the draft's reel_script and caption say "27ஆம் தேதி" without a month, which is acceptable only if read as the article's date, so this is a minor ambiguity rather than a clear error
+  fact-check: reel_script says the 27th celebration was held 'by party members across the state' — the article supports this, so no issue there; however the slides_spec 'என்ன நடந்தது' line uses '<b>27</b>' HTML markup inside a Tamil text line, which is not a claim problem but is a formatting artifact
+  fact-check: reel_script omits the fact that the event was held at the Sivabhagyam old-age home (named in the article) — it is included, so not missing; the reel_script omits the names of the 'ஆனந்தகுமார' (state deputy secretary) who presided, which is an important participant fact of the article
+  fact-check: The caption's list of participants is truncated: 'டாக்டர் விஜய் ஆனந்த்' is included but the article's 'மாவட்ட, ஒன்றிய நிர்வாகிகள், உறுப்பினர்கள்' is summarized as 'உள்பட பலர்' — acceptable paraphrase
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+09:27:04 RN-898 FIXED - posts with the corrected text: நாமக்கல்லில் முதியோர் இல்லத்தில் மதிய உணவு வழங்கல்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: None
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  slide 3 line 1 longer than 60 characters
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 45 ('நாமக்கல் மாவட்டம், திருச்செங்கோடு சட்டையம்புதுாரை சேர்ந்தவர்')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  stray Tamil sign 'ா' after 'ு' in «ம்புதுாரைச»
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  numbers not found in the article: 9
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+09:27:30 RN-900 NOT fixed (try 1 of 2 ): still held: held: fact-check problems - numbers not found in the article: 9
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: None
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The reel_script and slides_spec say the Supreme Court verdict 'shocks' people, which the article supports, but the reel_script adds the framing 'அதிர்ச்சியளிப்பதாகக் கூறப்பட்டது' — acceptable; however the caption and headline do not mention that the event was a demonstration against the verdict, which is minor.
+  The reel_script omits that Mega Ceremonial parts... 
+  The caption and reel_script state that the rally was a 'மதநல்லிணக்க மக்கள் ஒற்றுமை பேரணி' while the article names it as a 'மதநல்லிணக்க மக்கள் ஒற்றுமை பேரணி மற்றும் ஆர்ப்பாட்டம்' — consistent, but the slide 'கோஷம் எழுப்பி வலியுறுத்தப்பட்டது' is fine.
 claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 longer than 28 characters
-  reel_script has 54 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  fact-check: The reel_script and slides_spec say the Supreme Court verdict 'shocks' people, which the article supports, but the reel_script adds the framing 'அதிர்ச்சியளிப்பதாகக் கூறப்பட்டது' — acceptable; however the caption and headline do not mention that the event was a demonstration against the verdict, which is minor.
+  fact-check: The reel_script omits that Mega Ceremonial parts... 
+  fact-check: The caption and reel_script state that the rally was a 'மதநல்லிணக்க மக்கள் ஒற்றுமை பேரணி' while the article names it as a 'மதநல்லிணக்க மக்கள் ஒற்றுமை பேரணி மற்றும் ஆர்ப்பாட்டம்' — consistent, but the slide 'கோஷம் எழுப்பி வலியுறுத்தப்பட்டது' is fine.
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  stray Tamil sign 'ா' after 'ு' in «ீபத்துாண் »
+  stray Tamil sign 'ா' after 'ு' in «ீபத்துாண் »
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/openai/gpt-oss-120b (3s)
-factcheck by groq/openai/gpt-oss-120b: 0 problems
-claude rewrite 2 anthropic/claude-haiku-5-5: 0 problems
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 3 anthropic/claude-haiku-5-5: 0 problems
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/openai/gpt-oss-120b (4s)
-proofread rejected (4 problems)
-  reel_script has 55 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 18 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption must contain the exact follow line
-  caption has no "📰 முழு விவரம்:" block - put the whole story (every fact) in the caption
-04:08:18 RN-890 FIXED - posts with the corrected text: நாமக்கல் அருகே ரயிலில் சிக்கி லாரி ஓட்டுநர் உயிரிழப்பு
+proofread skipped: no free model answered: None
+09:27:58 RN-907 FIXED - posts with the corrected text: திருப்பரங்குன்றம் தீர்ப்பை மறுபரிசீலனை செய்ய நாமக்கல்லில் பேரணி
