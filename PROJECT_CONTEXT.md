@@ -70,6 +70,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-29 | `3705e56` | POCSO news names nobody and tells only the town (owner 29 Nov) - the writer rule (research_free/rules.md), a check that sends a story with a name, an age in brackets or a village / street / school back to be rewritten and holds it if it stays (research_free/pocso.py, validate.py); the news reader is never on news about a sexual offence |
+| 2026-11-29 | `a28ddd7` | history posted |
+| 2026-11-29 | `6250cea` | stories shared / Instagram pause |
+| 2026-11-29 | `44a242a` | stories shared / Instagram pause |
+| 2026-11-29 | `44875a9` | stories shared / Instagram pause |
 | 2026-11-29 | `7d2acb3` | history reel live (owner 29 Nov): one story a day at 07:15 IST on Namakkal and Rasipuram - the pages this repository posts to; the news voice, no approval hold; the daily run posts and records it, a run started by hand stays a dry run unless dry=0; the watchdog starts it when GitHub skips the schedule |
 | 2026-11-29 | `816e727` | stories shared / Instagram pause |
 | 2026-11-29 | `1429355` | stories shared / Instagram pause |
@@ -95,9 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-11-29 | `3dd25eb` | stories shared / Instagram pause |
 | 2026-11-29 | `e153f20` | facebook RN-909 |
 | 2026-11-29 | `48ecc49` | posted RN-909 |
-| 2026-11-29 | `c0f6246` | stories shared / Instagram pause |
-| 2026-11-29 | `833343d` | facebook RN-891 |
-| 2026-11-29 | `0b5760d` | posted RN-891 |
-| 2026-11-29 | `8a5199d` | stories shared / Instagram pause |
-| 2026-11-29 | `66945c0` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
