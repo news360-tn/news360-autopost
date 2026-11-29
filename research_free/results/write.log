@@ -1,93 +1,16 @@
-writing [N]: 25 கிலோ புகையிலை பறிமுதல்: 2 பேர் கைது
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-dead for this round: groq/openai/gpt-oss-120b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-dead for this round: groq/qwen/qwen3.8-27b
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-free fact-check unavailable, using Claude: no free model answered: None
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 2 problems
-  reel_script says Murugesan's shop is at Namakkal road near Shakthi Mariamman temple, but the article's Murugesan shop location is correct; however the reel_script and caption say Senthilkumar's shop sells 1 kg tobacco, which the article supports, so no issue there. Problem: the reel_script and caption describe Murugesan's shop as selling 'banned tobacco products' but the article only says the shop is reported to sell banned items and 24 kg was found hidden, which matches; the real problem is the slide 'எவ்வளவு பறிமுதல்?' line 'முருகேசன், 42, கடையில் 24 கிலோ' and the reel_script's 'இருவரையும் கைது செய்தனர்' are fine, but the caption states 'மொத்தம் 25 கிலோ' while the article gives 24 kg + 1 kg, consistent. Remaining problem: the reel_script says the 25 kg was seized 'திருச்செங்கோட்டில்' as a single location, while the article places the 1 kg seizure at Santhaipettai, a different place, which the reel_script mentions only as a separate spot; no clear error there.
-  The reel_script omits that the 1 kg seizure was specifically a seizure from Senthilkumar's betel-leaf shop with arrest of both, which is included; however the slide 'எவ்வளவு பறிமுதல்?' describes Senthilkumar's stock without stating it was seized, which is a minor omission but not a factual contradiction.
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  fact-check: reel_script says Murugesan's shop is at Namakkal road near Shakthi Mariamman temple, but the article's Murugesan shop location is correct; however the reel_script and caption say Senthilkumar's shop sells 1 kg tobacco, which the article supports, so no issue there. Problem: the reel_script and caption describe Murugesan's shop as selling 'banned tobacco products' but the article only says the shop is reported to sell banned items and 24 kg was found hidden, which matches; the real problem is the slide 'எவ்வளவு பறிமுதல்?' line 'முருகேசன், 42, கடையில் 24 கிலோ' and the reel_script's 'இருவரையும் கைது செய்தனர்' are fine, but the caption states 'மொத்தம் 25 கிலோ' while the article gives 24 kg + 1 kg, consistent. Remaining problem: the reel_script says the 25 kg was seized 'திருச்செங்கோட்டில்' as a single location, while the article places the 1 kg seizure at Santhaipettai, a different place, which the reel_script mentions only as a separate spot; no clear error there.
-  fact-check: The reel_script omits that the 1 kg seizure was specifically a seizure from Senthilkumar's betel-leaf shop with arrest of both, which is included; however the slide 'எவ்வளவு பறிமுதல்?' describes Senthilkumar's stock without stating it was seized, which is a minor omission but not a factual contradiction.
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-free fact-check unavailable, using Claude: no free model answered: None
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 5 problems
-  The draft's reel_script, slides_spec and caption describe the police raid on the grocery shop as following a complaint (புகார்), but the article only says a complaint was received; this is consistent, so no problem there. However, the draft's slides_spec 'என்ன நடந்தது?' bullet says the raid followed a complaint, which matches the article.
-  The article says Senthilkumar's shop is a 'வெற்றிலை கடை' in the Santhaipettai area, and the draft says the same, but the article does not state that the stock was seized from that shop only after a search; the draft's reel_script and caption say 'பறிமுதல் செய்யப்பட்டன' for the betel shop, which is accurate, so no issue there.
-  The article gives the street as 'திருச்செங்கோடு - நாமக்கல் ரோடு', and the draft's reel_script says 'நாமக்கல் சாலை', which is an acceptable equivalent and not a problem.
-  The reel_script states the goods were 'தடை செய்யப்பட்ட' (banned), which matches the article's 'தமிழக அரசால் தடை செய்யப்பட்ட' wording.
-  The reel_script and caption mention the 25 kg total and the 2 arrests, both consistent with the article, so no problem.
-claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
-  fact-check: The draft's reel_script, slides_spec and caption describe the police raid on the grocery shop as following a complaint (புகார்), but the article only says a complaint was received; this is consistent, so no problem there. However, the draft's slides_spec 'என்ன நடந்தது?' bullet says the raid followed a complaint, which matches the article.
-  fact-check: The article says Senthilkumar's shop is a 'வெற்றிலை கடை' in the Santhaipettai area, and the draft says the same, but the article does not state that the stock was seized from that shop only after a search; the draft's reel_script and caption say 'பறிமுதல் செய்யப்பட்டன' for the betel shop, which is accurate, so no issue there.
-  fact-check: The article gives the street as 'திருச்செங்கோடு - நாமக்கல் ரோடு', and the draft's reel_script says 'நாமக்கல் சாலை', which is an acceptable equivalent and not a problem.
-  fact-check: The reel_script states the goods were 'தடை செய்யப்பட்ட' (banned), which matches the article's 'தமிழக அரசால் தடை செய்யப்பட்ட' wording.
-  fact-check: The reel_script and caption mention the 25 kg total and the 2 arrests, both consistent with the article, so no problem.
-hl1 shortened at a natural break: 'திருச்செங்கோட்டில் 25 கிலோ புகையிலை பறிமுதல்' -> 'திருச்செங்கோட்டில் 25 கிலோ புகையிலை'
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-real photo: no picture on the source page -> AI pictures
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen: pollinations 402: {"success":false,"error":{"message":"Balance too low. One balance must cover $0.0020 to start. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (https://e
-imagegen: black-forest-labs/flux.1-schnell no image (CONTENT_FILTERED): {'artifacts': [{'base64': '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAU
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for '25 kg banned tobacco seized in Tirucheng'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-1041","first":"RN-910"}
-posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 10 news waiting in the queue (written in priority order)
-candidate filter: already filed=6, collected=4
-to write: 0 Rasipuram + 4 other district candidates (max 200 + 200 stories)
-daily maximum 30: 21 written today - this round writes at most 0 + 9
-candidates waiting: 0 Rasipuram, 4 Namakkal; time left 29 min
-try (N) manual=False: 25 கிலோ புகையிலை பறிமுதல்: 2 பேர் கைது
-try (N) manual=False: கடலூரில் பறவைக் காய்ச்சல் எதிரொலி: நாமக்கல் கோழிப் பண்ணைகளைக
+write round: 8 news waiting in the queue (written in priority order)
+candidate filter: already filed=6, collected=2
+to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
+daily maximum 30: 22 written today - this round writes at most 0 + 8
+candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
+try (N) manual=False: மாநில சிலம்பாட்ட போட்டி
 try (N) manual=False: பி.ஜி.பி., கல்வி நிறுவனங்கள் சார்பில் பள்ளி மாணவர்கள் கல்லூர
-skip (N) similar to a filed story: கடலூரில் பறவைக் காய்ச்சல் எதிரொலி: நாமக்கல் கோழிப்
-try (N) manual=False: உறுப்பினா்கள் சோ்க்கையில் குளறுபடி! மீனவா் கூட்டுறவுச் சங்க
-skip (N) similar to a filed story: உறுப்பினா்கள் சோ்க்கையில் குளறுபடி! மீனவா் கூட்டு
 skip (N) similar to a filed story: பி.ஜி.பி., கல்வி நிறுவனங்கள் சார்பில் பள்ளி மாணவர்
-auto images: 1 of 1 stories ({'black-forest-labs/flux.1-schnell': 2})
-posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 4}, done={'R': 0, 'N': 1}, time left 28 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
-stories: 1
+skip (N) same event as RN-870: மாநில சிலம்பாட்ட போட்டி
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 0}, time left 29 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written 
+stories: 0
