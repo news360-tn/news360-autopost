@@ -70,6 +70,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-29 | `7d2acb3` | history reel live (owner 29 Nov): one story a day at 07:15 IST on Namakkal and Rasipuram - the pages this repository posts to; the news voice, no approval hold; the daily run posts and records it, a run started by hand stays a dry run unless dry=0; the watchdog starts it when GitHub skips the schedule |
+| 2026-11-29 | `816e727` | stories shared / Instagram pause |
+| 2026-11-29 | `1429355` | stories shared / Instagram pause |
 | 2026-11-29 | `527f57b` | Backend Add news: a news the owner typed in the backend needs no source link (owner 29 Nov - Coimbatore RN-806, typed without a link, was held by the 21 Nov source-link rule) |
 | 2026-11-29 | `b5cc2e6` | goldrate posted |
 | 2026-11-29 | `9685584` | stories shared / Instagram pause |
@@ -97,7 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-11-29 | `0b5760d` | posted RN-891 |
 | 2026-11-29 | `8a5199d` | stories shared / Instagram pause |
 | 2026-11-29 | `66945c0` | stories shared / Instagram pause |
-| 2026-11-29 | `89c2d55` | stories shared / Instagram pause |
-| 2026-11-29 | `7e74986` | stories shared / Instagram pause |
-| 2026-11-29 | `a80ab7b` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
