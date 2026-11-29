@@ -1,109 +1,22 @@
-writing [R]: தனியார் நிறுவனத்திற்கு பல நூறு கோடி லாபமா? இராசிபுரம் பேருந்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (47s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 13 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 09 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 24 ('ஆனால், அதைப் பொருட்படுத்தாத திமுக அரசு, 24.11.2024&ஆம் நாள் '); 11 ('ஆனால், அதைப் பொருட்படுத்தாத திமுக அரசு, 24.11.2024&ஆம் நாள் '); 10 ('பேருந்து நிலையத்திற்கு செல்வதற்காக பேருந்துகள் கூடுதலாக 10 க'); 10 ('ஆனால், புதிதாக அமைக்கப்பட்டுள்ள பேருந்து நிலையம் இதற்கு எதிர')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (42s)
-attempt 2 gemini/gemini-3-flash-preview: 5 problems
-  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  numbers not found in the article: 2025
-  not grounded: place word 'ராசிபுரம்' is not in the article
-  not grounded: location 'ராசிபுரம்' is not in the article
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 09 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 12 ('மேலும், புதிய பேருந்து நிலையத்திலிருந்து நகரின் முக்கியப் பக')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (15s)
-attempt 3 gemini/gemini-3-flash-preview: 5 problems
-  hl1 is 52 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  not grounded: place word 'ராசிபுரம்' is not in the article
-  not grounded: location 'ராசிபுரம்' is not in the article
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 7 ('இராசிபுரம் நகர எல்லையிலிருந்து 9.50 கி.மீ தொலைவில் உள்ள அணைப'); 03 ('இராசிபுரம் நகர எல்லையிலிருந்து 9.50 கி.மீ தொலைவில் உள்ள அணைப'); 13 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 09 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 24 ('ஆனால், அதைப் பொருட்படுத்தாத திமுக அரசு, 24.11.2024&ஆம் நாள் '); 11 ('ஆனால், அதைப் பொருட்படுத்தாத திமுக அரசு, 24.11.2024&ஆம் நாள் ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (19s)
-attempt 4 gemini/gemini-3-flash-preview: 4 problems
-  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  not grounded: place word 'ராசிபுரம்' is not in the article
-  not grounded: location 'ராசிபுரம்' is not in the article
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 09 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 11 ('ஆனால், அதைப் பொருட்படுத்தாத திமுக அரசு, 24.11.2024&ஆம் நாள் '); 12 ('மேலும், புதிய பேருந்து நிலையத்திலிருந்து நகரின் முக்கியப் பக')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (14s)
-attempt 5 gemini/gemini-3-flash-preview: 4 problems
-  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  not grounded: place word 'ராசிபுரம்' is not in the article
-  not grounded: location 'ராசிபுரம்' is not in the article
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): நாமக்கல் ('நாமக்கல்: இராசிபுரம் நகருக்கு வெளியே அமைக்கப்பட்டுள்ள புதிய '); நாமக்கல் ('இதுகுறித்து அவர் வெளியிட்டுள்ள அறிக்கையில் கூறியிருப்பதாவது:'); 13 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 09 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 23 ('அதன்பின் கடந்த பிப்ரவரி 23&ஆம் தேதி பேருந்து நிலையத்தின் கட்'); 12 ('மேலும், புதிய பேருந்து நிலையத்திலிருந்து நகரின் முக்கியப் பக')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-dead for this round: groq/openai/gpt-oss-120b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-dead for this round: groq/qwen/qwen3.8-27b
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('மேலும், புதிய பேருந்து நிலையத்திலிருந்து நகரின் முக்கியப் பக'); 10 ('பேருந்து நிலையத்திற்கு செல்வதற்காக பேருந்துகள் கூடுதலாக 10 க'); 10 ('ஆனால், புதிதாக அமைக்கப்பட்டுள்ள பேருந்து நிலையம் இதற்கு எதிர')
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 13 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 09 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 11 ('ஆனால், அதைப் பொருட்படுத்தாத திமுக அரசு, 24.11.2024&ஆம் நாள் ')
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 13 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 09 ('அதனால் ஏற்படும் பாதிப்புகளை அறிந்த நான், பழைய பேருந்து நிலைய'); 10 ('பேருந்து நிலையத்திற்கு செல்வதற்காக பேருந்துகள் கூடுதலாக 10 க'); 10 ('ஆனால், புதிதாக அமைக்கப்பட்டுள்ள பேருந்து நிலையம் இதற்கு எதிர')
-hl1 shortened at a natural break: 'இராசிபுரத்தில் புதிய பேருந்து நிலைய சர்ச்சை' -> 'இராசிபுரத்தில் புதிய நிலைய சர்ச்சை'
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-proofread skipped: no free model answered: None
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok anthropic/claude-haiku-5-5
-real photo skipped (photo uploaded 2026-11-05 (older than the news)): https://feeds.abplive.com/onecms/images/uploaded-images/2026/11/05/7bf2bdf78270036266eec70
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match: False The photo does not show PMK leader Anbumani Ramadoss, any news event, or the specific Rasipuram bus stand site.
-image match: False The image shows a close-up of sandals and a pouch on reddish ground with a bus in the background; it does not feature An
-images made: 2 for 'Rasipuram bus stand row: Anbumani urges '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-1445","first":"RN-912"}
-posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 2 news waiting in the queue (written in priority order)
-candidate filter: collected=2
-to write: 1 Rasipuram + 1 other district candidates (max 200 + 200 stories)
-daily maximum 30: 23 written today - this round writes at most 1 + 6
-candidates waiting: 1 Rasipuram, 1 Namakkal; time left 29 min
+write round: 9 news waiting in the queue (written in priority order)
+candidate filter: collected=5, already filed=4
+to write: 3 Rasipuram + 2 other district candidates (max 200 + 200 stories)
+daily maximum 30: 24 written today - this round writes at most 3 + 3
+candidates waiting: 3 Rasipuram, 2 Namakkal; time left 29 min
+try (N) manual=False: கடலூரில் பறவைக் காய்ச்சல் எதிரொலி: நாமக்கல் கோழிப் பண்ணைகளைக
 try (R) manual=False: தனியார் நிறுவனத்திற்கு பல நூறு கோடி லாபமா? இராசிபுரம் பேருந்
+try (R) manual=False: பயனற்ற இராசிபுரம் புதிய பேருந்து நிலையத்தை திறக்கத் துடிப்பத
+skip (N) similar to a filed story: கடலூரில் பறவைக் காய்ச்சல் எதிரொலி: நாமக்கல் கோழிப்
+try (R) manual=False: “தி.மு.க. வகுத்த பாதையில் பயணிக்கக் கூடாது” - அன்புமணி ராமதா
+skip (R) similar to a filed story: பயனற்ற இராசிபுரம் புதிய பேருந்து நிலையத்தை திறக்கத
 try (N) manual=False: பி.ஜி.பி., கல்வி நிறுவனங்கள் சார்பில் பள்ளி மாணவர்கள் கல்லூர
+skip (R) similar to a filed story: தனியார் நிறுவனத்திற்கு பல நூறு கோடி லாபமா? இராசிபு
+skip (R) same event as RN-911: “தி.மு.க. வகுத்த பாதையில் பயணிக்கக் கூடாது” - அன்ப
 skip (N) similar to a filed story: பி.ஜி.பி., கல்வி நிறுவனங்கள் சார்பில் பள்ளி மாணவர்
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 1}, done={'R': 1, 'N': 0}, time left 24 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 1 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
-stories: 1
+candidate loop ended: left R=0 N=0, tried={'R': 3, 'N': 2}, done={'R': 0, 'N': 0}, time left 29 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written 
+stories: 0
