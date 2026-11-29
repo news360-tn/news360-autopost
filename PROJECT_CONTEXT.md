@@ -70,6 +70,16 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-29 | `3cd55ed` | Backend site review: shorter posts list on phones, readable top posts, easier taps |
+| 2026-11-29 | `9e12cd8` | stories shared / Instagram pause |
+| 2026-11-29 | `fcb8dd2` | facebook RN-910 |
+| 2026-11-29 | `8dadc66` | posted RN-910 |
+| 2026-11-29 | `bb4402d` | stories shared / Instagram pause |
+| 2026-11-29 | `64c7131` | stories shared / Instagram pause |
+| 2026-11-29 | `fd6ef13` | stories shared / Instagram pause |
+| 2026-11-29 | `3b77bda` | stories shared / Instagram pause |
+| 2026-11-29 | `ce295cc` | stories shared / Instagram pause |
+| 2026-11-29 | `7b1b872` | stories shared / Instagram pause |
 | 2026-11-29 | `8086977` | Captions: the word for evidence is no longer deleted (owner 29 Nov - Coimbatore RN-806 went out as a broken line); only its use as a source label is removed or reported |
 | 2026-11-29 | `7adddde` | stories shared / Instagram pause |
 | 2026-11-29 | `f14cf47` | stories shared / Instagram pause |
@@ -90,14 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-11-29 | `44a242a` | stories shared / Instagram pause |
 | 2026-11-29 | `44875a9` | stories shared / Instagram pause |
 | 2026-11-29 | `7d2acb3` | history reel live (owner 29 Nov): one story a day at 07:15 IST on Namakkal and Rasipuram - the pages this repository posts to; the news voice, no approval hold; the daily run posts and records it, a run started by hand stays a dry run unless dry=0; the watchdog starts it when GitHub skips the schedule |
-| 2026-11-29 | `816e727` | stories shared / Instagram pause |
-| 2026-11-29 | `1429355` | stories shared / Instagram pause |
-| 2026-11-29 | `527f57b` | Backend Add news: a news the owner typed in the backend needs no source link (owner 29 Nov - Coimbatore RN-806, typed without a link, was held by the 21 Nov source-link rule) |
-| 2026-11-29 | `b5cc2e6` | goldrate posted |
-| 2026-11-29 | `9685584` | stories shared / Instagram pause |
-| 2026-11-29 | `72f4e4b` | stories shared / Instagram pause |
-| 2026-11-29 | `b37b4e6` | facebook RN-899 |
-| 2026-11-29 | `5f7f5ee` | posted RN-899 |
-| 2026-11-29 | `52edcac` | autofix: corrected held news |
-| 2026-11-29 | `a65fd90` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
