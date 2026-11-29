@@ -70,6 +70,18 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-29 | `c058de4` | Safe first: Facebook 8 news a day an hour apart on the six limited pages (urgent news spaced too, owner news first); YouTube never above 10 uploads in a rolling 24 hours on the capped channels, no wasted tries after a refusal, the real reason for a 403 |
+| 2026-11-29 | `749d48f` | facebook RN-900 |
+| 2026-11-29 | `2e93f0c` | posted RN-900 |
+| 2026-11-29 | `b1adf32` | stories shared / Instagram pause |
+| 2026-11-29 | `6a908b1` | stories shared / Instagram pause |
+| 2026-11-29 | `0e1ac60` | stories shared / Instagram pause |
+| 2026-11-29 | `9c3dcb6` | stories shared / Instagram pause |
+| 2026-11-29 | `050a532` | stories shared / Instagram pause |
+| 2026-11-29 | `5af1852` | facebook RN-906 |
+| 2026-11-29 | `58897bc` | posted RN-906 |
+| 2026-11-29 | `dbaae4b` | autofix: corrected held news |
+| 2026-11-29 | `76f5154` | stories shared / Instagram pause |
 | 2026-11-29 | `85f9bf2` | Facebook news caption names its source (owner 29 Nov): it ended with the stray heading line and named no source on every news - the short text took the heading instead of the Source line |
 | 2026-11-29 | `2f7dce0` | stories shared / Instagram pause |
 | 2026-11-29 | `431a9c5` | stories shared / Instagram pause |
@@ -88,16 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-11-29 | `e8da397` | stories shared / Instagram pause |
 | 2026-11-29 | `745ee7b` | stories shared / Instagram pause |
 | 2026-11-29 | `6e5d671` | stories shared / Instagram pause |
-| 2026-11-29 | `e05a67a` | stories shared / Instagram pause |
-| 2026-11-29 | `5ca1cdc` | facebook RN-898 |
-| 2026-11-29 | `f3cc965` | posted RN-898 |
-| 2026-11-29 | `d7a8559` | stories shared / Instagram pause |
-| 2026-11-29 | `d1a00af` | stories shared / Instagram pause |
-| 2026-11-29 | `3bf1bcc` | stories shared / Instagram pause |
-| 2026-11-29 | `9711f4c` | stories shared / Instagram pause |
-| 2026-11-29 | `b707246` | stories shared / Instagram pause |
-| 2026-11-29 | `90dfb50` | stories shared / Instagram pause |
-| 2026-11-29 | `95f3e27` | stories shared / Instagram pause |
-| 2026-11-29 | `41dc2d6` | stories shared / Instagram pause |
-| 2026-11-29 | `3cd55ed` | Backend site review: shorter posts list on phones, readable top posts, easier taps |
 <!-- recent-changes:end -->
