@@ -70,6 +70,14 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-29 | `515c355` | Backend Add news: a news added in the backend is started by hand - it posts at once, no gap (owner 28 Nov rule for manual news; 29 Nov Coimbatore RN-806 waited in line) |
+| 2026-11-29 | `19ce324` | stories shared / Instagram pause |
+| 2026-11-29 | `cd7bf20` | stories shared / Instagram pause |
+| 2026-11-29 | `12d5e7c` | stories shared / Instagram pause |
+| 2026-11-29 | `43582a4` | stories shared / Instagram pause |
+| 2026-11-29 | `d130daf` | stories shared / Instagram pause |
+| 2026-11-29 | `b1b6384` | stories shared / Instagram pause |
+| 2026-11-29 | `64831de` | stories shared / Instagram pause |
 | 2026-11-29 | `3705e56` | POCSO news names nobody and tells only the town (owner 29 Nov) - the writer rule (research_free/rules.md), a check that sends a story with a name, an age in brackets or a village / street / school back to be rewritten and holds it if it stays (research_free/pocso.py, validate.py); the news reader is never on news about a sexual offence |
 | 2026-11-29 | `a28ddd7` | history posted |
 | 2026-11-29 | `6250cea` | stories shared / Instagram pause |
@@ -92,12 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-11-29 | `b8655d2` | stories shared / Instagram pause |
 | 2026-11-29 | `4059303` | stories shared / Instagram pause |
 | 2026-11-29 | `641da0c` | facebook RN-896 |
-| 2026-11-29 | `480d23e` | posted RN-896 |
-| 2026-11-29 | `c4fda8b` | stories shared / Instagram pause |
-| 2026-11-29 | `c8ca1ba` | stories shared / Instagram pause |
-| 2026-11-29 | `57dbf31` | stories shared / Instagram pause |
-| 2026-11-29 | `a2ba0aa` | stories shared / Instagram pause |
-| 2026-11-29 | `3dd25eb` | stories shared / Instagram pause |
-| 2026-11-29 | `e153f20` | facebook RN-909 |
-| 2026-11-29 | `48ecc49` | posted RN-909 |
 <!-- recent-changes:end -->
