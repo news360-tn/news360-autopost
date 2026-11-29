@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-11-29 | `85f9bf2` | Facebook news caption names its source (owner 29 Nov): it ended with the stray heading line and named no source on every news - the short text took the heading instead of the Source line |
+| 2026-11-29 | `2f7dce0` | stories shared / Instagram pause |
+| 2026-11-29 | `431a9c5` | stories shared / Instagram pause |
+| 2026-11-29 | `1614517` | stories shared / Instagram pause |
+| 2026-11-29 | `fe9e11f` | stories shared / Instagram pause |
+| 2026-11-29 | `228cd15` | stories shared / Instagram pause |
+| 2026-11-29 | `79bf3a8` | stories shared / Instagram pause |
+| 2026-11-29 | `0fe122b` | stories shared / Instagram pause |
+| 2026-11-29 | `82ef14b` | stories shared / Instagram pause |
+| 2026-11-29 | `fb2513e` | facebook RN-908 |
+| 2026-11-29 | `59a15b8` | posted RN-908 |
+| 2026-11-29 | `d578b1b` | stories shared / Instagram pause |
+| 2026-11-29 | `61ab667` | stories shared / Instagram pause |
+| 2026-11-29 | `2b560d4` | stories shared / Instagram pause |
+| 2026-11-29 | `05934a6` | stories shared / Instagram pause |
+| 2026-11-29 | `e8da397` | stories shared / Instagram pause |
+| 2026-11-29 | `745ee7b` | stories shared / Instagram pause |
+| 2026-11-29 | `6e5d671` | stories shared / Instagram pause |
+| 2026-11-29 | `e05a67a` | stories shared / Instagram pause |
+| 2026-11-29 | `5ca1cdc` | facebook RN-898 |
+| 2026-11-29 | `f3cc965` | posted RN-898 |
+| 2026-11-29 | `d7a8559` | stories shared / Instagram pause |
+| 2026-11-29 | `d1a00af` | stories shared / Instagram pause |
+| 2026-11-29 | `3bf1bcc` | stories shared / Instagram pause |
+| 2026-11-29 | `9711f4c` | stories shared / Instagram pause |
+| 2026-11-29 | `b707246` | stories shared / Instagram pause |
+| 2026-11-29 | `90dfb50` | stories shared / Instagram pause |
+| 2026-11-29 | `95f3e27` | stories shared / Instagram pause |
+| 2026-11-29 | `41dc2d6` | stories shared / Instagram pause |
 | 2026-11-29 | `3cd55ed` | Backend site review: shorter posts list on phones, readable top posts, easier taps |
-| 2026-11-29 | `9e12cd8` | stories shared / Instagram pause |
-| 2026-11-29 | `fcb8dd2` | facebook RN-910 |
-| 2026-11-29 | `8dadc66` | posted RN-910 |
-| 2026-11-29 | `bb4402d` | stories shared / Instagram pause |
-| 2026-11-29 | `64c7131` | stories shared / Instagram pause |
-| 2026-11-29 | `fd6ef13` | stories shared / Instagram pause |
-| 2026-11-29 | `3b77bda` | stories shared / Instagram pause |
-| 2026-11-29 | `ce295cc` | stories shared / Instagram pause |
-| 2026-11-29 | `7b1b872` | stories shared / Instagram pause |
-| 2026-11-29 | `8086977` | Captions: the word for evidence is no longer deleted (owner 29 Nov - Coimbatore RN-806 went out as a broken line); only its use as a source label is removed or reported |
-| 2026-11-29 | `7adddde` | stories shared / Instagram pause |
-| 2026-11-29 | `f14cf47` | stories shared / Instagram pause |
-| 2026-11-29 | `3598cfc` | facebook RN-892 |
-| 2026-11-29 | `27b1a4b` | posted RN-892 |
-| 2026-11-29 | `48df64e` | stories shared / Instagram pause |
-| 2026-11-29 | `515c355` | Backend Add news: a news added in the backend is started by hand - it posts at once, no gap (owner 28 Nov rule for manual news; 29 Nov Coimbatore RN-806 waited in line) |
-| 2026-11-29 | `19ce324` | stories shared / Instagram pause |
-| 2026-11-29 | `cd7bf20` | stories shared / Instagram pause |
-| 2026-11-29 | `12d5e7c` | stories shared / Instagram pause |
-| 2026-11-29 | `43582a4` | stories shared / Instagram pause |
-| 2026-11-29 | `d130daf` | stories shared / Instagram pause |
-| 2026-11-29 | `b1b6384` | stories shared / Instagram pause |
-| 2026-11-29 | `64831de` | stories shared / Instagram pause |
-| 2026-11-29 | `3705e56` | POCSO news names nobody and tells only the town (owner 29 Nov) - the writer rule (research_free/rules.md), a check that sends a story with a name, an age in brackets or a village / street / school back to be rewritten and holds it if it stays (research_free/pocso.py, validate.py); the news reader is never on news about a sexual offence |
-| 2026-11-29 | `a28ddd7` | history posted |
-| 2026-11-29 | `6250cea` | stories shared / Instagram pause |
-| 2026-11-29 | `44a242a` | stories shared / Instagram pause |
-| 2026-11-29 | `44875a9` | stories shared / Instagram pause |
-| 2026-11-29 | `7d2acb3` | history reel live (owner 29 Nov): one story a day at 07:15 IST on Namakkal and Rasipuram - the pages this repository posts to; the news voice, no approval hold; the daily run posts and records it, a run started by hand stays a dry run unless dry=0; the watchdog starts it when GitHub skips the schedule |
 <!-- recent-changes:end -->
