@@ -260,6 +260,13 @@ table.mini tr:last-child td{border-bottom:0}
 .camp textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit;margin-top:10px}
 .cwait{padding:10px 12px;border-radius:10px;background:var(--wait-bg);color:var(--wait);font-size:14px;margin-top:10px}
 @media(max-width:760px){.camp{grid-template-columns:1fr}.camp .cvid{max-width:260px}.cgrid{grid-template-columns:1fr}}
+/* site review 29 Nov: phones - top posts show the whole headline on its own line, links in lists are easy to tap, table
+   headings stay readable; long post lists open with 60 posts and a Show more button */
+@media (max-width:700px){.toplist .row{flex-wrap:wrap;row-gap:2px;padding-bottom:8px;border-bottom:1px solid var(--line)}.toplist .row:last-child{border-bottom:0;padding-bottom:0}
+  .toplist .row b{margin-left:auto}.toplist .row .tt{order:5;flex:0 0 100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.5}}
+@media (max-width:900px){td .pg,.hb .nm{min-height:36px}table.posts td.title a{display:inline-block;padding:5px 0}.fm input[type=file]{min-height:40px}
+  .pagecard table.mini th,table.mini th,table.folt th{font-size:11px}}
+.morebtn{display:block;margin:14px auto 2px;min-height:40px;padding:8px 18px}
 </style>
 </head>
 <body>
@@ -523,14 +530,19 @@ function postsTable(list, opt) {
   if (!list.length) return '<div class="card"><div class="empty">No posts for this choice. Try a longer period or another page.</div></div>';
   var head = '<tr>' + (opt.plat ? '<th>Platform</th>' : '') + (opt.page ? '<th>Page</th>' : '') + '<th>Title</th><th>Posted (IST)</th><th class="n">Views</th><th class="n">Likes</th><th class="n">Comments</th>' +
     (opt.ig ? '<th class="n">Saves</th><th class="n">Shares</th>' : '') + '</tr>';
-  var rows = list.slice(0, 400).map(function (x) {
+  // site review 29 Nov: 60 posts first, more on request (the count starts again when the screen or a filter changes)
+  var fkey = [location.pathname, location.hash, S.period, S.page, S.plat, S.sort, S.q].join('|');
+  if (S.moreKey !== fkey) { S.moreKey = fkey; S.more = 60; }
+  var shown = Math.min(list.length, S.more);
+  var rows = list.slice(0, shown).map(function (x) {
     var when = new Date(x.t).toLocaleString('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
     var title = esc(x.title); if (x.url) title = '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + title + '</a>';
     return '<tr>' + (opt.plat ? '<td class="c-plat" data-l="Platform">' + logo(x.platform) + '</td>' : '') + (opt.page ? '<td class="c-page" data-l="Page"><a class="pg" href="' + href(x.page) + '" data-go="' + x.page + '">' + plogo(x.page) + esc(pageName(x.page)) + '</a></td>' : '') +
       '<td class="title" data-l="Title">' + title + '</td><td class="c-when" data-l="Posted">' + when + '</td><td class="n" data-l="Views">' + fmt(x.views) + '</td><td class="n" data-l="Likes">' + fmt(x.likes) + '</td><td class="n" data-l="Comments">' + fmt(x.comments) +
       (x._new ? '<span class="pill new">+' + x._new + ' new</span>' : '') + '</td>' + (opt.ig ? '<td class="n" data-l="Saves">' + fmt(x.saves) + '</td><td class="n" data-l="Shares">' + fmt(x.shares) + '</td>' : '') + '</tr>';
   }).join('');
-  return '<div class="card"><div class="chead"><h2>' + esc(opt.title || 'Posts') + '</h2><span class="hint">' + list.length + ' posts' + (list.length > 400 ? ', first 400 shown' : '') + '</span></div><div class="scroll"><table class="posts"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div></div>';
+  return '<div class="card"><div class="chead"><h2>' + esc(opt.title || 'Posts') + '</h2><span class="hint">' + list.length + ' posts' + (list.length > shown ? ', first ' + shown + ' shown' : '') + '</span></div><div class="scroll"><table class="posts"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>' +
+    (list.length > shown ? '<button type="button" class="morebtn" data-more="1">Show ' + Math.min(100, list.length - shown) + ' more</button>' : '') + '</div>';
 }
 function topPosts(list) {
   var top = list.filter(function (p) { return p.views != null; }).sort(function (a, b) { return b.views - a.views; }).slice(0, 5);
@@ -893,8 +905,9 @@ var lastScreen = '';
 
 /* filter clicks and changes (one listener for every screen) */
 document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('button[data-period],button[data-plat]');
+  var b = e.target.closest && e.target.closest('button[data-period],button[data-plat],button[data-more]');
   if (!b) return;
+  if (b.hasAttribute('data-more')) S.more = (S.more || 60) + 100;
   if (b.hasAttribute('data-period')) { S.period = Number(b.getAttribute('data-period')); store('n360_period', S.period); }
   if (b.hasAttribute('data-plat')) S.plat = b.getAttribute('data-plat');
   render();
