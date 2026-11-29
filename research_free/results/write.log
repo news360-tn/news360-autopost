@@ -1,12 +1,14 @@
-writing [N]: திருப்பரங்குன்ற விவகாரம்: நாமக்கல்லில் மதநல்லிணக்க மக்கள் ஒற
-writing [N]: இருசக்கர வாகனம் கவிழ்ந்து விபத்து: தொழிலாளி உயிரிழப்பு
+writing [N]: கொல்லிமலையில் உள்ள பெண்கள் இலவச கறவை மாடுபெற விண்ணப்பிக்க அழ
+writing [N]: சோளம், மக்காச்சோள பயிருக்கு காப்பீடு செய்ய நாளை கடைசி
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (23s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -17,175 +19,272 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (6s)
-factcheck by gemini/gemini-3-flash-preview: 1 problems
-  The date '28 நவம்பர் 2026' in the caption is an invented detail not mentioned in the article.
-attempt 1 gemini/gemini-3.6-flash: 1 problems
-  fact-check: The date '28 நவம்பர் 2026' in the caption is an invented detail not mentioned in the article.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (31s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-ok groq/openai/gpt-oss-120b (4s)
-factcheck by groq/openai/gpt-oss-120b: 1 problems
-  Caption includes a specific date (28 நவம்பர் 2026) which is not mentioned in the article and appears to be invented
-attempt 1 gemini/gemini-3.6-flash: 1 problems
-  fact-check: Caption includes a specific date (28 நவம்பர் 2026) which is not mentioned in the article and appears to be invented
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
-ok groq/qwen/qwen3.8-27b (3s)
-attempt 2 groq/qwen/qwen3.8-27b: 1 problems
-  hl1 is 50 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model 
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 2 problems
-  slides_spec 'என்ன நடந்தது?' slide says the injured labourer died on சனிக்கிழமை (Saturday), which is consistent with the article, but the caption's first paragraph and slide details are fine; however, the reel_script omits the article's key fact that the victim was found unconscious beside the overturned two-wheeler only after he failed to return home, and omits that his wife அபிராமி was informed (not a required fact), so the main issue is that the reel_script says he was 'found unconscious' without mentioning the Saturday death date, which is an important fact missing from the reel_script
-  The reel_script states the victim was 'மயங்கிக் கிடந்தார்' near the vehicle but does not mention that he died on சனிக்கிழமை, a key date/result fact of the article, so the important death date is missing from the reel_script
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  fact-check: slides_spec 'என்ன நடந்தது?' slide says the injured labourer died on சனிக்கிழமை (Saturday), which is consistent with the article, but the caption's first paragraph and slide details are fine; however, the reel_script omits the article's key fact that the victim was found unconscious beside the overturned two-wheeler only after he failed to return home, and omits that his wife அபிராமி was informed (not a required fact), so the main issue is that the reel_script says he was 'found unconscious' without mentioning the Saturday death date, which is an important fact missing from the reel_script
-  fact-check: The reel_script states the victim was 'மயங்கிக் கிடந்தார்' near the vehicle but does not mention that he died on சனிக்கிழமை, a key date/result fact of the article, so the important death date is missing from the reel_script
-ok anthropic/claude-haiku-5-5
+dead for this round: groq/qwen/qwen3.8-27b
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
+writing [N]: வாக்காளர் பட்டியல் திருத்தம் அனைத்து கட்சி ஆலோசனை
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model 
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing 
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 7 problems
-  reel_script says the labourer 'died' after overturning, but the article says he was found unconscious near the overturned vehicle and was taken to hospital; the article does not state the crash itself caused death or that he 'died' in the accident, so the cause is only partly supported
-  reel_script and caption say 'the injured person died on Saturday' (காயமடைந்த அவர் சனிக்கிழமை உயிரிழந்தார்) — the article says he died on Saturday after being injured; fine, but the reel_script repeats the death statement twice in consecutive sentences, an awkward/redundant phrasing rather than an error
-  reel_script says 'அவ்வழியாகச் சென்ற மூர்த்தி' rescued him but omits that he informed the family, which is an important action in the article
-  reel_script omits that the doctor confirmed death 'already' on arrival is present, but the family was informed by Moorthy is missing from both reel_script and caption
-  slides_spec line 'அண்ணா நகர் அருந்ததியர் தெருவைச் சேர்ந்த சதீஷ்குமார் (<b>41' has an unclosed <b> tag, and the age is not properly closed with a parenthesis, making the markup malformed
-  slides_spec 'எப்படி' slide says 'இரவு வீடு திரும்பவில்லை' under how-it-happened, mixing the missing-person detail with the crash cause, combining two different facts into one line
-  caption says 'மருத்துவர் அவர் ஏற்கெனவே உயிரிழந்ததை உறுதி செய்தார்' which is grammatically awkward (clause-subject repetition) and loosely conveys the confirmation
-claude rewrite 2 anthropic/claude-haiku-5-5: 7 problems
-  fact-check: reel_script says the labourer 'died' after overturning, but the article says he was found unconscious near the overturned vehicle and was taken to hospital; the article does not state the crash itself caused death or that he 'died' in the accident, so the cause is only partly supported
-  fact-check: reel_script and caption say 'the injured person died on Saturday' (காயமடைந்த அவர் சனிக்கிழமை உயிரிழந்தார்) — the article says he died on Saturday after being injured; fine, but the reel_script repeats the death statement twice in consecutive sentences, an awkward/redundant phrasing rather than an error
-  fact-check: reel_script says 'அவ்வழியாகச் சென்ற மூர்த்தி' rescued him but omits that he informed the family, which is an important action in the article
-  fact-check: reel_script omits that the doctor confirmed death 'already' on arrival is present, but the family was informed by Moorthy is missing from both reel_script and caption
-  fact-check: slides_spec line 'அண்ணா நகர் அருந்ததியர் தெருவைச் சேர்ந்த சதீஷ்குமார் (<b>41' has an unclosed <b> tag, and the age is not properly closed with a parenthesis, making the markup malformed
-  fact-check: slides_spec 'எப்படி' slide says 'இரவு வீடு திரும்பவில்லை' under how-it-happened, mixing the missing-person detail with the crash cause, combining two different facts into one line
-  fact-check: caption says 'மருத்துவர் அவர் ஏற்கெனவே உயிரிழந்ததை உறுதி செய்தார்' which is grammatically awkward (clause-subject repetition) and loosely conveys the confirmation
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 52 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-hl1 shortened at a natural break: 'வேலகவுண்டம்பட்டி அருகே விபத்தில் தொழிலாளி உயிரிழப்பு' -> 'வேலகவுண்டம்பட்டி தொழிலாளி உயிரிழப்பு'
+free models unavailable: no free model answered: None
+ok groq/qwen/qwen3.8-27b (4s)
+attempt 1 groq/qwen/qwen3.8-27b: 2 problems
+  numbers not found in the article: 5000
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 50,000 ('இத்திட்டத்தில், 50,000 ரூபாய் கறவை மாடும், அதற்குரிய, இரண்டு')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-proofread skipped: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5enxj94ehaa58b82eyehvhp` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1662. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
-
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-ok anthropic/claude-haiku-5-5
-real photo skipped (photo uploaded 2026-11-21 (older than the news)): https://media.dinamani.com/dinamani/2026-11-21/aasa40z6/%E0%AE%B5%E0%AE%BF%E0%AE%AA%E0%AE%
-real photo skipped (photo uploaded 2026-11-21 (older than the news)): https://media.dinamani.com/dinamani/2026-11-21/aasa40z6/விபத்து?w=1200&h=675&auto=format%2
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen: pollinations 402: {"success":false,"error":{"message":"Balance too low. One balance must cover $0.0020 to start. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (https://e
+free models unavailable: no free model answered: None
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
   hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  reel_script has numbers without their meaning (9, 10); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model 
+free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
 factcheck by anthropic/claude-haiku-5-5: 5 problems
-  The reel_script says the rally was 'மக்கள் ஒற்றுமைப் பேரணி' held to request review of the verdict, and that the verdict was described as shocking — this is consistent, but the reel_script states the rally took place before the protest ('பேரணிக்குப் பின்'), which is accurate; however, the slides_spec line 'திருப்பரங்குன்றம் தீபத் தூண் விவகாரத்தில் உச்சநீதிமன்ற' combined with 'தீர்ப்பை மறுபரிசீலனை செய்ய வேண்டும் என வலியுறுத்தல்' is split mid-phrase and reads as two incomplete fragments, making the sentence unclear in Tamil
-  The reel_script says the verdict 'அதிர்ச்சி அளிப்பதாகக் கூறப்பட்டது' (said to be shocking) which is an attribution not exactly stated; the article says the verdict 'அதிா்ச்சி அளிக்கிறது' as a direct statement, so the attribution wording changes the claim
-  The slides_spec 'யார் பங்கேற்றனர்?' slide lists 'காங்கிரஸ், விடுதலைச் சிறுத்தைகள், இந்திய கம்யூனிஸ்ட்' as participants, but the article says these parties' officials 'முன்னிலை வகித்தனர்' (presided/led), not merely participated, and the caption repeats this mislabel as 'நிர்வாகிகள் முன்னிலை வகித்தனர்'
-  The reel_script omits that the rally was a 'மதநல்லிணக்க' (religious harmony) rally, a key framing of the event in the article
-  The slides_spec slide 'யார் பங்கேற்றனர்?' omits CITU district secretary வேலுசாமி and Congress city president ஸ்டாலின் சுப்ரமணியம, though the reel_script includes them, so the slide is inconsistent with the script and article's listing of participants
-claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
-  fact-check: The reel_script says the rally was 'மக்கள் ஒற்றுமைப் பேரணி' held to request review of the verdict, and that the verdict was described as shocking — this is consistent, but the reel_script states the rally took place before the protest ('பேரணிக்குப் பின்'), which is accurate; however, the slides_spec line 'திருப்பரங்குன்றம் தீபத் தூண் விவகாரத்தில் உச்சநீதிமன்ற' combined with 'தீர்ப்பை மறுபரிசீலனை செய்ய வேண்டும் என வலியுறுத்தல்' is split mid-phrase and reads as two incomplete fragments, making the sentence unclear in Tamil
-  fact-check: The reel_script says the verdict 'அதிர்ச்சி அளிப்பதாகக் கூறப்பட்டது' (said to be shocking) which is an attribution not exactly stated; the article says the verdict 'அதிா்ச்சி அளிக்கிறது' as a direct statement, so the attribution wording changes the claim
-  fact-check: The slides_spec 'யார் பங்கேற்றனர்?' slide lists 'காங்கிரஸ், விடுதலைச் சிறுத்தைகள், இந்திய கம்யூனிஸ்ட்' as participants, but the article says these parties' officials 'முன்னிலை வகித்தனர்' (presided/led), not merely participated, and the caption repeats this mislabel as 'நிர்வாகிகள் முன்னிலை வகித்தனர்'
-  fact-check: The reel_script omits that the rally was a 'மதநல்லிணக்க' (religious harmony) rally, a key framing of the event in the article
-  fact-check: The slides_spec slide 'யார் பங்கேற்றனர்?' omits CITU district secretary வேலுசாமி and Congress city president ஸ்டாலின் சுப்ரமணியம, though the reel_script includes them, so the slide is inconsistent with the script and article's listing of participants
+  The reel_script and slides say the cow is worth 50,000 rupees and is given free, but the article says the scheme gives 100% subsidy on the cow and insurance; the 50,000 figure is the cow's value, which is consistent, but the reel says 'இலவசமாக' (free) for the cow while the article says 100% subsidy, which is acceptable; however the reel_script states the scheme is run 'நடப்பாண்டில்' which matches the article.
+  The reel_script says 'பெண்களுக்கு 50,000 ரூபாய் மதிப்புள்ள கறவை மாடு இலவசமாக' while the article says eligibility covers 18-60 women and transgender persons; the reel_script limits the scheme to 'தகுதியான பெண்கள்' and omits transgender persons in that opening sentence, which is a minor mismatch only in the headline/caption wording ('கொல்லிமலை பெண்களுக்கு' implies only women).
+  The slides say 'திருச்செங்கோட்டில் உள்ள கால்நடை பெருக்கம் அலுவலகம்' which drops the article's full office name (Namakkal district joint director and deputy director of animal breeding and fodder development office); the shortened name changes the office description.
+  The caption says '18 முதல் 60 வயதுக்கு உட்பட்ட மகளிர் மற்றும் திருநங்கைகள்' and the reel says '18 முதல் 60 வயது வரை', consistent, but the caption's 'Namakkal district joint director' office phrasing is grammatically awkward and the phrase 'கொல்லிமலை எடப்புளி நாட்டில்' is copied without clarifying it is a veterinary dispensary in the sentence structure of the reel; the reel_script says 'கொல்லிமலை எடப்புளி நாட்டில் உள்ள கால்நடை மருந்தகத்தையோ நேரில் அணுகலாம்' which is consistent with the article.
+  The reel_script attributes the 3,000 rupee addition to 'மாட்டை வீட்டுக்கு கொண்டு செல்லவும், உடனடி தீவனச் செலவுக்கும்', which matches the article; however the slide 'நேரில் எங்கே?' mixes the transport/fodder 3,000 rupee point into the office-location slide, combining two different facts in one slide.
+claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The reel_script and slides say the cow is worth 50,000 rupees and is given free, but the article says the scheme gives 100% subsidy on the cow and insurance; the 50,000 figure is the cow's value, which is consistent, but the reel says 'இலவசமாக' (free) for the cow while the article says 100% subsidy, which is acceptable; however the reel_script states the scheme is run 'நடப்பாண்டில்' which matches the article.
+  fact-check: The reel_script says 'பெண்களுக்கு 50,000 ரூபாய் மதிப்புள்ள கறவை மாடு இலவசமாக' while the article says eligibility covers 18-60 women and transgender persons; the reel_script limits the scheme to 'தகுதியான பெண்கள்' and omits transgender persons in that opening sentence, which is a minor mismatch only in the headline/caption wording ('கொல்லிமலை பெண்களுக்கு' implies only women).
+  fact-check: The slides say 'திருச்செங்கோட்டில் உள்ள கால்நடை பெருக்கம் அலுவலகம்' which drops the article's full office name (Namakkal district joint director and deputy director of animal breeding and fodder development office); the shortened name changes the office description.
+  fact-check: The caption says '18 முதல் 60 வயதுக்கு உட்பட்ட மகளிர் மற்றும் திருநங்கைகள்' and the reel says '18 முதல் 60 வயது வரை', consistent, but the caption's 'Namakkal district joint director' office phrasing is grammatically awkward and the phrase 'கொல்லிமலை எடப்புளி நாட்டில்' is copied without clarifying it is a veterinary dispensary in the sentence structure of the reel; the reel_script says 'கொல்லிமலை எடப்புளி நாட்டில் உள்ள கால்நடை மருந்தகத்தையோ நேரில் அணுகலாம்' which is consistent with the article.
+  fact-check: The reel_script attributes the 3,000 rupee addition to 'மாட்டை வீட்டுக்கு கொண்டு செல்லவும், உடனடி தீவனச் செலவுக்கும்', which matches the article; however the slide 'நேரில் எங்கே?' mixes the transport/fodder 3,000 rupee point into the office-location slide, combining two different facts in one slide.
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/qwen/qwen3.8-27b (0s)
-factcheck by groq/qwen/qwen3.8-27b: 1 problems
-  Missing important fact: The reel_script omits the names of the district leaders (மண்டலத் தலைவர்கள்) கோவிந்த் and சரவணபிரபு who participated in the protest, whereas the article explicitly lists them alongside Stalin Subramaniam and Velusamy.
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has numbers without their meaning (9, 10); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The article says the deadline is 'நாளை, 30' (tomorrow, the 30th) but does not name the month; the draft adds 'நவம்பர்' (November) in reel_script, slides_spec and caption, an invented detail.
+  The reel_script states the deadline ends on 'நவம்பர் 30ஆம் தேதி' (November 30), which is not in the article.
+  The slides_spec hl2 headline 'நாளை 30 நவம்பர் கடைசி நாள்' adds the month 'நவம்பர்' (November), which is not in the article.
+  The slides_spec 'தவறினால் பயிர் சேத இழப்பீடு கிடைக்காது' (if not, no crop loss compensation) is an added consequence not stated in the article.
+  The caption's '🗓️ நாள்: நவம்பர் 30, 2026 (கடைசி நாள்)' gives a full date with month and year that the article does not state.
+claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The article says the deadline is 'நாளை, 30' (tomorrow, the 30th) but does not name the month; the draft adds 'நவம்பர்' (November) in reel_script, slides_spec and caption, an invented detail.
+  fact-check: The reel_script states the deadline ends on 'நவம்பர் 30ஆம் தேதி' (November 30), which is not in the article.
+  fact-check: The slides_spec hl2 headline 'நாளை 30 நவம்பர் கடைசி நாள்' adds the month 'நவம்பர்' (November), which is not in the article.
+  fact-check: The slides_spec 'தவறினால் பயிர் சேத இழப்பீடு கிடைக்காது' (if not, no crop loss compensation) is an added consequence not stated in the article.
+  fact-check: The caption's '🗓️ நாள்: நவம்பர் 30, 2026 (கடைசி நாள்)' gives a full date with month and year that the article does not state.
+ok anthropic/claude-haiku-5-5
 claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: Missing important fact: The reel_script omits the names of the district leaders (மண்டலத் தலைவர்கள்) கோவிந்த் and சரவணபிரபு who participated in the protest, whereas the article explicitly lists them alongside Stalin Subramaniam and Velusamy.
+  reel_script has numbers without their meaning (9, 10); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-proofread skipped: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5enxj94ehaa58b82eyehvhp` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1662. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
-
+proofread skipped: no free model answered: None
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
-imagegen: HTTPSConnectionPool(host='ai.api.nvidia.com', port=443): Read timed out. (read timeout=150) 504 timeout
-imagegen: HTTPSConnectionPool(host='ai.api.nvidia.com', port=443): Read timed out. (read timeout=150) 504 timeout
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 (the first headline on screen) must name the place 'நாமகிரிப்பேட்டை', e.g. 'நாமகிரிப்பேட்டை: ...' or 'நாமகிரிப்பேட்டை-இல் ...' - viewers share news of their own area
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  reel_script and caption say the office is the 'நாமக்கல் மாவட்ட துணை இயக்குனர் அலுவலகம்' in Thiruchengode, but the article names the 'நாமக்கல் மாவட்ட இணை இயக்குனர், துணை இயக்குனர் கால்நடை பெருக்கம் மற்றும் தீவன அபிவிருத்தி அலுவலகம்' (joint and deputy director office); the reel_script drops the 'joint director' part.
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: reel_script and caption say the office is the 'நாமக்கல் மாவட்ட துணை இயக்குனர் அலுவலகம்' in Thiruchengode, but the article names the 'நாமக்கல் மாவட்ட இணை இயக்குனர், துணை இயக்குனர் கால்நடை பெருக்கம் மற்றும் தீவன அபிவிருத்தி அலுவலகம்' (joint and deputy director office); the reel_script drops the 'joint director' part.
+ok anthropic/claude-haiku-5-5
+real photo: no picture on the source page -> AI pictures
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for news360 (299 MB, 41 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for news360 (299 MB, 41 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 2 for 'Labourer dies after two-wheeler overturn'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-0438","first":"RN-891"}
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has numbers without their meaning (,000); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+images made: 2 for 'Paramathi Velur voter list revision: con'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-0633","first":"RN-893"}
+ok anthropic/claude-haiku-5-5
 posting job started at once
+real photo: no picture on the source page -> AI pictures
+writing [N]: பாலியல் வன்கொடுமை தடுக்க ஆர்ப்பாட்டம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: None
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Free milch cows for women in Kollimalai:'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-0633","first":"RN-894"}
+real photo: no picture on the source page -> AI pictures
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Last day tomorrow (30th) to insure maize'
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-0633","first":"RN-895"}
+real photo: no picture on the source page -> AI pictures
+writing [N]: உதயநிதி பிறந்த நாளையொட்டி முதியோருக்கு உணவு வழங்கல்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+writing [N]: நைனாமலை ஆஞ்சநேயருக்கு கார்த்திகை மாத சிறப்பு பூஜை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: None
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Dravida Kazhagam protests in Tiruchengod'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-0634","first":"RN-896"}
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 (the first headline on screen) must name the place 'சேந்தமங்கலம்', e.g. 'சேந்தமங்கலம்: ...' or 'சேந்தமங்கலம்-இல் ...' - viewers share news of their own area
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The article never states the month; the draft's 'நவம்பர் 27' (November 27) is an invented month, the article only says '27ல்'.
+  The article says Udhayanidhi is the Tamil Nadu opposition leader and DMK youth wing secretary; the draft's reel_script omits this, but more importantly the draft's 'பிறந்தநாள் விழா' framing of the event date is fine, so no further issue there.
+  The reel_script says 'நாமக்கல் கிழக்கு மாவட்ட தி மு க இளைஞரணி இந்த ஏற்பாட்டைச் செய்தது' while the article says the event was organised by the district youth wing; this matches, but the reel_script omits the other attendees named in the article (MLA-level/committee members such as Nakkeeran, Ilanchezhiyan, Vijay Anand, Karthik, Prabhakaran), which is acceptable only as a summary.
+  The caption's English line 'Free lunch for elderly in Namakkal on Udhayanidhi's birthday' is not a claim from the article but adds 'Free', which the article does not state.
+claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The article never states the month; the draft's 'நவம்பர் 27' (November 27) is an invented month, the article only says '27ல்'.
+  fact-check: The article says Udhayanidhi is the Tamil Nadu opposition leader and DMK youth wing secretary; the draft's reel_script omits this, but more importantly the draft's 'பிறந்தநாள் விழா' framing of the event date is fine, so no further issue there.
+  fact-check: The reel_script says 'நாமக்கல் கிழக்கு மாவட்ட தி மு க இளைஞரணி இந்த ஏற்பாட்டைச் செய்தது' while the article says the event was organised by the district youth wing; this matches, but the reel_script omits the other attendees named in the article (MLA-level/committee members such as Nakkeeran, Ilanchezhiyan, Vijay Anand, Karthik, Prabhakaran), which is acceptable only as a summary.
+  fact-check: The caption's English line 'Free lunch for elderly in Namakkal on Udhayanidhi's birthday' is not a claim from the article but adds 'Free', which the article does not state.
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 59 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  reel_script says the lunch was for elderly people 'in a முதியோர் இல்லம்' and the article says the event was held in the old-age home; this matches, but the reel_script omits the important fact of who attended from the article beyond the mayor, which is acceptable; however, the reel_script's first line 'நாமக்கல்லில் முதியோர் இல்லத்தில் மதிய உணவு வழங்கப்பட்டது' is consistent with the article
+  slides_spec 'யார் ஏற்பாடு?' slide lists 'நாமக்கல் கிழக்கு மாவட்ட தி.மு.க. இளைஞரணி' which matches the article
+  caption 'முழு விவரம்' states the mayor and other attendees; the caption omits the name of the sponsoring attendee Ananthakumar only in part, but the caption does include the 'முன்னிலை' statement, so no missing-fact problem remains
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: reel_script says the lunch was for elderly people 'in a முதியோர் இல்லம்' and the article says the event was held in the old-age home; this matches, but the reel_script omits the important fact of who attended from the article beyond the mayor, which is acceptable; however, the reel_script's first line 'நாமக்கல்லில் முதியோர் இல்லத்தில் மதிய உணவு வழங்கப்பட்டது' is consistent with the article
+  fact-check: slides_spec 'யார் ஏற்பாடு?' slide lists 'நாமக்கல் கிழக்கு மாவட்ட தி.மு.க. இளைஞரணி' which matches the article
+  fact-check: caption 'முழு விவரம்' states the mayor and other attendees; the caption omits the name of the sponsoring attendee Ananthakumar only in part, but the caption does include the 'முன்னிலை' statement, so no missing-fact problem remains
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 57 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
 real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
 real photo: vision check out of free quota
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 6 problems
+  The reel_script says the lunch was served at the old-age home 'in Namakkal' only generally, but the article's key fact is that it was organized by the Namakkal East District DMK youth wing; this is present in slides but reel_script omits the organizing party detail, which is an important fact.
+  The reel_script states the Udhayanidhi birthday event was 'celebrated across the state on the 27th' but omits the month, and the caption adds 'நவம்பர் 27' (November 27), a month not stated in the article.
+  The caption adds 'நவம்பர்' (November) as the date, which is an invented detail not present in the article.
+  The slides_spec includes 'உதயநிதி பிறந்த நாள் விழா 27 அன்று' with the number 27 wrapped in <b> HTML tags, which is markup inside displayed text rather than a clear Tamil sentence.
+  The caption mentions 'மாநில சட்டதிட்ட திருத்தக்குழு உறுப்பினர் நக்கீரன்' and other named attendees, but the reel_script says only 'மேயர் கலாநிதி உள்பட பலர்', so the reel_script omits the named participants stated in the article, which is acceptable only if not considered important; the caption also drops the article's 'தமிழக எதிர்க்கட்சி தலைவர்' description of Udhayanidhi, which is a stated role in the article and is missing from all sections.
+  The slides_spec 'யார் பங்கேற்பு?' slide lists 'மேயர் கலாநிதி உள்பட பலர் பங்கேற்பு' but the phrase 'பங்கேற்பு' used as a noun with 'யார்' is grammatically awkward and the slide title does not match the verb form used in the article.
+claude rewrite 3 anthropic/claude-haiku-5-5: 6 problems
+  fact-check: The reel_script says the lunch was served at the old-age home 'in Namakkal' only generally, but the article's key fact is that it was organized by the Namakkal East District DMK youth wing; this is present in slides but reel_script omits the organizing party detail, which is an important fact.
+  fact-check: The reel_script states the Udhayanidhi birthday event was 'celebrated across the state on the 27th' but omits the month, and the caption adds 'நவம்பர் 27' (November 27), a month not stated in the article.
+  fact-check: The caption adds 'நவம்பர்' (November) as the date, which is an invented detail not present in the article.
+  fact-check: The slides_spec includes 'உதயநிதி பிறந்த நாள் விழா 27 அன்று' with the number 27 wrapped in <b> HTML tags, which is markup inside displayed text rather than a clear Tamil sentence.
+  fact-check: The caption mentions 'மாநில சட்டதிட்ட திருத்தக்குழு உறுப்பினர் நக்கீரன்' and other named attendees, but the reel_script says only 'மேயர் கலாநிதி உள்பட பலர்', so the reel_script omits the named participants stated in the article, which is acceptable only if not considered important; the caption also drops the article's 'தமிழக எதிர்க்கட்சி தலைவர்' description of Udhayanidhi, which is a stated role in the article and is missing from all sections.
+  fact-check: The slides_spec 'யார் பங்கேற்பு?' slide lists 'மேயர் கலாநிதி உள்பட பலர் பங்கேற்பு' but the phrase 'பங்கேற்பு' used as a noun with 'யார்' is grammatically awkward and the slide title does not match the verb form used in the article.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for news360 (299 MB, 41 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 1 for 'Thiruparankundram verdict: religious har'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-0439","first":"RN-892"}
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+images made: 2 for 'Special puja at Nainamalai Anjaneyar on '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-0634","first":"RN-897"}
+real photo: no picture on the source page -> AI pictures
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 1 for 'Lunch served to elderly at Namakkal old-'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261129-0634","first":"RN-898"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 3 news waiting in the queue (written in priority order)
-candidate filter: collected=3
-to write: 0 Rasipuram + 3 other district candidates (max 200 + 200 stories)
-daily maximum 30: 2 written today - this round writes at most 0 + 28
-candidates waiting: 0 Rasipuram, 3 Namakkal; time left 29 min
-try (N) manual=False: இருசக்கர வாகனம் கவிழ்ந்து விபத்து: தொழிலாளி உயிரிழப்பு
-try (N) manual=False: திருப்பரங்குன்ற விவகாரம்: நாமக்கல்லில் மதநல்லிணக்க மக்கள் ஒற
+write round: 9 news waiting in the queue (written in priority order)
+candidate filter: collected=8, already filed=1
+to write: 1 Rasipuram + 7 other district candidates (max 200 + 200 stories)
+daily maximum 30: 4 written today - this round writes at most 1 + 25
+candidates waiting: 1 Rasipuram, 7 Namakkal; time left 29 min
+try (R) manual=False: நின்ற லாரி மீது மற்றொரு லாரி மோதி விபத்து
+try (N) manual=False: கொல்லிமலையில் உள்ள பெண்கள் இலவச கறவை மாடுபெற விண்ணப்பிக்க அழ
+try (N) manual=False: சோளம், மக்காச்சோள பயிருக்கு காப்பீடு செய்ய நாளை கடைசி
+skip (R) similar to a filed story: நின்ற லாரி மீது மற்றொரு லாரி மோதி விபத்து
 try (N) manual=False: உறுப்பினா்கள் சோ்க்கையில் குளறுபடி! மீனவா் கூட்டுறவுச் சங்க
 skip (N) similar to a filed story: உறுப்பினா்கள் சோ்க்கையில் குளறுபடி! மீனவா் கூட்டு
-auto images: 1 of 1 stories ({'fal-ai/flux/dev': 1, 'fal-ai/flux/schnell': 1})
+try (N) manual=False: வாக்காளர் பட்டியல் திருத்தம் அனைத்து கட்சி ஆலோசனை
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-auto images: 1 of 1 stories ({'fal-ai/flux/dev': 2, 'fal-ai/flux/schnell': 1})
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 3}, done={'R': 0, 'N': 2}, time left 22 min
-carousel for 0 of 2 stories, the rest reel only
-filed: 0 Rasipuram + 2 Namakkal (targets 200 + 200)
+try (N) manual=False: பாலியல் வன்கொடுமை தடுக்க ஆர்ப்பாட்டம்
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
+try (N) manual=False: உதயநிதி பிறந்த நாளையொட்டி முதியோருக்கு உணவு வழங்கல்
+try (N) manual=False: நைனாமலை ஆஞ்சநேயருக்கு கார்த்திகை மாத சிறப்பு பூஜை
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 8})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 10})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 11})
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 7}, done={'R': 0, 'N': 6}, time left 27 min
+carousel for 0 of 6 stories, the rest reel only
+filed: 0 Rasipuram + 6 Namakkal (targets 200 + 200)
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":2} 
-stories: 2
+All News sheet: {"ok":true,"added":0,"updated":6} 
+stories: 6
