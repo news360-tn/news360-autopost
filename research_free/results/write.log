@@ -1,16 +1,79 @@
+writing [N]: இடையூறு செய்த 2 பேர் கைது
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+dead for this round: groq/qwen/qwen3.8-27b
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The article says the place is 'ப.வேலூர்' (Paramathi Velur) and the S.I. is 'ப.வேலூர் எஸ்.ஐ.', but the draft calls the location 'பரமத்தி வேலூர் அருகே' — this is consistent with the abbreviation, so the main issue is the rank: the draft calls Shanthakumar a 'காவல் உதவி ஆய்வாளர்' (Assistant Sub-Inspector) in the reel_script, which the article does not state; it only says 'எஸ்.ஐ.' (Sub-Inspector).
+  The article says the incident occurred 'நேற்று மாலை' during rounds; the reel_script says the incident was 'தெரியவந்தது' during the patrol, which slightly alters the cause/how it came to light compared to the article, where the patrol was ongoing when the men were found drinking and quarrelling.
+  The reel_script and slides say the two men were arrested by Paramathi Velur police, but the article only states 'ப.வேலூர் போலீசார்' — the naming is consistent, though the slide claims 'இருவரும் ரோந்துப் பணியின்போது பிடிபட்டனர்' which is accurate; however the caption says 'போலீசார் கைது செய்தனர்' without a clear subject, a minor clarity issue.
+  The slide line 'பொது இடத்தில் இடையூறு செய்வோர் மீது நடவடிக்கை' ('action against those who disturb in public places') is an added general statement not present in the article.
+  The reel_script line 'சம்பவம் நடந்தது' and the caption's 'இச்சம்பவம் நடந்தது' attribute the incident to the patrol timeline; the caption states the S.I. and police were on patrol when the incident occurred, which is a reasonable reading but adds the detail that the incident happened during the patrol, which the article implies but does not state outright.
+claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The article says the place is 'ப.வேலூர்' (Paramathi Velur) and the S.I. is 'ப.வேலூர் எஸ்.ஐ.', but the draft calls the location 'பரமத்தி வேலூர் அருகே' — this is consistent with the abbreviation, so the main issue is the rank: the draft calls Shanthakumar a 'காவல் உதவி ஆய்வாளர்' (Assistant Sub-Inspector) in the reel_script, which the article does not state; it only says 'எஸ்.ஐ.' (Sub-Inspector).
+  fact-check: The article says the incident occurred 'நேற்று மாலை' during rounds; the reel_script says the incident was 'தெரியவந்தது' during the patrol, which slightly alters the cause/how it came to light compared to the article, where the patrol was ongoing when the men were found drinking and quarrelling.
+  fact-check: The reel_script and slides say the two men were arrested by Paramathi Velur police, but the article only states 'ப.வேலூர் போலீசார்' — the naming is consistent, though the slide claims 'இருவரும் ரோந்துப் பணியின்போது பிடிபட்டனர்' which is accurate; however the caption says 'போலீசார் கைது செய்தனர்' without a clear subject, a minor clarity issue.
+  fact-check: The slide line 'பொது இடத்தில் இடையூறு செய்வோர் மீது நடவடிக்கை' ('action against those who disturb in public places') is an added general statement not present in the article.
+  fact-check: The reel_script line 'சம்பவம் நடந்தது' and the caption's 'இச்சம்பவம் நடந்தது' attribute the incident to the patrol timeline; the caption states the S.I. and police were on patrol when the incident occurred, which is a reasonable reading but adds the detail that the incident happened during the patrol, which the article implies but does not state outright.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The article says 'ப.வேலூர்' (P. Velur), but the draft changes it to 'பரமத்தி வேலூர்' (Paramathi Velur) in the reel_script, slides_spec and caption, which is not stated in the article.
+  The article says 'ப.வேலூர் எஸ்.ஐ., சாந்தகுமார்' (SI Shanthakumar of P. Velur police). The draft calls him 'காவல் உதவி ஆய்வாளர்' in the reel_script, which is an expansion of the role not in the article (though SI is the same rank, the 'Paramathi Velur' location is the problem).
+  The caption's 'Pothanur, Paramathi Velur' location is wrong per the article, which only places the incident near P. Velur.
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The article says 'ப.வேலூர்' (P. Velur), but the draft changes it to 'பரமத்தி வேலூர்' (Paramathi Velur) in the reel_script, slides_spec and caption, which is not stated in the article.
+  fact-check: The article says 'ப.வேலூர் எஸ்.ஐ., சாந்தகுமார்' (SI Shanthakumar of P. Velur police). The draft calls him 'காவல் உதவி ஆய்வாளர்' in the reel_script, which is an expansion of the role not in the article (though SI is the same rank, the 'Paramathi Velur' location is the problem).
+  fact-check: The caption's 'Pothanur, Paramathi Velur' location is wrong per the article, which only places the incident near P. Velur.
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  slide 3 line 1 longer than 60 characters
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
 write round: 8 news waiting in the queue (written in priority order)
 candidate filter: already filed=6, collected=2
-to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
-daily maximum 30: 24 written today - this round writes at most 0 + 6
-candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
-try (N) manual=False: ரயில் மோதி டிரைவர் பலி
-try (N) manual=False: நிலுவைத் தொகையை ஒரே தவணையில் செலுத்தினால் வட்டித் தள்ளுபடி! 
-skip (N) similar to a filed story: நிலுவைத் தொகையை ஒரே தவணையில் செலுத்தினால் வட்டித் 
-skip (N) same event as RN-890: ரயில் மோதி டிரைவர் பலி
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 0}, time left 29 min
+to write: 1 Rasipuram + 1 other district candidates (max 200 + 200 stories)
+daily maximum 30: 24 written today - this round writes at most 1 + 5
+candidates waiting: 1 Rasipuram, 1 Namakkal; time left 29 min
+try (N) manual=False: இடையூறு செய்த 2 பேர் கைது
+try (R) manual=False: “தி.மு.க. வகுத்த பாதையில் பயணிக்கக் கூடாது” - அன்புமணி ராமதா
+skip (R) same event as RN-911: “தி.மு.க. வகுத்த பாதையில் பயணிக்கக் கூடாது” - அன்ப
+NOT filed (N) இடையூறு செய்த 2 பேர் கைது: duplicate after write
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 1}, done={'R': 0, 'N': 0}, time left 29 min
 carousel for 0 of 0 stories, the rest reel only
 filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
+queue: 1 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":1} 
 stories: 0
