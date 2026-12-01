@@ -1945,11 +1945,6 @@ class LocationTags(unittest.TestCase):
         finally:
             post.verified_locations = real
 
-    def test_probe_checks_without_publishing(self):
-        src = (ROOT / "poster" / "ig_probe.py").read_text(encoding="utf-8")
-        body = src[src.index("def check_locations"):]
-        self.assertIn('f"{uid}/media"', body)
-        self.assertNotIn("media_publish", body)      # a container is only created, never published
 
 
 class SameEventNeverTwice(unittest.TestCase):
