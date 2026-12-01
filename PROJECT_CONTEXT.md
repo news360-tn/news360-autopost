@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-01 | `df6c593` | chore: remove unused trial scripts and old test outputs |
-| 2026-12-01 | `b6f0e85` | chore: remove trial, test-only and sample workflows |
-| 2026-12-01 | `718e81b` | stories shared / Instagram pause |
-| 2026-12-01 | `7d73191` | stories shared / Instagram pause |
-| 2026-12-01 | `5158912` | stories shared / Instagram pause |
-| 2026-12-01 | `7dffced` | stories shared / Instagram pause |
-| 2026-12-01 | `14368d0` | stories shared / Instagram pause |
-| 2026-12-01 | `e5b27ca` | stories shared / Instagram pause |
-| 2026-12-01 | `8b79e11` | stories shared / Instagram pause |
-| 2026-12-01 | `4a940eb` | stories shared / Instagram pause |
-| 2026-12-01 | `1e4adcc` | stories shared / Instagram pause |
-| 2026-12-01 | `c3ec630` | stories shared / Instagram pause |
-| 2026-12-01 | `cf97fe3` | facebook RN-956 |
-| 2026-12-01 | `c97613e` | posted RN-956 |
-| 2026-12-01 | `29a057c` | stories shared / Instagram pause |
-| 2026-12-01 | `53ae027` | stories shared / Instagram pause |
-| 2026-12-01 | `3670335` | posted report sent |
-| 2026-12-01 | `322d8d9` | stories shared / Instagram pause |
-| 2026-12-01 | `05e2232` | stories shared / Instagram pause |
-| 2026-12-01 | `bf9632d` | stories shared / Instagram pause |
-| 2026-12-01 | `9830231` | stories shared / Instagram pause |
-| 2026-12-01 | `060a6b6` | stories shared / Instagram pause |
-| 2026-12-01 | `d9bbf9a` | stories shared / Instagram pause |
-| 2026-12-01 | `1bf2f86` | facebook RN-958 |
-| 2026-12-01 | `136ba9b` | posted RN-958 |
-| 2026-12-01 | `8f7e954` | stories shared / Instagram pause |
-| 2026-12-01 | `60745a5` | stories shared / Instagram pause |
-| 2026-12-01 | `ca1477e` | stories shared / Instagram pause |
-| 2026-12-01 | `e6fc2dd` | stories shared / Instagram pause |
-| 2026-12-01 | `0d2dc7d` | stories shared / Instagram pause |
+| 2026-12-01 | `7462505` | Pause YouTube auto-upload (Google Cloud YouTube project restricted); Instagram and Facebook unchanged |
+| 2026-12-01 | `cb4c87e` | stories shared / Instagram pause |
+| 2026-12-01 | `6f5a143` | stories shared / Instagram pause |
+| 2026-12-01 | `3228297` | stories shared / Instagram pause |
+| 2026-12-01 | `68850e2` | stories shared / Instagram pause |
+| 2026-12-01 | `5f47f1c` | stories shared / Instagram pause |
+| 2026-12-01 | `8a253a1` | stories shared / Instagram pause |
+| 2026-12-01 | `169acfe` | stories shared / Instagram pause |
+| 2026-12-01 | `e210dd6` | stories shared / Instagram pause |
+| 2026-12-01 | `6226359` | posted report sent |
+| 2026-12-01 | `bf51f26` | stories shared / Instagram pause |
+| 2026-12-01 | `4d71168` | stories shared / Instagram pause |
+| 2026-12-01 | `43da353` | powercut: notices written |
+| 2026-12-01 | `e5dfa76` | stories shared / Instagram pause |
+| 2026-12-01 | `00df124` | stories shared / Instagram pause |
+| 2026-12-01 | `2062129` | powercut: notices written |
+| 2026-12-01 | `c33d2bd` | stories shared / Instagram pause |
+| 2026-12-01 | `7384090` | stories shared / Instagram pause |
+| 2026-12-01 | `e9e3a61` | stories shared / Instagram pause |
+| 2026-12-01 | `33530bf` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-01 | `405efa6` | autofix: corrected held news |
+| 2026-12-01 | `44cb92a` | stories shared / Instagram pause |
+| 2026-12-01 | `6d10fda` | stories shared / Instagram pause |
+| 2026-12-01 | `f1ff33d` | stories shared / Instagram pause |
+| 2026-12-01 | `054dbbc` | stories shared / Instagram pause |
+| 2026-12-01 | `f51ed0f` | stories shared / Instagram pause |
+| 2026-12-01 | `706056d` | stories shared / Instagram pause |
+| 2026-12-01 | `3a8769b` | stories shared / Instagram pause |
+| 2026-12-01 | `4361671` | stories shared / Instagram pause |
+| 2026-12-01 | `58a1228` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
