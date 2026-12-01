@@ -1,11 +1,24 @@
-writing [N]: மருத்துவ கழிவுகளை முறையாக மேலாண்மை செய்யாத 3 மருத்துவமனைகளுக
+writing [N]: இடையூறு செய்த 2 பேர் கைது
+writing [N]: நாமக்கல்லில் நாளை மின் நுகர்வோர் குறைதீர் கூட்டம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
@@ -18,37 +31,93 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
 dead for this round: groq/qwen/qwen3.8-27b
 free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-hl1 shortened at a natural break: 'நாமக்கல்லில் 3 மருத்துவமனைகளுக்கு அபராதம்' -> 'நாமக்கல்லில் 3 மருத்துவமனைகளுக்கு'
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 proofread skipped: no free model answered: None
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 7 problems
+  The article says 'ப.வேலூர்' (P. Velur) and 'ப.வேலூர் எஸ்.ஐ.', but the draft changes this to 'பரமத்தி வேலூர்' (Paramathi Velur) in the headline, reel_script, slides_spec and caption. Paramathi Velur is a different spelling/expansion; the article's place name is 'P. Velur'. Possibly acceptable as an expansion of the abbreviation, but the draft presents it as a fact not stated.
+  The article calls Sakthikumar 'எஸ்.ஐ.' (sub-inspector), but the reel_script says 'காவல் உதவி ஆய்வாளர்', which is the full form of S.I. and is consistent; however the caption and slides refer to him as 'பரமத்தி வேலூர் எஸ்.ஐ.' which again substitutes the place name not in the article.
+  The reel_script says the incident was 'பரமத்தி வேலூர் அருகே உள்ள பொத்தனூர் பகுதியில்', and the slides say 'பொத்தனூர் பகுதி' with 'பரமத்தி வேலூர் அருகே' – the 'Paramathi Velur' identification is not stated in the article.
+  The reel_script states 'புகார் எழுந்தது' (a complaint arose), an invented detail; the article only says the two were arrested for quarrelling with passers-by after the police saw them during patrol.
+  The slides_spec line 'சாந்தகுமார் தலைமையில்' ('under the leadership of Sakthikumar') is an invented detail; the article only says Sakthikumar and police were on patrol.
+  The slides_spec line 'அப்போது இருவரும் பிடிபட்டனர்' and the caption's claim that the police 'எதிர்கொண்டனர்' the incident are loosely worded; the caption's phrase 'இந்தச் சம்பவத்தை எதிர்கொண்டனர்' is not clearly supported by the article.
+  The reel_script mixes the patrol and the complaint into an unclear sequence, and the reel_script's 'மது அருந்தி தகராறு செய்த 2 பேர் கைது செய்யப்பட்டனர்' and the other sentences omit that the police were patrolling when they saw the incident, which is an important fact of the article (how the arrest happened) — partially present but the caption's 'எதிர்கொண்டனர்' wording misrepresents it.
+claude rewrite 1 anthropic/claude-haiku-5-5: 7 problems
+  fact-check: The article says 'ப.வேலூர்' (P. Velur) and 'ப.வேலூர் எஸ்.ஐ.', but the draft changes this to 'பரமத்தி வேலூர்' (Paramathi Velur) in the headline, reel_script, slides_spec and caption. Paramathi Velur is a different spelling/expansion; the article's place name is 'P. Velur'. Possibly acceptable as an expansion of the abbreviation, but the draft presents it as a fact not stated.
+  fact-check: The article calls Sakthikumar 'எஸ்.ஐ.' (sub-inspector), but the reel_script says 'காவல் உதவி ஆய்வாளர்', which is the full form of S.I. and is consistent; however the caption and slides refer to him as 'பரமத்தி வேலூர் எஸ்.ஐ.' which again substitutes the place name not in the article.
+  fact-check: The reel_script says the incident was 'பரமத்தி வேலூர் அருகே உள்ள பொத்தனூர் பகுதியில்', and the slides say 'பொத்தனூர் பகுதி' with 'பரமத்தி வேலூர் அருகே' – the 'Paramathi Velur' identification is not stated in the article.
+  fact-check: The reel_script states 'புகார் எழுந்தது' (a complaint arose), an invented detail; the article only says the two were arrested for quarrelling with passers-by after the police saw them during patrol.
+  fact-check: The slides_spec line 'சாந்தகுமார் தலைமையில்' ('under the leadership of Sakthikumar') is an invented detail; the article only says Sakthikumar and police were on patrol.
+  fact-check: The slides_spec line 'அப்போது இருவரும் பிடிபட்டனர்' and the caption's claim that the police 'எதிர்கொண்டனர்' the incident are loosely worded; the caption's phrase 'இந்தச் சம்பவத்தை எதிர்கொண்டனர்' is not clearly supported by the article.
+  fact-check: The reel_script mixes the patrol and the complaint into an unclear sequence, and the reel_script's 'மது அருந்தி தகராறு செய்த 2 பேர் கைது செய்யப்பட்டனர்' and the other sentences omit that the police were patrolling when they saw the incident, which is an important fact of the article (how the arrest happened) — partially present but the caption's 'எதிர்கொண்டனர்' wording misrepresents it.
+ok anthropic/claude-haiku-5-5
+real photo: no picture on the source page -> AI pictures
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 1 for 'Namakkal power consumer grievance meetin'
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  slide 3 line 2 longer than 60 characters
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 59 words; need 60-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261201-0837","first":"RN-964"}
+posting job started at once
+real photo: no picture on the source page -> AI pictures
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Two men arrested in Pothanur for drinkin'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261201-0837","first":"RN-965"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 1 news waiting in the queue (written in priority order)
-candidate filter: collected=1
-to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)
-daily maximum 30: 19 written today - this round writes at most 0 + 11
-candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min
-try (N) manual=False: மருத்துவ கழிவுகளை முறையாக மேலாண்மை செய்யாத 3 மருத்துவமனைகளுக
-NOT filed (N) மருத்துவ கழிவுகளை முறையாக மேலாண்மை செய்யாத 3 மருத்: duplicate after write
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 1 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
-stories: 0
+write round: 14 news waiting in the queue (written in priority order)
+candidate filter: already filed=10, collected=4
+to write: 1 Rasipuram + 3 other district candidates (max 200 + 200 stories)
+daily maximum 30: 19 written today - this round writes at most 1 + 10
+candidates waiting: 1 Rasipuram, 3 Namakkal; time left 29 min
+try (N) manual=False: இடையூறு செய்த 2 பேர் கைது
+try (N) manual=False: நாமக்கல்லில் நாளை மின் நுகர்வோர் குறைதீர் கூட்டம்
+try (N) manual=False: நாமக்கல்-30 கவிதை, கட்டுரை போட்டி நேஷனல் பப்ளிக் பள்ளி மாணவர
+skip (N) similar to a filed story: நாமக்கல்-30 கவிதை, கட்டுரை போட்டி நேஷனல் பப்ளிக் ப
+try (R) manual=False: காத்திருப்பு போராட்டம்
+skip (R) similar to a filed story: காத்திருப்பு போராட்டம்
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})
+posting job started at once
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 3}, done={'R': 0, 'N': 2}, time left 28 min
+carousel for 0 of 2 stories, the rest reel only
+filed: 0 Rasipuram + 2 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":2} 
+stories: 2
