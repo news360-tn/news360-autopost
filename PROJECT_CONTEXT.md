@@ -70,6 +70,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-01 | `d6d0cd2` | Facebook: no fixed 24 h wait after a Meta block - Meta's own time, else re-check in 15 min; a blocked news waits and posts when Facebook allows again |
+| 2026-12-01 | `95e3067` | stories shared / Instagram pause |
+| 2026-12-01 | `f99beab` | stories shared / Instagram pause |
+| 2026-12-01 | `10bef78` | history posted |
+| 2026-12-01 | `fbd92fa` | stories shared / Instagram pause |
 | 2026-12-01 | `7462505` | Pause YouTube auto-upload (Google Cloud YouTube project restricted); Instagram and Facebook unchanged |
 | 2026-12-01 | `cb4c87e` | stories shared / Instagram pause |
 | 2026-12-01 | `6f5a143` | stories shared / Instagram pause |
@@ -95,9 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-01 | `6d10fda` | stories shared / Instagram pause |
 | 2026-12-01 | `f1ff33d` | stories shared / Instagram pause |
 | 2026-12-01 | `054dbbc` | stories shared / Instagram pause |
-| 2026-12-01 | `f51ed0f` | stories shared / Instagram pause |
-| 2026-12-01 | `706056d` | stories shared / Instagram pause |
-| 2026-12-01 | `3a8769b` | stories shared / Instagram pause |
-| 2026-12-01 | `4361671` | stories shared / Instagram pause |
-| 2026-12-01 | `58a1228` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
