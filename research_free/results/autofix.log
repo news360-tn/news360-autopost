@@ -1,58 +1,14 @@
-17:39:05 hold lifted: RN-284 - not grounded: location 'பரமத்தி' is not in the article - the location IS in the article (checked again)
-17:39:12 hold lifted: RN-326 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-17:39:12 hold lifted: RN-329 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-17:39:15 hold lifted: RN-394 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-17:39:18 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-17:39:22 hold lifted: RN-434 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-17:39:25 hold lifted: RN-461 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-17:39:28 hold lifted: RN-469 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-17:39:28 hold lifted: RN-485 - not grounded: place word 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
-17:39:28 hold lifted: RN-485 - not grounded: location 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
-17:39:46 hold lifted: RN-553 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-17:39:50 hold lifted: RN-697 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-17:39:58 hold lifted: RN-806 - not grounded: place word 'நகர்' is not in the article - the location IS in the article (checked again)
-17:39:58 1 held news to fix: ['RN-963']
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-dead for this round: groq/openai/gpt-oss-120b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok groq/qwen/qwen3.8-27b (0s)
-factcheck by groq/qwen/qwen3.8-27b: 0 problems
-claude rewrite 2 anthropic/claude-haiku-5-5: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/qwen/qwen3.8-27b (2s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model 
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  reel_script says the 45 teams are monitoring Namakkal poultry farms, but the article says the monitoring is the work of the Namakkal district animal husbandry department; the draft's framing is partly fine but the headline/slide wording 'கால்நடை பராமரிப்புத்துறை மூலம் 45 குழுக்கள்' matches; however the caption and reel say the Cuddalore 'bird flu' was 'found in poultry farms in Cuddalore district' which is accurate, so no error there
-  slides_spec 'சிறிய நாட்டுக்கோழி பண்ணைகளிலும் ஆய்வு திட்டம்' and reel 'சிறிய அளவிலான நாட்டுக்கோழிப் பண்ணைகளிலும்' are accurate; no change needed
-  reel_script says the Namakkal farms are checked 'weekly' ('வாரந்தோறும்'), which the article states only for routine inspections, and the caption omits this; the reel also says 'Namakkal farms' rather than 'poultry farms in Namakkal district', a minor scope shift
-  reel_script sentence 'இந்தக் குழுக்களை அமைத்துள்ளது' attributes the team setup to the department, which the article states, so acceptable; however the reel_script and slides merge the Cuddalore bird flu fact and the Namakkal monitoring into one causal sentence ('இதையடுத்து') that the article does not explicitly state as the cause
-proofread rejected (4 problems)
-  fact-check: reel_script says the 45 teams are monitoring Namakkal poultry farms, but the article says the monitoring is the work of the Namakkal district animal husbandry department; the draft's framing is partly fine but the headline/slide wording 'கால்நடை பராமரிப்புத்துறை மூலம் 45 குழுக்கள்' matches; however the caption and reel say the Cuddalore 'bird flu' was 'found in poultry farms in Cuddalore district' which is accurate, so no error there
-  fact-check: slides_spec 'சிறிய நாட்டுக்கோழி பண்ணைகளிலும் ஆய்வு திட்டம்' and reel 'சிறிய அளவிலான நாட்டுக்கோழிப் பண்ணைகளிலும்' are accurate; no change needed
-  fact-check: reel_script says the Namakkal farms are checked 'weekly' ('வாரந்தோறும்'), which the article states only for routine inspections, and the caption omits this; the reel also says 'Namakkal farms' rather than 'poultry farms in Namakkal district', a minor scope shift
-  fact-check: reel_script sentence 'இந்தக் குழுக்களை அமைத்துள்ளது' attributes the team setup to the department, which the article states, so acceptable; however the reel_script and slides merge the Cuddalore bird flu fact and the Namakkal monitoring into one causal sentence ('இதையடுத்து') that the article does not explicitly state as the cause
-17:42:39 RN-963 FIXED - posts with the corrected text: நாமக்கல் கோழிப்பண்ணைகளில் கண்காணிப்புக்குழு ஆய்வு: 45 குழுக்கள் அமைப்பு
+21:25:15 hold lifted: RN-284 - not grounded: location 'பரமத்தி' is not in the article - the location IS in the article (checked again)
+21:25:20 hold lifted: RN-326 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+21:25:20 hold lifted: RN-329 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+21:25:23 hold lifted: RN-394 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+21:25:25 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+21:25:27 hold lifted: RN-434 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+21:25:28 hold lifted: RN-461 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+21:25:30 hold lifted: RN-469 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+21:25:30 hold lifted: RN-485 - not grounded: place word 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
+21:25:30 hold lifted: RN-485 - not grounded: location 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
+21:25:42 hold lifted: RN-553 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+21:25:45 hold lifted: RN-697 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+21:25:48 hold lifted: RN-806 - not grounded: place word 'நகர்' is not in the article - the location IS in the article (checked again)
+21:25:49 0 held news to fix: []
