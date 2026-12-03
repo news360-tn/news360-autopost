@@ -35,7 +35,7 @@ QUERIES = ["நாமக்கல்", "ராசிபுரம்", "திர
 # every outlet is also searched on its own (so a channel like News7 Tamil or NDTV Tamil is never missed)
 SITES = {"நியூஸ்7 தமிழ்": "news7tamil.live", "என்டிடிவி தமிழ்": "ndtv.com/tamil", "மாலைமலர்": "maalaimalar.com", "தினத்தந்தி": "dailythanthi.com",
          "தினமணி": "dinamani.com", "இந்து தமிழ்": "hindutamil.in", "தினகரன்": "dinakaran.com", "புதிய தலைமுறை": "puthiyathalaimurai.com",
-         "நியூஸ்18 தமிழ்": "news18.com", "விகடன்": "vikatan.com", "பாலிமர்": "polimernews.com", "சமயம் தமிழ்": "tamil.samayam.com",
+         "விகடன்": "vikatan.com", "பாலிமர்": "polimernews.com", "சமயம் தமிழ்": "tamil.samayam.com",
          "தினமலர்": "dinamalar.com", "DT Next": "dtnext.in", "ஜீ தமிழ்": "zeenews.india.com", "ABP நாடு": "tamil.abplive.com",
          "Oneindia தமிழ்": "tamil.oneindia.com", "நக்கீரன்": "nakkheeran.in", "தினபூமி": "dinaboomi.com", "தமிழ் முரசு": "tamilmurasu.com.sg",
          "The Hindu": "thehindu.com", "New Indian Express": "newindianexpress.com", "Times of India": "timesofindia.indiatimes.com"}
@@ -335,6 +335,8 @@ def collect(log):
             add(from_listing, cfg, label=cfg["name"])
     except FileNotFoundError:
         pass
+    # owner 3 Dec: News18 Tamil is not working (its pages answer 403 Forbidden) - its items are dropped, never opened or retried
+    items = [it for it in items if "news18.com" not in str(it.get("url") or "")]
     # merge: same URL or very similar headline = one story reported by several outlets
     merged = []
     for it in items:
