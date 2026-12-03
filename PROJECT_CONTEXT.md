@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-02 | `03752be` | chore: remove unused torchaudio stub and stale copied docs |
-| 2026-12-02 | `299a8ae` | stories shared / Instagram pause |
-| 2026-12-02 | `8235611` | stories shared / Instagram pause |
-| 2026-12-02 | `c48f63c` | stories shared / Instagram pause |
-| 2026-12-02 | `b85c52b` | facebook RN-973 |
-| 2026-12-02 | `e894cca` | posted RN-973 |
-| 2026-12-02 | `8879eeb` | stories shared / Instagram pause |
-| 2026-12-02 | `d0e66a4` | stories shared / Instagram pause |
-| 2026-12-02 | `dfb30df` | stories shared / Instagram pause |
-| 2026-12-02 | `d4b5359` | stories shared / Instagram pause |
-| 2026-12-02 | `50ff0ff` | stories shared / Instagram pause |
-| 2026-12-02 | `4a3e465` | facebook RN-980 |
-| 2026-12-02 | `ea9d35e` | posted RN-980 |
-| 2026-12-02 | `d6bd07b` | goldrate posted |
-| 2026-12-02 | `02f901d` | stories shared / Instagram pause |
-| 2026-12-02 | `f560c4a` | stories shared / Instagram pause |
-| 2026-12-02 | `a8e3b01` | stories shared / Instagram pause |
-| 2026-12-02 | `aaa16b7` | posted report sent |
-| 2026-12-02 | `c0238eb` | stories shared / Instagram pause |
-| 2026-12-02 | `52dd1e1` | stories shared / Instagram pause |
-| 2026-12-02 | `71fd474` | facebook RN-982 |
-| 2026-12-02 | `e332c57` | posted RN-982 |
-| 2026-12-02 | `cc384bf` | stories shared / Instagram pause |
-| 2026-12-02 | `12b9bf8` | stories shared / Instagram pause |
-| 2026-12-02 | `339f08e` | stories shared / Instagram pause |
-| 2026-12-02 | `24a1830` | facebook RN-976 |
-| 2026-12-02 | `44f3221` | posted RN-976 |
-| 2026-12-02 | `de3ba30` | stories shared / Instagram pause |
-| 2026-12-02 | `f051187` | stories shared / Instagram pause |
-| 2026-12-02 | `02b5a1b` | stories shared / Instagram pause |
+| 2026-12-03 | `8354136` | News: drop News18 (not working); normal posts also 13:00-16:00 IST; Facebook news cap 8 -> 12 on the six pages |
+| 2026-12-03 | `ea862f1` | facebook RN-1001 |
+| 2026-12-03 | `6726fcd` | posted RN-1001 |
+| 2026-12-03 | `ed9bac6` | stories shared / Instagram pause |
+| 2026-12-03 | `a394d4c` | stories shared / Instagram pause |
+| 2026-12-03 | `0015a8b` | stories shared / Instagram pause |
+| 2026-12-03 | `6d6cabc` | stories shared / Instagram pause |
+| 2026-12-03 | `997c360` | stories shared / Instagram pause |
+| 2026-12-03 | `3e99043` | stories shared / Instagram pause |
+| 2026-12-03 | `25e3782` | stories shared / Instagram pause |
+| 2026-12-03 | `b71c217` | stories shared / Instagram pause |
+| 2026-12-03 | `0e866e8` | stories shared / Instagram pause |
+| 2026-12-03 | `a981b0b` | stories shared / Instagram pause |
+| 2026-12-03 | `8385576` | stories shared / Instagram pause |
+| 2026-12-03 | `f065362` | stories shared / Instagram pause |
+| 2026-12-03 | `9263f74` | stories shared / Instagram pause |
+| 2026-12-03 | `ec89e34` | stories shared / Instagram pause |
+| 2026-12-03 | `c21882e` | stories shared / Instagram pause |
+| 2026-12-03 | `81ca94c` | stories shared / Instagram pause |
+| 2026-12-03 | `79e5e52` | stories shared / Instagram pause |
+| 2026-12-03 | `d32fa93` | stories shared / Instagram pause |
+| 2026-12-03 | `91e6412` | stories shared / Instagram pause |
+| 2026-12-03 | `73aa0d1` | stories shared / Instagram pause |
+| 2026-12-03 | `afac761` | stories shared / Instagram pause |
+| 2026-12-03 | `09dcfa6` | stories shared / Instagram pause |
+| 2026-12-03 | `65a3139` | posted report sent |
+| 2026-12-03 | `482f55f` | stories shared / Instagram pause |
+| 2026-12-03 | `e0d69e1` | stories shared / Instagram pause |
+| 2026-12-03 | `e44adb1` | stories shared / Instagram pause |
+| 2026-12-03 | `65eb19c` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
