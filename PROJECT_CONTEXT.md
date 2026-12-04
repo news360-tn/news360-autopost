@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-03 | `8354136` | News: drop News18 (not working); normal posts also 13:00-16:00 IST; Facebook news cap 8 -> 12 on the six pages |
-| 2026-12-03 | `ea862f1` | facebook RN-1001 |
-| 2026-12-03 | `6726fcd` | posted RN-1001 |
-| 2026-12-03 | `ed9bac6` | stories shared / Instagram pause |
-| 2026-12-03 | `a394d4c` | stories shared / Instagram pause |
-| 2026-12-03 | `0015a8b` | stories shared / Instagram pause |
-| 2026-12-03 | `6d6cabc` | stories shared / Instagram pause |
-| 2026-12-03 | `997c360` | stories shared / Instagram pause |
-| 2026-12-03 | `3e99043` | stories shared / Instagram pause |
-| 2026-12-03 | `25e3782` | stories shared / Instagram pause |
-| 2026-12-03 | `b71c217` | stories shared / Instagram pause |
-| 2026-12-03 | `0e866e8` | stories shared / Instagram pause |
-| 2026-12-03 | `a981b0b` | stories shared / Instagram pause |
-| 2026-12-03 | `8385576` | stories shared / Instagram pause |
-| 2026-12-03 | `f065362` | stories shared / Instagram pause |
-| 2026-12-03 | `9263f74` | stories shared / Instagram pause |
-| 2026-12-03 | `ec89e34` | stories shared / Instagram pause |
-| 2026-12-03 | `c21882e` | stories shared / Instagram pause |
-| 2026-12-03 | `81ca94c` | stories shared / Instagram pause |
-| 2026-12-03 | `79e5e52` | stories shared / Instagram pause |
-| 2026-12-03 | `d32fa93` | stories shared / Instagram pause |
-| 2026-12-03 | `91e6412` | stories shared / Instagram pause |
-| 2026-12-03 | `73aa0d1` | stories shared / Instagram pause |
-| 2026-12-03 | `afac761` | stories shared / Instagram pause |
-| 2026-12-03 | `09dcfa6` | stories shared / Instagram pause |
-| 2026-12-03 | `65a3139` | posted report sent |
-| 2026-12-03 | `482f55f` | stories shared / Instagram pause |
-| 2026-12-03 | `e0d69e1` | stories shared / Instagram pause |
-| 2026-12-03 | `e44adb1` | stories shared / Instagram pause |
-| 2026-12-03 | `65eb19c` | stories shared / Instagram pause |
+| 2026-12-04 | `8f9d710` | stories shared / Instagram pause |
+| 2026-12-04 | `f398c67` | stories shared / Instagram pause |
+| 2026-12-04 | `0211280` | stories shared / Instagram pause |
+| 2026-12-04 | `17723ba` | stories shared / Instagram pause |
+| 2026-12-04 | `196a148` | stories shared / Instagram pause |
+| 2026-12-04 | `1c1f274` | stories shared / Instagram pause |
+| 2026-12-04 | `d56ba26` | stories shared / Instagram pause |
+| 2026-12-04 | `73cd392` | stories shared / Instagram pause |
+| 2026-12-04 | `26e5bde` | stories shared / Instagram pause |
+| 2026-12-04 | `2bb079f` | stories shared / Instagram pause |
+| 2026-12-04 | `58cf2df` | stories shared / Instagram pause |
+| 2026-12-04 | `658f22a` | stories shared / Instagram pause |
+| 2026-12-04 | `14f5125` | stories shared / Instagram pause |
+| 2026-12-04 | `e537780` | stories shared / Instagram pause |
+| 2026-12-04 | `63562e5` | stories shared / Instagram pause |
+| 2026-12-04 | `926521e` | stories shared / Instagram pause |
+| 2026-12-04 | `a00376b` | stories shared / Instagram pause |
+| 2026-12-04 | `e3aebcf` | stories shared / Instagram pause |
+| 2026-12-04 | `a4ad279` | stories shared / Instagram pause |
+| 2026-12-04 | `8a1e183` | stories shared / Instagram pause |
+| 2026-12-04 | `0c51fe8` | stories shared / Instagram pause |
+| 2026-12-04 | `e396786` | stories shared / Instagram pause |
+| 2026-12-04 | `48018eb` | stories shared / Instagram pause |
+| 2026-12-04 | `f6c7cb5` | stories shared / Instagram pause |
+| 2026-12-04 | `b14b8ab` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-04 | `5da592f` | stories shared / Instagram pause |
+| 2026-12-04 | `2c5a898` | autofix: corrected held news |
+| 2026-12-04 | `48d7650` | stories shared / Instagram pause |
+| 2026-12-04 | `c3a1cfd` | stories shared / Instagram pause |
+| 2026-12-04 | `dec3a2c` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
