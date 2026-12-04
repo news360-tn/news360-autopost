@@ -1,20 +1,103 @@
+writing [N]: தீர்மானங்கள் மீது நடவடிக்கை இல்லாததால் பள்ளி மேலாண் குழு கூட
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (10s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (9s)
+attempt 2 gemini/gemini-3-flash-preview: 1 problems
+  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (10s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing 
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing 
+switching away from gemini/gemini-3-flash-preview for 10 min
+ok groq/openai/gpt-oss-120b (4s)
+factcheck by groq/openai/gpt-oss-120b: 5 problems
+  Draft invents the month “நவம்பர்” for the emergency meeting (article only says “கடந்த மாதம், 20ல்” without specifying month)
+  Draft invents the date “டிசம்பர் 3” for the boycott meeting (article only says “நேற்று”)
+  Slide 1 contains an incomplete/ungrammatical line “டிசம்பர் 3ஆம் தேதி நடந்த கூட்டத்தில் <b>24</b>” which lacks a clear meaning
+  Slide 2 repeats the invented “கடந்த நவம்பர் 20ல்” detail not present in the article
+  Caption repeats the invented dates “டிசம்பர் 3” and “நவம்பர் 20” which are not mentioned in the article
+attempt 3 gemini/gemini-3-flash-preview: 5 problems
+  fact-check: Draft invents the month “நவம்பர்” for the emergency meeting (article only says “கடந்த மாதம், 20ல்” without specifying month)
+  fact-check: Draft invents the date “டிசம்பர் 3” for the boycott meeting (article only says “நேற்று”)
+  fact-check: Slide 1 contains an incomplete/ungrammatical line “டிசம்பர் 3ஆம் தேதி நடந்த கூட்டத்தில் <b>24</b>” which lacks a clear meaning
+  fact-check: Slide 2 repeats the invented “கடந்த நவம்பர் 20ல்” detail not present in the article
+  fact-check: Caption repeats the invented dates “டிசம்பர் 3” and “நவம்பர் 20” which are not mentioned in the article
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
+hl1 shortened at a natural break: 'பள்ளிப்பாளையம்: பள்ளி மேலாண் குழு புறக்கணிப்பு' -> 'பள்ளிப்பாளையம்: பள்ளி குழு புறக்கணிப்பு'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok groq/qwen/qwen3.8-27b (3s)
+proofread rejected (1 problems)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+image brief failed, using the writer's scenes: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to acces
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+not available on this plan: groq/qwen/qwen3.8-27b
+image brief failed, using the writer's scenes: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to acces
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match: False The image shows an empty building facade with no people or meeting/protest taking place.
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'SMC members boycott meeting at Kandipput'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261204-2035","first":"RN-1031"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
 write round: 8 news waiting in the queue (written in priority order)
-candidate filter: collected=4, already filed=4
-to write: 0 Rasipuram + 4 other district candidates (max 200 + 200 stories)
+candidate filter: collected=5, already filed=3
+to write: 0 Rasipuram + 5 other district candidates (max 200 + 200 stories)
 daily maximum 30: 16 written today - this round writes at most 0 + 14
-candidates waiting: 0 Rasipuram, 4 Namakkal; time left 29 min
+candidates waiting: 0 Rasipuram, 5 Namakkal; time left 29 min
 try (N) manual=False: மோகனூா் ரௌடி கொலை வழக்கில் 2 போ் கைது
-try (N) manual=False: 10 நாட்களுக்கு பின் நாமக்கல்லில் முட்டை விலை உயர்வு
-try (N) manual=False: Egg Price Hike: 10 நாட்களுக்குப் பிறகு உயர்ந்த முட்டை விலை..
+try (N) manual=False: நாமக்கல்லில் 10 நாட்களுக்கு பிறகு முட்டை விலை 10 காசுகள் உயர
+try (N) manual=False: தீர்மானங்கள் மீது நடவடிக்கை இல்லாததால் பள்ளி மேலாண் குழு கூட
 skip (N) similar to a filed story: மோகனூா் ரௌடி கொலை வழக்கில் 2 போ் கைது
-try (N) manual=False: 10 நாட்களாக அசையாமல் இருந்த முட்டை விலையில் திடீர் மாற்றம்!
-skip (N) similar to a filed story: Egg Price Hike: 10 நாட்களுக்குப் பிறகு உயர்ந்த முட
-skip (N) similar to a filed story: 10 நாட்களுக்கு பின் நாமக்கல்லில் முட்டை விலை உயர்வ
-skip (N) today's price is already filed: 10 நாட்களாக அசையாமல் இருந்த முட்டை விலையில் திடீர்
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 4}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+try (N) manual=False: மாநில கால்பந்து போட்டி நாமக்கல் அணி வெற்றி
+skip (N) similar to a filed story: நாமக்கல்லில் 10 நாட்களுக்கு பிறகு முட்டை விலை 10 க
+try (N) manual=False: Namakkal | பறவைக் காய்ச்சல் எதிரொலி - `ஒரு நாளுக்கு ஒரு கோடி
+skip (N) similar to a filed story: Namakkal | பறவைக் காய்ச்சல் எதிரொலி - `ஒரு நாளுக்க
+skip (N) similar to a filed story: மாநில கால்பந்து போட்டி நாமக்கல் அணி வெற்றி
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+posting job started at once
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 5}, done={'R': 0, 'N': 1}, time left 28 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":1} 
+stories: 1
