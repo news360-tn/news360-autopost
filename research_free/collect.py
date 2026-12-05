@@ -52,6 +52,8 @@ Every scene is written in THIS order: SUBJECT + ACTION of this news in the first
 REGIONAL REALISM (always): Tamil Nadu town or village - red-tiled and concrete houses, coconut and palm trees, neem trees, dry red-brown soil,
  narrow tar roads, TNSTC buses, two-wheelers, autorickshaws; men in shirts with veshti or trousers, women in sarees or salwar;
  Tamil Nadu police in khaki uniform; TNEB linemen; Namakkal poultry farms, lorries, Kolli hills, Cauvery river at Paramathi / Pallipalayam / Mohanur.
+CITY LOOK: Namakkal town: the Namakkal Anjaneyar temple and the Namakkal fort rock, the Namakkal bus stand with TNSTC buses, lorries and poultry farms with egg trays, hosiery and lorry body-building units, paddy and fields, Tamil Nadu police in khaki, TNEB linemen, two-wheelers and autorickshaws.
+NAMED PLACES: when the article names a school, a government office (collectorate, taluk office, panchayat office, hospital, police station, TNEB office, corporation office), a temple, a fort, a bridge, a market or a bus stand, the photograph shows THAT real place, recognisable by its architecture (e.g. Rockfort with its rock and temple steps, a government school gate and two-storey block, a government office with its front board). If the article names a school or an office, put ONE clear board at its gate with the exact name in English capitals (max 4 words) - the only text allowed. Otherwise no text at all.
 CATEGORY GUIDE: accident = the vehicles after the crash on that road, police and onlookers at a distance, no injured people; death or crime =
  the place only (house exterior, police vehicle, police station gate), never a body or weapon; power cut = substation / transformer / linemen /
  a dark street; rain or flood = water on that road or field, people wading; prices or market = the goods and the market stalls; protest = a crowd
@@ -59,7 +61,7 @@ CATEGORY GUIDE: accident = the vehicles after the crash on that road, police and
  school or exam = students in Tamil Nadu school uniform from behind; temple festival = the temple gopuram, chariot, devotees;
  seized goods (liquor, gutka, ganja, sand) = the goods laid out on a table or a lorry with police in khaki behind; civic problem = the problem
  itself (garbage heap, pothole with rain water, overflowing drain, broken street light, people waiting with water pots, workers fixing it).
-NEVER: readable text, letters, numbers, signboards, logos, brand or company names, product labels, watermarks, a recognisable face of any real person or politician, blood, injuries,
+NEVER: readable text except the ONE named board (see NAMED PLACES), other letters or numbers, logos, brand or company names, product labels, watermarks, a recognisable face of any real person or politician, blood, injuries,
  dead bodies, weapons pointed at people, collages or split frames. People only from behind, far away or slightly blurred.
 Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene"]}"""
 
