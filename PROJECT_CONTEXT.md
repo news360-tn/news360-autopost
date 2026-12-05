@@ -70,6 +70,13 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-05 | `22ae560` | Power cut news is never dropped by age; e-mail alert when a power cut is not posted 1 hour after filing |
+| 2026-12-05 | `b83bb9d` | stories shared / Instagram pause |
+| 2026-12-05 | `e9ad234` | stories shared / Instagram pause |
+| 2026-12-05 | `71359e7` | stories shared / Instagram pause |
+| 2026-12-05 | `9812d82` | stories shared / Instagram pause |
+| 2026-12-05 | `b372be1` | stories shared / Instagram pause |
+| 2026-12-05 | `21b2eb4` | stories shared / Instagram pause |
 | 2026-12-05 | `a40cd75` | stories shared / Instagram pause |
 | 2026-12-05 | `c38fe30` | Old news is never posted: filed more than 24 h ago is expired on Instagram, Facebook and YouTube |
 | 2026-12-05 | `77d3c72` | stories shared / Instagram pause |
@@ -93,11 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-05 | `d621d64` | posted report sent |
 | 2026-12-05 | `0df2268` | stories shared / Instagram pause |
 | 2026-12-05 | `3b57b5e` | stories shared / Instagram pause |
-| 2026-12-05 | `cd42af2` | stories shared / Instagram pause |
-| 2026-12-05 | `678dade` | stories shared / Instagram pause |
-| 2026-12-05 | `894c8aa` | stories shared / Instagram pause |
-| 2026-12-05 | `ea10194` | stories shared / Instagram pause |
-| 2026-12-05 | `1de050e` | stories shared / Instagram pause |
-| 2026-12-05 | `ad5f339` | autofix: corrected held news |
-| 2026-12-05 | `9c01c22` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
