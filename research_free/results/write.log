@@ -1,9 +1,17 @@
-writing [N]: கொல்லிமலை பெலாப்பாடியில் 9ல் மக்கள் தொடர்பு திட்ட முகாம்
+writing [N]: விபத்தில் முதியவர் பலி
 writing [N]: குப்பை கொட்டினால் அபராதம் நிச்சயம் சிசிடிவி கேமரா உதவியுடன் 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+writing [N]: கொல்லிமலை பெலாப்பாடியில் 9ல் மக்கள் தொடர்பு திட்ட முகாம்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -36,46 +44,61 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
 dead for this round: groq/qwen/qwen3.8-27b
 free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
 claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
 writing [N]: ப.வேலூர் டவுன் பஞ்.,க்கு செயல் அலுவலர் நியமனம்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 free models unavailable: no free model answered: None
-claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
-free models unavailable: no free model answered: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your p
 claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
 writing [N]: மண் கடத்தல்: 2 பேர் மீது வழக்கு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 free models unavailable: no free model answered: None
 claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
 writing [N]: சன்ன ரக நெல் சாகுபடி செய்து அதிக மகசூல் பெற அழைப்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 free models unavailable: no free model answered: None
 claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
 writing [N]: ராகு - கேது பெயர்ச்சி பூஜை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
+writing [N]: மாவட்டத்தின் பெருமையை அடுத்த தலைமுறைக்கு எடுத்து செல்லணும்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 free models unavailable: no free model answered: None
 claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
 writing [N]: உலக மண் தின விழாவில் விவசாயிகளுக்கு விழிப்புணர்வு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.5-flash (16s)
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 free models unavailable: no free model answered: None
 claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
-writing [N]: மகளிர் இட ஒதுக்கீடு: வி.சி.க., ஆர்ப்பாட்டம்
+attempt 1 gemini/gemini-3.5-flash: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 5 ('5ம் வகுப்பு முதல், பிளஸ் 2, டிகிரி, டிப்ளமோ, ஐ.டி.ஐ., பட்டப்'); 2, ('5ம் வகுப்பு முதல், பிளஸ் 2, டிகிரி, டிப்ளமோ, ஐ.டி.ஐ., பட்டப்')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 free models unavailable: no free model answered: None
 claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
-writing [N]: மாவட்டத்தின் பெருமையை அடுத்த தலைமுறைக்கு எடுத்து செல்லணும்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+image brief failed, using the writer's scenes: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to acces
+writing [N]: மகளிர் இட ஒதுக்கீடு: வி.சி.க., ஆர்ப்பாட்டம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 free models unavailable: no free model answered: None
 claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
 earlier stories still waiting for images: []
@@ -88,28 +111,28 @@ candidates waiting: 0 Rasipuram, 11 Namakkal; time left 29 min
 try (N) manual=False: விபத்தில் முதியவர் பலி
 try (N) manual=False: கொல்லிமலை பெலாப்பாடியில் 9ல் மக்கள் தொடர்பு திட்ட முகாம்
 try (N) manual=False: குப்பை கொட்டினால் அபராதம் நிச்சயம் சிசிடிவி கேமரா உதவியுடன் 
-skip (N) same event as RN-1052: விபத்தில் முதியவர் பலி
-try (N) manual=False: ப.வேலூர் டவுன் பஞ்.,க்கு செயல் அலுவலர் நியமனம்
 NOT filed (N) குப்பை கொட்டினால் அபராதம் நிச்சயம் சிசிடிவி கேமரா : all free models failed: no usable answer from the models
+try (N) manual=False: ப.வேலூர் டவுன் பஞ்.,க்கு செயல் அலுவலர் நியமனம்
+NOT filed (N) விபத்தில் முதியவர் பலி: all free models failed: no usable answer from the models
 try (N) manual=False: மாவட்டத்தின் பெருமையை அடுத்த தலைமுறைக்கு எடுத்து செல்லணும்
 NOT filed (N) ப.வேலூர் டவுன் பஞ்.,க்கு செயல் அலுவலர் நியமனம்: all free models failed: no usable answer from the models
-try (N) manual=False: பா.ஜ., நிர்வாகிகள் ஆலோசனை கூட்டம்
-skip (N) similar to a filed story: பா.ஜ., நிர்வாகிகள் ஆலோசனை கூட்டம்
 try (N) manual=False: மண் கடத்தல்: 2 பேர் மீது வழக்கு
-NOT filed (N) கொல்லிமலை பெலாப்பாடியில் 9ல் மக்கள் தொடர்பு திட்ட : all free models failed: no usable answer from the models
-try (N) manual=False: சன்ன ரக நெல் சாகுபடி செய்து அதிக மகசூல் பெற அழைப்பு
 NOT filed (N) மண் கடத்தல்: 2 பேர் மீது வழக்கு: all free models failed: no usable answer from the models
-try (N) manual=False: ராகு - கேது பெயர்ச்சி பூஜை
+try (N) manual=False: சன்ன ரக நெல் சாகுபடி செய்து அதிக மகசூல் பெற அழைப்பு
 NOT filed (N) சன்ன ரக நெல் சாகுபடி செய்து அதிக மகசூல் பெற அழைப்ப: all free models failed: no usable answer from the models
-try (N) manual=False: உலக மண் தின விழாவில் விவசாயிகளுக்கு விழிப்புணர்வு
+try (N) manual=False: ராகு - கேது பெயர்ச்சி பூஜை
 NOT filed (N) ராகு - கேது பெயர்ச்சி பூஜை: all free models failed: no usable answer from the models
-try (N) manual=False: மகளிர் இட ஒதுக்கீடு: வி.சி.க., ஆர்ப்பாட்டம்
-NOT filed (N) உலக மண் தின விழாவில் விவசாயிகளுக்கு விழிப்புணர்வு: all free models failed: no usable answer from the models
-NOT filed (N) மகளிர் இட ஒதுக்கீடு: வி.சி.க., ஆர்ப்பாட்டம்: all free models failed: no usable answer from the models
+try (N) manual=False: உலக மண் தின விழாவில் விவசாயிகளுக்கு விழிப்புணர்வு
 NOT filed (N) மாவட்டத்தின் பெருமையை அடுத்த தலைமுறைக்கு எடுத்து ச: all free models failed: no usable answer from the models
+try (N) manual=False: பா.ஜ., நிர்வாகிகள் ஆலோசனை கூட்டம்
+NOT filed (N) உலக மண் தின விழாவில் விவசாயிகளுக்கு விழிப்புணர்வு: all free models failed: no usable answer from the models
+try (N) manual=False: மகளிர் இட ஒதுக்கீடு: வி.சி.க., ஆர்ப்பாட்டம்
+skip (N) similar to a filed story: பா.ஜ., நிர்வாகிகள் ஆலோசனை கூட்டம்
+NOT filed (N) கொல்லிமலை பெலாப்பாடியில் 9ல் மக்கள் தொடர்பு திட்ட : not Namakkal district news (the story's first lines name another place and no Namakkal place)
+NOT filed (N) மகளிர் இட ஒதுக்கீடு: வி.சி.க., ஆர்ப்பாட்டம்: all free models failed: no usable answer from the models
 candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 11}, done={'R': 0, 'N': 0}, time left 29 min
 carousel for 0 of 0 stories, the rest reel only
 filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 9 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":9} 
+queue: 10 news waiting to be written
+All News sheet: <!DOCTYPE html><html><head><script nonce="dBhZmW6CRX6dDdWewZZjug">window['ppConfig'] = {productName: 
 stories: 0
