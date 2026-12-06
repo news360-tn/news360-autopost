@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-06 | `fe7520a` | Brighter, district-specific news picture prompt |
-| 2026-12-06 | `63bb53e` | stories shared / Instagram pause |
-| 2026-12-06 | `376035a` | Use 3 pictures per reel on every page |
-| 2026-12-06 | `8987738` | stories shared / Instagram pause |
-| 2026-12-06 | `684b16f` | stories shared / Instagram pause |
-| 2026-12-06 | `520e6e4` | facebook RN-1048 |
-| 2026-12-06 | `308c492` | posted RN-1048 |
-| 2026-12-06 | `7306fab` | Use one hashtag rule on Instagram, Facebook and YouTube |
-| 2026-12-06 | `2bb7a4a` | stories shared / Instagram pause |
-| 2026-12-06 | `fc1693a` | stories shared / Instagram pause |
-| 2026-12-06 | `150a304` | goldrate posted |
-| 2026-12-06 | `67f9144` | autofix: corrected held news |
-| 2026-12-06 | `6023beb` | stories shared / Instagram pause |
-| 2026-12-06 | `f558468` | posted report sent |
-| 2026-12-06 | `b593691` | stories shared / Instagram pause |
-| 2026-12-06 | `282af35` | stories shared / Instagram pause |
-| 2026-12-06 | `9eb96f1` | stories shared / Instagram pause |
-| 2026-12-06 | `e59b6d2` | stories shared / Instagram pause |
-| 2026-12-06 | `f666a7b` | stories shared / Instagram pause |
-| 2026-12-06 | `49947e7` | stories shared / Instagram pause |
-| 2026-12-06 | `ceeba18` | stories shared / Instagram pause |
-| 2026-12-06 | `5181b0f` | stories shared / Instagram pause |
-| 2026-12-06 | `9a5eab4` | stories shared / Instagram pause |
-| 2026-12-06 | `1844dc7` | stories shared / Instagram pause |
-| 2026-12-06 | `e3fe366` | history posted |
-| 2026-12-06 | `211dd4f` | stories shared / Instagram pause |
-| 2026-12-06 | `a425714` | stories shared / Instagram pause |
-| 2026-12-06 | `949ccd2` | facebook RN-1052 |
-| 2026-12-06 | `f700fd3` | posted RN-1052 |
-| 2026-12-06 | `adb00e3` | rasipalan posted |
+| 2026-12-06 | `a9db1af` | Add the twice-daily "News Creation" top-5 mail |
+| 2026-12-06 | `f17ad98` | stories shared / Instagram pause |
+| 2026-12-06 | `f55bcf6` | facebook RN-1062 |
+| 2026-12-06 | `522b98d` | posted RN-1062 |
+| 2026-12-06 | `d64fb05` | stories shared / Instagram pause |
+| 2026-12-06 | `9ed68ad` | stories shared / Instagram pause |
+| 2026-12-06 | `d3cd42d` | stories shared / Instagram pause |
+| 2026-12-06 | `816bc8d` | stories shared / Instagram pause |
+| 2026-12-06 | `0c81e23` | stories shared / Instagram pause |
+| 2026-12-06 | `70ef99f` | stories shared / Instagram pause |
+| 2026-12-06 | `a7ef02e` | stories shared / Instagram pause |
+| 2026-12-06 | `ab90f32` | stories shared / Instagram pause |
+| 2026-12-06 | `45618a8` | stories shared / Instagram pause |
+| 2026-12-06 | `3ee1f62` | stories shared / Instagram pause |
+| 2026-12-06 | `c929ac3` | stories shared / Instagram pause |
+| 2026-12-06 | `9d3f3c9` | stories shared / Instagram pause |
+| 2026-12-06 | `237419a` | stories shared / Instagram pause |
+| 2026-12-06 | `a8e833e` | posted report sent |
+| 2026-12-06 | `ae29ca7` | stories shared / Instagram pause |
+| 2026-12-06 | `3b55fdb` | stories shared / Instagram pause |
+| 2026-12-06 | `1333dba` | stories shared / Instagram pause |
+| 2026-12-06 | `f5191d3` | stories shared / Instagram pause |
+| 2026-12-06 | `de20940` | posted report sent |
+| 2026-12-06 | `dc05d1c` | stories shared / Instagram pause |
+| 2026-12-06 | `93267bd` | stories shared / Instagram pause |
+| 2026-12-06 | `9505a36` | stories shared / Instagram pause |
+| 2026-12-06 | `68ef7d8` | facebook RN-1061 |
+| 2026-12-06 | `fca7679` | posted RN-1061 |
+| 2026-12-06 | `26527fb` | stories shared / Instagram pause |
+| 2026-12-06 | `a0c519c` | goldrate posted |
 <!-- recent-changes:end -->
