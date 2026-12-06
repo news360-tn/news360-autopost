@@ -845,6 +845,12 @@ class HashtagPattern2Nov(unittest.TestCase):
     """owner 2 Nov: 5 tags from fixed lists - page + area + town + local topic + Tamil place; never the writer's own tags;
     a Rasipuram reel never carries a Namakkal page tag; a village maps to its town tag (no #AndagalurGate)"""
 
+    def setUp(self):
+        # owner 4 Dec: the district + News + BreakingNews + Trending + Viral rule replaces this older hashtag set; these tests check the older set
+        patcher = mock.patch.dict(post.CONFIG["reach"], {"hashtag_rule": None})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def tags(self, page_tag, head, cap_tags="#Namakkal360 #TamilNews #Trichy #AndagalurGate #இராசிபுரம்"):
         row = {"headline_ta": head, "headline_en": "x", "location": "", "caption": head + "\n\n📍 நாமக்கல் | 2 நவம்பர் 2026\n\n" + cap_tags}
         old = post.TAG
@@ -997,8 +1003,14 @@ class FacebookTopNewsOnly11Nov(unittest.TestCase):
     topics by insights), at most 5 a day, 2 h apart; a 368 pauses the page 24 h and is never retried; the rasipalan always goes"""
 
     def setUp(self):
+        _rule = mock.patch.dict(post.CONFIG["reach"], {"hashtag_rule": None})      # owner 4 Dec: older Instagram tag set for this check
+        _rule.start()
+        self.addCleanup(_rule.stop)
         import importlib, facebook
         self.fb = importlib.reload(facebook)
+        _own = mock.patch.object(facebook, "_owner_tags", return_value=None)      # owner 4 Dec: older Facebook tag set for this check
+        _own.start()
+        self.addCleanup(_own.stop)
         self.fb.STATE = Path(tempfile.mkdtemp())
         self.env = dict(os.environ)
         os.environ.update(FB_PAGE_ID_T="1", FB_TOKEN_T="tok")
@@ -1010,6 +1022,9 @@ class FacebookTopNewsOnly11Nov(unittest.TestCase):
         os.environ.clear(); os.environ.update(self.env)
         import importlib, facebook
         importlib.reload(facebook)
+        _own = mock.patch.object(facebook, "_owner_tags", return_value=None)      # owner 4 Dec: older Facebook tag set for this check
+        _own.start()
+        self.addCleanup(_own.stop)
 
     def share(self, sid, rank, **kw):
         return self.fb.share("t", sid, "reel", [f"https://v/{sid}.mp4"], "செய்தி\n\n#a #b #c", "#T360", rank=rank, **kw)
@@ -1553,6 +1568,12 @@ class KnownIssuesNeverRepeat(unittest.TestCase):
 
 class ReachPlan29Oct(unittest.TestCase):
     """owner 29 Oct views plan: 60 s reels, full details in the caption, English search line, 5 focused hashtags, location tags"""
+
+    def setUp(self):
+        # owner 4 Dec: the district + News + BreakingNews + Trending + Viral rule replaces this older hashtag set; these tests check the older set
+        patcher = mock.patch.dict(post.CONFIG["reach"], {"hashtag_rule": None})
+        patcher.start()
+        self.addCleanup(patcher.stop)
     ROW = {"headline_ta": "ராசிபுரத்தில் பைக் திருட்டு: வாலிபர் கைது", "headline_en": "Youth arrested for bike thefts in Rasipuram", "location": "ராசிபுரம், நாமக்கல்",
            "caption": "🚨 ராசிபுரத்தில் பைக் திருட்டு: வாலிபர் கைது\n\n📰 முழு விவரம்:\nராசிபுரத்தில் தொடர்ந்து பைக்குகள் திருடப்பட்டன.\n\n"
                       "📍 ராசிபுரம், நாமக்கல் | 29 அக்டோபர் 2026\n\n#Namakkal360 #Namakkal #ராசிபுரம்திருட்டு #NamakkalNews"}
@@ -2081,3 +2102,31 @@ class SamePrisonEscapeAndEmptyFollowUps(unittest.TestCase):
         s = ("கோவை சிறையில் மீண்டும் ஒரு கைதி தப்பியோடியுள்ளார். இதையடுத்து கோவை மாவட்ட எஸ்பி அதிரடி நடவடிக்கை எடுத்துள்ளார். "
              "தப்பியோடிய கைதி குறித்த முழு விவரங்கள் இன்னும் தெரியவரவில்லை. சிறைப் பாதுகாப்பு குறித்த மேலும் தகவல்கள் வெளியானதும் தெரிவிக்கப்படும்.")
         self.assertTrue(fr.no_news("கோவை சிறையில் மீண்டும் கைதி தப்பியோட்டம்", s))
+
+
+class OwnerHashtagRule(unittest.TestCase):
+    """owner 4 Dec: every Instagram caption ends with 5 tags - the district, #News, #BreakingNews, #Trending, #Viral"""
+
+    def test_five_owner_tags(self):
+        row = {"headline_ta": "திருச்சியில் லாரி மோதி இருவர் பலி", "headline_en": "Lorry accident in Trichy", "location": "",
+               "caption": "திருச்சியில் லாரி மோதி இருவர் பலி\n\n📍 திருச்சி | 4 டிசம்பர் 2026\n\n#Trichy360 #Accident"}
+        last = [l for l in post.final_caption(row).strip().split("\n") if l.startswith("#")][-1].split()
+        self.assertEqual(last, [post.CONFIG["reach"]["district_tag"], "#News", "#BreakingNews", "#Trending", "#Viral"])
+
+
+_LEGACY_PATCHES = []
+
+
+def setUpModule():
+    # owner 4 Dec: these checks test the older Facebook / YouTube hashtag sets; the 5-tag rule is tested in OwnerHashtagRule
+    import facebook
+    import yt_hashtags
+    _LEGACY_PATCHES[:] = [mock.patch.object(facebook, "_owner_tags", return_value=None),
+                          mock.patch.object(yt_hashtags, "owner_tags", return_value=None)]
+    for p in _LEGACY_PATCHES:
+        p.start()
+
+
+def tearDownModule():
+    for p in _LEGACY_PATCHES:
+        p.stop()
