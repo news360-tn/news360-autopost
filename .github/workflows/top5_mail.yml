@@ -1,0 +1,42 @@
+name: top5 mail
+# owner 6 Dec: "News Creation" mail - ONE e-mail for ALL 8 pages, every morning (7 AM IST) and evening (4 PM IST): the top 5 news of
+# each page with its news source link only (power cut / shutdown / postponed / cancelled first, never the same news twice), so the
+# owner can make carousel posts by hand. Sent through the Promo Hub "digest" action (the same Gmail flow as the posted report).
+# It only reads the public poster/posted records of the 7 repositories; the posting automation is not touched.
+on:
+  schedule:
+    - cron: "20 1 * * *"      # 06:50 IST - GitHub usually starts a few minutes late, so the mail arrives around 7 AM
+    - cron: "20 10 * * *"     # 15:50 IST - around 4 PM
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "only print the e-mail (do not send, do not remember)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: top5-mail
+  cancel-in-progress: false
+env:
+  PROMO_URL: ${{ secrets.PROMO_URL || 'https://script.google.com/macros/s/AKfycbxwMsz3A3kYGIRzrqJ7SS2Yfu-d0kR2zv4DBp8iWS3N3Ax3QEJ6KQxN69XtCTi2qvVF/exec' }}
+  PROMO_KEY: ${{ secrets.PROMO_KEY }}
+jobs:
+  mail:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests==2.32.5
+      - name: E-mail the top 5 news of every page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ inputs.dry }}" = "true" ]; then python poster/top5_mail.py --dry; else python poster/top5_mail.py; fi
+      - name: Remember what was sent
+        if: ${{ inputs.dry != true }}
+        run: |
+          git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
+          git add -f poster/top5_mail_state.json && git commit -qm "top5 mail sent" && { for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --autostash && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*3)); done; } || true
