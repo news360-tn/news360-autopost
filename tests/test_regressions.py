@@ -1738,8 +1738,8 @@ class FreePicturesFirst30Oct(unittest.TestCase):
                 os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
 
     def test_two_pictures_per_reel(self):
-        self.assertEqual(2, collect.pictures_per_reel())
-        self.assertEqual(2, json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["free_images"]["pictures_per_reel"])
+        self.assertEqual(3, collect.pictures_per_reel())
+        self.assertEqual(3, json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["free_images"]["pictures_per_reel"])
 
 
 class FreeWriters30Oct(unittest.TestCase):
