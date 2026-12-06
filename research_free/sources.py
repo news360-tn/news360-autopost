@@ -36,23 +36,27 @@ def news_id(url):
 
 
 def own_body(h):
-    """owner 6 Dec: the article's OWN text - the first 'allow-copy' text block in the page's main column (id="detleft").
-    An article page also carries the NEXT stories in its page data ("newsdescription"): Namakkal RN-1061 was written from a Kolar
-    story and RN-1052 from a Pakistan story, while their link was the page's own home-garden / organ-donation news."""
+    """owner 6 Dec: the article's OWN text - every 'allow-copy' text block of the page's main column (id="detleft"), up to the
+    related-news heading / comment box. An article page also carries the NEXT stories in its page data ("newsdescription"):
+    Namakkal RN-1061 was written from a Kolar story and RN-1052 from a Pakistan story, while their link was the page's own
+    home-garden / organ-donation news."""
     i = h.find('id="detleft"')
     if i < 0:
         return ""
-    m = re.search(r'<div[^>]+class="[^"]*\ballow-copy\b[^"]*"[^>]*>', h[i:])
-    if not m:
-        return ""
-    seg = h[i + m.end():i + m.end() + 80000]
-    depth = 1
-    for t in re.finditer(r"<(/?)div\b[^>]*>", seg):
-        depth += -1 if t.group(1) else 1
-        if depth == 0:
-            seg = seg[:t.start()]
-            break
-    return clean_body(re.sub(r"<(style|script|noscript|svg)[^>]*>.*?</\1>", " ", seg, flags=re.S | re.I))
+    ends = [x for x in (h.find('id="commentbox"', i), RELATED.search(h, i).start() if RELATED.search(h, i) else -1) if x > i]
+    region = h[i:min(ends) if ends else i + 60000]
+    out = []
+    for m in re.finditer(r'<div[^>]+class="[^"]*\ballow-copy\b[^"]*"[^>]*>', region):
+        seg, depth = region[m.end():], 1
+        for t in re.finditer(r"<(/?)div\b[^>]*>", seg):
+            depth += -1 if t.group(1) else 1
+            if depth == 0:
+                seg = seg[:t.start()]
+                break
+        txt = clean_body(re.sub(r"<(style|script|noscript|svg)[^>]*>.*?</\1>", " ", seg, flags=re.S | re.I))
+        if txt and txt not in out:
+            out.append(txt)
+    return "\n".join(out)
 
 
 def own_field(h, key, nid, least=40):
