@@ -70,6 +70,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-06 | `fe7520a` | Brighter, district-specific news picture prompt |
+| 2026-12-06 | `63bb53e` | stories shared / Instagram pause |
 | 2026-12-06 | `376035a` | Use 3 pictures per reel on every page |
 | 2026-12-06 | `8987738` | stories shared / Instagram pause |
 | 2026-12-06 | `684b16f` | stories shared / Instagram pause |
@@ -98,6 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-06 | `949ccd2` | facebook RN-1052 |
 | 2026-12-06 | `f700fd3` | posted RN-1052 |
 | 2026-12-06 | `adb00e3` | rasipalan posted |
-| 2026-12-06 | `2cae7c9` | stories shared / Instagram pause |
-| 2026-12-06 | `5612882` | facebook RN-1049 |
 <!-- recent-changes:end -->
