@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-06 | `026e647` | Hashtags: the same 5 tags on every page |
+| 2026-12-06 | `c2de4cc` | stories shared / Instagram pause |
+| 2026-12-06 | `f4cfb99` | stories shared / Instagram pause |
+| 2026-12-06 | `50d4005` | stories shared / Instagram pause |
+| 2026-12-06 | `4181c78` | stories shared / Instagram pause |
+| 2026-12-06 | `f4663ab` | stories shared / Instagram pause |
+| 2026-12-06 | `1ad8d16` | stories shared / Instagram pause |
+| 2026-12-06 | `12e8013` | stories shared / Instagram pause |
+| 2026-12-06 | `ea62e52` | stories shared / Instagram pause |
+| 2026-12-06 | `98e31ed` | stories shared / Instagram pause |
+| 2026-12-06 | `9f9dea0` | powercut: notices written |
+| 2026-12-06 | `3005bff` | stories shared / Instagram pause |
+| 2026-12-06 | `30d3c79` | stories shared / Instagram pause |
+| 2026-12-06 | `e632833` | powercut: notices written |
+| 2026-12-06 | `4392032` | stories shared / Instagram pause |
+| 2026-12-06 | `73f8222` | stories shared / Instagram pause |
+| 2026-12-06 | `64e2609` | posted report sent |
+| 2026-12-06 | `8c3230f` | stories shared / Instagram pause |
+| 2026-12-06 | `50a60cb` | stories shared / Instagram pause |
+| 2026-12-06 | `23fcc7a` | stories shared / Instagram pause |
+| 2026-12-06 | `81ecdcf` | autofix: corrected held news |
+| 2026-12-06 | `91974d1` | stories shared / Instagram pause |
+| 2026-12-06 | `63b8b7c` | stories shared / Instagram pause |
+| 2026-12-06 | `25e0a71` | posted report sent |
+| 2026-12-06 | `24acaa4` | facebook RN-1065 |
+| 2026-12-06 | `0ac35f3` | posted RN-1065 |
+| 2026-12-06 | `31f62bc` | stories shared / Instagram pause |
 | 2026-12-06 | `32aa972` | Dinamalar: write each story from its own article only |
 | 2026-12-06 | `0f080c5` | facebook RN-1064 |
 | 2026-12-06 | `868e774` | posted RN-1064 |
-| 2026-12-06 | `c030145` | temporary: fixed Dinamalar reader, all blocks |
-| 2026-12-06 | `b478a3b` | temporary: Dinamalar article blocks |
-| 2026-12-06 | `59b06e3` | temporary: try the fixed Dinamalar reader on live pages |
-| 2026-12-06 | `15cd145` | temporary: Dinamalar page data, second look |
-| 2026-12-06 | `f32884c` | temporary: read how Dinamalar article pages carry their data |
-| 2026-12-06 | `b394a51` | top5 mail sent |
-| 2026-12-06 | `c16efe4` | stories shared / Instagram pause |
-| 2026-12-06 | `a9db1af` | Add the twice-daily "News Creation" top-5 mail |
-| 2026-12-06 | `f17ad98` | stories shared / Instagram pause |
-| 2026-12-06 | `f55bcf6` | facebook RN-1062 |
-| 2026-12-06 | `522b98d` | posted RN-1062 |
-| 2026-12-06 | `d64fb05` | stories shared / Instagram pause |
-| 2026-12-06 | `9ed68ad` | stories shared / Instagram pause |
-| 2026-12-06 | `d3cd42d` | stories shared / Instagram pause |
-| 2026-12-06 | `816bc8d` | stories shared / Instagram pause |
-| 2026-12-06 | `0c81e23` | stories shared / Instagram pause |
-| 2026-12-06 | `70ef99f` | stories shared / Instagram pause |
-| 2026-12-06 | `a7ef02e` | stories shared / Instagram pause |
-| 2026-12-06 | `ab90f32` | stories shared / Instagram pause |
-| 2026-12-06 | `45618a8` | stories shared / Instagram pause |
-| 2026-12-06 | `3ee1f62` | stories shared / Instagram pause |
-| 2026-12-06 | `c929ac3` | stories shared / Instagram pause |
-| 2026-12-06 | `9d3f3c9` | stories shared / Instagram pause |
-| 2026-12-06 | `237419a` | stories shared / Instagram pause |
-| 2026-12-06 | `a8e833e` | posted report sent |
-| 2026-12-06 | `ae29ca7` | stories shared / Instagram pause |
-| 2026-12-06 | `3b55fdb` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
