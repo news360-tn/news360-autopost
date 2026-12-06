@@ -1,59 +1,119 @@
-04:19:27 hold lifted: RN-326 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:19:27 hold lifted: RN-329 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:19:31 hold lifted: RN-394 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:19:34 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:19:37 hold lifted: RN-434 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:19:40 hold lifted: RN-461 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:19:43 hold lifted: RN-469 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:19:43 hold lifted: RN-485 - not grounded: place word 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
-04:19:43 hold lifted: RN-485 - not grounded: location 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
-04:20:00 hold lifted: RN-553 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:20:03 hold lifted: RN-697 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-04:20:13 2 held news to fix: ['RN-1048 (power cut)', 'RN-1047']
+09:46:52 hold lifted: RN-326 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:46:52 hold lifted: RN-329 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:46:57 hold lifted: RN-394 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:47:00 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:47:03 hold lifted: RN-434 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:47:06 hold lifted: RN-461 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:47:10 hold lifted: RN-469 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:47:10 hold lifted: RN-485 - not grounded: place word 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
+09:47:10 hold lifted: RN-485 - not grounded: location 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
+09:47:32 hold lifted: RN-553 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:47:36 hold lifted: RN-697 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+09:47:46 3 held news to fix: ['RN-1048 (power cut)', 'RN-1047', 'RN-1050']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: Expecting ',' delimiter: line 49 column 3 (char 1417)
-poor answer - skipped for 30 min: gemini/gemini-3.5-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
-ok groq/qwen/qwen3.8-27b (3s)
+ok groq/qwen/qwen3.8-27b (4s)
+attempt 1 groq/qwen/qwen3.8-27b: 1 problems
+  numbers not found in the article: 17
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-ok groq/openai/gpt-oss-120b (4s)
-factcheck by groq/openai/gpt-oss-120b: 2 problems
-  Slides section "மீதி பகுதிகள்" omits three areas (களங்காணி, கோவிந்தம்பாளையம், காரைக்குறிச்சி) that are listed in the article as affected
-  The word "மின்பகிர்மான" in the reel script is a misspelling/ungrammatical and does not match the proper term used in the article
-attempt 1 groq/qwen/qwen3.8-27b: 2 problems
-  fact-check: Slides section "மீதி பகுதிகள்" omits three areas (களங்காணி, கோவிந்தம்பாளையம், காரைக்குறிச்சி) that are listed in the article as affected
-  fact-check: The word "மின்பகிர்மான" in the reel script is a misspelling/ungrammatical and does not match the proper term used in the article
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+dead for this round: groq/qwen/qwen3.8-27b
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
+free models unavailable: no free model answered: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-proofread skipped: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5enxj94ehaa58b82eyehvhp` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 1548. The request's expected output tokens exceed the enforced limit; reduce max_tokens (or the request's expected output) and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
-
-04:21:22 RN-1048 NOT fixed (try 1 of 3 ): still held: held: fact-check problems - fact-check: Slides section "மீதி பகுதிகள்" omits three areas (களங்காணி, கோவிந்தம்பாளையம், காரைக்குறிச்சி) that are listed in the article as affected
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+09:48:08 RN-1048 FIXED - posts with the corrected text: புதன்சந்தையில் செவ்வாய்க்கிழமை காலை 10 முதல் மதியம் 3 மணி வரை மின்தடை
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
-04:21:24 RN-1047 NOT fixed (try 1 of 2 ): all free models failed: no usable answer from the models
+free models unavailable: no free model answered: None
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 (the first headline on screen) must name the place 'திருமங்கலம்', e.g. 'திருமங்கலம்: ...' or 'திருமங்கலம்-இல் ...' - viewers share news of their own area
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 6 problems
+  reel_script says 'காவல் கண்காணிப்பாளர்யாக' — ungrammatical Tamil ('யாக' suffix misused after a noun ending in ர்)
+  reel_script calls Thirendra Verma 'பஞ்சாப் காவல் கண்காணிப்பாளர்' (Punjab SP) — the article says SP of Bathinda city, the first sentence generalizes to 'Punjab SP', mixing place/role details
+  reel_script and slides_spec describe the complaint as relating to a 'முன்னாள் மனைவி புகாரில்' — acceptable, but the reel_script omits that the complaint was transferred to Thirumangalam Women's Police Station as a different fact from the case registration; the phrase 'புகார் திருமங்கலம் மகளிர் காவல் நிலையத்திற்கு மாற்றப்பட்டது' is present, so no omission here
+  slides_spec 'என்ன வழக்கு?' slide line 'திருமங்கலம் போலீசார் வழக்கு பதிவு செய்தனர்' is fine, but slide 'புகாரில் என்ன?' line 'மொபைல் போன் மூலம் பேசுவதாக குற்றச்சாட்டு' repeats the same fact rather than adding information, and the reel_script's statement that the victim 'தன் பெற்றோரையும்' are the subjects of insults is accurate
+  reel_script mentions the complaint was made by the ex-wife and that she felt 'மனரீதியான பாதிப்பு' — accurate; however the caption states the ex-wife is the one whose parents were insulted, which is accurate
+  reel_script omits that the investigation was done by Thirumangalam Assistant Commissioner Gowthaman and Women Inspector Maheshwari — an important who-did-what detail of the article, though not strictly required
+claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
+  fact-check: reel_script says 'காவல் கண்காணிப்பாளர்யாக' — ungrammatical Tamil ('யாக' suffix misused after a noun ending in ர்)
+  fact-check: reel_script calls Thirendra Verma 'பஞ்சாப் காவல் கண்காணிப்பாளர்' (Punjab SP) — the article says SP of Bathinda city, the first sentence generalizes to 'Punjab SP', mixing place/role details
+  fact-check: reel_script and slides_spec describe the complaint as relating to a 'முன்னாள் மனைவி புகாரில்' — acceptable, but the reel_script omits that the complaint was transferred to Thirumangalam Women's Police Station as a different fact from the case registration; the phrase 'புகார் திருமங்கலம் மகளிர் காவல் நிலையத்திற்கு மாற்றப்பட்டது' is present, so no omission here
+  fact-check: slides_spec 'என்ன வழக்கு?' slide line 'திருமங்கலம் போலீசார் வழக்கு பதிவு செய்தனர்' is fine, but slide 'புகாரில் என்ன?' line 'மொபைல் போன் மூலம் பேசுவதாக குற்றச்சாட்டு' repeats the same fact rather than adding information, and the reel_script's statement that the victim 'தன் பெற்றோரையும்' are the subjects of insults is accurate
+  fact-check: reel_script mentions the complaint was made by the ex-wife and that she felt 'மனரீதியான பாதிப்பு' — accurate; however the caption states the ex-wife is the one whose parents were insulted, which is accurate
+  fact-check: reel_script omits that the investigation was done by Thirumangalam Assistant Commissioner Gowthaman and Women Inspector Maheshwari — an important who-did-what detail of the article, though not strictly required
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  hl1 (the first headline on screen) must name the place 'திருமங்கலம்', e.g. 'திருமங்கலம்: ...' or 'திருமங்கலம்-இல் ...' - viewers share news of their own area
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+09:48:38 RN-1047 FIXED - posts with the corrected text: பஞ்சாப் எஸ்.பி. மீது முன்னாள் மனைவி புகார்: திருமங்கலம் போலீசார் வழக்குப் பதிவு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: None
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  The article says the job fair is on 'வரும் 19' with no month given; the draft adds 'டிசம்பர்' (December) to the tamil_headline, slides_spec hl2, and caption, which is not stated in the article.
+  The draft's caption and slides_spec state the event date as 'டிசம்பர் 19' / 'வரும் 19 (டிசம்பர்)', a month not present in the article.
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: The article says the job fair is on 'வரும் 19' with no month given; the draft adds 'டிசம்பர்' (December) to the tamil_headline, slides_spec hl2, and caption, which is not stated in the article.
+  fact-check: The draft's caption and slides_spec state the event date as 'டிசம்பர் 19' / 'வரும் 19 (டிசம்பர்)', a month not present in the article.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The article says the job fair is held at Excel educational institutions (எக்ஸல் கல்வி நிறுவனங்கள்) in Kumarapalayam, and the draft's reel_script says it is held there, so this matches; however the article gives no month for the 19th, and the draft's '19ஆம் தேதி' adds a day-of-month that is consistent with 'வரும் 19', so no issue there. The main problem: the article gives no contact for job seekers, only for employers, which the draft reflects correctly.
+  The reel_script states the event is 'நாமக்கல் மாவட்ட நிர்வாகம் மற்றும் மாவட்ட வேலைவாய்ப்பு மற்றும் தொழில்நெறி வழிகாட்டும் மையம் இணைந்து இதை நடத்துகின்றன' and the Tamil Nadu rural/urban livelihood mission is described as 'பங்கேற்கிறது' (participates), whereas the article says the event is held on behalf of (சார்பில்) all three bodies; the wording is a slight mischaracterization of their roles but not a factual error.
+  The reel_script omits the fact that the event is described as a 'மாபெரும் தனியார் துறை வேலைவாய்ப்பு முகாம்' (large private-sector job fair) in the scope sense; it is partially covered but the reel_script says only 'தனியார் வேலைவாய்ப்பு முகாம்', which is acceptable.
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The article says the job fair is held at Excel educational institutions (எக்ஸல் கல்வி நிறுவனங்கள்) in Kumarapalayam, and the draft's reel_script says it is held there, so this matches; however the article gives no month for the 19th, and the draft's '19ஆம் தேதி' adds a day-of-month that is consistent with 'வரும் 19', so no issue there. The main problem: the article gives no contact for job seekers, only for employers, which the draft reflects correctly.
+  fact-check: The reel_script states the event is 'நாமக்கல் மாவட்ட நிர்வாகம் மற்றும் மாவட்ட வேலைவாய்ப்பு மற்றும் தொழில்நெறி வழிகாட்டும் மையம் இணைந்து இதை நடத்துகின்றன' and the Tamil Nadu rural/urban livelihood mission is described as 'பங்கேற்கிறது' (participates), whereas the article says the event is held on behalf of (சார்பில்) all three bodies; the wording is a slight mischaracterization of their roles but not a factual error.
+  fact-check: The reel_script omits the fact that the event is described as a 'மாபெரும் தனியார் துறை வேலைவாய்ப்பு முகாம்' (large private-sector job fair) in the scope sense; it is partially covered but the reel_script says only 'தனியார் வேலைவாய்ப்பு முகாம்', which is acceptable.
+hl1 shortened at a natural break: 'குமாரபாளையத்தில் தனியார் வேலைவாய்ப்பு முகாம்' -> 'குமாரபாளையத்தில் வேலைவாய்ப்பு முகாம்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+09:49:12 RN-1050 FIXED - posts with the corrected text: குமாரபாளையத்தில் டிசம்பர் 19 தனியார் வேலைவாய்ப்பு முகாம்
