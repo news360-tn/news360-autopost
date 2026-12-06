@@ -1,0 +1,11 @@
+name: zz diag (temporary)
+on:
+  push:
+    branches: [claude/repo-audit-review-nuin14]
+    paths: [poster/zz_diag_dinamalar.py, .github/workflows/zz_diag.yml]
+jobs:
+  d:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests==2.32.5 && python poster/zz_diag_dinamalar.py
