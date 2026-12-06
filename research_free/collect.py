@@ -67,10 +67,14 @@ Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene"]}"""
 
 # owner 29 Oct: the news scene comes FIRST (some image models read only the start of a long prompt), the photo style after it
 IMG_TEMPLATE = ("{scene} "
-                "Photorealistic press photograph from Namakkal district, Tamil Nadu, India. One single continuous frame (no collage, no panels), "
-                "tall vertical 9:16 composition, the main subject in the centre, shot on a full-frame camera, sharp focus across the frame, natural light, "
-                "true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, "
-                "no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).")
+                "Vivid, colourful, eye-catching Tamil Nadu news photograph from Namakkal city and its local area, Tamil Nadu, India. "
+                "Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, "
+                "Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, "
+                "warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, "
+                "the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board "
+                "(English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, "
+                "no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple "
+                "(road, wall, ground, sky).")      # owner 6 Dec: more colour, district and local-area realism in every picture
 
 
 _STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "with", "near", "by", "from", "as", "is", "are", "was", "were", "after",
