@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-05 | `50de092` | Improve image prompts with city look and named places |
-| 2026-12-05 | `ff9aa42` | stories shared / Instagram pause |
-| 2026-12-05 | `f8b2d24` | Sheet status Expired for news older than 24 h (Apps Script expire action) |
-| 2026-12-05 | `22ae560` | Power cut news is never dropped by age; e-mail alert when a power cut is not posted 1 hour after filing |
-| 2026-12-05 | `b83bb9d` | stories shared / Instagram pause |
-| 2026-12-05 | `e9ad234` | stories shared / Instagram pause |
-| 2026-12-05 | `71359e7` | stories shared / Instagram pause |
-| 2026-12-05 | `9812d82` | stories shared / Instagram pause |
-| 2026-12-05 | `b372be1` | stories shared / Instagram pause |
-| 2026-12-05 | `21b2eb4` | stories shared / Instagram pause |
-| 2026-12-05 | `a40cd75` | stories shared / Instagram pause |
-| 2026-12-05 | `c38fe30` | Old news is never posted: filed more than 24 h ago is expired on Instagram, Facebook and YouTube |
-| 2026-12-05 | `77d3c72` | stories shared / Instagram pause |
-| 2026-12-05 | `d43a9ce` | stories shared / Instagram pause |
-| 2026-12-05 | `729c4b9` | stories shared / Instagram pause |
-| 2026-12-05 | `b602805` | stories shared / Instagram pause |
-| 2026-12-05 | `ef9db88` | stories shared / Instagram pause |
-| 2026-12-05 | `efa8e7d` | powercut: notices written |
-| 2026-12-05 | `cb0f2d1` | stories shared / Instagram pause |
-| 2026-12-05 | `bb0056c` | stories shared / Instagram pause |
-| 2026-12-05 | `309ab3d` | stories shared / Instagram pause |
-| 2026-12-05 | `f92be60` | stories shared / Instagram pause |
-| 2026-12-05 | `60db03c` | powercut: notices written |
-| 2026-12-05 | `4d73dc2` | stories shared / Instagram pause |
-| 2026-12-05 | `3c8cbdb` | stories shared / Instagram pause |
-| 2026-12-05 | `4d12cf9` | stories shared / Instagram pause |
-| 2026-12-05 | `b9fadc1` | stories shared / Instagram pause |
-| 2026-12-05 | `a09c0cb` | stories shared / Instagram pause |
-| 2026-12-05 | `9e006da` | stories shared / Instagram pause |
-| 2026-12-05 | `c00681d` | stories shared / Instagram pause |
+| 2026-12-06 | `7306fab` | Use one hashtag rule on Instagram, Facebook and YouTube |
+| 2026-12-06 | `2bb7a4a` | stories shared / Instagram pause |
+| 2026-12-06 | `fc1693a` | stories shared / Instagram pause |
+| 2026-12-06 | `150a304` | goldrate posted |
+| 2026-12-06 | `67f9144` | autofix: corrected held news |
+| 2026-12-06 | `6023beb` | stories shared / Instagram pause |
+| 2026-12-06 | `f558468` | posted report sent |
+| 2026-12-06 | `b593691` | stories shared / Instagram pause |
+| 2026-12-06 | `282af35` | stories shared / Instagram pause |
+| 2026-12-06 | `9eb96f1` | stories shared / Instagram pause |
+| 2026-12-06 | `e59b6d2` | stories shared / Instagram pause |
+| 2026-12-06 | `f666a7b` | stories shared / Instagram pause |
+| 2026-12-06 | `49947e7` | stories shared / Instagram pause |
+| 2026-12-06 | `ceeba18` | stories shared / Instagram pause |
+| 2026-12-06 | `5181b0f` | stories shared / Instagram pause |
+| 2026-12-06 | `9a5eab4` | stories shared / Instagram pause |
+| 2026-12-06 | `1844dc7` | stories shared / Instagram pause |
+| 2026-12-06 | `e3fe366` | history posted |
+| 2026-12-06 | `211dd4f` | stories shared / Instagram pause |
+| 2026-12-06 | `a425714` | stories shared / Instagram pause |
+| 2026-12-06 | `949ccd2` | facebook RN-1052 |
+| 2026-12-06 | `f700fd3` | posted RN-1052 |
+| 2026-12-06 | `adb00e3` | rasipalan posted |
+| 2026-12-06 | `2cae7c9` | stories shared / Instagram pause |
+| 2026-12-06 | `5612882` | facebook RN-1049 |
+| 2026-12-06 | `182cdb0` | posted RN-1049 |
+| 2026-12-06 | `8ce735e` | stories shared / Instagram pause |
+| 2026-12-06 | `cb3178b` | stories shared / Instagram pause |
+| 2026-12-06 | `c29f85f` | stories shared / Instagram pause |
+| 2026-12-06 | `907e8d5` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
