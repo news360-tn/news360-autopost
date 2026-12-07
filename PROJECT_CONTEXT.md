@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-07 | `03ab8b5` | Top-5 mail: a manual run can name its slot (AM / PM) |
-| 2026-12-07 | `0dc9cee` | stories shared / Instagram pause |
-| 2026-12-07 | `c1b5655` | Top-5 news mail: automatic twice a day, one mail per slot |
-| 2026-12-07 | `ae84aea` | stories shared / Instagram pause |
-| 2026-12-07 | `e3ade73` | stories shared / Instagram pause |
-| 2026-12-07 | `3f31ea4` | stories shared / Instagram pause |
-| 2026-12-07 | `a96e0d2` | stories shared / Instagram pause |
-| 2026-12-07 | `2e1fff5` | stories shared / Instagram pause |
-| 2026-12-07 | `30a1335` | stories shared / Instagram pause |
-| 2026-12-07 | `18ac578` | stories shared / Instagram pause |
-| 2026-12-07 | `93138bf` | stories shared / Instagram pause |
-| 2026-12-07 | `4addb59` | stories shared / Instagram pause |
-| 2026-12-07 | `f33fad3` | stories shared / Instagram pause |
-| 2026-12-07 | `d95915d` | stories shared / Instagram pause |
-| 2026-12-07 | `a3b9260` | autofix: corrected held news |
-| 2026-12-07 | `431b2e3` | stories shared / Instagram pause |
-| 2026-12-07 | `245be53` | goldrate posted |
-| 2026-12-07 | `b847050` | stories shared / Instagram pause |
-| 2026-12-07 | `86c1c20` | stories shared / Instagram pause |
-| 2026-12-07 | `79c576c` | stories shared / Instagram pause |
-| 2026-12-07 | `5fefe04` | facebook RN-1070 |
-| 2026-12-07 | `2b42fad` | posted RN-1070 |
-| 2026-12-07 | `4b2fa74` | stories shared / Instagram pause |
-| 2026-12-07 | `98d037c` | stories shared / Instagram pause |
-| 2026-12-07 | `d6ca697` | facebook RN-1066 |
-| 2026-12-07 | `c8577e1` | posted RN-1066 |
-| 2026-12-07 | `3720360` | stories shared / Instagram pause |
-| 2026-12-07 | `2e9ecb2` | stories shared / Instagram pause |
-| 2026-12-07 | `589a8d7` | facebook RN-1063 |
-| 2026-12-07 | `6ff226a` | posted RN-1063 |
+| 2026-12-07 | `54d5138` | stories shared / Instagram pause |
+| 2026-12-07 | `8293592` | top5 mail: max 2 slides per news |
+| 2026-12-07 | `b59edda` | facebook RN-1076 |
+| 2026-12-07 | `bb97c59` | posted RN-1076 |
+| 2026-12-07 | `0ba5aa5` | top5 mail: drop the Rasipuram 360 section (7 pages) |
+| 2026-12-07 | `6252971` | top5 mail: page, handle, publisher and batch id for the ChatGPT poster project |
+| 2026-12-07 | `127aff1` | stories shared / Instagram pause |
+| 2026-12-07 | `06d2b5a` | stories shared / Instagram pause |
+| 2026-12-07 | `fe959bf` | posted report sent |
+| 2026-12-07 | `16d78fd` | stories shared / Instagram pause |
+| 2026-12-07 | `a151b17` | stories shared / Instagram pause |
+| 2026-12-07 | `1231f3a` | stories shared / Instagram pause |
+| 2026-12-07 | `82d14e9` | stories shared / Instagram pause |
+| 2026-12-07 | `62e7437` | stories shared / Instagram pause |
+| 2026-12-07 | `586079f` | stories shared / Instagram pause |
+| 2026-12-07 | `bad72d1` | stories shared / Instagram pause |
+| 2026-12-07 | `2cac558` | stories shared / Instagram pause |
+| 2026-12-07 | `cf6cf23` | goldrate posted |
+| 2026-12-07 | `668aa16` | stories shared / Instagram pause |
+| 2026-12-07 | `5f17442` | stories shared / Instagram pause |
+| 2026-12-07 | `2e7ee1f` | stories shared / Instagram pause |
+| 2026-12-07 | `108bfc7` | history posted |
+| 2026-12-07 | `7c1500d` | stories shared / Instagram pause |
+| 2026-12-07 | `c38a4cb` | stories shared / Instagram pause |
+| 2026-12-07 | `f4762e5` | stories shared / Instagram pause |
+| 2026-12-07 | `b2147c2` | facebook RN-1073 |
+| 2026-12-07 | `34b4696` | posted RN-1073 |
+| 2026-12-07 | `9b88f69` | top5 mail sent |
+| 2026-12-07 | `a633099` | stories shared / Instagram pause |
+| 2026-12-07 | `d4b8cd6` | facebook RN-1071 |
 <!-- recent-changes:end -->
