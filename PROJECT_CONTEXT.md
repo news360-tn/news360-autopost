@@ -70,6 +70,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-07 | `03ab8b5` | Top-5 mail: a manual run can name its slot (AM / PM) |
+| 2026-12-07 | `0dc9cee` | stories shared / Instagram pause |
 | 2026-12-07 | `c1b5655` | Top-5 news mail: automatic twice a day, one mail per slot |
 | 2026-12-07 | `ae84aea` | stories shared / Instagram pause |
 | 2026-12-07 | `e3ade73` | stories shared / Instagram pause |
@@ -98,6 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-07 | `2e9ecb2` | stories shared / Instagram pause |
 | 2026-12-07 | `589a8d7` | facebook RN-1063 |
 | 2026-12-07 | `6ff226a` | posted RN-1063 |
-| 2026-12-07 | `af801b5` | stories shared / Instagram pause |
-| 2026-12-07 | `c2b94db` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
