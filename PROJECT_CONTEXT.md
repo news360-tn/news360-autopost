@@ -70,6 +70,15 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-07 | `f6e8e30` | YouTube: on again - 7 a day (5 news + rasipalan + gold rate), power cut always |
+| 2026-12-07 | `28d08ea` | facebook RN-1077 |
+| 2026-12-07 | `2f7a5f7` | posted RN-1077 |
+| 2026-12-07 | `a4c5f72` | stories shared / Instagram pause |
+| 2026-12-07 | `896afab` | stories shared / Instagram pause |
+| 2026-12-07 | `68deb37` | facebook RN-1075 |
+| 2026-12-07 | `ccfd230` | posted RN-1075 |
+| 2026-12-07 | `74f3a0a` | posted report sent |
+| 2026-12-07 | `1e5b76c` | stories shared / Instagram pause |
 | 2026-12-07 | `54d5138` | stories shared / Instagram pause |
 | 2026-12-07 | `8293592` | top5 mail: max 2 slides per news |
 | 2026-12-07 | `b59edda` | facebook RN-1076 |
@@ -91,13 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-07 | `668aa16` | stories shared / Instagram pause |
 | 2026-12-07 | `5f17442` | stories shared / Instagram pause |
 | 2026-12-07 | `2e7ee1f` | stories shared / Instagram pause |
-| 2026-12-07 | `108bfc7` | history posted |
-| 2026-12-07 | `7c1500d` | stories shared / Instagram pause |
-| 2026-12-07 | `c38a4cb` | stories shared / Instagram pause |
-| 2026-12-07 | `f4762e5` | stories shared / Instagram pause |
-| 2026-12-07 | `b2147c2` | facebook RN-1073 |
-| 2026-12-07 | `34b4696` | posted RN-1073 |
-| 2026-12-07 | `9b88f69` | top5 mail sent |
-| 2026-12-07 | `a633099` | stories shared / Instagram pause |
-| 2026-12-07 | `d4b8cd6` | facebook RN-1071 |
 <!-- recent-changes:end -->
