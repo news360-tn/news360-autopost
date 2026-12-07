@@ -1,95 +1,118 @@
-writing [R]: சிறுமியை ஆடைகளை களைய சொல்லி புகைப்படம்..!! பின்னணியில் கள்ளக
+writing [N]: 'பால் கொள்முதல் விலை ரூ.6 உயர்வால் விவசாயிகள் ஆவினை நோக்கி வ
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (11s)
+writing [N]: பறவைக் காய்ச்சல் பாதிப்பு எதிரொலி: முட்டை விலை ஒரே நாளில் 20
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
-ok groq/qwen/qwen3.8-27b (0s)
-factcheck by groq/qwen/qwen3.8-27b: 2 problems
-  reel_script: The sentence 'காவல் ஆய்வாளர் தலைமையிலான போலீசார் விசாரணை நடத்தி அந்தப் பெண்ணை கைது செய்தனர்' is grammatically incomplete/incorrect in Tamil (missing the verb 'செய்தனர்' or proper structure for 'arrested the woman').
-  slides_spec: The line 'ராசிபுரம் அனைத்து மகளிர் போலீசார் விசாரணை நடத்தி பெண்ணை' is an incomplete sentence fragment missing the main verb (e.g., 'கைது செய்தனர்').
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  fact-check: reel_script: The sentence 'காவல் ஆய்வாளர் தலைமையிலான போலீசார் விசாரணை நடத்தி அந்தப் பெண்ணை கைது செய்தனர்' is grammatically incomplete/incorrect in Tamil (missing the verb 'செய்தனர்' or proper structure for 'arrested the woman').
-  fact-check: slides_spec: The line 'ராசிபுரம் அனைத்து மகளிர் போலீசார் விசாரணை நடத்தி பெண்ணை' is an incomplete sentence fragment missing the main verb (e.g., 'கைது செய்தனர்').
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-dead for this round: groq/qwen/qwen3.8-27b
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
-free models unavailable: no free model answered: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+dead for this round: groq/qwen/qwen3.8-27b
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 5 ('அதாவது நிர்வாண புகைப்படம் எடுக்கப்பட்ட 10 வயது சிறுமி 5-ம் வ')
+  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl1 (the first headline on screen) must name the place 'பள்ளிபாளையம்', e.g. 'பள்ளிபாளையம்: ...' or 'பள்ளிபாளையம்-இல் ...' - viewers share news of their own area
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('முட்டை விலை ஒரே நாளில் 20 பைசாக்கள் வீதம் சரிந்திருப்பது பண்')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'பள்ளிபாளையம்' and the news itself, e.g. 'பள்ளிபாளையம்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('முட்டை விலை ஒரே நாளில் 20 பைசாக்கள் வீதம் சரிந்திருப்பது பண்')
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 free fact-check unavailable, using Claude: no free model answered: None
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 6 problems
-  reel_script says the photo was sent to the boyfriend 'ஸ்ரீஜாவின் கள்ளக்காதலன்' but the article says the boyfriend is Srinivasan, a driver, while the reel_script omits his name in that sentence and the caption then calls Srinivasan the boyfriend; the reel_script does not clearly name him as the person receiving the photo
-  reel_script states the girl is 'பாட்டி வீட்டுக்கு வந்திருந்த 10 வயது சிறுமி, 5ஆம் வகுப்பு படித்து வருபவர்' which mixes two facts into one awkward sentence, and the article does not say she came to visit as a specific guest but that she came to her grandmother's house
-  caption says Sreeja is the wife of construction mason Selvakumar, a detail not stated in the reel_script and mixed into the description of the accused in an unclear way
-  caption states Srinivasan's 'தூண்டுதலின் பேரில்' and then calls him 'கள்ளக்காதலன் சீனிவாசன்', mixing the roles of driver and boyfriend and implying the photo was sent to Srinivasan in a sentence that conflates two facts
-  slides_spec line 'பாட்டி வீட்டில் சிறுமி தனியாக இருந்தபோது நடந்தது' and 'ராசிபுரம் அனைத்து மகளிர் போலீஸ் நிலைய வழக்கு' is fine, but slide 1 says 'ராசிபுரம் அருகே நடுப்பட்டி பகுதியில் சம்பவம்' which places the incident in Nadupatti while the article only says Arappathampalayam is near Nadupatti, so the location is not accurately stated
-  reel_script omits that the photo was taken after Srinivasan instructed Sreeja (the instigation detail is present but the sequence of the boyfriend's role and the girl's family complaint is blended) and omits the inspector's name in the caption is present but the reel_script omits it, a key official detail of the investigation
-claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
-  fact-check: reel_script says the photo was sent to the boyfriend 'ஸ்ரீஜாவின் கள்ளக்காதலன்' but the article says the boyfriend is Srinivasan, a driver, while the reel_script omits his name in that sentence and the caption then calls Srinivasan the boyfriend; the reel_script does not clearly name him as the person receiving the photo
-  fact-check: reel_script states the girl is 'பாட்டி வீட்டுக்கு வந்திருந்த 10 வயது சிறுமி, 5ஆம் வகுப்பு படித்து வருபவர்' which mixes two facts into one awkward sentence, and the article does not say she came to visit as a specific guest but that she came to her grandmother's house
-  fact-check: caption says Sreeja is the wife of construction mason Selvakumar, a detail not stated in the reel_script and mixed into the description of the accused in an unclear way
-  fact-check: caption states Srinivasan's 'தூண்டுதலின் பேரில்' and then calls him 'கள்ளக்காதலன் சீனிவாசன்', mixing the roles of driver and boyfriend and implying the photo was sent to Srinivasan in a sentence that conflates two facts
-  fact-check: slides_spec line 'பாட்டி வீட்டில் சிறுமி தனியாக இருந்தபோது நடந்தது' and 'ராசிபுரம் அனைத்து மகளிர் போலீஸ் நிலைய வழக்கு' is fine, but slide 1 says 'ராசிபுரம் அருகே நடுப்பட்டி பகுதியில் சம்பவம்' which places the incident in Nadupatti while the article only says Arappathampalayam is near Nadupatti, so the location is not accurately stated
-  fact-check: reel_script omits that the photo was taken after Srinivasan instructed Sreeja (the instigation detail is present but the sequence of the boyfriend's role and the girl's family complaint is blended) and omits the inspector's name in the caption is present but the reel_script omits it, a key official detail of the investigation
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 5 ('அதாவது நிர்வாண புகைப்படம் எடுக்கப்பட்ட 10 வயது சிறுமி 5-ம் வ')
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The reel_script and slides_spec say the Rs.6 milk price hike was in Pallipalayam, but the article says the event was held near Pallipalayam (the price hike was not located there).
+  The reel_script says the Rs.6 price hike is a price 'உயர்த்தப்பட்டதால்' — the article says the purchase price was raised 'என' to Rs.6, i.e. to a figure of Rs.6, while the draft describes it as a rise of Rs.6; the amount/meaning differs ('ரூ.6 உயர்வு' vs price raised to Rs.6).
+  The slides_spec and headline say 'லிட்டருக்கு ரூ.6' (per litre), which is not stated in the article.
+  The slide line 'பல கட்சியினர் த.வெ.க.வில் இணைந்தனர்' and the reel_script wording mix the event with the price announcement in one sentence, joining two different facts (the party joining event and the milk price) into the same context.
+  The reel_script omits that the milk-price statement was made by the minister, and the phrase 'இத்திட்டத்திற்கான பொதுமக்களின் விண்ணப்பங்கள்' is fine, but the reel_script claims the scheme 'தொடங்கப்பட்டுள்ளதாக' — the article says the scheme was launched, which is acceptable; however the slides_spec states 'திட்டம் தொடங்கப்பட்டது' as a separate fact without the article's qualifier of the minister's statement (minor attribution gap).
+claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The reel_script and slides_spec say the Rs.6 milk price hike was in Pallipalayam, but the article says the event was held near Pallipalayam (the price hike was not located there).
+  fact-check: The reel_script says the Rs.6 price hike is a price 'உயர்த்தப்பட்டதால்' — the article says the purchase price was raised 'என' to Rs.6, i.e. to a figure of Rs.6, while the draft describes it as a rise of Rs.6; the amount/meaning differs ('ரூ.6 உயர்வு' vs price raised to Rs.6).
+  fact-check: The slides_spec and headline say 'லிட்டருக்கு ரூ.6' (per litre), which is not stated in the article.
+  fact-check: The slide line 'பல கட்சியினர் த.வெ.க.வில் இணைந்தனர்' and the reel_script wording mix the event with the price announcement in one sentence, joining two different facts (the party joining event and the milk price) into the same context.
+  fact-check: The reel_script omits that the milk-price statement was made by the minister, and the phrase 'இத்திட்டத்திற்கான பொதுமக்களின் விண்ணப்பங்கள்' is fine, but the reel_script claims the scheme 'தொடங்கப்பட்டுள்ளதாக' — the article says the scheme was launched, which is acceptable; however the slides_spec states 'திட்டம் தொடங்கப்பட்டது' as a separate fact without the article's qualifier of the minister's statement (minor attribution gap).
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 proofread skipped: no free model answered: None
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  numbers not found in the article: 1000
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 16 ('முட்டை விலை ஒரே நாளில் 20 பைசாக்கள் வீதம் சரிந்திருப்பது பண்')
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
-real photo: vision check out of free quota
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+real photo skipped (photo uploaded 2026-04-22 (older than the news)): https://static-cdn.publive.online/polimer-news/media/media_files/2026/04/22/apple-2026-04-
+real photo skipped (photo uploaded 2026-03-09 (older than the news)): https://static-cdn.publive.online/polimer-news/media/media_files/2026/03/09/live-tv-1-2026
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
 imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: black-forest-labs/flux.1-schnell no image (CONTENT_FILTERED): {'artifacts': [{'base64': '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAU
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+imagegen: black-forest-labs/flux.1-schnell no image (CONTENT_FILTERED): {'artifacts': [{'base64': '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAU
+ok anthropic/claude-haiku-5-5
 imagegen: HTTPSConnectionPool(host='ai.api.nvidia.com', port=443): Read timed out. (read timeout=150) 504 timeout
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match: False The photo depicts two men riding bicycles carrying milk cans along a rural road, rather than showing Minister Vijayalaks
+imagegen: black-forest-labs/flux.1-schnell no image (CONTENT_FILTERED): {'artifacts': [{'base64': '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAU
 imagegen: HTTPSConnectionPool(host='ai.api.nvidia.com', port=443): Read timed out. (read timeout=150) 504 timeout
-image match: False The image is an AI-generated illustration depicting police officers walking with a woman on a rural road, not an authent
-image match: False The image appears to be AI-generated, depicting a police officer holding hands with a woman walking down a rural road, w
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Woman arrested in Rasipuram for taking n'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261207-1455","first":"RN-1074"}
+images made: 1 for 'Milk procurement price raised by Rs 6; f'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261207-1839","first":"RN-1075"}
 posting job started at once
+real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
+real photo: vision check out of free quota
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Bird flu impact: egg price falls by 20 p'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261207-1840","first":"RN-1076"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 1 news waiting in the queue (written in priority order)
-candidate filter: collected=1
-to write: 1 Rasipuram + 0 other district candidates (max 200 + 200 stories)
-daily maximum 30: 7 written today - this round writes at most 1 + 22
-candidates waiting: 1 Rasipuram, 0 Namakkal; time left 29 min
+write round: 8 news waiting in the queue (written in priority order)
+candidate filter: already filed=4, collected=4
+to write: 1 Rasipuram + 3 other district candidates (max 200 + 200 stories)
+daily maximum 30: 8 written today - this round writes at most 1 + 21
+candidates waiting: 1 Rasipuram, 3 Namakkal; time left 29 min
+try (N) manual=False: பறவைக் காய்ச்சல் பாதிப்பு எதிரொலி: முட்டை விலை ஒரே நாளில் 20
+try (N) manual=False: 'பால் கொள்முதல் விலை ரூ.6 உயர்வால் விவசாயிகள் ஆவினை நோக்கி வ
+try (N) manual=False: சேதமடைந்த குடிநீர் குழாய்
+skip (N) same event as RN-1062: சேதமடைந்த குடிநீர் குழாய்
 try (R) manual=False: சிறுமியை ஆடைகளை களைய சொல்லி புகைப்படம்..!! பின்னணியில் கள்ளக
-auto images: 1 of 1 stories ({'fal-ai/flux/dev': 2, 'fal-ai/flux/schnell': 1})
+skip (R) same event as RN-1073: சிறுமியை ஆடைகளை களைய சொல்லி புகைப்படம்..!! பின்னணி
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 2})
 posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 0}, done={'R': 1, 'N': 0}, time left 21 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 1 Rasipuram + 0 Namakkal (targets 200 + 200)
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 3, 'fal-ai/flux/schnell': 1})
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 3}, done={'R': 0, 'N': 2}, time left 22 min
+carousel for 0 of 2 stories, the rest reel only
+filed: 0 Rasipuram + 2 Namakkal (targets 200 + 200)
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
-stories: 1
+All News sheet: {"ok":true,"added":0,"updated":2} 
+stories: 2
