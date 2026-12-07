@@ -10,6 +10,9 @@ Rules (owner 6 Dec):
   - only news of the page's own district (the caption's "📍 place" line or a place of the page in the headline);
   - only when the source link really is this news (found 6 Dec: many posts carry the link of a different article) - a link whose
     slug shares no word with the story is left out; links without a readable slug (pukaarpetti ...) are kept.
+owner 7 Dec: the mail is now the input of the ChatGPT poster project (news360-tn/chatgpt-news-poster): every news carries its page,
+story number, publisher name (the poster footer shows it) and link, and the mail names its batch (date + AM/PM). The owner tells
+ChatGPT "Top 5 news is ready"; ChatGPT reads this mail ONCE, makes the carousel posters and replies to this same mail with one ZIP.
 Usage: python poster/top5_mail.py [--dry] [--hours 24]      (--dry prints the e-mail and does not remember anything)"""
 import difflib
 import html
@@ -53,6 +56,16 @@ HOME = {
                 "samayapuram", "manachanallur", "thiruverumbur", "jeeyapuram", "ponmalai"), ("திருச்சி", "ஸ்ரீரங்க", "மணப்பாறை", "லால்குடி", "முசிறி", "துறையூ", "தொட்டிய", "சமயபுர")),
 }
 REPO_OF = {pg: repo for repo, pgs in R.REPOS for pg in pgs}
+HANDLE = {"namakkal": "@namakkal360.official", "rasipuram": "@rasipuram360.official", "coimbatore": "@coimbatore360.official",
+          "erode": "@erode360.official", "karur": "@karur360.official", "salem": "@salem360.official",
+          "tirupur": "@tiruppur360.official", "trichy": "@trichy360.official"}
+# publisher by the link's site, when the record's source comment does not name it (the poster footer shows the name)
+PUBLISHER = (("dinamalar", "தினமலர்"), ("dinamani", "தினமணி"), ("dailythanthi", "தினத்தந்தி"), ("maalaimalar", "மாலைமலர்"),
+             ("hindutamil", "இந்து தமிழ் திசை"), ("vikatan", "விகடன்"), ("puthiyathalaimurai", "புதிய தலைமுறை"),
+             ("news18", "நியூஸ்18 தமிழ்"), ("oneindia", "ஒன்இந்தியா தமிழ்"), ("abplive", "ஏபிபி நாடு"), ("polimer", "பாலிமர் செய்திகள்"),
+             ("sunnews", "சன் நியூஸ்"), ("thanthitv", "தந்தி டிவி"), ("kalaignarseithigal", "கலைஞர் செய்திகள்"),
+             ("thehindu", "The Hindu"), ("timesofindia", "Times of India"), ("indiatimes", "Times of India"),
+             ("newindianexpress", "The New Indian Express"), ("dtnext", "DT Next"), ("tnebnet", "TNEB / TANGEDCO"))
 
 POWER = re.compile(r"மின்\s*தடை|மின்தடை|மின்\s*நிறுத்த|power\s*(cut|shut|outage)|shutdown", re.I)
 POSTPONED = re.compile(r"ஒத்திவை|தள்ளிவை|மாற்றம்|வேறு\s*தேதி|postpon|resched", re.I)
@@ -94,6 +107,19 @@ def source_link(rec):
                 if m:
                     return m.group(0).rstrip(").,")
     return ""
+
+
+def publisher(rec, url):
+    """the news source's name for the poster footer: the record's '📰 News Source: <name> - <link>' line, else by the link's site"""
+    for line in (rec.get("source_comment") or "").split("\n"):
+        m = re.search(r"📰[^:]*:\s*(.+?)\s*[-–|]\s*https?://", line)
+        if m and m.group(1).strip():
+            return m.group(1).strip()
+    host = urlparse(url or "").netloc.lower()
+    for key, name in PUBLISHER:
+        if key in host:
+            return name
+    return re.sub(r"^www\.", "", host) or "Source"
 
 
 def caption_lines(rec):
@@ -230,7 +256,7 @@ def pick(pages, places, st, now):
                 skipped["repeat"] += 1
                 continue
             pk = power_kind(rec)
-            rows.append({"key": key, "story": rec.get("story"), "head": head, "src": url, "power": pk,
+            rows.append({"key": key, "story": rec.get("story"), "head": head, "src": url, "power": pk, "pub": publisher(rec, url),
                          "rank": (0 if pk else bucket(rec)), "at": rec.get("at", "")})
         rows.sort(key=lambda r: r["at"], reverse=True)
         rows.sort(key=lambda r: r["rank"])
@@ -238,16 +264,25 @@ def pick(pages, places, st, now):
     return chosen, skipped
 
 
+def batch_id(now):
+    """the ChatGPT batch name of this mail: 2026-12-07-AM / 2026-12-07-PM (the slot the run is for)"""
+    return current_slot(now, os.environ).replace(" ", "-")
+
+
 def email(chosen, now):
     ist = now.astimezone(IST)
     slot = (os.environ.get("TOP5_SLOT") or "").upper()      # the slot the run is for (a manual run passes it)
     edition = "Morning 7 AM" if (slot == "AM" or (not slot and ist.hour < 12)) else "Evening 4 PM"
     subject = f"News Creation | Top 5 | {ist.strftime('%d %b %Y')} | {edition}"
-    text, parts = [], []
+    bid = batch_id(now)
+    total = sum(len(chosen.get(pg) or []) for pg in ORDER)
+    text = [f"Batch: {bid} | News: {total}", ""]
+    parts = [f"<p style='margin:0 0 10px'><b>Batch:</b> {html.escape(bid)} | <b>News:</b> {total}</p>"]
     for pg in ORDER:
         rows = chosen.get(pg) or []
-        text.append(f"==== {TITLE[pg]} ====")
-        parts.append(f"<h3 style='margin:18px 0 6px'>{html.escape(TITLE[pg])}</h3>")
+        text.append(f"==== {TITLE[pg]} | page: {pg} | {HANDLE[pg]} ====")
+        parts.append(f"<h3 style='margin:18px 0 6px'>{html.escape(TITLE[pg])} <small style='color:#666'>page: {pg} | "
+                     f"{html.escape(HANDLE[pg])}</small></h3>")
         if not rows:
             text.append("புதிய செய்தி இல்லை")
             parts.append("<p>புதிய செய்தி இல்லை</p>")
@@ -255,16 +290,22 @@ def email(chosen, now):
         for i, r in enumerate(rows, 1):
             mark = "⚡ " if r["power"] else ""
             note = {"postponed": " (ஒத்திவைப்பு)", "cancelled": " (ரத்து)"}.get(r["power"], "")
-            text += [f"{i}. {mark}{r['head']}{note}", f"   {r['src']}"]
+            pub = r.get("pub") or "Source"
+            text += [f"{i}. {mark}{r['head']}{note}", f"   Source: {pub}", f"   {r['src']}"]
             items.append(f"<li style='margin-bottom:8px'>{mark}{html.escape(r['head'])}{note}<br>"
+                         f"<span style='color:#666'>Source: {html.escape(pub)}</span><br>"
                          f"<a href='{html.escape(r['src'], quote=True)}'>{html.escape(r['src'])}</a></li>")
         if items:
             parts.append("<ol>" + "".join(items) + "</ol>")
         text.append("")
     keys = [r["key"] for pg in ORDER for r in chosen.get(pg) or []]
     text.append("RN numbers: " + ", ".join(keys))
+    howto = ("ChatGPT posters: open the News360 Poster project in ChatGPT and send \"Top 5 news is ready\". "
+             "It reads this mail once, makes the carousel posters (max 4 slides per news) and replies here with one ZIP.")
+    text += ["", howto]
     html_body = "<div style='font-family:sans-serif;font-size:15px'>" + "".join(parts) + \
-        f"<p style='color:#666;font-size:12px'>RN numbers: {html.escape(', '.join(keys))}</p></div>"
+        f"<p style='color:#666;font-size:12px'>RN numbers: {html.escape(', '.join(keys))}</p>" + \
+        f"<p style='color:#666;font-size:12px'>{html.escape(howto)}</p></div>"
     return subject, "\n".join(text), html_body
 
 
