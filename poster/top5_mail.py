@@ -240,7 +240,8 @@ def pick(pages, places, st, now):
 
 def email(chosen, now):
     ist = now.astimezone(IST)
-    edition = "Morning 7 AM" if ist.hour < 12 else "Evening 4 PM"
+    slot = (os.environ.get("TOP5_SLOT") or "").upper()      # the slot the run is for (a manual run passes it)
+    edition = "Morning 7 AM" if (slot == "AM" or (not slot and ist.hour < 12)) else "Evening 4 PM"
     subject = f"News Creation | Top 5 | {ist.strftime('%d %b %Y')} | {edition}"
     text, parts = [], []
     for pg in ORDER:

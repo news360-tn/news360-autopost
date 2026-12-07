@@ -25,6 +25,16 @@ class SlotsOneMailEach7Dec(unittest.TestCase):
         self.assertEqual(T.current_slot(now, {}), T.slot_of(now))
         self.assertEqual(T.current_slot(now, {"TOP5_SLOT": ""}), "2026-12-07 PM")
 
+    def test_manual_morning_run_is_labelled_morning(self):
+        import os
+        from unittest import mock
+        now = datetime(2026, 12, 7, 6, 45, tzinfo=timezone.utc)      # 12:15 IST: the clock says evening, the slot says morning
+        with mock.patch.dict(os.environ, {"TOP5_SLOT": "AM"}):
+            self.assertEqual(T.email({}, now)[0].split(" | ")[-1], "Morning 7 AM")
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("TOP5_SLOT", None)
+            self.assertEqual(T.email({}, now)[0].split(" | ")[-1], "Evening 4 PM")
+
 
 if __name__ == "__main__":
     unittest.main()

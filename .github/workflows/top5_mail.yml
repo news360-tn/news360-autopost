@@ -15,6 +15,10 @@ on:
         description: "only print the e-mail (do not send, do not remember)"
         type: boolean
         default: true
+      slot:
+        description: "AM or PM - the slot this run is for (leave empty = by the clock)"
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -35,7 +39,7 @@ jobs:
       - name: E-mail the top 5 news of every page
         env:
           GH_TOKEN: ${{ github.token }}
-          TOP5_SLOT: ${{ (github.event.schedule == '20 1 * * *' || github.event.schedule == '50 1 * * *') && 'AM' || (github.event.schedule && 'PM') || '' }}
+          TOP5_SLOT: ${{ (github.event.schedule == '20 1 * * *' || github.event.schedule == '50 1 * * *') && 'AM' || (github.event.schedule && 'PM') || inputs.slot || '' }}
         run: |
           if [ "${{ inputs.dry }}" = "true" ]; then python poster/top5_mail.py --dry; else python poster/top5_mail.py; fi
       - name: Remember what was sent
