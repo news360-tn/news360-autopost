@@ -70,6 +70,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-07 | `fdaa222` | YouTube: a page whose Google login is refused for good is switched off (no retries) until new keys; Tirupur off |
+| 2026-12-07 | `9c75006` | posted report sent |
 | 2026-12-07 | `0ed17c7` | YouTube check: manual 'youtube_now' run uploads the top news now, also outside upload hours |
 | 2026-12-07 | `26729fa` | stories shared / Instagram pause |
 | 2026-12-07 | `d3c4014` | stories shared / Instagram pause |
@@ -98,6 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-07 | `62e7437` | stories shared / Instagram pause |
 | 2026-12-07 | `586079f` | stories shared / Instagram pause |
 | 2026-12-07 | `bad72d1` | stories shared / Instagram pause |
-| 2026-12-07 | `2cac558` | stories shared / Instagram pause |
-| 2026-12-07 | `cf6cf23` | goldrate posted |
 <!-- recent-changes:end -->
