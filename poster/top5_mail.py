@@ -300,7 +300,7 @@ def email(chosen, now):
     keys = [r["key"] for pg in ORDER for r in chosen.get(pg) or []]
     text.append("RN numbers: " + ", ".join(keys))
     howto = ("ChatGPT posters: open the News360 Poster project in ChatGPT and send \"Top 5 news is ready\". "
-             "It reads this mail once, makes the carousel posters (max 4 slides per news) and replies here with one ZIP.")
+             "It reads this mail once, makes the carousel posters (max 2 slides per news) and replies here with one ZIP.")
     text += ["", howto]
     html_body = "<div style='font-family:sans-serif;font-size:15px'>" + "".join(parts) + \
         f"<p style='color:#666;font-size:12px'>RN numbers: {html.escape(', '.join(keys))}</p>" + \
