@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-06 | `2216fa4` | Tests: the owner hashtag regression test follows the 5-tag rule |
-| 2026-12-06 | `026e647` | Hashtags: the same 5 tags on every page |
-| 2026-12-06 | `c2de4cc` | stories shared / Instagram pause |
-| 2026-12-06 | `f4cfb99` | stories shared / Instagram pause |
-| 2026-12-06 | `50d4005` | stories shared / Instagram pause |
-| 2026-12-06 | `4181c78` | stories shared / Instagram pause |
-| 2026-12-06 | `f4663ab` | stories shared / Instagram pause |
-| 2026-12-06 | `1ad8d16` | stories shared / Instagram pause |
-| 2026-12-06 | `12e8013` | stories shared / Instagram pause |
-| 2026-12-06 | `ea62e52` | stories shared / Instagram pause |
-| 2026-12-06 | `98e31ed` | stories shared / Instagram pause |
-| 2026-12-06 | `9f9dea0` | powercut: notices written |
-| 2026-12-06 | `3005bff` | stories shared / Instagram pause |
-| 2026-12-06 | `30d3c79` | stories shared / Instagram pause |
-| 2026-12-06 | `e632833` | powercut: notices written |
-| 2026-12-06 | `4392032` | stories shared / Instagram pause |
-| 2026-12-06 | `73f8222` | stories shared / Instagram pause |
-| 2026-12-06 | `64e2609` | posted report sent |
-| 2026-12-06 | `8c3230f` | stories shared / Instagram pause |
-| 2026-12-06 | `50a60cb` | stories shared / Instagram pause |
-| 2026-12-06 | `23fcc7a` | stories shared / Instagram pause |
-| 2026-12-06 | `81ecdcf` | autofix: corrected held news |
-| 2026-12-06 | `91974d1` | stories shared / Instagram pause |
-| 2026-12-06 | `63b8b7c` | stories shared / Instagram pause |
-| 2026-12-06 | `25e0a71` | posted report sent |
-| 2026-12-06 | `24acaa4` | facebook RN-1065 |
-| 2026-12-06 | `0ac35f3` | posted RN-1065 |
-| 2026-12-06 | `31f62bc` | stories shared / Instagram pause |
-| 2026-12-06 | `32aa972` | Dinamalar: write each story from its own article only |
-| 2026-12-06 | `0f080c5` | facebook RN-1064 |
+| 2026-12-07 | `c1b5655` | Top-5 news mail: automatic twice a day, one mail per slot |
+| 2026-12-07 | `ae84aea` | stories shared / Instagram pause |
+| 2026-12-07 | `e3ade73` | stories shared / Instagram pause |
+| 2026-12-07 | `3f31ea4` | stories shared / Instagram pause |
+| 2026-12-07 | `a96e0d2` | stories shared / Instagram pause |
+| 2026-12-07 | `2e1fff5` | stories shared / Instagram pause |
+| 2026-12-07 | `30a1335` | stories shared / Instagram pause |
+| 2026-12-07 | `18ac578` | stories shared / Instagram pause |
+| 2026-12-07 | `93138bf` | stories shared / Instagram pause |
+| 2026-12-07 | `4addb59` | stories shared / Instagram pause |
+| 2026-12-07 | `f33fad3` | stories shared / Instagram pause |
+| 2026-12-07 | `d95915d` | stories shared / Instagram pause |
+| 2026-12-07 | `a3b9260` | autofix: corrected held news |
+| 2026-12-07 | `431b2e3` | stories shared / Instagram pause |
+| 2026-12-07 | `245be53` | goldrate posted |
+| 2026-12-07 | `b847050` | stories shared / Instagram pause |
+| 2026-12-07 | `86c1c20` | stories shared / Instagram pause |
+| 2026-12-07 | `79c576c` | stories shared / Instagram pause |
+| 2026-12-07 | `5fefe04` | facebook RN-1070 |
+| 2026-12-07 | `2b42fad` | posted RN-1070 |
+| 2026-12-07 | `4b2fa74` | stories shared / Instagram pause |
+| 2026-12-07 | `98d037c` | stories shared / Instagram pause |
+| 2026-12-07 | `d6ca697` | facebook RN-1066 |
+| 2026-12-07 | `c8577e1` | posted RN-1066 |
+| 2026-12-07 | `3720360` | stories shared / Instagram pause |
+| 2026-12-07 | `2e9ecb2` | stories shared / Instagram pause |
+| 2026-12-07 | `589a8d7` | facebook RN-1063 |
+| 2026-12-07 | `6ff226a` | posted RN-1063 |
+| 2026-12-07 | `af801b5` | stories shared / Instagram pause |
+| 2026-12-07 | `c2b94db` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
