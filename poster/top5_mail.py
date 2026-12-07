@@ -1,4 +1,4 @@
-"""owner 6 Dec: "News Creation" top-5 mail - every morning (7 AM IST) and evening (4 PM IST) ONE e-mail for ALL 8 pages with the
+"""owner 6 Dec: "News Creation" top-5 mail - every morning (7 AM IST) and evening (4 PM IST) ONE e-mail for ALL 7 pages with the
 top 5 news of each page and its news SOURCE LINK only, so the owner can make carousel posts by hand. Sent through the Promo Hub
 ("digest" action - the same Gmail flow as the posted report). Nothing else is touched: it only reads the public poster/posted/*.json
 records of the 7 repositories (via posted_report's helpers) and remembers what it sent in poster/top5_mail_state.json.
@@ -13,6 +13,7 @@ Rules (owner 6 Dec):
 owner 7 Dec: the mail is now the input of the ChatGPT poster project (news360-tn/chatgpt-news-poster): every news carries its page,
 story number, publisher name (the poster footer shows it) and link, and the mail names its batch (date + AM/PM). The owner tells
 ChatGPT "Top 5 news is ready"; ChatGPT reads this mail ONCE, makes the carousel posters and replies to this same mail with one ZIP.
+owner 7 Dec: Rasipuram 360 is not in the mail any more (Rasipuram town news is Namakkal news).
 Usage: python poster/top5_mail.py [--dry] [--hours 24]      (--dry prints the e-mail and does not remember anything)"""
 import difflib
 import html
@@ -32,16 +33,14 @@ IST = timezone(timedelta(hours=5, minutes=30))
 STATE = HERE / "top5_mail_state.json"
 KEEP_DAYS = 3
 PER_PAGE = 5
-ORDER = ("namakkal", "rasipuram", "coimbatore", "erode", "karur", "salem", "tirupur", "trichy")
-TITLE = {"namakkal": "நாமக்கல் 360 (Namakkal)", "rasipuram": "இராசிபுரம் 360 (Rasipuram)", "coimbatore": "கோவை 360 (Coimbatore)",
+ORDER = ("namakkal", "coimbatore", "erode", "karur", "salem", "tirupur", "trichy")
+TITLE = {"namakkal": "நாமக்கல் 360 (Namakkal)", "coimbatore": "கோவை 360 (Coimbatore)",
          "erode": "ஈரோடு 360 (Erode)", "karur": "கரூர் 360 (Karur)", "salem": "சேலம் 360 (Salem)",
          "tirupur": "திருப்பூர் 360 (Tirupur)", "trichy": "திருச்சி 360 (Trichy)"}
 # the district's own names (English for the caption's 📍 line, Tamil stems for the headline); the page's place_tags are added
 HOME = {
     "namakkal": (("namakkal", "rasipuram", "tiruchengode", "kumarapalayam", "paramathi", "mohanur", "kolli", "pallipalayam",
                   "sendamangalam", "velur", "jedarpalayam", "erumapatti", "puduchatram", "vennandur", "namagiripettai"), ("நாமக்கல்", "ராசிபுர", "இராசிபுர")),
-    "rasipuram": (("rasipuram", "namagiripettai", "vennandur", "puduchatram", "pattanam", "mettala", "ayilpatti", "seerapalli",
-                   "singalandapuram", "namakkal"), ("ராசிபுர", "இராசிபுர", "நாமக்கல்")),
     "coimbatore": (("coimbatore", "kovai", "pollachi", "valparai", "mettupalayam", "sulur", "annur", "thondamuthur", "madukkarai",
                     "kinathukadavu", "anaimalai", "karamadai", "periyanaickenpalayam", "perur"), ("கோவை", "கோயம்புத்தூர்", "பொள்ளாச்சி", "வால்பாறை", "மேட்டுப்பாளைய")),
     "erode": (("erode", "gobichettipalayam", "gobi", "sathyamangalam", "bhavani", "perundurai", "anthiyur", "kodumudi", "modakurichi",
@@ -56,7 +55,7 @@ HOME = {
                 "samayapuram", "manachanallur", "thiruverumbur", "jeeyapuram", "ponmalai"), ("திருச்சி", "ஸ்ரீரங்க", "மணப்பாறை", "லால்குடி", "முசிறி", "துறையூ", "தொட்டிய", "சமயபுர")),
 }
 REPO_OF = {pg: repo for repo, pgs in R.REPOS for pg in pgs}
-HANDLE = {"namakkal": "@namakkal360.official", "rasipuram": "@rasipuram360.official", "coimbatore": "@coimbatore360.official",
+HANDLE = {"namakkal": "@namakkal360.official", "coimbatore": "@coimbatore360.official",
           "erode": "@erode360.official", "karur": "@karur360.official", "salem": "@salem360.official",
           "tirupur": "@tiruppur360.official", "trichy": "@trichy360.official"}
 # publisher by the link's site, when the record's source comment does not name it (the poster footer shows the name)

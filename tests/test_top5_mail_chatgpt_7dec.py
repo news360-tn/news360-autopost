@@ -37,6 +37,13 @@ class TopFiveMailForChatGPT7Dec(unittest.TestCase):
         self.assertIn("Top 5 news is ready", text)
         self.assertIn("Source: தினமலர்", html_body)
 
+    def test_no_rasipuram_page(self):      # owner 7 Dec: Rasipuram 360 is not needed - 7 pages
+        self.assertNotIn("rasipuram", T.ORDER)
+        self.assertEqual(len(T.ORDER), 7)
+        now = datetime(2026, 12, 7, 1, 30, tzinfo=timezone.utc)
+        self.assertNotIn("இராசிபுரம் 360", T.email({}, now)[1])
+        self.assertTrue(T.is_local(dict(POWER, headline="ராசிபுரத்தில் மின்தடை", caption=""), "namakkal", []))      # the town stays Namakkal news
+
 
 if __name__ == "__main__":
     unittest.main()
