@@ -13,6 +13,7 @@ Rules (owner 6 Dec):
 Usage: python poster/top5_mail.py [--dry] [--hours 24]      (--dry prints the e-mail and does not remember anything)"""
 import difflib
 import html
+import os
 import json
 import re
 import sys
@@ -266,6 +267,19 @@ def email(chosen, now):
     return subject, "\n".join(text), html_body
 
 
+def slot_of(now):
+    """one mail per slot: the IST day + AM (before 12:00 IST) or PM"""
+    ist = now.astimezone(IST)
+    return ist.strftime("%Y-%m-%d") + (" AM" if ist.hour < 12 else " PM")
+
+
+def current_slot(now, env):
+    """the workflow passes TOP5_SLOT (AM / PM) from the schedule that fired; a manual run uses the clock"""
+    ist = now.astimezone(IST)
+    part = (env or {}).get("TOP5_SLOT") or ""
+    return ist.strftime("%Y-%m-%d") + (" " + part if part else slot_of(now)[10:])
+
+
 def main(dry=False, hours=24):
     now = datetime.now(timezone.utc)
     st = state()
@@ -276,6 +290,10 @@ def main(dry=False, hours=24):
     if dry:
         print(subject + "\n\n" + text)
         return
+    slot = current_slot(now, os.environ)
+    if slot in (st.get("slots") or {}):      # owner 7 Dec: one mail per slot - the backup run stops here when the mail already went out
+        log("already sent for", slot, "- nothing to do")
+        return
     import promo
     if not promo.enabled():
         log("not sent (PROMO_URL / PROMO_KEY not set)\n" + text)
@@ -285,6 +303,7 @@ def main(dry=False, hours=24):
     for pg in ORDER:
         for r in chosen.get(pg) or []:
             st.setdefault("sent", {})[r["key"]] = {"day": day, "src": r["src"], "head": r["head"]}
+    st.setdefault("slots", {})[slot] = now.isoformat(timespec="minutes")
     save(st, now)
     log("sent:", subject, {pg: len(chosen.get(pg) or []) for pg in ORDER})
 
