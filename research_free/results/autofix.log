@@ -1,71 +1,135 @@
-03:15:47 hold lifted: RN-284 - not grounded: location 'பரமத்தி' is not in the article - the location IS in the article (checked again)
-03:15:54 hold lifted: RN-326 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-03:15:54 hold lifted: RN-329 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-03:15:58 hold lifted: RN-394 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-03:16:01 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-03:16:04 hold lifted: RN-434 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-03:16:08 hold lifted: RN-461 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-03:16:11 hold lifted: RN-469 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-03:16:11 hold lifted: RN-485 - not grounded: place word 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
-03:16:11 hold lifted: RN-485 - not grounded: location 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
-03:16:29 hold lifted: RN-553 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-03:16:33 hold lifted: RN-697 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-03:16:39 hold lifted: RN-806 - not grounded: place word 'நகர்' is not in the article - the location IS in the article (checked again)
-03:16:40 1 held news to fix: ['RN-1072']
+14:02:56 hold lifted: RN-284 - not grounded: location 'பரமத்தி' is not in the article - the location IS in the article (checked again)
+14:03:03 hold lifted: RN-326 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+14:03:03 hold lifted: RN-329 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+14:03:08 hold lifted: RN-394 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+14:03:11 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+14:03:14 hold lifted: RN-434 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+14:03:18 hold lifted: RN-461 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+14:03:20 hold lifted: RN-469 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+14:03:20 hold lifted: RN-485 - not grounded: place word 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
+14:03:20 hold lifted: RN-485 - not grounded: location 'ஜேடர்பாளையம்' is not in the article - the location IS in the article (checked again)
+14:03:39 hold lifted: RN-553 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+14:03:43 hold lifted: RN-697 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+14:03:49 hold lifted: RN-806 - not grounded: place word 'நகர்' is not in the article - the location IS in the article (checked again)
+14:03:50 3 held news to fix: ['RN-1089', 'RN-1095', 'RN-1102']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (18s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+ok gemini/gemini-3.5-flash (7s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.5-flash (10s)
+factcheck by gemini/gemini-3.5-flash: 0 problems
+attempt 1 gemini/gemini-3.5-flash: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.5-flash (18s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.5-flash (49s)
+factcheck by gemini/gemini-3.5-flash: 0 problems
+proofread by gemini/gemini-3.5-flash: 0 problems
+14:06:20 RN-1089 FIXED - posts with the corrected text: நாமகிரிப்பேட்டையில் ஸ்கூட்டர் டிக்கியை உடைத்து ரூ.50,000 திருட்டு: திருச்சியைச் 
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (20s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (56s)
+factcheck by gemini/gemini-3-flash-preview: 5 problems
+  The date in the caption (8 டிசம்பர் 2026) is incorrect/hallucinated.
+  The resolution regarding 'ensuring free medical treatment for all' is missing from the reel_script.
+  The term 'ஆலோசனைக் கூட்டம்' (consultation meeting) is an invented detail; the article only mentions 'கூட்டம்' (meeting).
+  The caption mixes two different resolutions into a single sentence (DA merge and income tax exemption).
+  The caption mixes two different resolutions into a single sentence (medical insurance card and pension hike).
+attempt 1 gemini/gemini-3-flash-preview: 5 problems
+  fact-check: The date in the caption (8 டிசம்பர் 2026) is incorrect/hallucinated.
+  fact-check: The resolution regarding 'ensuring free medical treatment for all' is missing from the reel_script.
+  fact-check: The term 'ஆலோசனைக் கூட்டம்' (consultation meeting) is an invented detail; the article only mentions 'கூட்டம்' (meeting).
+  fact-check: The caption mixes two different resolutions into a single sentence (DA merge and income tax exemption).
+  fact-check: The caption mixes two different resolutions into a single sentence (medical insurance card and pension hike).
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-ok groq/openai/gpt-oss-120b (7s)
-attempt 2 groq/openai/gpt-oss-120b: 3 problems
-  missing key: reel_script
-  missing key: caption
-  missing key: scenes
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-ok groq/openai/gpt-oss-120b (3s)
-factcheck by groq/openai/gpt-oss-120b: 1 problems
-  Unclear/unnatural Tamil phrase "சுமார் 2 கிலோ மீட்டர்" (mixes weight and distance) in reel_script and slides, should be "2 கிலோமீட்டர்"
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: Unclear/unnatural Tamil phrase "சுமார் 2 கிலோ மீட்டர்" (mixes weight and distance) in reel_script and slides, should be "2 கிலோமீட்டர்"
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 2 problems
+  Slide 1 line 2 is missing the word 'மூத்தோரணி' (Moothoorani), stating the meeting was held under the organizer's chairmanship without specifying the specific organization branch mentioned in the article.
+  Slide 2 line 2 is grammatically incomplete and lacks a verb or clear predicate, making the sentence fragmentary and unclear in Tamil.
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: Slide 1 line 2 is missing the word 'மூத்தோரணி' (Moothoorani), stating the meeting was held under the organizer's chairmanship without specifying the specific organization branch mentioned in the article.
+  fact-check: Slide 2 line 2 is grammatically incomplete and lacks a verb or clear predicate, making the sentence fragmentary and unclear in Tamil.
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-switching away from groq/openai/gpt-oss-120b for 10 min
 ok groq/qwen/qwen3.8-27b (0s)
 factcheck by groq/qwen/qwen3.8-27b: 0 problems
 claude rewrite 2 anthropic/claude-haiku-5-5: 0 problems
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok groq/qwen/qwen3.8-27b (9s)
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (10s)
+proofread rejected (6 problems)
+  slide 2 title longer than 18 characters
+  slide 2 line 1 longer than 60 characters
+  slide 3 title longer than 18 characters
+  slide 3 line 1 longer than 60 characters
+  slide 3 line 3 longer than 60 characters
+  slide 4 line 2 longer than 60 characters
+14:10:13 RN-1095 FIXED - posts with the corrected text: மல்லசமுத்திரத்தில் ஓய்வூதியர்கள் கூட்டம்: பழைய ஓய்வூதிய திட்டம் அமல்படுத்த கோரிக
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-ok groq/qwen/qwen3.8-27b (0s)
-factcheck by groq/qwen/qwen3.8-27b: 0 problems
-proofread by groq/qwen/qwen3.8-27b: 0 problems
-03:19:23 RN-1072 FIXED - posts with the corrected text: நாமக்கல்: வெப்படை அருகே 1,150 கிலோ குட்கா பறிமுதல்; இருவர் கைது
+dead for this round: groq/qwen/qwen3.8-27b
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The article places the market in ப.வேலுார் (P. Velur taluk/town), but the draft writes it as பரமத்தி வேலூர் throughout the headline, reel script, slides and caption; the spelling of the place differs from the article.
+  The draft says the auction was held 'நேற்று' and then the article says it was for 'கார்த்திகை அமாவாசையையொட்டி' 'இன்று' — the article says the festival is today and the auction was yesterday, so the link between the auction and the festival is stated as 'ஒட்டி' in the draft, which is roughly consistent, but the reel script's 'கார்த்திகை அமாவாசையை ஒட்டி இந்த ஏலம் நடைபெற்றது' attaches the festival to the auction while the article says the festival is today; this is a mismatch in timing.
+  The 'Banana bunch prices' line in the caption and the Tamil headline use the wrong place name compared with the article (see place-name issue).
+  The reel script omits the Kaarthigai Amavasai connection only partially and omits that the auction was held for banana bunches sold to traders buying for Palani panchamirtham in the same sentence structure; more importantly the reel script omits the rasthali-related and mondhan details consistent with the article is fine, but the slide 'அனைத்து வாழைத்தார்களும் விற்பனையாகின' is accurate.
+  The reel script and slides present the sentence 'பழனி பஞ்சாமிர்தத்துக்காக வியாபாரிகள் வாங்கினர்' while the article says traders bought the bananas (வாழைப்பழம்) to make panchamirtham; combining the banana fruit price into the same bullet as the bunch prices mixes two different product categories (bunches vs. fruit per kg).
+claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The article places the market in ப.வேலுார் (P. Velur taluk/town), but the draft writes it as பரமத்தி வேலூர் throughout the headline, reel script, slides and caption; the spelling of the place differs from the article.
+  fact-check: The draft says the auction was held 'நேற்று' and then the article says it was for 'கார்த்திகை அமாவாசையையொட்டி' 'இன்று' — the article says the festival is today and the auction was yesterday, so the link between the auction and the festival is stated as 'ஒட்டி' in the draft, which is roughly consistent, but the reel script's 'கார்த்திகை அமாவாசையை ஒட்டி இந்த ஏலம் நடைபெற்றது' attaches the festival to the auction while the article says the festival is today; this is a mismatch in timing.
+  fact-check: The 'Banana bunch prices' line in the caption and the Tamil headline use the wrong place name compared with the article (see place-name issue).
+  fact-check: The reel script omits the Kaarthigai Amavasai connection only partially and omits that the auction was held for banana bunches sold to traders buying for Palani panchamirtham in the same sentence structure; more importantly the reel script omits the rasthali-related and mondhan details consistent with the article is fine, but the slide 'அனைத்து வாழைத்தார்களும் விற்பனையாகின' is accurate.
+  fact-check: The reel script and slides present the sentence 'பழனி பஞ்சாமிர்தத்துக்காக வியாபாரிகள் வாங்கினர்' while the article says traders bought the bananas (வாழைப்பழம்) to make panchamirtham; combining the banana fruit price into the same bullet as the bunch prices mixes two different product categories (bunches vs. fruit per kg).
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The draft renames the place 'ப.வேலுார்' (P. Velur) as 'பரமத்தி வேலூர்' (Paramathi Velur) throughout the headline, reel script, slides and caption; the article never names Paramathi Velur.
+  The article says the auction was held on the day before the article (நேற்று) for Karthigai Amavasai; the draft states the same, which is consistent, but the reel script's 'நேற்று' framing is acceptable only if the article date matches, so no issue there.
+  The reel_script claims all 1,200 banana bunches were sold out, which matches the article, but the script says the traders bought all bunches while the article says the bunches were 'விற்பனையாகின' due to the Palani panchamirtham buyers; the attribution of the full sale to the traders is loosely supported but not fully stated.
+  The slides_spec 'லைன்' text 'பழனி பஞ்சாமிர்தத்துக்கு வாழைப்பழம் கிலோ <b>ரூ.15 முதல்' is an unclosed/incomplete sentence fragment missing the rest of the price range (ரூ.20) and the phrase explaining the purpose, making it ungrammatical and unclear.
+  The caption states '📍 பரமத்தி வேலூர்' location, the same incorrect place name as the article's ப.வேலுார்.
+claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The draft renames the place 'ப.வேலுார்' (P. Velur) as 'பரமத்தி வேலூர்' (Paramathi Velur) throughout the headline, reel script, slides and caption; the article never names Paramathi Velur.
+  fact-check: The article says the auction was held on the day before the article (நேற்று) for Karthigai Amavasai; the draft states the same, which is consistent, but the reel script's 'நேற்று' framing is acceptable only if the article date matches, so no issue there.
+  fact-check: The reel_script claims all 1,200 banana bunches were sold out, which matches the article, but the script says the traders bought all bunches while the article says the bunches were 'விற்பனையாகின' due to the Palani panchamirtham buyers; the attribution of the full sale to the traders is loosely supported but not fully stated.
+  fact-check: The slides_spec 'லைன்' text 'பழனி பஞ்சாமிர்தத்துக்கு வாழைப்பழம் கிலோ <b>ரூ.15 முதல்' is an unclosed/incomplete sentence fragment missing the rest of the price range (ரூ.20) and the phrase explaining the purpose, making it ungrammatical and unclear.
+  fact-check: The caption states '📍 பரமத்தி வேலூர்' location, the same incorrect place name as the article's ப.வேலுார்.
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'பரமத்தி வேலூரில் வாழைத்தார் அனைத்தும் விற்பனை' -> 'பரமத்தி வேலூரில் அனைத்தும் விற்பனை'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+14:10:45 RN-1102 FIXED - posts with the corrected text: பரமத்தி வேலூர் ஏலத்தில் வாழைத்தார்கள் அனைத்தும் விற்பனை: ரஸ்தாலி ரூ.500 வரை
