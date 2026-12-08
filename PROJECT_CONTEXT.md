@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-07 | `fdaa222` | YouTube: a page whose Google login is refused for good is switched off (no retries) until new keys; Tirupur off |
-| 2026-12-07 | `9c75006` | posted report sent |
-| 2026-12-07 | `0ed17c7` | YouTube check: manual 'youtube_now' run uploads the top news now, also outside upload hours |
-| 2026-12-07 | `26729fa` | stories shared / Instagram pause |
-| 2026-12-07 | `d3c4014` | stories shared / Instagram pause |
-| 2026-12-07 | `f6e8e30` | YouTube: on again - 7 a day (5 news + rasipalan + gold rate), power cut always |
-| 2026-12-07 | `28d08ea` | facebook RN-1077 |
-| 2026-12-07 | `2f7a5f7` | posted RN-1077 |
-| 2026-12-07 | `a4c5f72` | stories shared / Instagram pause |
-| 2026-12-07 | `896afab` | stories shared / Instagram pause |
-| 2026-12-07 | `68deb37` | facebook RN-1075 |
-| 2026-12-07 | `ccfd230` | posted RN-1075 |
-| 2026-12-07 | `74f3a0a` | posted report sent |
-| 2026-12-07 | `1e5b76c` | stories shared / Instagram pause |
-| 2026-12-07 | `54d5138` | stories shared / Instagram pause |
-| 2026-12-07 | `8293592` | top5 mail: max 2 slides per news |
-| 2026-12-07 | `b59edda` | facebook RN-1076 |
-| 2026-12-07 | `bb97c59` | posted RN-1076 |
-| 2026-12-07 | `0ba5aa5` | top5 mail: drop the Rasipuram 360 section (7 pages) |
-| 2026-12-07 | `6252971` | top5 mail: page, handle, publisher and batch id for the ChatGPT poster project |
-| 2026-12-07 | `127aff1` | stories shared / Instagram pause |
-| 2026-12-07 | `06d2b5a` | stories shared / Instagram pause |
-| 2026-12-07 | `fe959bf` | posted report sent |
-| 2026-12-07 | `16d78fd` | stories shared / Instagram pause |
-| 2026-12-07 | `a151b17` | stories shared / Instagram pause |
-| 2026-12-07 | `1231f3a` | stories shared / Instagram pause |
-| 2026-12-07 | `82d14e9` | stories shared / Instagram pause |
-| 2026-12-07 | `62e7437` | stories shared / Instagram pause |
-| 2026-12-07 | `586079f` | stories shared / Instagram pause |
-| 2026-12-07 | `bad72d1` | stories shared / Instagram pause |
+| 2026-12-08 | `e87385c` | Instagram / Facebook posting: Meta AI info label (is_ai_generated) set at posting time; never stops a post |
+| 2026-12-08 | `2ae61b8` | stories shared / Instagram pause |
+| 2026-12-08 | `711df87` | facebook RN-1103 |
+| 2026-12-08 | `3e4743e` | posted RN-1103 |
+| 2026-12-08 | `f9fe60c` | facebook RN-1091 |
+| 2026-12-08 | `991510d` | posted RN-1091 |
+| 2026-12-08 | `8ad7c74` | stories shared / Instagram pause |
+| 2026-12-08 | `1c9cbeb` | posted report sent |
+| 2026-12-08 | `46ec54a` | rasipalan posted |
+| 2026-12-08 | `5da60b2` | stories shared / Instagram pause |
+| 2026-12-08 | `f4fd52a` | history posted |
+| 2026-12-08 | `1dfa468` | facebook RN-1072 |
+| 2026-12-08 | `57e14ba` | posted RN-1072 |
+| 2026-12-08 | `9bd30cc` | facebook RN-1078 |
+| 2026-12-08 | `bbf6ddd` | posted RN-1078 |
+| 2026-12-08 | `c1d4e8b` | facebook RN-1084 |
+| 2026-12-08 | `1c9f829` | posted RN-1084 |
+| 2026-12-08 | `9590033` | facebook RN-1081 |
+| 2026-12-08 | `471b084` | posted RN-1081 |
+| 2026-12-08 | `ea68b4c` | stories shared / Instagram pause |
+| 2026-12-08 | `13b70cc` | stories shared / Instagram pause |
+| 2026-12-07 | `0bdd1f6` | top5 mail sent |
+| 2026-12-07 | `16a9430` | powercut: notices written |
+| 2026-12-07 | `5618fe6` | powercut: notices written |
+| 2026-12-07 | `95aa372` | stories shared / Instagram pause |
+| 2026-12-07 | `018ce53` | autofix: corrected held news |
+| 2026-12-07 | `83a970e` | posted report sent |
+| 2026-12-07 | `290ddac` | stories shared / Instagram pause |
+| 2026-12-07 | `cac0766` | stories shared / Instagram pause |
+| 2026-12-07 | `31e2a7d` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
