@@ -1,116 +1,12 @@
-writing [N]: 4 மண்டலமாக பிரிக்க முடிவு - Dinakaran
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-dead for this round: groq/openai/gpt-oss-120b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-writing [N]: டூவீலர் மீது கார் மோதி மாணவன் பலி
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok groq/qwen/qwen3.8-27b (4s)
-attempt 1 groq/qwen/qwen3.8-27b: 2 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): சேந்தமங்கலம் ('சேந்தமங்கலம்; சேலம் மாவட்டம், ஆத்தூர் அருகே பைத்தூர் கிராமத்')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  reel_script has 97 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('ஒவ்வொரு மண்டலத்திலும், உதவி ஆணையர் நியமிக்கப்பட்டு பணிகள் மே')
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  reel_script has 93 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-switching away from groq/qwen/qwen3.8-27b for 10 min
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  reel_script has 81 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free fact-check unavailable, using Claude: no free model answered: None
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 5 problems
-  Headline and reel_script say the accident happened near Senthamangalam, but the article places it at Nariyan Kadu area of Sithur Nadu panchayat; 'Senthamangalam' as the location is not stated in the article (the article only says the victim is from Attur area and the bodies/hospital are at Mullukurichi)
-  slides_spec 'loc' and the location slide list 'சேந்தமங்கலம், நாமக்கல் மாவட்டம்' as the place, which is not stated in the article
-  reel_script says 'கொல்லிமலைக்கு டூவீலரில் சுற்றுலா சென்ற' and the trip is described consistently, but the caption adds an invented English line 'Engineering student? No - Senthamangalam road accident | Namakkal news' which is ungrammatical/meaningless in the Tamil caption and introduces an unsupported claim about being an engineering student
-  The caption says 'மாவட்டம்' Namakkal page context is fine, but reel_script says 'நேற்று முன்தினம்' trip and the caption calls Gopinath 'பிளஸ் 2 மாணவர்' while the article says he 'படித்து வந்தார்' (studying) - acceptable, but slides say 'பிளஸ் 2 மாணவன்' and headline says 'மாணவன்' consistent; no issue there
-  reel_script omits the detail that the victim's friend Nitheeshkumar was the driver of the scooter is included, but the article's key result (Gopinath died at Mullukurichi PHC) is present; no missing-fact problem identified apart from the location issue
-claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
-  fact-check: Headline and reel_script say the accident happened near Senthamangalam, but the article places it at Nariyan Kadu area of Sithur Nadu panchayat; 'Senthamangalam' as the location is not stated in the article (the article only says the victim is from Attur area and the bodies/hospital are at Mullukurichi)
-  fact-check: slides_spec 'loc' and the location slide list 'சேந்தமங்கலம், நாமக்கல் மாவட்டம்' as the place, which is not stated in the article
-  fact-check: reel_script says 'கொல்லிமலைக்கு டூவீலரில் சுற்றுலா சென்ற' and the trip is described consistently, but the caption adds an invented English line 'Engineering student? No - Senthamangalam road accident | Namakkal news' which is ungrammatical/meaningless in the Tamil caption and introduces an unsupported claim about being an engineering student
-  fact-check: The caption says 'மாவட்டம்' Namakkal page context is fine, but reel_script says 'நேற்று முன்தினம்' trip and the caption calls Gopinath 'பிளஸ் 2 மாணவர்' while the article says he 'படித்து வந்தார்' (studying) - acceptable, but slides say 'பிளஸ் 2 மாணவன்' and headline says 'மாணவன்' consistent; no issue there
-  fact-check: reel_script omits the detail that the victim's friend Nitheeshkumar was the driver of the scooter is included, but the article's key result (Gopinath died at Mullukurichi PHC) is present; no missing-fact problem identified apart from the location issue
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): சேந்தமங்கலம் ('சேந்தமங்கலம்; சேலம் மாவட்டம், ஆத்தூர் அருகே பைத்தூர் கிராமத்')
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  slide 2 line 1 is cut off mid-phrase ('ந்த 19 வயது கோபிநாத்') - write a complete short phrase
-  known issue card_cut_mid_phrase: card cut off mid-phrase ('சேர்ந்த 19 வயது கோபிநாத்') - rewrite so it does not happen again
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-proofread skipped: no free model answered: None
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok anthropic/claude-haiku-5-5
-real photo: no picture on the source page -> AI pictures
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.1-schnell 404: {"status":404,"title":"Not Found","detail":"Function id '105fe02c-924b-4dfa-9797-92d89c3936ad' version 'null': Specified function in account 'FquS_Ff0EmnZa2hqoRNoeBVRl923Sx13Li2fKm8B
-imagegen: black-forest-labs/flux.1-dev 404: {"status":404,"title":"Not Found","detail":"Function id '0c474133-6fd2-42f6-be29-8ebbbaeaaeb2' version 'null': Specified function in account 'FquS_Ff0EmnZa2hqoRNoeBVRl923Sx13Li2fKm8Bqp8'
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Student killed as car hits two-wheeler n'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261208-0755","first":"RN-1103"}
-posting job started at once
-write_stories.yml started
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 2 news waiting in the queue (written in priority order)
-candidate filter: collected=2
-to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
-daily maximum 30: 25 written today - this round writes at most 0 + 5
-candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
-try (N) manual=False: டூவீலர் மீது கார் மோதி மாணவன் பலி
-try (N) manual=False: 4 மண்டலமாக பிரிக்க முடிவு - Dinakaran
-NOT filed (N) 4 மண்டலமாக பிரிக்க முடிவு - Dinakaran: duplicate after write
-auto images: 1 of 1 stories ({'fal-ai/flux/dev': 1, 'fal-ai/flux/schnell': 1})
-posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 1}, time left 28 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
-queue: 1 news waiting to be written
-write_stories.yml started
-All News sheet: {"ok":true,"added":0,"updated":2} 
-stories: 1
+write round: 1 news waiting in the queue (written in priority order)
+candidate filter: checked earlier=1
+to write: 0 Rasipuram + 0 other district candidates (max 200 + 200 stories)
+daily maximum 30: 26 written today - this round writes at most 0 + 4
+candidates waiting: 0 Rasipuram, 0 Namakkal; time left 29 min
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written 
+stories: 0
