@@ -1,4 +1,4 @@
-"""owner 26 Nov: the two daily lanes (history/, jobs/) - safety first: nothing posts by accident, nothing unsourced is ever said."""
+"""owner 26 Nov: the daily jobs lane (jobs/; the history reel was removed 9 Dec) - safety first: nothing posts by accident, nothing unsourced is ever said."""
 import json
 import os
 import sys
@@ -9,15 +9,11 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
-for d in ("lanes", "history", "jobs"):
+for d in ("lanes", "jobs"):
     sys.path.insert(0, str(ROOT / d))
 import lane_common as common          # noqa: E402
 import lane_factgate as factgate        # noqa: E402
 import lane_pages as pages           # noqa: E402
-import history_writer as hw      # noqa: E402
-import history_render as hr      # noqa: E402
-import history_voice as hv       # noqa: E402
-import history_daily as hd       # noqa: E402
 import jobs_engine as je         # noqa: E402
 import jobs_render as jr         # noqa: E402
 import jobs_daily as jd          # noqa: E402
@@ -36,11 +32,10 @@ class SwitchTest(unittest.TestCase):
                 self.assertEqual(common.is_dry(), want, env)
 
     def test_no_page_is_enabled_yet_and_every_page_is_configured(self):
-        self.assertEqual(json.loads((ROOT / "history" / "config.json").read_text(encoding="utf-8"))["enabled_pages"], ["namakkal", "rasipuram"])      # owner 29 Nov: the history reel is live on the pages this repository posts to
         self.assertEqual(json.loads((ROOT / "jobs" / "config.json").read_text(encoding="utf-8"))["enabled_pages"], [])
         for k, p in pages.PAGES.items():
             self.assertTrue(all(p.get(f) for f in ("town", "district_ta", "district_en", "handle", "tag", "official_site", "aliases")), k)
-            self.assertTrue((ROOT / "history" / "topics" / f"{k}.json").exists() and (ROOT / "jobs" / "sources" / f"{k}.json").exists(), k)
+            self.assertTrue((ROOT / "jobs" / "sources" / f"{k}.json").exists(), k)
 
     def test_job_sources_start_unconfirmed(self):
         for k in pages.PAGES:
@@ -76,113 +71,6 @@ class FactGateTest(unittest.TestCase):
         self.assertTrue(any("not on the sheet" in x for x in factgate.check_history_lines([{"text": "மலைமேல் கோயில்.", "facts": ["f9"]}], TOPIC)))
         self.assertTrue(any("not based" in x for x in factgate.check_history_lines([{"text": "மலைமேல் கோயில்.", "facts": []}], TOPIC)))
         self.assertEqual(factgate.check_history_lines([{"text": "தெரியுமா?", "facts": [], "frame": True}], TOPIC), [])      # a frame line
-
-
-class HistoryWriterTest(unittest.TestCase):
-    def test_only_verified_sourced_topics_can_post(self):
-        self.assertEqual(hw.eligible(TOPIC), "")
-        self.assertIn("verified", hw.eligible(dict(TOPIC, verified=False)))
-        self.assertIn("source", hw.eligible(dict(TOPIC, sources=[])))
-        self.assertIn("facts", hw.eligible(dict(TOPIC, facts=TOPIC["facts"][:2])))
-        self.assertEqual(hw.eligible(dict(TOPIC, verified=False), allow_unverified=True), "")      # previews only
-        told = 0
-        for k in pages.PAGES:      # owner 28 Nov: the shipped banks - a verified topic has its source page and passes the fact gate
-            for t in hw.load_bank(k):
-                if not t.get("verified"):
-                    self.assertNotEqual(hw.eligible(t), "", f"{k}/{t['id']}")      # not verified: never posted
-                    continue
-                told += 1
-                self.assertEqual(hw.eligible(t), "", f"{k}/{t['id']} is verified but has no source / fewer than 3 facts")
-                self.assertTrue(all(str(x.get("url", "")).startswith("https://") for x in t["sources"]), f"{k}/{t['id']}")
-                lines, how = hw.write(t, ask=None, log=lambda *a: None)
-                self.assertEqual(hw.gate(lines, t), [], f"{k}/{t['id']}")
-                self.assertEqual(len(hw.scene_prompts(t)), 5, f"{k}/{t['id']}")
-            self.assertGreaterEqual(sum(1 for t in hw.load_bank(k) if t.get("verified")), 5, f"{k}: at least five stories to tell")
-        self.assertGreaterEqual(told, 50)
-
-    def test_pick_goes_in_order_and_cycles(self):
-        a, b = dict(TOPIC, id="a", order=2), dict(TOPIC, id="b", order=1)
-        self.assertEqual(hw.pick_topic("x", [], bank=[a, b])["id"], "b")
-        self.assertEqual(hw.pick_topic("x", ["b"], bank=[a, b])["id"], "a")
-        self.assertEqual(hw.pick_topic("x", ["a", "b"], bank=[a, b])["id"], "b")      # every topic told: the cycle starts again
-        self.assertIsNone(hw.pick_topic("x", [], bank=[dict(TOPIC, verified=False)]))
-
-    def test_plain_script_always_passes_and_a_bad_model_script_is_dropped(self):
-        lines, how = hw.write(TOPIC)
-        self.assertEqual(how, "plain")
-        self.assertEqual(hw.gate(lines, TOPIC), [])
-        liar = lambda s, u: {"lines": [{"text": "இது 1,300 ஆண்டு பழமையான கோயில்.", "facts": ["f1"]}]}      # invents an age
-        lines, how = hw.write(TOPIC, ask=liar, log=lambda *a: None)
-        self.assertEqual(how, "plain")
-        honest = lambda s, u: {"lines": [{"text": "தெரியுமா?", "facts": [], "frame": True}, {"text": "மலைமேல் கோயில் உள்ளது.", "facts": ["f1"]},
-                                         {"text": "சுமார் 1,200 படிகள் உள்ளன.", "facts": ["f2"]}]}
-        self.assertEqual(hw.write(TOPIC, ask=honest)[1], "model")
-        self.assertEqual(hw.write(TOPIC, ask=mock.Mock(side_effect=RuntimeError("down")), log=lambda *a: None)[1], "plain")
-
-    def test_pictures_never_name_a_real_person(self):
-        self.assertEqual(len(hw.scene_prompts(TOPIC)), 5)      # owner 28 Nov: five pictures tell one story (was 6)
-        god = hw.scene_prompts(dict(TOPIC, scene_hints=["the form of Lord Shiva as a stone carving", "a hill temple at sunrise"]))
-        self.assertNotIn("Shiva", " ".join(god))      # the picture model never draws a deity: the temple's own stone hall instead
-        self.assertIn("stone pillars and carved hall", god[0])
-        self.assertTrue(all("no deity figure" in x for x in god))
-        self.assertTrue(all("South India, Tamil Nadu" in x and "not a European town" in x for x in god))      # 29 Nov: the pictures must look like this land
-        with self.assertRaises(ValueError):
-            hw.scene_prompts(dict(TOPIC, scene_hints=["Tipu Sultan on a horse"]))
-
-
-class HistoryRenderAndDailyTest(unittest.TestCase):
-    def test_reel_page_is_a_seek_page_with_logo_top_right_and_no_news_bar(self):
-        lines, _ = hw.write(TOPIC)
-        p = dict(pages.page("namakkal"), logo="data:image/png;base64,AAAA")
-        html = hr.reel_page(p, TOPIC, lines, ["data:image/jpeg;base64,AAAA"] * 3, hr.estimate_times(lines))
-        self.assertIn("window.seek", html)
-        self.assertIn("window.DUR", html)
-        self.assertIn("நம்ம ஊர் வரலாறு", html)
-        self.assertRegex(html, r"#logo\{position:absolute;top:\d+px;right:\d+px")
-        self.assertNotIn("ticker", html.lower())
-        self.assertIn("AI மூலம்", hr.reel_page(p, TOPIC, lines, ["x"], hr.estimate_times(lines), ai=True))
-        self.assertNotIn("AI மூலம்", hr.reel_page(p, TOPIC, lines, ["x"], hr.estimate_times(lines), ai=False))
-        self.assertLess(hr.fit_size("x" * 120), hr.fit_size("x" * 30))
-
-    def test_caption_discloses_ai_pictures_and_names_the_sources(self):
-        lines, _ = hw.write(TOPIC)
-        cap = hd.caption(pages.page("namakkal"), TOPIC, lines, True)
-        self.assertIn("AI மூலம் உருவாக்கப்பட்டவை", cap)
-        self.assertIn("example.gov.in", cap)
-        self.assertNotIn("AI மூலம்", hd.caption(pages.page("namakkal"), TOPIC, lines, False))
-
-    def test_live_run_needs_an_enabled_page_and_posts_once_a_day_and_holds_for_approval(self):
-        day = date(2026, 12, 1)
-        self.assertIn("not enabled", hd.run_page("salem", day, dry=False))      # a page that is not in enabled_pages here
-        cfg = {"enabled_pages": ["namakkal"], "hold_until": "2026-12-14"}
-        self.assertTrue(hd.hold_active(cfg, "namakkal", day))
-        self.assertFalse(hd.hold_active(cfg, "namakkal", date(2026, 12, 15)))
-        self.assertFalse(hd.hold_active({"enabled_pages": ["namakkal"]}, "namakkal", day))
-        with tempfile.TemporaryDirectory() as t, mock.patch.object(common, "ROOT", Path(t)), mock.patch.object(hd, "config", return_value=cfg):
-            common.mark_posted("history", "namakkal", day, topic="x")
-            self.assertEqual(hd.run_page("namakkal", day, dry=False), "already posted today")
-
-    def test_with_no_verified_topic_nothing_is_built(self):
-        with mock.patch.object(hd, "config", return_value={"enabled_pages": ["namakkal"]}),                 mock.patch.object(hw, "load_bank", return_value=[dict(TOPIC, verified=False)]):      # 28 Nov: every page has topics now - an unverified bank here
-            self.assertIn("no verified topic", hd.run_page("salem", date(2026, 12, 1), dry=True))
-
-    def test_voice_timing_and_providers(self):
-        self.assertEqual(hv.line_times([2.0, 5.0]), [(0.0, 3.0), (3.0, 8.85)])
-        self.assertEqual(hv.synth([{"text": "x"}], "none", tempfile.gettempdir()), [])
-        post = mock.Mock(return_value=mock.Mock(status_code=200, json=lambda: {"audios": ["QUJD"]}))
-        self.assertEqual(hv.sarvam_say("வணக்கம்", key="K", post=post), b"ABC")
-        self.assertEqual(post.call_args.kwargs["headers"]["api-subscription-key"], "K")
-        with self.assertRaises(RuntimeError):
-            hv.sarvam_say("x", key="")
-
-
-class ApprovalTest(unittest.TestCase):
-    def test_only_real_topics_can_be_approved_and_they_are_remembered(self):
-        with tempfile.TemporaryDirectory() as t, mock.patch.object(common, "ROOT", Path(t)):
-            got = hd.approve(["namakkal:namakkal-anjaneyar", "namakkal:made-up", "mars:x", "garbage"])
-            self.assertEqual(got, ["namakkal:namakkal-anjaneyar"])
-            self.assertIn("namakkal:namakkal-anjaneyar", hd.approvals())
-            self.assertNotIn("namakkal:made-up", hd.approvals())
 
 
 # ---- jobs ----
