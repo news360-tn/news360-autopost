@@ -1,8 +1,6 @@
-bridge 'recent' did not answer (try 1 of 3): HTTPSConnectionPool(host='script.google.com', port=443): Read timed out. (read timeout=120)
-02:46:41 bridge get 'token' failed (try 1): HTTPSConnectionPool(host='script.google.com', port=443): Read timed out. (read timeout=120)
-writing [N]: வணிக வளாக விவகாரம் நாமக்கல் எம்.பி., அறிவுரை
+writing [N]: உரங்கள் பயன்பாடு குறித்து விவசாயிகளுக்கு பயிற்சி - Dinakaran
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -13,30 +11,49 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (12s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (15s)
-factcheck by gemini/gemini-3-flash-preview: 0 problems
-attempt 1 gemini/gemini-3-flash-preview: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-ok groq/openai/gpt-oss-120b (6s)
-proofread rejected (3 problems)
-  missing key: reel_script
-  missing key: caption
-  missing key: scenes
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+dead for this round: groq/qwen/qwen3.8-27b
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  slides_spec 'hl2' and 'lines' say the training covered reducing chemical fertilizer use, but this matches the article; no problem there. However, the slides_spec line 'மண் அறிவியல் பேராசிரியர் யோகநாதன்' is accurate; the actual problem is the reel_script states that Chemical fertilizer use reduction was explained as the main topic while the article only says the training was held on balanced and effective fertilizer use — this is a framing addition not clearly in the article
+  the caption's date line '🗓️ நாள்: டிச. 10, 2026' includes the year 2026, which is not stated in the article (the article only gives 'டிச.10'), although the posting-date footer is exempt from checking
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: slides_spec 'hl2' and 'lines' say the training covered reducing chemical fertilizer use, but this matches the article; no problem there. However, the slides_spec line 'மண் அறிவியல் பேராசிரியர் யோகநாதன்' is accurate; the actual problem is the reel_script states that Chemical fertilizer use reduction was explained as the main topic while the article only says the training was held on balanced and effective fertilizer use — this is a framing addition not clearly in the article
+  fact-check: the caption's date line '🗓️ நாள்: டிச. 10, 2026' includes the year 2026, which is not stated in the article (the article only gives 'டிச.10'), although the posting-date footer is exempt from checking
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The slide says 'டிசம்பர் 10 அன்று வெளியான செய்தி' (news published on December 10), but the article dateline is டிச.10 only and does not state the year or that this is the publication date; this is a date claim not clearly supported, though it matches the dateline.
+  The slide 'யார் பேசினார்?' lists 'ரசாயன உர பயன்பாட்டைக் குறைப்பதின் அவசியம் விளக்கம்' as a line, which is grammatically awkward Tamil phrasing ('குறைப்பதின்' rather than 'குறைப்பதன்') and the line structure is unclear.
+  The reel_script says the training was 'பண்ணைப்பள்ளி முறையில் நடத்தப்பட்டது' and separately that the topic was discussed, which is consistent, but the reel_script omits that the agricultural assistant director Selvi gave the explanation to farmers' doubts only generally — no critical missing fact of who did what beyond this; the reel_script does cover it.
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The slide says 'டிசம்பர் 10 அன்று வெளியான செய்தி' (news published on December 10), but the article dateline is டிச.10 only and does not state the year or that this is the publication date; this is a date claim not clearly supported, though it matches the dateline.
+  fact-check: The slide 'யார் பேசினார்?' lists 'ரசாயன உர பயன்பாட்டைக் குறைப்பதின் அவசியம் விளக்கம்' as a line, which is grammatically awkward Tamil phrasing ('குறைப்பதின்' rather than 'குறைப்பதன்') and the line structure is unclear.
+  fact-check: The reel_script says the training was 'பண்ணைப்பள்ளி முறையில் நடத்தப்பட்டது' and separately that the topic was discussed, which is consistent, but the reel_script omits that the agricultural assistant director Selvi gave the explanation to farmers' doubts only generally — no critical missing fact of who did what beyond this; the reel_script does cover it.
+hl1 shortened at a natural break: 'எருமப்பட்டியில் விவசாயிகளுக்கு உரப் பயிற்சி' -> 'எருமப்பட்டியில் உரப் பயிற்சி'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 ok anthropic/claude-haiku-5-5
 imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
 imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
@@ -47,20 +64,22 @@ image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requ
 Cloudflare R2 refused (R2 daily safety limit reached for news360 (299 MB, 72 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 Cloudflare R2 refused (R2 daily safety limit reached for news360 (299 MB, 72 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 2 for 'Sankagiri old bus stand commercial compl'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261210-0248","first":"RN-1135"}
+images made: 2 for 'Farmers trained on balanced fertiliser u'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261210-0303","first":"RN-1136"}
 posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 1 news waiting in the queue (written in priority order)
-candidate filter: collected=1
-to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)
-daily maximum 30: 2 written today - this round writes at most 0 + 28
-candidates waiting: 0 Rasipuram, 1 Namakkal; time left 25 min
-try (N) manual=False: வணிக வளாக விவகாரம் நாமக்கல் எம்.பி., அறிவுரை
+write round: 5 news waiting in the queue (written in priority order)
+candidate filter: already filed=3, collected=2
+to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
+daily maximum 30: 3 written today - this round writes at most 0 + 27
+candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
+try (N) manual=False: நாமக்கல் மண்டலத்தில் கறிக்கோழி விலை 3-வது நாளாக உயர்வு
+try (N) manual=False: உரங்கள் பயன்பாடு குறித்து விவசாயிகளுக்கு பயிற்சி - Dinakaran
+skip (N) similar to a filed story: நாமக்கல் மண்டலத்தில் கறிக்கோழி விலை 3-வது நாளாக உய
 auto images: 1 of 1 stories ({'fal-ai/flux/dev': 1, 'fal-ai/flux/schnell': 1})
 posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 1}, time left 24 min
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 1}, time left 28 min
 carousel for 0 of 1 stories, the rest reel only
 filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
 queue: 0 news waiting to be written
