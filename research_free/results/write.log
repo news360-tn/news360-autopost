@@ -1,66 +1,91 @@
-writing [N]: விநாடி- வினா போட்டி:
-ஆா்.என்.ஆக்ஸ்போா்டு பள்ளி
-மாணவா்கள் சிற
+writing [N]: கொல்லிமலை முதல் ஏலகிரி வரை: கேம்பிங் சுற்றுலாவை மேம்படுத்த அ
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (22s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  reel_script has 84 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('இதன் மூலம் ஏலகிரி மற்றும் அதன் மலைப்பகுதியைச் சுற்றி இருக்கக')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (31s)
+ok gemini/gemini-3.6-flash (14s)
+attempt 2 gemini/gemini-3.6-flash: 1 problems
+  reel_script has 96 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.6-flash (21s)
+attempt 3 gemini/gemini-3.6-flash: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('இதன் மூலம் ஏலகிரி மற்றும் அதன் மலைப்பகுதியைச் சுற்றி இருக்கக')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 poor answer - skipped for 30 min: gemini/gemini-3.6-flash
-ok gemini/gemini-3.5-flash (13s)
-factcheck by gemini/gemini-3.5-flash: 1 problems
-  The names of the winning students (Ashwanth, Siddharth, and Magilapriya) are missing from the reel_script.
-attempt 1 gemini/gemini-3.6-flash: 1 problems
-  fact-check: The names of the winning students (Ashwanth, Siddharth, and Magilapriya) are missing from the reel_script.
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (11s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (7s)
+factcheck by gemini/gemini-3-flash-preview: 1 problems
+  The claim that facilities will be of 'international standard' (சர்வதேசத் தரம்) in the reel_script and caption is an invented detail not mentioned in the article.
+attempt 4 gemini/gemini-3-flash-preview: 1 problems
+  fact-check: The claim that facilities will be of 'international standard' (சர்வதேசத் தரம்) in the reel_script and caption is an invented detail not mentioned in the article.
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.5-flash (20s)
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 62 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 66 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 79 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.5-flash (4s)
-factcheck by gemini/gemini-3.5-flash: 0 problems
-attempt 2 gemini/gemini-3.5-flash: 0 problems
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (5s)
+proofread by groq/qwen/qwen3.8-27b: 1 problems
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.5-flash (28s)
-proofread rejected (1 problems)
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+ok groq/qwen/qwen3.8-27b (3s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.5-flash (13s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-real photo too small to be presentable (395x277): https://media.dinamani.com/dinamani/2026-12-08/wa1gjkp4/pv8p2_0812chn_157_8.jpg
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.1-schnell 404: {"status":404,"title":"Not Found","detail":"Function id '105fe02c-924b-4dfa-9797-92d89c3936ad' version 'null': Specified function in account 'FquS_Ff0EmnZa2hqoRNoeBVRl923Sx13Li2fKm8B
-imagegen: black-forest-labs/flux.1-dev 404: {"status":404,"title":"Not Found","detail":"Function id '0c474133-6fd2-42f6-be29-8ebbbaeaaeb2' version 'null': Specified function in account 'FquS_Ff0EmnZa2hqoRNoeBVRl923Sx13Li2fKm8Bqp8'
-image match: False The photo does not show Collector Madhubalan or school students; it depicts an older official presenting a certificate t
-image match: False The photo depicts adult office workers in a business setting rather than school students receiving commendation from a D
-image match: False The image shows a person holding a certificate in front of a school gate, not students being commended by Collector Madh
-image match: False The photo shows a person holding a certificate in front of the school gate, but it does not show Collector Madhubalan or
-images made: 2 for 'Pandamangalam RN Oxford Public School st'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261209-1441","first":"RN-1129"}
+real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
+real photo: vision check out of free quota
+image match: True The photo shows wooden frames set up on red soil at an elevated hilltop view, representing tent platforms/campsite setup
+image match: False The photo only shows a generic campfire on red soil and does not depict any news event, government announcement, PPP pro
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Govt seeks private firms via PPP to upgr'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261209-1640","first":"RN-1130"}
 posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 8 news waiting in the queue (written in priority order)
-candidate filter: already filed=5, collected=3
-to write: 2 Rasipuram + 1 other district candidates (max 200 + 200 stories)
-daily maximum 30: 23 written today - this round writes at most 2 + 5
-candidates waiting: 2 Rasipuram, 1 Namakkal; time left 29 min
-try (R) manual=False: டூவீலர் திருடிய 2 பேர் கைது
-try (N) manual=False: விநாடி- வினா போட்டி:
-ஆா்.என்.ஆக்ஸ்போா்டு பள்ளி
-மாணவா்கள் சிற
-try (R) manual=False: மஞ்சள் விலை சரிவால் விவசாயிகள் கவலை
-skip (R) similar to a filed story: மஞ்சள் விலை சரிவால் விவசாயிகள் கவலை
-skip (R) similar to a filed story: டூவீலர் திருடிய 2 பேர் கைது
-auto images: 1 of 1 stories ({'fal-ai/flux/dev': 2, 'fal-ai/flux/schnell': 2})
+write round: 10 news waiting in the queue (written in priority order)
+candidate filter: already filed=6, collected=4
+to write: 0 Rasipuram + 4 other district candidates (max 200 + 200 stories)
+daily maximum 30: 24 written today - this round writes at most 0 + 6
+candidates waiting: 0 Rasipuram, 4 Namakkal; time left 29 min
+try (N) manual=False: ஏரியில் மூதாட்டி உடல் போலீசார் விசாரணை
+try (N) manual=False: கொல்லிமலை முதல் ஏலகிரி வரை: கேம்பிங் சுற்றுலாவை மேம்படுத்த அ
+try (N) manual=False: காலை உணவு திட்டத்தில் 63,772 மாணவர்கள் பயன்
+skip (N) similar to a filed story: காலை உணவு திட்டத்தில் 63,772 மாணவர்கள் பயன்
+try (N) manual=False: மத அரசியல் செய்யும் எண்ணம் பிரதமருக்கு இல்லை
+skip (N) same event as RN-1077: மத அரசியல் செய்யும் எண்ணம் பிரதமருக்கு இல்லை
+skip (N) similar to a filed story: ஏரியில் மூதாட்டி உடல் போலீசார் விசாரணை
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
 posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 1}, done={'R': 0, 'N': 1}, time left 25 min
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 4}, done={'R': 0, 'N': 1}, time left 24 min
 carousel for 0 of 1 stories, the rest reel only
 filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
+All News sheet: {"ok":true,"added":1,"updated":0} 
 stories: 1
