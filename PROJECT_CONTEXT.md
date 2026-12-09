@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-08 | `7b89238` | Meta AI label: own switch (meta_ai_label, on); rasipalan / gold / top 5 posts labelled too; retry without the label only on a refused parameter |
-| 2026-12-08 | `4f7fc9f` | facebook RN-1086 |
-| 2026-12-08 | `e2f2c2c` | posted RN-1086 |
-| 2026-12-08 | `e87385c` | Instagram / Facebook posting: Meta AI info label (is_ai_generated) set at posting time; never stops a post |
-| 2026-12-08 | `2ae61b8` | stories shared / Instagram pause |
-| 2026-12-08 | `711df87` | facebook RN-1103 |
-| 2026-12-08 | `3e4743e` | posted RN-1103 |
-| 2026-12-08 | `f9fe60c` | facebook RN-1091 |
-| 2026-12-08 | `991510d` | posted RN-1091 |
-| 2026-12-08 | `8ad7c74` | stories shared / Instagram pause |
-| 2026-12-08 | `1c9cbeb` | posted report sent |
-| 2026-12-08 | `46ec54a` | rasipalan posted |
-| 2026-12-08 | `5da60b2` | stories shared / Instagram pause |
-| 2026-12-08 | `f4fd52a` | history posted |
-| 2026-12-08 | `1dfa468` | facebook RN-1072 |
-| 2026-12-08 | `57e14ba` | posted RN-1072 |
-| 2026-12-08 | `9bd30cc` | facebook RN-1078 |
-| 2026-12-08 | `bbf6ddd` | posted RN-1078 |
-| 2026-12-08 | `c1d4e8b` | facebook RN-1084 |
-| 2026-12-08 | `1c9f829` | posted RN-1084 |
-| 2026-12-08 | `9590033` | facebook RN-1081 |
-| 2026-12-08 | `471b084` | posted RN-1081 |
-| 2026-12-08 | `ea68b4c` | stories shared / Instagram pause |
-| 2026-12-08 | `13b70cc` | stories shared / Instagram pause |
-| 2026-12-07 | `0bdd1f6` | top5 mail sent |
-| 2026-12-07 | `16a9430` | powercut: notices written |
-| 2026-12-07 | `5618fe6` | powercut: notices written |
-| 2026-12-07 | `95aa372` | stories shared / Instagram pause |
-| 2026-12-07 | `018ce53` | autofix: corrected held news |
-| 2026-12-07 | `83a970e` | posted report sent |
+| 2026-12-09 | `a3d1ac1` | Facebook limit: 6-hour pause; old news sent to the Sheet once |
+| 2026-12-09 | `d333657` | stories shared / Instagram pause |
+| 2026-12-09 | `edac17f` | posted report sent |
+| 2026-12-09 | `7951a38` | facebook RN-1115 |
+| 2026-12-09 | `220ed3f` | posted RN-1115 |
+| 2026-12-09 | `57d53eb` | top5 mail sent |
+| 2026-12-09 | `e3654bb` | stories shared / Instagram pause |
+| 2026-12-09 | `6509527` | stories shared / Instagram pause |
+| 2026-12-09 | `a3e8567` | facebook RN-1107 |
+| 2026-12-09 | `b3ec0ed` | posted RN-1107 |
+| 2026-12-09 | `699e8aa` | stories shared / Instagram pause |
+| 2026-12-09 | `8aa8125` | powercut: notices written |
+| 2026-12-09 | `948d296` | stories shared / Instagram pause |
+| 2026-12-09 | `b082e8e` | stories shared / Instagram pause |
+| 2026-12-09 | `2935735` | powercut: notices written |
+| 2026-12-09 | `0903c91` | facebook RN-1109 |
+| 2026-12-09 | `39015e3` | posted RN-1109 |
+| 2026-12-09 | `bbe0523` | stories shared / Instagram pause |
+| 2026-12-09 | `10fbc92` | stories shared / Instagram pause |
+| 2026-12-09 | `34fe1c2` | goldrate posted |
+| 2026-12-09 | `67e93aa` | autofix: corrected held news |
+| 2026-12-09 | `b37d7c2` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-09 | `a6fb76d` | stories shared / Instagram pause |
+| 2026-12-09 | `2c02c38` | facebook RN-1108 |
+| 2026-12-09 | `02cc84b` | posted RN-1108 |
+| 2026-12-09 | `7271190` | stories shared / Instagram pause |
+| 2026-12-09 | `74049d5` | stories shared / Instagram pause |
+| 2026-12-09 | `68e2c39` | stories shared / Instagram pause |
+| 2026-12-09 | `67d290c` | stories shared / Instagram pause |
+| 2026-12-09 | `24dd405` | facebook RN-1126 |
 <!-- recent-changes:end -->
