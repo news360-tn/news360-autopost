@@ -70,6 +70,14 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-09 | `775f741` | Stop Facebook for the daily rasipalan and gold rate |
+| 2026-12-09 | `d499c9e` | stories shared / Instagram pause |
+| 2026-12-09 | `05b38f7` | stories shared / Instagram pause |
+| 2026-12-09 | `59dad07` | stories shared / Instagram pause |
+| 2026-12-09 | `c8b0fcd` | stories shared / Instagram pause |
+| 2026-12-09 | `fb9de68` | stories shared / Instagram pause |
+| 2026-12-09 | `50bf1b6` | stories shared / Instagram pause |
+| 2026-12-09 | `0059f2f` | stories shared / Instagram pause |
 | 2026-12-09 | `3967c4a` | Rasipalan: one reel per group on Instagram (1 page + 3 collaborators) |
 | 2026-12-09 | `9bece83` | stories shared / Instagram pause |
 | 2026-12-09 | `df94286` | stories shared / Instagram pause |
@@ -92,12 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-09 | `8463d2e` | stories shared / Instagram pause |
 | 2026-12-09 | `a73a277` | facebook RN-1129 |
 | 2026-12-09 | `877ae3a` | posted RN-1129 |
-| 2026-12-09 | `504b988` | stories shared / Instagram pause |
-| 2026-12-09 | `b7a7841` | stories shared / Instagram pause |
-| 2026-12-09 | `7c65252` | stories shared / Instagram pause |
-| 2026-12-09 | `97f6b62` | stories shared / Instagram pause |
-| 2026-12-09 | `d9c964f` | stories shared / Instagram pause |
-| 2026-12-09 | `016b3bf` | stories shared / Instagram pause |
-| 2026-12-09 | `18cfc76` | stories shared / Instagram pause |
-| 2026-12-09 | `3143fb8` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
