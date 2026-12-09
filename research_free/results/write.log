@@ -1,91 +1,138 @@
-writing [N]: கொல்லிமலை முதல் ஏலகிரி வரை: கேம்பிங் சுற்றுலாவை மேம்படுத்த அ
+writing [R]: கல்லூரி பேருந்து ஓட்டுநரின் கட்டுப்பாட்டை இழந்து விபத்து: பெ
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (22s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  reel_script has 84 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('இதன் மூலம் ஏலகிரி மற்றும் அதன் மலைப்பகுதியைச் சுற்றி இருக்கக')
+writing [N]: தென்மாவட்ட பயணிகளுக்கு நற்செய்தி: மைசூர் - பெங்களூர் - செங்க
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (14s)
-attempt 2 gemini/gemini-3.6-flash: 1 problems
-  reel_script has 96 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (21s)
-attempt 3 gemini/gemini-3.6-flash: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('இதன் மூலம் ஏலகிரி மற்றும் அதன் மலைப்பகுதியைச் சுற்றி இருக்கக')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (11s)
+fail gemini/gemini-3.6-flash: Expecting ',' delimiter: line 41 column 3 (char 1223)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+ok gemini/gemini-3-flash-preview (9s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (7s)
-factcheck by gemini/gemini-3-flash-preview: 1 problems
-  The claim that facilities will be of 'international standard' (சர்வதேசத் தரம்) in the reel_script and caption is an invented detail not mentioned in the article.
-attempt 4 gemini/gemini-3-flash-preview: 1 problems
-  fact-check: The claim that facilities will be of 'international standard' (சர்வதேசத் தரம்) in the reel_script and caption is an invented detail not mentioned in the article.
+ok gemini/gemini-3-flash-preview (19s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 04, ('வரும் டிச.21, டிச.28, ஜன.04, ஜன.11, ஜன.18 ஆகிய திங்கள்கிழமைக'); 05, ('மறுமார்க்கத்தில், வரும் டிச.22, டிச.29, ஜன.05, ஜன.12, ஜன.19 ')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (10s)
+factcheck by gemini/gemini-3-flash-preview: 2 problems
+  The mention of a police investigation in the reel script and slides is an invented detail not found in the article.
+  The year 2026 in the caption date is incorrect.
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  fact-check: The mention of a police investigation in the reel script and slides is an invented detail not found in the article.
+  fact-check: The year 2026 in the caption date is incorrect.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (37s)
+attempt 2 gemini/gemini-3-flash-preview: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 04, ('வரும் டிச.21, டிச.28, ஜன.04, ஜன.11, ஜன.18 ஆகிய திங்கள்கிழமைக'); 30 ('வரும் டிச.21, டிச.28, ஜன.04, ஜன.11, ஜன.18 ஆகிய திங்கள்கிழமைக'); 05, ('மறுமார்க்கத்தில், வரும் டிச.22, டிச.29, ஜன.05, ஜன.12, ஜன.19 '); 7 ('06252 – பிற்பகல் 3 மணிக்குப் புறப்பட்டு, மறுநாள் புதன்கிழமை '); 45 ('06252 – பிற்பகல் 3 மணிக்குப் புறப்பட்டு, மறுநாள் புதன்கிழமை ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+dead for this round: groq/qwen/qwen3.8-27b
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  reel_script has 62 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  known issue meta_article: cards talks about the article instead of the news ('குறிப்பிடப்படவில்லை') - rewrite so it does not happen again
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  reel_script has 66 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): நாமக்கல் ('நாமக்கல் மாவட்டம் ராசிபுரத்தில் உள்ள தனியார் கல்லூரி பேருந்த')
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  reel_script has 79 words; need 100-160 (the key facts once each, in at most 90 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/qwen/qwen3.8-27b (5s)
-proofread by groq/qwen/qwen3.8-27b: 1 problems
+free fact-check unavailable, using Claude: no free model answered: None
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The reel_script says the bus driver was injured; the article only says the driver was injured and admitted, which matches, but the reel_script omits that the driver was admitted to Salem Government Head Hospital (it is included, so no issue there)
+  The reel_script and slides say the bus belonged to a private college but describe it as a 'Rasipuram' bus carrying students, while the article says the bus was from Rasipuram en route to pick up students; the slide line 'ராசிபுரத்தின் தனியார் கல்லூரி பேருந்து விபத்தில் சிக்கியது' is a clumsy but not clearly false description
+  The slide 'எப்போது?' line 'மாணவ மாணவிகளை ஏற்றிச் செல்லும் வழியில் நடந்தது' implies the bus was carrying students at the time of the crash, which the article does not state (the bus was coming to pick up students)
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The reel_script says the bus driver was injured; the article only says the driver was injured and admitted, which matches, but the reel_script omits that the driver was admitted to Salem Government Head Hospital (it is included, so no issue there)
+  fact-check: The reel_script and slides say the bus belonged to a private college but describe it as a 'Rasipuram' bus carrying students, while the article says the bus was from Rasipuram en route to pick up students; the slide line 'ராசிபுரத்தின் தனியார் கல்லூரி பேருந்து விபத்தில் சிக்கியது' is a clumsy but not clearly false description
+  fact-check: The slide 'எப்போது?' line 'மாணவ மாணவிகளை ஏற்றிச் செல்லும் வழியில் நடந்தது' implies the bus was carrying students at the time of the crash, which the article does not state (the bus was coming to pick up students)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-ok groq/qwen/qwen3.8-27b (3s)
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 real photo: vision check unavailable: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:ge
 real photo: vision check out of free quota
-image match: True The photo shows wooden frames set up on red soil at an elevated hilltop view, representing tent platforms/campsite setup
-image match: False The photo only shows a generic campfire on red soil and does not depict any news event, government announcement, PPP pro
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 04, ('வரும் டிச.21, டிச.28, ஜன.04, ஜன.11, ஜன.18 ஆகிய திங்கள்கிழமைக'); 05, ('மறுமார்க்கத்தில், வரும் டிச.22, டிச.29, ஜன.05, ஜன.12, ஜன.19 ')
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Govt seeks private firms via PPP to upgr'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261209-1640","first":"RN-1130"}
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'College bus loses control near Nallampat'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261209-1834","first":"RN-1131"}
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 posting job started at once
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The reel_script and caption say the reservation should be made / 'பயணிகள் முன்பதிவு செய்து பயணத்தைத் திட்டமிடுங்கள்' and 'முன்பதிவைச் சரிபார்த்துக்கொள்ளுங்கள்', but the article says nothing about booking or reservation.
+  The slides_spec says 'செங்கோட்டை சேர்வு மறுநாள் பகல் 12.30' and 'மைசூரு சேர்வு மறுநாள் காலை 7.45' - the arrival times are stated as 'சேர்வு' (arrival) which is acceptable, but the slide line 'வரும் டிச.21, டிச.28, ஜன.04, ஜன.11, ஜன.18 திங்கள்' in the departure slide omits that these are Mondays for departure from Mysuru, making the slide mix two facts (train 06251 departure and Monday schedule) into one sentence with unclear meaning.
+  The slides_spec route slide says 'சேலம், நாமக்கல், கரூர், திண்டுக்கல், மதுரை' and 'இராஜபாளையம், சங்கரன்கோவில் வழியாகவும்', which is grammatically awkward and mixes route lists; 'பெங்களூர் வழியாக இயக்கம்' omits Hosur/Dharmapuri but this is minor.
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The reel_script and caption say the reservation should be made / 'பயணிகள் முன்பதிவு செய்து பயணத்தைத் திட்டமிடுங்கள்' and 'முன்பதிவைச் சரிபார்த்துக்கொள்ளுங்கள்', but the article says nothing about booking or reservation.
+  fact-check: The slides_spec says 'செங்கோட்டை சேர்வு மறுநாள் பகல் 12.30' and 'மைசூரு சேர்வு மறுநாள் காலை 7.45' - the arrival times are stated as 'சேர்வு' (arrival) which is acceptable, but the slide line 'வரும் டிச.21, டிச.28, ஜன.04, ஜன.11, ஜன.18 திங்கள்' in the departure slide omits that these are Mondays for departure from Mysuru, making the slide mix two facts (train 06251 departure and Monday schedule) into one sentence with unclear meaning.
+  fact-check: The slides_spec route slide says 'சேலம், நாமக்கல், கரூர், திண்டுக்கல், மதுரை' and 'இராஜபாளையம், சங்கரன்கோவில் வழியாகவும்', which is grammatically awkward and mixes route lists; 'பெங்களூர் வழியாக இயக்கம்' omits Hosur/Dharmapuri but this is minor.
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 04, ('வரும் டிச.21, டிச.28, ஜன.04, ஜன.11, ஜன.18 ஆகிய திங்கள்கிழமைக'); 05, ('மறுமார்க்கத்தில், வரும் டிச.22, டிச.29, ஜன.05, ஜன.12, ஜன.19 ')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+real photo: vision check resting (free quota busy)
+image match: False The photo shows a generic scene of passengers walking along a railway line and platform, which does not depict the speci
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Mysuru-Sengottai special train to run fo'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261209-1834","first":"RN-1132"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
 write round: 10 news waiting in the queue (written in priority order)
 candidate filter: already filed=6, collected=4
-to write: 0 Rasipuram + 4 other district candidates (max 200 + 200 stories)
-daily maximum 30: 24 written today - this round writes at most 0 + 6
-candidates waiting: 0 Rasipuram, 4 Namakkal; time left 29 min
-try (N) manual=False: ஏரியில் மூதாட்டி உடல் போலீசார் விசாரணை
-try (N) manual=False: கொல்லிமலை முதல் ஏலகிரி வரை: கேம்பிங் சுற்றுலாவை மேம்படுத்த அ
+to write: 1 Rasipuram + 3 other district candidates (max 200 + 200 stories)
+daily maximum 30: 25 written today - this round writes at most 1 + 4
+candidates waiting: 1 Rasipuram, 3 Namakkal; time left 29 min
+try (R) manual=False: கல்லூரி பேருந்து ஓட்டுநரின் கட்டுப்பாட்டை இழந்து விபத்து: பெ
+try (N) manual=False: தென்மாவட்ட பயணிகளுக்கு நற்செய்தி: மைசூர் - பெங்களூர் - செங்க
 try (N) manual=False: காலை உணவு திட்டத்தில் 63,772 மாணவர்கள் பயன்
 skip (N) similar to a filed story: காலை உணவு திட்டத்தில் 63,772 மாணவர்கள் பயன்
 try (N) manual=False: மத அரசியல் செய்யும் எண்ணம் பிரதமருக்கு இல்லை
 skip (N) same event as RN-1077: மத அரசியல் செய்யும் எண்ணம் பிரதமருக்கு இல்லை
-skip (N) similar to a filed story: ஏரியில் மூதாட்டி உடல் போலீசார் விசாரணை
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 4}, done={'R': 0, 'N': 1}, time left 24 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 3}, done={'R': 1, 'N': 1}, time left 26 min
+carousel for 0 of 2 stories, the rest reel only
+filed: 1 Rasipuram + 1 Namakkal (targets 200 + 200)
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":0,"updated":2} 
+stories: 2
