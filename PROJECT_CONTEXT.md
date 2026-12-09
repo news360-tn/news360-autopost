@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-09 | `a3d1ac1` | Facebook limit: 6-hour pause; old news sent to the Sheet once |
-| 2026-12-09 | `d333657` | stories shared / Instagram pause |
-| 2026-12-09 | `edac17f` | posted report sent |
-| 2026-12-09 | `7951a38` | facebook RN-1115 |
-| 2026-12-09 | `220ed3f` | posted RN-1115 |
-| 2026-12-09 | `57d53eb` | top5 mail sent |
-| 2026-12-09 | `e3654bb` | stories shared / Instagram pause |
-| 2026-12-09 | `6509527` | stories shared / Instagram pause |
-| 2026-12-09 | `a3e8567` | facebook RN-1107 |
-| 2026-12-09 | `b3ec0ed` | posted RN-1107 |
-| 2026-12-09 | `699e8aa` | stories shared / Instagram pause |
-| 2026-12-09 | `8aa8125` | powercut: notices written |
-| 2026-12-09 | `948d296` | stories shared / Instagram pause |
-| 2026-12-09 | `b082e8e` | stories shared / Instagram pause |
-| 2026-12-09 | `2935735` | powercut: notices written |
-| 2026-12-09 | `0903c91` | facebook RN-1109 |
-| 2026-12-09 | `39015e3` | posted RN-1109 |
-| 2026-12-09 | `bbe0523` | stories shared / Instagram pause |
-| 2026-12-09 | `10fbc92` | stories shared / Instagram pause |
-| 2026-12-09 | `34fe1c2` | goldrate posted |
-| 2026-12-09 | `67e93aa` | autofix: corrected held news |
-| 2026-12-09 | `b37d7c2` | comments: normal comments recorded (not e-mailed) |
-| 2026-12-09 | `a6fb76d` | stories shared / Instagram pause |
-| 2026-12-09 | `2c02c38` | facebook RN-1108 |
-| 2026-12-09 | `02cc84b` | posted RN-1108 |
-| 2026-12-09 | `7271190` | stories shared / Instagram pause |
-| 2026-12-09 | `74049d5` | stories shared / Instagram pause |
-| 2026-12-09 | `68e2c39` | stories shared / Instagram pause |
-| 2026-12-09 | `67d290c` | stories shared / Instagram pause |
-| 2026-12-09 | `24dd405` | facebook RN-1126 |
+| 2026-12-09 | `8c6b671` | Use AI pictures only: the source article's photo step is off |
+| 2026-12-09 | `1fad086` | stories shared / Instagram pause |
+| 2026-12-09 | `8463d2e` | stories shared / Instagram pause |
+| 2026-12-09 | `a73a277` | facebook RN-1129 |
+| 2026-12-09 | `877ae3a` | posted RN-1129 |
+| 2026-12-09 | `504b988` | stories shared / Instagram pause |
+| 2026-12-09 | `b7a7841` | stories shared / Instagram pause |
+| 2026-12-09 | `7c65252` | stories shared / Instagram pause |
+| 2026-12-09 | `97f6b62` | stories shared / Instagram pause |
+| 2026-12-09 | `d9c964f` | stories shared / Instagram pause |
+| 2026-12-09 | `016b3bf` | stories shared / Instagram pause |
+| 2026-12-09 | `18cfc76` | stories shared / Instagram pause |
+| 2026-12-09 | `3143fb8` | stories shared / Instagram pause |
+| 2026-12-09 | `00727e8` | facebook RN-1130 |
+| 2026-12-09 | `9a51e10` | posted RN-1130 |
+| 2026-12-09 | `86a441d` | stories shared / Instagram pause |
+| 2026-12-09 | `007dfc1` | stories shared / Instagram pause |
+| 2026-12-09 | `9d2b3a1` | stories shared / Instagram pause |
+| 2026-12-09 | `7c707d2` | stories shared / Instagram pause |
+| 2026-12-09 | `255f348` | stories shared / Instagram pause |
+| 2026-12-09 | `1d8f61a` | stories shared / Instagram pause |
+| 2026-12-09 | `daa12b1` | stories shared / Instagram pause |
+| 2026-12-09 | `0135bc6` | stories shared / Instagram pause |
+| 2026-12-09 | `ffbd16a` | facebook RN-1125 |
+| 2026-12-09 | `0dcfc7c` | posted RN-1125 |
+| 2026-12-09 | `ee15168` | stories shared / Instagram pause |
+| 2026-12-09 | `42bad17` | stories shared / Instagram pause |
+| 2026-12-09 | `ea48a89` | stories shared / Instagram pause |
+| 2026-12-09 | `4fe57fe` | stories shared / Instagram pause |
+| 2026-12-09 | `089016c` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
