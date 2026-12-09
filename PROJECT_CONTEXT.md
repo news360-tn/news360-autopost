@@ -70,6 +70,17 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-09 | `3967c4a` | Rasipalan: one reel per group on Instagram (1 page + 3 collaborators) |
+| 2026-12-09 | `9bece83` | stories shared / Instagram pause |
+| 2026-12-09 | `df94286` | stories shared / Instagram pause |
+| 2026-12-09 | `8e1fef6` | stories shared / Instagram pause |
+| 2026-12-09 | `ec630ec` | posted report sent |
+| 2026-12-09 | `e176606` | stories shared / Instagram pause |
+| 2026-12-09 | `4c2b771` | posted report sent |
+| 2026-12-09 | `bf6f927` | Remove the temporary history-reel check job (owner: do not delete the old reels) |
+| 2026-12-09 | `0afa7d5` | stories shared / Instagram pause |
+| 2026-12-09 | `2fffe48` | temporary: check the old history reels before deleting them (branch only, never merged) |
+| 2026-12-09 | `e97d6eb` | stories shared / Instagram pause |
 | 2026-12-09 | `37f2f4f` | Remove the history reel (நம்ம ஊர் வரலாறு) completely |
 | 2026-12-09 | `97dea6c` | stories shared / Instagram pause |
 | 2026-12-09 | `b24a65c` | stories shared / Instagram pause |
@@ -89,15 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-09 | `016b3bf` | stories shared / Instagram pause |
 | 2026-12-09 | `18cfc76` | stories shared / Instagram pause |
 | 2026-12-09 | `3143fb8` | stories shared / Instagram pause |
-| 2026-12-09 | `00727e8` | facebook RN-1130 |
-| 2026-12-09 | `9a51e10` | posted RN-1130 |
-| 2026-12-09 | `86a441d` | stories shared / Instagram pause |
-| 2026-12-09 | `007dfc1` | stories shared / Instagram pause |
-| 2026-12-09 | `9d2b3a1` | stories shared / Instagram pause |
-| 2026-12-09 | `7c707d2` | stories shared / Instagram pause |
-| 2026-12-09 | `255f348` | stories shared / Instagram pause |
-| 2026-12-09 | `1d8f61a` | stories shared / Instagram pause |
-| 2026-12-09 | `daa12b1` | stories shared / Instagram pause |
-| 2026-12-09 | `0135bc6` | stories shared / Instagram pause |
-| 2026-12-09 | `ffbd16a` | facebook RN-1125 |
 <!-- recent-changes:end -->
