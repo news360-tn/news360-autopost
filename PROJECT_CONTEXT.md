@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-09 | `775f741` | Stop Facebook for the daily rasipalan and gold rate |
-| 2026-12-09 | `d499c9e` | stories shared / Instagram pause |
-| 2026-12-09 | `05b38f7` | stories shared / Instagram pause |
-| 2026-12-09 | `59dad07` | stories shared / Instagram pause |
-| 2026-12-09 | `c8b0fcd` | stories shared / Instagram pause |
-| 2026-12-09 | `fb9de68` | stories shared / Instagram pause |
-| 2026-12-09 | `50bf1b6` | stories shared / Instagram pause |
-| 2026-12-09 | `0059f2f` | stories shared / Instagram pause |
-| 2026-12-09 | `3967c4a` | Rasipalan: one reel per group on Instagram (1 page + 3 collaborators) |
-| 2026-12-09 | `9bece83` | stories shared / Instagram pause |
-| 2026-12-09 | `df94286` | stories shared / Instagram pause |
-| 2026-12-09 | `8e1fef6` | stories shared / Instagram pause |
-| 2026-12-09 | `ec630ec` | posted report sent |
-| 2026-12-09 | `e176606` | stories shared / Instagram pause |
-| 2026-12-09 | `4c2b771` | posted report sent |
-| 2026-12-09 | `bf6f927` | Remove the temporary history-reel check job (owner: do not delete the old reels) |
-| 2026-12-09 | `0afa7d5` | stories shared / Instagram pause |
-| 2026-12-09 | `2fffe48` | temporary: check the old history reels before deleting them (branch only, never merged) |
-| 2026-12-09 | `e97d6eb` | stories shared / Instagram pause |
-| 2026-12-09 | `37f2f4f` | Remove the history reel (நம்ம ஊர் வரலாறு) completely |
-| 2026-12-09 | `97dea6c` | stories shared / Instagram pause |
-| 2026-12-09 | `b24a65c` | stories shared / Instagram pause |
-| 2026-12-09 | `89335b8` | stories shared / Instagram pause |
-| 2026-12-09 | `66caf9c` | stories shared / Instagram pause |
-| 2026-12-09 | `c5b09db` | stories shared / Instagram pause |
-| 2026-12-09 | `8c6b671` | Use AI pictures only: the source article's photo step is off |
-| 2026-12-09 | `1fad086` | stories shared / Instagram pause |
-| 2026-12-09 | `8463d2e` | stories shared / Instagram pause |
-| 2026-12-09 | `a73a277` | facebook RN-1129 |
-| 2026-12-09 | `877ae3a` | posted RN-1129 |
+| 2026-12-10 | `3fdf949` | Rasipalan and gold reels: group themes, 360 logo, gold collab, news accept |
+| 2026-12-10 | `1a16794` | facebook RN-1155 |
+| 2026-12-10 | `0b1d626` | posted RN-1155 |
+| 2026-12-10 | `05c78a2` | stories shared / Instagram pause |
+| 2026-12-10 | `6709d13` | facebook retry |
+| 2026-12-10 | `857e001` | facebook RN-1158 |
+| 2026-12-10 | `ed1b915` | posted RN-1158 |
+| 2026-12-10 | `1b4edf0` | stories shared / Instagram pause |
+| 2026-12-10 | `d67a01a` | facebook RN-1146 |
+| 2026-12-10 | `ba0db6e` | posted RN-1146 |
+| 2026-12-10 | `0160684` | stories shared / Instagram pause |
+| 2026-12-10 | `82542ed` | stories shared / Instagram pause |
+| 2026-12-10 | `2787dc0` | autofix: corrected held news |
+| 2026-12-10 | `200947c` | stories shared / Instagram pause |
+| 2026-12-10 | `ff8fcf3` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-10 | `0db9c46` | rasipalan posted |
+| 2026-12-10 | `da825a1` | stories shared / Instagram pause |
+| 2026-12-10 | `6f90bb7` | facebook RN-1140 |
+| 2026-12-10 | `23d9c89` | posted RN-1140 |
+| 2026-12-10 | `c2b2c56` | facebook RN-1143 |
+| 2026-12-10 | `f52610a` | posted RN-1143 |
+| 2026-12-10 | `beee1ea` | facebook RN-1134 |
+| 2026-12-10 | `62dcd37` | posted RN-1134 |
+| 2026-12-10 | `bed3266` | facebook RN-1144 |
+| 2026-12-10 | `bd44b57` | posted RN-1144 |
+| 2026-12-10 | `03c6dc6` | top5 mail sent |
+| 2026-12-10 | `bf93d77` | stories shared / Instagram pause |
+| 2026-12-10 | `b024c79` | stories shared / Instagram pause |
+| 2026-12-10 | `7a3d80d` | stories shared / Instagram pause |
+| 2026-12-10 | `84a29ae` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
