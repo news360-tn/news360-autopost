@@ -1,9 +1,38 @@
-07:08:39 bridge get 'queue' failed (try 1): HTTPSConnectionPool(host='script.google.com', port=443): Read timed out. (read timeout=120)
-07:09:05 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-07:09:05 1 held news to fix: ['RN-1138']
+17:02:06 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+17:02:06 3 held news to fix: ['RN-1149', 'RN-1152', 'RN-1159']
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.6-flash (34s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.6-flash (3s)
+factcheck by gemini/gemini-3.6-flash: 0 problems
+attempt 1 gemini/gemini-3.6-flash: 0 problems
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (15s)
+ok gemini/gemini-3.6-flash (10s)
+proofread rejected (1 problems)
+  slide 3 title longer than 18 characters
+17:02:58 RN-1149 FIXED - posts with the corrected text: நாமக்கல் நல்லிபாளையம் சப்வேயில் கழிவுநீர் தேங்கி சுகாதார சீர்கேடு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (38s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (5s)
+factcheck by gemini/gemini-3.6-flash: 0 problems
+attempt 1 gemini/gemini-3.6-flash: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (17s)
+proofread rejected (1 problems)
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+17:04:02 RN-1152 FIXED - posts with the corrected text: எலச்சிபாளையம் அரசுப் பள்ளியில் மாற்றுத்திறன் மாணவர்களுக்கு மருத்துவ முகாம்: 63 ப
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (17s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -11,42 +40,36 @@ fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
+ok gemini/gemini-3.5-flash (18s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.5-flash (5s)
+factcheck by gemini/gemini-3.5-flash: 1 problems
+  Slide 2 states Town President Gokulnath 'முன்னிலை' (in presence/front), whereas the article states that both District President Satheeshkumar and Town President Gokulnath presided ('தலைமை வகித்தனர்')
+attempt 2 gemini/gemini-3.5-flash: 1 problems
+  fact-check: Slide 2 states Town President Gokulnath 'முன்னிலை' (in presence/front), whereas the article states that both District President Satheeshkumar and Town President Gokulnath presided ('தலைமை வகித்தனர்')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (5s)
-factcheck by gemini/gemini-3-flash-preview: 0 problems
-attempt 1 gemini/gemini-3.6-flash: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
-ok groq/qwen/qwen3.8-27b (10s)
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
-dead for this round: groq/qwen/qwen3.8-27b
-free fact-check unavailable, using Claude: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 6 problems
-  reel_script says the camp was held at 'பெலாப்பாடி ஊராட்சி ஒன்றிய தொடக்கப் பள்ளி' (fine) but the slides_spec 'எங்கே நடைபெற்றது?' slide says 'கொல்லிமலை திருப்புளிநாடு பெலாப்பாடி பள்ளியில்' — acceptable; however reel_script omits the key fact that the Kolli Hills camp was held under the district collector's presidency with other officials, no problem there; main issue: reel_script says 'வேளாண்மைத் துறை' and 'கூட்டுறவுத் துறை' among aid providers, which is supported, but reel_script claims 'நெகிழி தடுப்பு மற்றும் துணிப்பை வழங்கும் இடத்தை ஆட்சியர் ஆய்வு செய்தார்' — article says he inspected the place where cloth bags are provided as an alternative to plastic, which matches; the caption adds 'நெகிழிப் பயன்பாடு தடுப்பு' which is a slight overstatement not in the article.
-  reel_script omits that the collector also held a discussion with beneficiaries on the Kolli Hills disabled welfare services is covered, but it describes 'மாற்றுத்திறனாளிகளுக்கான சேவைகளைப் பார்வையிட்டு' (inspected), which matches; however the reel_script omits the presence of the Namakkal RDO, Rural Livelihood Mission project director, and other officials, which is an important participant fact.
-  reel_script says 'பொதுமக்களிடம் கோரிக்கை மனுக்களைப் பெற்று, தகுதியின் அடிப்படையில் நடவடிக்கை எடுக்க அதிகாரிகளுக்கு உத்தரவிட்டார்' — article says he 'instructed' officials to take action based on eligibility, which matches; no issue there.
-  slides_spec 'ஆட்சியர் ஆய்வு' slide says the collector 'பொதுமக்களிடம் கோரிக்கை மனுக்களை பெற்றார்' — article says he received petitions, matches.
-  The caption states the camp was 'மக்கள் தொடர்புத் திட்ட முகாம்' and the day as புதன்கிழமை, matching the article; but the caption says the collector 'அலுவலர்களுக்கு அறிவுறுத்தினார்' which is consistent.
-  The caption claims 'அரியூர்நாடு கிராமத்தில் நிலமாறுதல் தொடர்பாகவும்' inspection, consistent with article; the reel_script phrase 'நிலமாறுதல் தொடர்பாகவும் ஆட்சியர் கள ஆய்வு மேற்கொண்டார்' is also consistent.
-proofread rejected (6 problems)
-  fact-check: reel_script says the camp was held at 'பெலாப்பாடி ஊராட்சி ஒன்றிய தொடக்கப் பள்ளி' (fine) but the slides_spec 'எங்கே நடைபெற்றது?' slide says 'கொல்லிமலை திருப்புளிநாடு பெலாப்பாடி பள்ளியில்' — acceptable; however reel_script omits the key fact that the Kolli Hills camp was held under the district collector's presidency with other officials, no problem there; main issue: reel_script says 'வேளாண்மைத் துறை' and 'கூட்டுறவுத் துறை' among aid providers, which is supported, but reel_script claims 'நெகிழி தடுப்பு மற்றும் துணிப்பை வழங்கும் இடத்தை ஆட்சியர் ஆய்வு செய்தார்' — article says he inspected the place where cloth bags are provided as an alternative to plastic, which matches; the caption adds 'நெகிழிப் பயன்பாடு தடுப்பு' which is a slight overstatement not in the article.
-  fact-check: reel_script omits that the collector also held a discussion with beneficiaries on the Kolli Hills disabled welfare services is covered, but it describes 'மாற்றுத்திறனாளிகளுக்கான சேவைகளைப் பார்வையிட்டு' (inspected), which matches; however the reel_script omits the presence of the Namakkal RDO, Rural Livelihood Mission project director, and other officials, which is an important participant fact.
-  fact-check: reel_script says 'பொதுமக்களிடம் கோரிக்கை மனுக்களைப் பெற்று, தகுதியின் அடிப்படையில் நடவடிக்கை எடுக்க அதிகாரிகளுக்கு உத்தரவிட்டார்' — article says he 'instructed' officials to take action based on eligibility, which matches; no issue there.
-  fact-check: slides_spec 'ஆட்சியர் ஆய்வு' slide says the collector 'பொதுமக்களிடம் கோரிக்கை மனுக்களை பெற்றார்' — article says he received petitions, matches.
-  fact-check: The caption states the camp was 'மக்கள் தொடர்புத் திட்ட முகாம்' and the day as புதன்கிழமை, matching the article; but the caption says the collector 'அலுவலர்களுக்கு அறிவுறுத்தினார்' which is consistent.
-  fact-check: The caption claims 'அரியூர்நாடு கிராமத்தில் நிலமாறுதல் தொடர்பாகவும்' inspection, consistent with article; the reel_script phrase 'நிலமாறுதல் தொடர்பாகவும் ஆட்சியர் கள ஆய்வு மேற்கொண்டார்' is also consistent.
-07:09:44 RN-1138 FIXED - posts with the corrected text: கொல்லிமலையில் மக்கள் தொடர்பு முகாம்: 259 பேருக்கு ரூ.1.92 கோடி அரசு நலத்திட்ட உத
+ok groq/qwen/qwen3.8-27b (0s)
+factcheck by groq/qwen/qwen3.8-27b: 0 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok groq/qwen/qwen3.8-27b (4s)
+proofread rejected (1 problems)
+  hl1 (the first headline on screen) must name the place 'குமாரபாளையம்', e.g. 'குமாரபாளையம்: ...' or 'குமாரபாளையம்-இல் ...' - viewers share news of their own area
+17:06:03 RN-1159 FIXED - posts with the corrected text: குமாரபாளையத்தில் சோனியா 80வது பிறந்தநாள் விழா; புதிய நிர்வாகிகள் அறிமுகம்
