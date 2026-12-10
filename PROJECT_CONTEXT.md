@@ -70,6 +70,22 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-10 | `4ab67cd` | Posting hours from the per-page time study: 12:00-14:00 urgent only, per-page best blocks |
+| 2026-12-10 | `6ddfe30` | autofix: corrected held news |
+| 2026-12-10 | `145e433` | stories shared / Instagram pause |
+| 2026-12-10 | `be5feeb` | stories shared / Instagram pause |
+| 2026-12-10 | `5dc2c59` | top5 posted |
+| 2026-12-10 | `a56db5d` | stories shared / Instagram pause |
+| 2026-12-10 | `76552c4` | stories shared / Instagram pause |
+| 2026-12-10 | `5d6c07e` | stories shared / Instagram pause |
+| 2026-12-10 | `999b0e5` | facebook RN-1160 |
+| 2026-12-10 | `a0783b9` | posted RN-1160 |
+| 2026-12-10 | `d57730e` | top5 mail sent |
+| 2026-12-10 | `f50199e` | stories shared / Instagram pause |
+| 2026-12-10 | `e6736df` | stories shared / Instagram pause |
+| 2026-12-10 | `f08031f` | stories shared / Instagram pause |
+| 2026-12-10 | `af7f115` | stories shared / Instagram pause |
+| 2026-12-10 | `0ae1a98` | stories shared / Instagram pause |
 | 2026-12-10 | `b94a0b0` | Daily top 5: read each reel's cover from Instagram (it never posted on 6 pages) |
 | 2026-12-10 | `fe1fa72` | stories shared / Instagram pause |
 | 2026-12-10 | `0bf4f82` | facebook RN-1153 |
@@ -84,20 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-10 | `df06f53` | posted RN-1147 |
 | 2026-12-10 | `f7ce2a8` | stories shared / Instagram pause |
 | 2026-12-10 | `fafed59` | stories shared / Instagram pause |
-| 2026-12-10 | `22c00d1` | stories shared / Instagram pause |
-| 2026-12-10 | `6139da7` | facebook RN-1159 |
-| 2026-12-10 | `4e64109` | posted RN-1159 |
-| 2026-12-10 | `b60dfbe` | stories shared / Instagram pause |
-| 2026-12-10 | `679c401` | stories shared / Instagram pause |
-| 2026-12-10 | `2135a44` | stories shared / Instagram pause |
-| 2026-12-10 | `07bb5cf` | stories shared / Instagram pause |
-| 2026-12-10 | `934a40e` | posted report sent |
-| 2026-12-10 | `97e1d8e` | stories shared / Instagram pause |
-| 2026-12-10 | `bc4e1e2` | stories shared / Instagram pause |
-| 2026-12-10 | `c0a8a9d` | facebook RN-1149 |
-| 2026-12-10 | `790ed69` | posted RN-1149 |
-| 2026-12-10 | `99f6a2a` | stories shared / Instagram pause |
-| 2026-12-10 | `a6fe7d9` | stories shared / Instagram pause |
-| 2026-12-10 | `85df403` | stories shared / Instagram pause |
-| 2026-12-10 | `fa88e7e` | facebook RN-1152 |
 <!-- recent-changes:end -->
