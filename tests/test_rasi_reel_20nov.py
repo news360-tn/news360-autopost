@@ -24,16 +24,18 @@ class RasiReel(unittest.TestCase):
     def test_screens(self):
         RR, pan, html = self.page()
         self.assertEqual(html.count('class="scene gold"'), 13)      # panchangam + 12 rasis
-        self.assertEqual(html.count('class="scene end"'), 1)
+        self.assertEqual(html.count('class="scene end"'), 0)      # owner 9 Dec: no follow end card
         for r in RASI:
             self.assertIn(r, html)
         self.assertIn("இன்றைய பஞ்சாங்கம்", html)
         self.assertIn("சந்திராஷ்டமம் • கவனம்", html)      # the badge on today's சந்திராஷ்டமம் rasi
-        self.assertIn("Follow @salem360.official", html)
+        self.assertNotIn("Follow", html)
+        self.assertIn("logo_360_round.png", html)      # owner 10 Dec: only the 360 logo
+        self.assertNotIn("logo_salem.png", html)
         self.assertIn("fitAll", html)      # long lines shrink to fit
         self.assertNotIn("voice", html.lower())
         _, dur = RR.timeline()
-        self.assertAlmostEqual(dur, 43.6, delta=0.01)
+        self.assertAlmostEqual(dur, 43.6, delta=0.01)      # the last rasi keeps the follow card's 1.6 s
 
     def test_twelve_needed(self):
         import rasi360_render as RR
