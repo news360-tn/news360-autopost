@@ -70,6 +70,16 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-10 | `ebcc35b` | Rasipalan and gold rate: no page name, handle or page tag in the caption (one collab post for all pages) |
+| 2026-12-10 | `0fb5cd2` | stories shared / Instagram pause |
+| 2026-12-10 | `a1cb939` | posted report sent |
+| 2026-12-10 | `f808de5` | facebook RN-1151 |
+| 2026-12-10 | `16bf4a5` | posted RN-1151 |
+| 2026-12-10 | `123e6ef` | powercut: notices written |
+| 2026-12-10 | `f14f383` | stories shared / Instagram pause |
+| 2026-12-10 | `50539eb` | facebook retry |
+| 2026-12-10 | `197d570` | posted report sent |
+| 2026-12-10 | `7cccf83` | powercut: notices written |
 | 2026-12-10 | `3fdf949` | Rasipalan and gold reels: group themes, 360 logo, gold collab, news accept |
 | 2026-12-10 | `1a16794` | facebook RN-1155 |
 | 2026-12-10 | `0b1d626` | posted RN-1155 |
@@ -90,14 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-10 | `6f90bb7` | facebook RN-1140 |
 | 2026-12-10 | `23d9c89` | posted RN-1140 |
 | 2026-12-10 | `c2b2c56` | facebook RN-1143 |
-| 2026-12-10 | `f52610a` | posted RN-1143 |
-| 2026-12-10 | `beee1ea` | facebook RN-1134 |
-| 2026-12-10 | `62dcd37` | posted RN-1134 |
-| 2026-12-10 | `bed3266` | facebook RN-1144 |
-| 2026-12-10 | `bd44b57` | posted RN-1144 |
-| 2026-12-10 | `03c6dc6` | top5 mail sent |
-| 2026-12-10 | `bf93d77` | stories shared / Instagram pause |
-| 2026-12-10 | `b024c79` | stories shared / Instagram pause |
-| 2026-12-10 | `7a3d80d` | stories shared / Instagram pause |
-| 2026-12-10 | `84a29ae` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
