@@ -471,7 +471,9 @@ def _skip_reason_base(row):
         if freshness.same_day_recurring(o, row):
             return f"duplicate of {o.get('story_id')} (one {freshness.same_day_recurring(o, row)} price post a day)"
         if (freshness.similar(o.get("headline_ta") or "", row.get("headline_ta") or "", 0.62, o.get("researched"))
-                or freshness.similar((o.get("headline_en") or "").lower(), (row.get("headline_en") or "").lower(), 0.65, o.get("researched"))):
+                or freshness.similar((o.get("headline_en") or "").lower(), (row.get("headline_en") or "").lower(), 0.65, o.get("researched"))
+                or freshness.same_cut_areas(o.get("headline_ta") or "", script_of(o) or "", o.get("published") or o.get("researched"),      # owner 11 Dec:
+                                            row.get("headline_ta") or "", row.get("reel_script") or "", row.get("published") or row.get("researched"))):      # one power cut, one reel
             if freshness.follow_up(o, row):
                 continue
             return f"duplicate of {o.get('story_id')}"
@@ -1902,6 +1904,14 @@ def record_posted(sid, row, link, kind="reel", media_id="", caption=""):
     poster/posted/<UTC time>-<page>-<story>.json (committed by post.yml); news360's posted_report.py e-mails ONE report for all
     pages 4 times a day. Files older than 3 days are removed. Never raises."""
     tries_clear(sid)      # owner 24 Nov: posted - its retry count starts again from 0
+    try:      # owner 11 Dec: the same run's next story sees this post in the Instagram duplicate check (10 Dec Coimbatore RN-1101 and
+              # RN-1103 - one Irugur / Sulur power cut - went out 52 s apart: the run's list of recent posts was read before either)
+        ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+        for pg in pages_of(row):
+            if pg in IG_RECENT:
+                IG_RECENT[pg].insert(0, (ts, caption or row.get("caption") or row.get("headline_ta") or ""))
+    except Exception:
+        pass
     try:
         now = datetime.now(timezone.utc)
         POSTED_DIR.mkdir(parents=True, exist_ok=True)
@@ -2496,6 +2506,9 @@ def ig_duplicate(row, page):
         if ta and freshness.similar(head[:len(ta) + 8], ta, 0.62, ts):
             return ts
         if en and freshness.similar(cap.strip()[:len(en) + 8].lower(), en, 0.65, ts):
+            return ts
+        if ta and freshness.same_cut_areas(head, cap, ts, ta, row.get("reel_script") or row.get("caption") or "",
+                                           row.get("published") or row.get("researched")):      # owner 11 Dec: one power cut, one reel
             return ts
         # the whole caption of this story against the page's recent captions (stems of the first 40 words): same news worded differently
         mine = (row.get("caption") or "").strip()

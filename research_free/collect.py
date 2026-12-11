@@ -237,6 +237,11 @@ def score(n):
     try:
         import learned
         s += learned.boost(n.get("title", ""))        # topics our own Instagram insights show people watch / save / share
+        try:      # owner 11 Dec (Kovai Minnal's engine): + topic / area / headline words Namakkal's viewers watched (learned.engine_score)
+            e = learned.engine_score(n.get("title", ""))[0]
+            s += e if e is not None else 0.0
+        except Exception:
+            pass
     except Exception:
         pass
     try:
