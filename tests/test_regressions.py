@@ -796,7 +796,7 @@ class IndependentReviewFixes(unittest.TestCase):
         y = (ROOT / ".github" / "workflows" / "post.yml").read_text(encoding="utf-8")
         self.assertEqual(y.count("if: always() && github.event_name == 'schedule' && env.BRIDGE_URL != ''"), 2)
         pc = (ROOT / "research_free" / "powercut.py").read_text(encoding="utf-8")
-        self.assertIn("tries < 2", pc)
+        self.assertIn("tries < most", pc)      # owner 11 Dec: 4 tries for a writer failure, 2 for another refusal
         rp = (ROOT / "research_free" / "realphoto.py").read_text(encoding="utf-8")
         self.assertIn("never a stale flag from the story before", rp)
         self.assertIn("source: r.source", (ROOT / "apps_script" / "Code.gs").read_text(encoding="utf-8"))
@@ -1200,7 +1200,9 @@ class PowercutRefusalRemembered11Nov(unittest.TestCase):
         (run1 / "results" / "pick_refused.json").write_text(json.dumps({u: "not filed: duplicate after write"}), encoding="utf-8")
         old = (powercut.load, powercut.save, powercut.bridge_get, powercut.HERE)
         powercut.load, powercut.save = (lambda: st), (lambda x: None)
-        powercut.bridge_get = lambda a: {"rows": []}
+        posted = [{"source": "https://x/posted", "story_id": "RN-280", "headline_ta": "நாளைய மின்தடை: பழங்கரை", "published": now.isoformat(),
+                   "post_status": "Posted"}]      # owner 11 Dec: the duplicate refusal is right only because this cut IS posted
+        powercut.bridge_get = lambda a: {"rows": posted}
         try:
             powercut.HERE = run1
             powercut.remember_refused()            # run 1: the workflow's save step

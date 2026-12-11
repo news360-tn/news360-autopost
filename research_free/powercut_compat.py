@@ -4,7 +4,12 @@ import datetime, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "poster"))
-from freshness import IST, TOMORROW, dates_in, power_cut_over, pub_date      # noqa: E402,F401
+from freshness import IST, TOMORROW, dates_in, power_cut_over, pub_date, _cutdate      # noqa: E402,F401
+
+
+def text_cut_day(text, published, today=None):
+    """owner 11 Dec: the cut day from a notice's TEXT (poster/cutdate.py) - never the latest date anywhere in the article"""
+    return _cutdate().text_cut_day(text, published, today)
 
 
 POWER = re.compile(r"மின்\s*தடை|மின்\s*நிறுத்த|power\s*(cut|shut)", re.I)
@@ -49,6 +54,7 @@ def cut_day(headline, published):
     pub = pub_date(published)
     ref = pub or datetime.datetime.now(IST).date()
     ds = [d for d in dates_in(headline or "", ref.year) + _num_dates(headline) if abs((d - ref).days) < 300]
+    ds = ds or _cutdate().day_only_dates(headline, ref)      # owner 11 Dec: '11ம் தேதி' / '11ல்' with no month = the next 11th
     if ds:
         return max(ds), True
     if pub and TOMORROW.search(headline or ""):
