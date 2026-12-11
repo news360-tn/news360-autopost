@@ -70,6 +70,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `0b6c857` | Timer test: read post.yml as text (the GitHub test machine has no yaml module) |
+| 2026-12-11 | `cad1490` | stories shared / Instagram pause |
+| 2026-12-11 | `fa346b4` | facebook RN-1185 |
+| 2026-12-11 | `fa06300` | posted RN-1185 |
 | 2026-12-11 | `accb54f` | Watchdog starts the 09:00 / 18:00 news carousel (GitHub started neither schedule today) |
 | 2026-12-11 | `b89f385` | stories shared / Instagram pause |
 | 2026-12-11 | `abf8685` | stories shared / Instagram pause |
@@ -96,8 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-11 | `b8f454e` | stories shared / Instagram pause |
 | 2026-12-11 | `3ddbbeb` | stories shared / Instagram pause |
 | 2026-12-11 | `0d599d7` | stories shared / Instagram pause |
-| 2026-12-11 | `e836eae` | stories shared / Instagram pause |
-| 2026-12-11 | `6736714` | stories shared / Instagram pause |
-| 2026-12-11 | `1143835` | stories shared / Instagram pause |
-| 2026-12-11 | `5b8cac7` | Posting timer: check all 7 pages in one parallel batch (small daily Google trigger time) + Apps Script manifest |
 <!-- recent-changes:end -->
