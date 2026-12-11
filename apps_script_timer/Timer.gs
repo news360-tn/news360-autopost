@@ -6,7 +6,8 @@
  * (about 400 runs and 2,000+ machine minutes a day per page). With the timer a run only checks / posts and ends (~1-2 min).
  *
  * Safe by design:
- *  - a page whose posting run is still queued or running is skipped this tick (never two at once, no pile-up);
+ *  - a page whose last TIMER run is still queued or running is skipped this tick (never two at once, no pile-up);
+ *    an old-chain run going is not a reason to skip: the timer run queues behind it and the chain then stops itself;
  *  - 00:00-05:00 IST only every 15 minutes (nothing is posted then except urgent news);
  *  - if this timer stops (token expired, trigger removed, TIMER_OFF), the next posting run GitHub itself starts (its own
  *    5-minute schedule, in practice about once an hour) sees no timer run in the last 20 minutes and restarts the old
@@ -82,17 +83,26 @@ function tick_(now) {
   var failed = [];
   // all 7 pages are checked in ONE parallel batch and started in a second one (about 1-2 s a tick, so this Google
   // account's daily trigger time - shared with the 7 bridge scripts - stays small)
+  // Only a run started by THIS timer counts as busy. The old self-starting chain always has a run going (it waits on the
+  // GitHub machine), so a timer run is started anyway: it queues behind that run (concurrency group, never two at once)
+  // and the chain's next run sees the "Post (timer)" run and stops starting runs - the hand-over.
+  var STATES = ['queued', 'in_progress', 'pending', 'waiting'];
   var reqs = [];
   REPOS.forEach(function (repo) {
-    ['queued', 'in_progress'].forEach(function (st) {
-      reqs.push(req_(token, 'get', '/repos/' + OWNER + '/' + repo + '/actions/workflows/post.yml/runs?status=' + st + '&per_page=1'));
+    STATES.forEach(function (st) {
+      reqs.push(req_(token, 'get', '/repos/' + OWNER + '/' + repo + '/actions/workflows/post.yml/runs?status=' + st + '&per_page=30'));
     });
   });
   var seen = fetchAll_(reqs), start = [];
   REPOS.forEach(function (repo, i) {
-    var a = seen[2 * i], b = seen[2 * i + 1];
-    if (!a.ok || !b.ok) { failed.push(repo + ': could not check (' + a.code + '/' + b.code + ') ' + (a.ok ? b : a).text.slice(0, 200)); return; }
-    if (Number(a.json.total_count || 0) + Number(b.json.total_count || 0) > 0) { Logger.log(repo + ': a posting run is still going - skipped this tick'); return; }
+    var rs = seen.slice(STATES.length * i, STATES.length * (i + 1)), bad = rs.filter(function (r) { return !r.ok; });
+    if (bad.length) { failed.push(repo + ': could not check (' + bad[0].code + ') ' + bad[0].text.slice(0, 200)); return; }
+    var mine = 0, other = 0;
+    rs.forEach(function (r) {
+      (r.json.workflow_runs || []).forEach(function (w) { if (w.display_title === 'Post (timer)') mine++; else other++; });
+    });
+    if (mine > 0) { Logger.log(repo + ': the last timer run is still going - skipped this tick'); return; }
+    if (other > 0) Logger.log(repo + ': an old-chain run is going - the timer run queues behind it (hand-over)');
     start.push(repo);
   });
   var res = fetchAll_(start.map(function (repo) {
