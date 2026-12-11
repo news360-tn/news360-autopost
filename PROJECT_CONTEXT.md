@@ -70,6 +70,7 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `e6ce27d` | Power-cut sources: News18 galleries back (only while readable), Daily Thanthi / Maalaimalar / Hindu Tamil, MyEB as a signal |
 | 2026-12-11 | `78092d2` | Bug sweep: daily-cap waits are not 'not posted', stuck 'Awaiting images' news expires once |
 | 2026-12-11 | `23d72e8` | posted report sent |
 | 2026-12-11 | `756ef31` | stories shared / Instagram pause |
@@ -99,5 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-11 | `10c52d6` | stories shared / Instagram pause |
 | 2026-12-11 | `e120024` | stories shared / Instagram pause |
 | 2026-12-11 | `18bda16` | stories shared / Instagram pause |
-| 2026-12-11 | `a368933` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
