@@ -70,6 +70,12 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `accb54f` | Watchdog starts the 09:00 / 18:00 news carousel (GitHub started neither schedule today) |
+| 2026-12-11 | `b89f385` | stories shared / Instagram pause |
+| 2026-12-11 | `abf8685` | stories shared / Instagram pause |
+| 2026-12-11 | `6e3a093` | powercut: notices written |
+| 2026-12-11 | `a58b5a4` | posted report sent |
+| 2026-12-11 | `4d7d2fe` | stories shared / Instagram pause |
 | 2026-12-11 | `70f23a6` | Posting timer: hand-over from the old chain (only a timer run counts as busy; a timer run queues behind a chain run) |
 | 2026-12-11 | `a049f3d` | stories shared / Instagram pause |
 | 2026-12-11 | `4c812d6` | stories shared / Instagram pause |
@@ -94,10 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-11 | `6736714` | stories shared / Instagram pause |
 | 2026-12-11 | `1143835` | stories shared / Instagram pause |
 | 2026-12-11 | `5b8cac7` | Posting timer: check all 7 pages in one parallel batch (small daily Google trigger time) + Apps Script manifest |
-| 2026-12-11 | `5c64907` | goldrate posted |
-| 2026-12-11 | `85d8827` | stories shared / Instagram pause |
-| 2026-12-11 | `29cf2c1` | powercut: notices written |
-| 2026-12-11 | `330ffce` | stories shared / Instagram pause |
-| 2026-12-11 | `6372ddf` | stories shared / Instagram pause |
-| 2026-12-11 | `ab40387` | facebook RN-1168 |
 <!-- recent-changes:end -->
