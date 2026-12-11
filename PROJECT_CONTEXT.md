@@ -70,6 +70,7 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `1271fd3` | News carousel: read page settings without the rasipalan imports |
 | 2026-12-11 | `667b53e` | News carousel: dry run "as if at" a time for checks |
 | 2026-12-11 | `b6dfde6` | stories shared / Instagram pause |
 | 2026-12-11 | `d47d680` | News carousel for low-interest news, twice a day |
@@ -99,5 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-11 | `37b2c67` | posted RN-1180 |
 | 2026-12-11 | `0219d75` | facebook RN-1175 |
 | 2026-12-11 | `774b19a` | posted RN-1175 |
-| 2026-12-11 | `68627fe` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
