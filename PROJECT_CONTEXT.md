@@ -70,6 +70,29 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `70f23a6` | Posting timer: hand-over from the old chain (only a timer run counts as busy; a timer run queues behind a chain run) |
+| 2026-12-11 | `a049f3d` | stories shared / Instagram pause |
+| 2026-12-11 | `4c812d6` | stories shared / Instagram pause |
+| 2026-12-11 | `02c0644` | stories shared / Instagram pause |
+| 2026-12-11 | `2c77144` | stories shared / Instagram pause |
+| 2026-12-11 | `7e29e9e` | stories shared / Instagram pause |
+| 2026-12-11 | `13ee8a3` | autofix: corrected held news |
+| 2026-12-11 | `86dd51b` | stories shared / Instagram pause |
+| 2026-12-11 | `fa4bdc5` | powercut: notices written |
+| 2026-12-11 | `2135d62` | stories shared / Instagram pause |
+| 2026-12-11 | `1b475b3` | stories shared / Instagram pause |
+| 2026-12-11 | `7f831a0` | stories shared / Instagram pause |
+| 2026-12-11 | `aa41032` | stories shared / Instagram pause |
+| 2026-12-11 | `f4f1681` | stories shared / Instagram pause |
+| 2026-12-11 | `58c5896` | stories shared / Instagram pause |
+| 2026-12-11 | `93073fe` | stories shared / Instagram pause |
+| 2026-12-11 | `0e00dad` | powercut: notices written |
+| 2026-12-11 | `b8f454e` | stories shared / Instagram pause |
+| 2026-12-11 | `3ddbbeb` | stories shared / Instagram pause |
+| 2026-12-11 | `0d599d7` | stories shared / Instagram pause |
+| 2026-12-11 | `e836eae` | stories shared / Instagram pause |
+| 2026-12-11 | `6736714` | stories shared / Instagram pause |
+| 2026-12-11 | `1143835` | stories shared / Instagram pause |
 | 2026-12-11 | `5b8cac7` | Posting timer: check all 7 pages in one parallel batch (small daily Google trigger time) + Apps Script manifest |
 | 2026-12-11 | `5c64907` | goldrate posted |
 | 2026-12-11 | `85d8827` | stories shared / Instagram pause |
@@ -77,27 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-11 | `330ffce` | stories shared / Instagram pause |
 | 2026-12-11 | `6372ddf` | stories shared / Instagram pause |
 | 2026-12-11 | `ab40387` | facebook RN-1168 |
-| 2026-12-11 | `a9697b1` | posted RN-1168 |
-| 2026-12-11 | `a2b688a` | stories shared / Instagram pause |
-| 2026-12-11 | `37316ee` | powercut: notices written |
-| 2026-12-11 | `210a227` | stories shared / Instagram pause |
-| 2026-12-11 | `1c5cccd` | stories shared / Instagram pause |
-| 2026-12-11 | `0d6dda3` | stories shared / Instagram pause |
-| 2026-12-11 | `42154f4` | stories shared / Instagram pause |
-| 2026-12-11 | `781f6d3` | stories shared / Instagram pause |
-| 2026-12-11 | `edce11f` | stories shared / Instagram pause |
-| 2026-12-11 | `5082409` | stories shared / Instagram pause |
-| 2026-12-11 | `59a87ef` | facebook RN-1184 |
-| 2026-12-11 | `debc0b5` | posted RN-1184 |
-| 2026-12-11 | `b90bffd` | GitHub safety: posting runs started by the Apps Script timer never wait on a GitHub machine |
-| 2026-12-11 | `6e84432` | stories shared / Instagram pause |
-| 2026-12-11 | `ddb36f2` | stories shared / Instagram pause |
-| 2026-12-11 | `cb9e1c2` | stories shared / Instagram pause |
-| 2026-12-11 | `7beb808` | stories shared / Instagram pause |
-| 2026-12-11 | `06b2509` | stories shared / Instagram pause |
-| 2026-12-11 | `6513a11` | stories shared / Instagram pause |
-| 2026-12-11 | `eb793a0` | stories shared / Instagram pause |
-| 2026-12-11 | `10e7f53` | facebook RN-1163 |
-| 2026-12-11 | `637bf7a` | posted RN-1163 |
-| 2026-12-11 | `0bccded` | GitHub safety: an early gold run ends at once instead of sleeping for hours |
 <!-- recent-changes:end -->
