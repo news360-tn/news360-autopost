@@ -70,6 +70,16 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `b90bffd` | GitHub safety: posting runs started by the Apps Script timer never wait on a GitHub machine |
+| 2026-12-11 | `6e84432` | stories shared / Instagram pause |
+| 2026-12-11 | `ddb36f2` | stories shared / Instagram pause |
+| 2026-12-11 | `cb9e1c2` | stories shared / Instagram pause |
+| 2026-12-11 | `7beb808` | stories shared / Instagram pause |
+| 2026-12-11 | `06b2509` | stories shared / Instagram pause |
+| 2026-12-11 | `6513a11` | stories shared / Instagram pause |
+| 2026-12-11 | `eb793a0` | stories shared / Instagram pause |
+| 2026-12-11 | `10e7f53` | facebook RN-1163 |
+| 2026-12-11 | `637bf7a` | posted RN-1163 |
 | 2026-12-11 | `0bccded` | GitHub safety: an early gold run ends at once instead of sleeping for hours |
 | 2026-12-11 | `bc1f11e` | stories shared / Instagram pause |
 | 2026-12-11 | `385bed6` | stories shared / Instagram pause |
@@ -90,14 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-11 | `e9e4093` | facebook RN-1169 |
 | 2026-12-11 | `40fc77f` | posted RN-1169 |
 | 2026-12-11 | `e324e54` | autofix: corrected held news |
-| 2026-12-11 | `213a4e6` | comments: normal comments recorded (not e-mailed) |
-| 2026-12-11 | `16fc65e` | stories shared / Instagram pause |
-| 2026-12-11 | `a726b35` | posted report sent |
-| 2026-12-11 | `d041a32` | stories shared / Instagram pause |
-| 2026-12-11 | `c8a62f5` | Power-cut reels: animated advertise-with-us banner on every page |
-| 2026-12-11 | `5d0cf89` | stories shared / Instagram pause |
-| 2026-12-11 | `8eabc41` | stories shared / Instagram pause |
-| 2026-12-11 | `3a9ea8a` | stories shared / Instagram pause |
-| 2026-12-11 | `35237b8` | stories shared / Instagram pause |
-| 2026-12-11 | `2254f64` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
