@@ -26,21 +26,26 @@ var REPOS = ['coimbatore360-autopost', 'erode360-autopost', 'karur360-autopost',
 
 function props_() { return PropertiesService.getScriptProperties(); }
 
-function gh_(token, method, path, body) {
-  var opt = {
-    method: method, muteHttpExceptions: true,
+function req_(token, method, path, body) {
+  var r = {
+    url: 'https://api.github.com' + path, method: method, muteHttpExceptions: true,
     headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
   };
-  if (body) { opt.contentType = 'application/json'; opt.payload = JSON.stringify(body); }
-  try {
-    var r = UrlFetchApp.fetch('https://api.github.com' + path, opt);
-    var text = r.getContentText() || '';
-    var json = {};
+  if (body) { r.contentType = 'application/json'; r.payload = JSON.stringify(body); }
+  return r;
+}
+
+function fetchAll_(reqs) {
+  if (!reqs.length) return [];
+  var out;
+  try { out = UrlFetchApp.fetchAll(reqs); } catch (err) {
+    return reqs.map(function () { return { ok: false, code: 0, text: String(err), json: {} }; });
+  }
+  return out.map(function (r) {
+    var text = r.getContentText() || '', json = {};
     try { json = text ? JSON.parse(text) : {}; } catch (e) {}
     return { ok: r.getResponseCode() < 300, code: r.getResponseCode(), text: text, json: json };
-  } catch (err) {
-    return { ok: false, code: 0, text: String(err), json: {} };
-  }
+  });
 }
 
 function problem_(what) {
@@ -75,18 +80,31 @@ function tick_(now) {
   var token = p.getProperty('GH_TOKEN');
   if (!token) return problem_('Script property GH_TOKEN is missing - nothing was started.');
   var failed = [];
+  // all 7 pages are checked in ONE parallel batch and started in a second one (about 1-2 s a tick, so this Google
+  // account's daily trigger time - shared with the 7 bridge scripts - stays small)
+  var reqs = [];
   REPOS.forEach(function (repo) {
-    var base = '/repos/' + OWNER + '/' + repo + '/actions/workflows/post.yml';
-    var busy = 0;
     ['queued', 'in_progress'].forEach(function (st) {
-      var r = gh_(token, 'get', base + '/runs?status=' + st + '&per_page=1');
-      if (r.ok) busy += Number(r.json.total_count || 0);
+      reqs.push(req_(token, 'get', '/repos/' + OWNER + '/' + repo + '/actions/workflows/post.yml/runs?status=' + st + '&per_page=1'));
     });
-    if (busy > 0) { Logger.log(repo + ': a posting run is still going - skipped this tick'); return; }
-    var res = gh_(token, 'post', base + '/dispatches', { ref: 'main', inputs: { dry_run: 'false', prebuild: 'false', timer: '1' } });
-    if (res.ok) Logger.log(repo + ': posting run started');
-    else failed.push(repo + ': ' + res.code + ' ' + res.text.slice(0, 300));
   });
+  var seen = fetchAll_(reqs), start = [];
+  REPOS.forEach(function (repo, i) {
+    var a = seen[2 * i], b = seen[2 * i + 1];
+    if (!a.ok || !b.ok) { failed.push(repo + ': could not check (' + a.code + '/' + b.code + ') ' + (a.ok ? b : a).text.slice(0, 200)); return; }
+    if (Number(a.json.total_count || 0) + Number(b.json.total_count || 0) > 0) { Logger.log(repo + ': a posting run is still going - skipped this tick'); return; }
+    start.push(repo);
+  });
+  var res = fetchAll_(start.map(function (repo) {
+    return req_(token, 'post', '/repos/' + OWNER + '/' + repo + '/actions/workflows/post.yml/dispatches',
+                { ref: 'main', inputs: { dry_run: 'false', prebuild: 'false', timer: '1' } });
+  }));
+  var started = 0;
+  start.forEach(function (repo, i) {
+    if (res[i].ok) { started++; Logger.log(repo + ': posting run started'); }
+    else failed.push(repo + ': ' + res[i].code + ' ' + res[i].text.slice(0, 300));
+  });
+  p.setProperty('LAST_TICK', ist.toISOString().slice(0, 16) + ' IST: started ' + started + ', busy ' + (REPOS.length - start.length - failed.filter(function (f) { return f.indexOf('could not check') >= 0; }).length) + ', failed ' + failed.length);
   if (failed.length) problem_(failed.join('\n'));
 }
 
