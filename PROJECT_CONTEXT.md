@@ -70,6 +70,25 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `5b8cac7` | Posting timer: check all 7 pages in one parallel batch (small daily Google trigger time) + Apps Script manifest |
+| 2026-12-11 | `5c64907` | goldrate posted |
+| 2026-12-11 | `85d8827` | stories shared / Instagram pause |
+| 2026-12-11 | `29cf2c1` | powercut: notices written |
+| 2026-12-11 | `330ffce` | stories shared / Instagram pause |
+| 2026-12-11 | `6372ddf` | stories shared / Instagram pause |
+| 2026-12-11 | `ab40387` | facebook RN-1168 |
+| 2026-12-11 | `a9697b1` | posted RN-1168 |
+| 2026-12-11 | `a2b688a` | stories shared / Instagram pause |
+| 2026-12-11 | `37316ee` | powercut: notices written |
+| 2026-12-11 | `210a227` | stories shared / Instagram pause |
+| 2026-12-11 | `1c5cccd` | stories shared / Instagram pause |
+| 2026-12-11 | `0d6dda3` | stories shared / Instagram pause |
+| 2026-12-11 | `42154f4` | stories shared / Instagram pause |
+| 2026-12-11 | `781f6d3` | stories shared / Instagram pause |
+| 2026-12-11 | `edce11f` | stories shared / Instagram pause |
+| 2026-12-11 | `5082409` | stories shared / Instagram pause |
+| 2026-12-11 | `59a87ef` | facebook RN-1184 |
+| 2026-12-11 | `debc0b5` | posted RN-1184 |
 | 2026-12-11 | `b90bffd` | GitHub safety: posting runs started by the Apps Script timer never wait on a GitHub machine |
 | 2026-12-11 | `6e84432` | stories shared / Instagram pause |
 | 2026-12-11 | `ddb36f2` | stories shared / Instagram pause |
@@ -81,23 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-11 | `10e7f53` | facebook RN-1163 |
 | 2026-12-11 | `637bf7a` | posted RN-1163 |
 | 2026-12-11 | `0bccded` | GitHub safety: an early gold run ends at once instead of sleeping for hours |
-| 2026-12-11 | `bc1f11e` | stories shared / Instagram pause |
-| 2026-12-11 | `385bed6` | stories shared / Instagram pause |
-| 2026-12-11 | `556899e` | stories shared / Instagram pause |
-| 2026-12-11 | `ba3a4f8` | Realistic news pictures and two writer rules from Kovai Minnal |
-| 2026-12-11 | `5642278` | stories shared / Instagram pause |
-| 2026-12-11 | `6512fcd` | stories shared / Instagram pause |
-| 2026-12-11 | `64217ee` | Kovai Minnal's growth strategies on every page (owner 11 Dec): learning engine, one power cut = one reel, dates with நாளை |
-| 2026-12-11 | `eedb944` | powercut: notices written |
-| 2026-12-11 | `1861816` | stories shared / Instagram pause |
-| 2026-12-11 | `a798bf8` | stories shared / Instagram pause |
-| 2026-12-11 | `012197c` | stories shared / Instagram pause |
-| 2026-12-11 | `14ebb5f` | Power cuts: the posting job's watchdog starts the power-cut check every 50 min, 05:45-22:15 IST (owner 11 Dec: GitHub ran it only 2-6 times a day since 16 Nov, so our power-cut reels went out 6-15 h late) |
-| 2026-12-11 | `32f787e` | facebook RN-1165 |
-| 2026-12-11 | `6571e39` | posted RN-1165 |
-| 2026-12-11 | `de8e7bf` | posted report sent |
-| 2026-12-11 | `8f41f38` | stories shared / Instagram pause |
-| 2026-12-11 | `e9e4093` | facebook RN-1169 |
-| 2026-12-11 | `40fc77f` | posted RN-1169 |
-| 2026-12-11 | `e324e54` | autofix: corrected held news |
 <!-- recent-changes:end -->
