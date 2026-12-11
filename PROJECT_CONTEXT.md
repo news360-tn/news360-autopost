@@ -70,6 +70,13 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `5ee932d` | GitHub safety: with the posting timer on, a pick round no longer waits up to 2.5 h on a GitHub machine (the next round checks it and fails loudly); backup timer role |
+| 2026-12-11 | `de57963` | stories shared / Instagram pause |
+| 2026-12-11 | `ba6e06e` | stories shared / Instagram pause |
+| 2026-12-11 | `3093154` | facebook RN-1186 |
+| 2026-12-11 | `78b8d1f` | posted RN-1186 |
+| 2026-12-11 | `f57ea96` | stories shared / Instagram pause |
+| 2026-12-11 | `36e6907` | stories shared / Instagram pause |
 | 2026-12-11 | `0b6c857` | Timer test: read post.yml as text (the GitHub test machine has no yaml module) |
 | 2026-12-11 | `cad1490` | stories shared / Instagram pause |
 | 2026-12-11 | `fa346b4` | facebook RN-1185 |
@@ -93,11 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-11 | `1b475b3` | stories shared / Instagram pause |
 | 2026-12-11 | `7f831a0` | stories shared / Instagram pause |
 | 2026-12-11 | `aa41032` | stories shared / Instagram pause |
-| 2026-12-11 | `f4f1681` | stories shared / Instagram pause |
-| 2026-12-11 | `58c5896` | stories shared / Instagram pause |
-| 2026-12-11 | `93073fe` | stories shared / Instagram pause |
-| 2026-12-11 | `0e00dad` | powercut: notices written |
-| 2026-12-11 | `b8f454e` | stories shared / Instagram pause |
-| 2026-12-11 | `3ddbbeb` | stories shared / Instagram pause |
-| 2026-12-11 | `0d599d7` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
