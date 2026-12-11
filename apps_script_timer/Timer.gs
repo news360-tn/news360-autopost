@@ -19,6 +19,7 @@
  *     7 repositories, permission "Actions: Read and write" (nothing else). The token is never logged or e-mailed.
  *  2. Run startTimer() once from the editor and allow the permissions it asks for.
  *  Stop: run stopTimer(), or add Script property TIMER_OFF = 1.
+ *  BACKUP copy (a second Google account): the same file + Script property ROLE = backup, then startTimer() (see backupTick_).
  */
 
 var OWNER = 'news360-tn';
@@ -49,12 +50,12 @@ function fetchAll_(reqs) {
   });
 }
 
-function problem_(what) {
+function problem_(what, subject) {
   Logger.log('News360 timer: ' + what);
   var p = props_(), day = new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
   if (p.getProperty('TIMER_FAIL_MAIL') === day) return;      // at most one e-mail a day
   p.setProperty('TIMER_FAIL_MAIL', day);
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), '[NEWS360 TIMER] a posting run could not be started',
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), subject || '[NEWS360 TIMER] a posting run could not be started',
     what + '\n\n401 / 403 = GH_TOKEN is missing, expired or lacks "Actions: Read and write" on that repository.' +
     '\n422 = the repository\'s post.yml has no "timer" input yet (push main first).' +
     '\nNothing is lost: when the timer stops, each page\'s own posting chain starts again with the next run GitHub itself starts (usually within an hour).' +
@@ -80,6 +81,7 @@ function tick_(now) {
   if (h < 5 && m % 15 >= 5) return;      // night: one tick in three
   var token = p.getProperty('GH_TOKEN');
   if (!token) return problem_('Script property GH_TOKEN is missing - nothing was started.');
+  if (p.getProperty('ROLE') === 'backup') return backupTick_(p, token, now, ist, h);
   var failed = [];
   // all 7 pages are checked in ONE parallel batch and started in a second one (about 1-2 s a tick, so this Google
   // account's daily trigger time - shared with the 7 bridge scripts - stays small)
@@ -118,6 +120,42 @@ function tick_(now) {
   if (failed.length) problem_(failed.join('\n'));
 }
 
+/**
+ * BACKUP timer (owner 11 Dec): the same file in a SECOND Google account with Script property ROLE = backup. Every 10 minutes it
+ * only looks: a page whose last "Post (timer)" run is older than 15 minutes (35 at night) and has none queued / running gets one
+ * posting run. While the main timer works it never starts anything. GitHub's own 5-minute schedule fired once a day on
+ * 11 Dec, so without this a stopped main timer (Google quota, trigger removed, token problem) would stop posting for hours.
+ */
+function backupTick_(p, token, now, ist, h) {
+  var limit = (h < 5 ? 35 : 15) * 60000, failed = [], start = [], LIVE = ['queued', 'in_progress', 'pending', 'waiting', 'requested'];
+  var seen = fetchAll_(REPOS.map(function (repo) {
+    return req_(token, 'get', '/repos/' + OWNER + '/' + repo + '/actions/workflows/post.yml/runs?event=workflow_dispatch&per_page=40');
+  }));
+  REPOS.forEach(function (repo, i) {
+    var r = seen[i];
+    if (!r.ok) { failed.push(repo + ': could not check (' + r.code + ') ' + r.text.slice(0, 200)); return; }
+    var mine = (r.json.workflow_runs || []).filter(function (w) { return w.display_title === 'Post (timer)'; });
+    if (mine.some(function (w) { return LIVE.indexOf(w.status) >= 0; })) return;      // a timer run is going
+    var last = mine.length ? new Date(mine[0].created_at).getTime() : 0;
+    if (now.getTime() - last < limit) return;      // the main timer is alive
+    start.push(repo);
+  });
+  if (!start.length) { p.setProperty('LAST_TICK', ist.toISOString().slice(0, 16) + ' IST: backup - main timer alive'); if (failed.length) problem_(failed.join('\n')); return; }
+  var res = fetchAll_(start.map(function (repo) {
+    return req_(token, 'post', '/repos/' + OWNER + '/' + repo + '/actions/workflows/post.yml/dispatches',
+                { ref: 'main', inputs: { dry_run: 'false', prebuild: 'false', timer: '1' } });
+  }));
+  var done = [];
+  start.forEach(function (repo, i) {
+    if (res[i].ok) { done.push(repo); Logger.log(repo + ': main timer silent - BACKUP started a posting run'); }
+    else failed.push(repo + ': ' + res[i].code + ' ' + res[i].text.slice(0, 300));
+  });
+  p.setProperty('LAST_TICK', ist.toISOString().slice(0, 16) + ' IST: backup started ' + done.length);
+  if (done.length) problem_('The MAIN posting timer was silent, so the BACKUP timer started posting runs on: ' + done.join(', ') +
+    '.\nPosting goes on. Please open the main "News360 posting timer" project (Executions) and check it.', '[NEWS360 TIMER] main timer silent - the backup is posting');
+  if (failed.length) problem_(failed.join('\n'));
+}
+
 function stopTimer() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'tick') ScriptApp.deleteTrigger(t); });
   Logger.log('News360 timer is off - each page goes back to its own posting chain with the next run GitHub itself starts');
@@ -126,9 +164,11 @@ function stopTimer() {
 /** Run ONCE from the editor. */
 function startTimer() {
   stopTimer();
-  ScriptApp.newTrigger('tick').timeBased().everyMinutes(5).create();
+  var backup = props_().getProperty('ROLE') === 'backup';
+  ScriptApp.newTrigger('tick').timeBased().everyMinutes(backup ? 10 : 5).create();
   if (!props_().getProperty('GH_TOKEN')) Logger.log('Add Script property GH_TOKEN first (see the top of this file)');
   props_().deleteProperty('TIMER_OFF');
   tick();
-  Logger.log('News360 timer is on: a posting run on each of the 7 pages every 5 minutes (every 15 minutes 00:00-05:00 IST)');
+  Logger.log(backup ? 'News360 BACKUP timer is on: every 10 minutes it checks the main timer and only acts when it is silent'
+                    : 'News360 timer is on: a posting run on each of the 7 pages every 5 minutes (every 15 minutes 00:00-05:00 IST)');
 }
