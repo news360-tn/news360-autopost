@@ -70,6 +70,12 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `ec60d67` | News carousel: political accusation news stays a reel |
+| 2026-12-11 | `63e4042` | stories shared / Instagram pause |
+| 2026-12-11 | `c67e12a` | top5 mail sent |
+| 2026-12-11 | `45bd445` | stories shared / Instagram pause |
+| 2026-12-11 | `beae4a9` | facebook RN-1164 |
+| 2026-12-11 | `33f52fc` | posted RN-1164 |
 | 2026-12-11 | `1271fd3` | News carousel: read page settings without the rasipalan imports |
 | 2026-12-11 | `667b53e` | News carousel: dry run "as if at" a time for checks |
 | 2026-12-11 | `b6dfde6` | stories shared / Instagram pause |
@@ -94,10 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-11 | `9116d9f` | stories shared / Instagram pause |
 | 2026-12-11 | `672994a` | stories shared / Instagram pause |
 | 2026-12-11 | `a9ead89` | stories shared / Instagram pause |
-| 2026-12-11 | `4e0615f` | rasipalan posted |
-| 2026-12-11 | `884fd1c` | stories shared / Instagram pause |
-| 2026-12-11 | `21562a5` | facebook RN-1180 |
-| 2026-12-11 | `37b2c67` | posted RN-1180 |
-| 2026-12-11 | `0219d75` | facebook RN-1175 |
-| 2026-12-11 | `774b19a` | posted RN-1175 |
 <!-- recent-changes:end -->
