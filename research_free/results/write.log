@@ -1,12 +1,196 @@
+writing [N]: நாமக்கல் எருமப்பட்டி அருகே 
+லாரி ஓட்டுநா் குத்திக் கொலை: 2 ப
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (14s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+ok gemini/gemini-3.6-flash (59s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (10s)
+factcheck by gemini/gemini-3.6-flash: 3 problems
+  The victim's name (Subramani) is missing from the reel_script.
+  The first line in the third slide ('கத்தியால் குத்தப்பட்ட லாரி ஓட்டுநர் மருத்துவமனை செல்லும்') is incomplete and ungrammatical in Tamil.
+  The caption mentions that first aid was given at Namakkal hospital ('முதலுதவி அளிக்கப்பட்ட நிலையில்'), an invented detail not found in the article.
+attempt 2 gemini/gemini-3.6-flash: 3 problems
+  fact-check: The victim's name (Subramani) is missing from the reel_script.
+  fact-check: The first line in the third slide ('கத்தியால் குத்தப்பட்ட லாரி ஓட்டுநர் மருத்துவமனை செல்லும்') is incomplete and ungrammatical in Tamil.
+  fact-check: The caption mentions that first aid was given at Namakkal hospital ('முதலுதவி அளிக்கப்பட்ட நிலையில்'), an invented detail not found in the article.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.6-flash (24s)
+attempt 3 gemini/gemini-3.6-flash: 1 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (10s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+ok groq/openai/gpt-oss-120b (6s)
+factcheck by groq/openai/gpt-oss-120b: 3 problems
+  Reel script omits the names and ages of the two accused youths (Naveen 23 and Sanchay 22) which are stated in the article
+  Slide 3 line in slides_spec is ungrammatical/unclear Tamil: "நாமக்கல், சேலம் அரசு மருத்துவமனைகளுக்கு கொண்டு சென்றும்"
+  Caption adds a specific incident date (10 December 2026) that is not mentioned in the article
+attempt 4 gemini/gemini-3-flash-preview: 3 problems
+  fact-check: Reel script omits the names and ages of the two accused youths (Naveen 23 and Sanchay 22) which are stated in the article
+  fact-check: Slide 3 line in slides_spec is ungrammatical/unclear Tamil: "நாமக்கல், சேலம் அரசு மருத்துவமனைகளுக்கு கொண்டு சென்றும்"
+  fact-check: Caption adds a specific incident date (10 December 2026) that is not mentioned in the article
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m
+dead for this round: groq/qwen/qwen3.8-27b
+free models unavailable: no free model answered: groq qwen/qwen3.8-27b 429: {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` 
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 6 problems
+  The reel_script and caption say the child's age is 5 years, but the article gives Ritan's age as 5 without saying he is a child... (not a problem); however, the slides_spec and caption say the stone was thrown by the child and hit Naveen, which matches the article, so no issue there.
+  The reel_script says Naveen and Sanjay had a dispute with Subramani 'இதுகுறித்து', but the draft states the dispute was caused because a stone 'hit someone' — this matches the article, so no issue.
+  The slides_spec slide 'என்ன நடந்தது?' says 'குழந்தை வீசிய கல் ஒருவர் மீது விழுந்ததால் தகராறு' which is consistent with the article.
+  The slides_spec slide 'எப்படி நடந்தது?' line 'நாமக்கல் அரசு மருத்துவக் கல்லூரி மருத்துவமனைக்கு' is an incomplete sentence fragment with no verb, so it has no clear meaning in Tamil.
+  The slides_spec slide 'கைது நடவடிக்கை' line 'சேலம் அரசு மருத்துவமனைக்குச் செல்லும் வழியில் உயிரிழந்தார்' mixes the death fact with the arrest slide, which is a structural mixing of two facts in one slide.
+  The reel_script states the arrests occurred on வியாழக்கிழமை, which the article supports; no problem there.
+claude rewrite 1 anthropic/claude-haiku-5-5: 6 problems
+  fact-check: The reel_script and caption say the child's age is 5 years, but the article gives Ritan's age as 5 without saying he is a child... (not a problem); however, the slides_spec and caption say the stone was thrown by the child and hit Naveen, which matches the article, so no issue there.
+  fact-check: The reel_script says Naveen and Sanjay had a dispute with Subramani 'இதுகுறித்து', but the draft states the dispute was caused because a stone 'hit someone' — this matches the article, so no issue.
+  fact-check: The slides_spec slide 'என்ன நடந்தது?' says 'குழந்தை வீசிய கல் ஒருவர் மீது விழுந்ததால் தகராறு' which is consistent with the article.
+  fact-check: The slides_spec slide 'எப்படி நடந்தது?' line 'நாமக்கல் அரசு மருத்துவக் கல்லூரி மருத்துவமனைக்கு' is an incomplete sentence fragment with no verb, so it has no clear meaning in Tamil.
+  fact-check: The slides_spec slide 'கைது நடவடிக்கை' line 'சேலம் அரசு மருத்துவமனைக்குச் செல்லும் வழியில் உயிரிழந்தார்' mixes the death fact with the arrest slide, which is a structural mixing of two facts in one slide.
+  fact-check: The reel_script states the arrests occurred on வியாழக்கிழமை, which the article supports; no problem there.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 6 problems
+  reel_script says the victim was 'stabbed to death' (கத்தியால் குத்திக் கொல்லப்பட்டார்) — article is consistent with this, so not a problem; however the reel_script omits that the stabbing happened after a dispute with the son's stone-throwing, which is included — no issue there
+  slides_spec and caption say 'சுப்பிரமணி (40 வயது), லாரி' — the slide line truncates the occupation across lines, leaving 'லாரி' without 'ஓட்டுநர்', which is an incomplete/unclear phrase in the slide text
+  reel_script states the stabbing was done by 'தங்களிடமிருந்த கத்தியால்' — article says each had their knife; consistent, not a problem
+  caption says the victim was taken to Namakkal hospital 'பின்னர் சேலம் அரசு மருத்துவமனைக்கும்' and omits that the death occurred on the way to Salem — the caption wording 'வழியிலேயே அவர் உயிரிழந்தார்' is ambiguous about where he died, and the reel_script's 'சேலம் அரசு மருத்துவமனைக்கு செல்லும் வழியில்' line in slides is cut off as 'சேலம் அரசு மருத்துவமனைக்கு செல்லும் வழியில் சுப்பிரமணி' with the death fact split across slide lines
+  reel_script omits that the victim was taken initially by bystanders (அங்கிருந்தவர்கள் மீட்டு) — minor, but the article's rescue detail is absent
+  caption and slides mix the victim's age/role and the son's detail; the slide 'சிறுவன் வீசிய கல்' in slide 1 mislabels the son's stone-throw as coming from 'சிறுவன்' whereas the reel_script says 'அவர் தூக்கியெறிந்த கல்' — consistent, but the slides_spec line 'புதன்கிழமை, சிறுவன் வீசிய கல் நவீன் (23 வயது) மீது விழுந்தது' drops the 'வீட்டின் முன் விளையாடியபோது' context
+claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
+  fact-check: reel_script says the victim was 'stabbed to death' (கத்தியால் குத்திக் கொல்லப்பட்டார்) — article is consistent with this, so not a problem; however the reel_script omits that the stabbing happened after a dispute with the son's stone-throwing, which is included — no issue there
+  fact-check: slides_spec and caption say 'சுப்பிரமணி (40 வயது), லாரி' — the slide line truncates the occupation across lines, leaving 'லாரி' without 'ஓட்டுநர்', which is an incomplete/unclear phrase in the slide text
+  fact-check: reel_script states the stabbing was done by 'தங்களிடமிருந்த கத்தியால்' — article says each had their knife; consistent, not a problem
+  fact-check: caption says the victim was taken to Namakkal hospital 'பின்னர் சேலம் அரசு மருத்துவமனைக்கும்' and omits that the death occurred on the way to Salem — the caption wording 'வழியிலேயே அவர் உயிரிழந்தார்' is ambiguous about where he died, and the reel_script's 'சேலம் அரசு மருத்துவமனைக்கு செல்லும் வழியில்' line in slides is cut off as 'சேலம் அரசு மருத்துவமனைக்கு செல்லும் வழியில் சுப்பிரமணி' with the death fact split across slide lines
+  fact-check: reel_script omits that the victim was taken initially by bystanders (அங்கிருந்தவர்கள் மீட்டு) — minor, but the article's rescue detail is absent
+  fact-check: caption and slides mix the victim's age/role and the son's detail; the slide 'சிறுவன் வீசிய கல்' in slide 1 mislabels the son's stone-throw as coming from 'சிறுவன்' whereas the reel_script says 'அவர் தூக்கியெறிந்த கல்' — consistent, but the slides_spec line 'புதன்கிழமை, சிறுவன் வீசிய கல் நவீன் (23 வயது) மீது விழுந்தது' drops the 'வீட்டின் முன் விளையாடியபோது' context
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 9 problems
+  The article says the stone was thrown by Sivaprakash's son Ridhan, but the reel_script and caption say 'the stone thrown by the boy' without the name; minor, but the reel_script omits that the stone was thrown by the victim's own son (Ridhan), which is an important cause detail
+  The reel_script says Ridhan was 5 years old and playing 'in front of the house', consistent, but the reel_script and slides say the stone hit Naveen; article says Naveen is the son of Kumar, so the reel_script omits that the stone hit a person from the same area (acceptable), however the slides say 'சிறுவன் வீசிய கல்' which is consistent
+  The reel_script states that the arrests were made on Thursday (வியாழக்கிழமை), which is consistent with the article, but the stabbing is described as occurring on Wednesday without the article stating the stabbing day; the article says the dispute happened after the Wednesday stone incident, which is consistent
+  The slide 2 line 'பலத்த காயமடைந்த சுப்பிரமணி நாமக்கல் அரசு மருத்துவக் கல்லூரி' is ungrammatical and does not have a clear meaning in Tamil (missing verb: 'மருத்துவமனைக்கு அழைத்துச் செல்லப்பட்டார்')
+  Slide 2 last line 'மேல் சிகிச்சைக்காக சேலம் அரசு மருத்துவமனைக்கு செல்லும்' is an incomplete sentence with no clear meaning (missing ending such as 'வழியில் உயிரிழந்தார்')
+  The reel_script states the victim's 'மேல் சிகிச்சைக்காக சேலம் அரசு மருத்துவமனைக்கு கொண்டு செல்லும் வழியில்' death; this is accurate, but the reel_script says 'மீட்டு நாமக்கல் அரசு மருத்துவக் கல்லூரி மருத்துவமனைக்கு' while the article indicates the victim was taken there for treatment, which is fine; no issue here
+  The tamil_headline and slides list victim as 'லாரி ஓட்டுநர்' and location as 'எருமப்பட்டி', consistent with article
+  The caption's English line 'Lorry driver stabbed to death near Erumapatti, Namakkal; 2 arrested' is part of the caption body, not a footer; its claims are consistent with the article
+  The reel_script states the victim 'கத்தியால் குத்திக் கொல்லப்பட்டார்' which is consistent; however the article says both accused stabbed him, which the reel_script conveys
+claude rewrite 3 anthropic/claude-haiku-5-5: 9 problems
+  fact-check: The article says the stone was thrown by Sivaprakash's son Ridhan, but the reel_script and caption say 'the stone thrown by the boy' without the name; minor, but the reel_script omits that the stone was thrown by the victim's own son (Ridhan), which is an important cause detail
+  fact-check: The reel_script says Ridhan was 5 years old and playing 'in front of the house', consistent, but the reel_script and slides say the stone hit Naveen; article says Naveen is the son of Kumar, so the reel_script omits that the stone hit a person from the same area (acceptable), however the slides say 'சிறுவன் வீசிய கல்' which is consistent
+  fact-check: The reel_script states that the arrests were made on Thursday (வியாழக்கிழமை), which is consistent with the article, but the stabbing is described as occurring on Wednesday without the article stating the stabbing day; the article says the dispute happened after the Wednesday stone incident, which is consistent
+  fact-check: The slide 2 line 'பலத்த காயமடைந்த சுப்பிரமணி நாமக்கல் அரசு மருத்துவக் கல்லூரி' is ungrammatical and does not have a clear meaning in Tamil (missing verb: 'மருத்துவமனைக்கு அழைத்துச் செல்லப்பட்டார்')
+  fact-check: Slide 2 last line 'மேல் சிகிச்சைக்காக சேலம் அரசு மருத்துவமனைக்கு செல்லும்' is an incomplete sentence with no clear meaning (missing ending such as 'வழியில் உயிரிழந்தார்')
+  fact-check: The reel_script states the victim's 'மேல் சிகிச்சைக்காக சேலம் அரசு மருத்துவமனைக்கு கொண்டு செல்லும் வழியில்' death; this is accurate, but the reel_script says 'மீட்டு நாமக்கல் அரசு மருத்துவக் கல்லூரி மருத்துவமனைக்கு' while the article indicates the victim was taken there for treatment, which is fine; no issue here
+  fact-check: The tamil_headline and slides list victim as 'லாரி ஓட்டுநர்' and location as 'எருமப்பட்டி', consistent with article
+  fact-check: The caption's English line 'Lorry driver stabbed to death near Erumapatti, Namakkal; 2 arrested' is part of the caption body, not a footer; its claims are consistent with the article
+  fact-check: The reel_script states the victim 'கத்தியால் குத்திக் கொல்லப்பட்டார்' which is consistent; however the article says both accused stabbed him, which the reel_script conveys
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match: False The photo is an AI-generated illustration rather than an authentic news image depicting the real event, location, or peo
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match: False The image shows an artistic close-up of a stone and a small sandal on a dirt ground, with no depiction of a lorry driver
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Lorry driver stabbed to death near Eruma'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261211-1437","first":"RN-1184"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 6 news waiting in the queue (written in priority order)
-candidate filter: already filed=6
-to write: 0 Rasipuram + 0 other district candidates (max 200 + 200 stories)
+write round: 8 news waiting in the queue (written in priority order)
+candidate filter: already filed=6, collected=2
+to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
 daily maximum 30: 21 written today - this round writes at most 0 + 9
-candidates waiting: 0 Rasipuram, 0 Namakkal; time left 29 min
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
+try (N) manual=False: பொதுமக்களை ஏமாற்றி பல கோடி ரூபாய் மோசடி செய்த 70 வயது மூதாட்
+try (N) manual=False: நாமக்கல் எருமப்பட்டி அருகே 
+லாரி ஓட்டுநா் குத்திக் கொலை: 2 ப
+skip (N) similar to a filed story: பொதுமக்களை ஏமாற்றி பல கோடி ரூபாய் மோசடி செய்த 70 வ
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 2, 'fal-ai/flux/schnell': 2})
+posting job started at once
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 1}, time left 23 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: <!DOCTYPE html><html><head><script nonce="1eqwaWRY2Gd7Ne5-EzzDIQ">window['ppConfig'] = {productName: 
+stories: 1
