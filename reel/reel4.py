@@ -731,6 +731,15 @@ def main(spec_path, out_mp4, page_key="namakkal"):
             page.write_text(promo360.add(page.read_text(), json.loads(Path(os.environ["PROMO_JSON"]).read_text(encoding="utf-8"))))
         except Exception as e:
             print("promotion not added (the reel is made without it):", str(e)[:150])
+    else:      # owner 11 Dec: the page's own "advertise with us" banner on power-cut reels (config.json powercut_ad; never with a sponsor ad)
+        try:
+            import adbanner360
+            cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text())
+            if adbanner360.wanted(cfg, page_key, spec):
+                page.write_text(adbanner360.add(page.read_text()))
+                print("advertise-with-us banner added (power-cut reel)")
+        except Exception as e:
+            print("banner not added (the reel is made without it):", str(e)[:150])
     nframes = int(math.ceil(total * FPS))
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
                             "-i", str(work / "mix.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
