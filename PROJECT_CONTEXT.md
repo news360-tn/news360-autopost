@@ -70,6 +70,18 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-11 | `14ebb5f` | Power cuts: the posting job's watchdog starts the power-cut check every 50 min, 05:45-22:15 IST (owner 11 Dec: GitHub ran it only 2-6 times a day since 16 Nov, so our power-cut reels went out 6-15 h late) |
+| 2026-12-11 | `32f787e` | facebook RN-1165 |
+| 2026-12-11 | `6571e39` | posted RN-1165 |
+| 2026-12-11 | `de8e7bf` | posted report sent |
+| 2026-12-11 | `8f41f38` | stories shared / Instagram pause |
+| 2026-12-11 | `e9e4093` | facebook RN-1169 |
+| 2026-12-11 | `40fc77f` | posted RN-1169 |
+| 2026-12-11 | `e324e54` | autofix: corrected held news |
+| 2026-12-11 | `213a4e6` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-11 | `16fc65e` | stories shared / Instagram pause |
+| 2026-12-11 | `a726b35` | posted report sent |
+| 2026-12-11 | `d041a32` | stories shared / Instagram pause |
 | 2026-12-11 | `c8a62f5` | Power-cut reels: animated advertise-with-us banner on every page |
 | 2026-12-11 | `5d0cf89` | stories shared / Instagram pause |
 | 2026-12-11 | `8eabc41` | stories shared / Instagram pause |
@@ -88,16 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-11 | `e147f40` | stories shared / Instagram pause |
 | 2026-12-11 | `d73d50f` | facebook RN-1179 |
 | 2026-12-11 | `cd089da` | posted RN-1179 |
-| 2026-12-11 | `9da2214` | stories shared / Instagram pause |
-| 2026-12-11 | `90ce3d8` | stories shared / Instagram pause |
-| 2026-12-11 | `72e3856` | stories shared / Instagram pause |
-| 2026-12-11 | `0caf218` | stories shared / Instagram pause |
-| 2026-12-11 | `9e6e8bd` | stories shared / Instagram pause |
-| 2026-12-11 | `eeca724` | stories shared / Instagram pause |
-| 2026-12-11 | `af68d1e` | stories shared / Instagram pause |
-| 2026-12-11 | `3a4a071` | stories shared / Instagram pause |
-| 2026-12-11 | `65600e1` | facebook RN-1181 |
-| 2026-12-11 | `042accf` | posted RN-1181 |
-| 2026-12-11 | `3fcc79b` | stories shared / Instagram pause |
-| 2026-12-11 | `2b142c1` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
