@@ -511,6 +511,15 @@ def assign_carousel(group):
 STYLE = ""      # the full photo style is in IMG_TEMPLATE (the old square / "dramatic golden hour" prefix fought the 9:16 news-photo template)
 
 
+AI_MARK = "#ai"      # owner 11 Dec: a picture the AI made carries "#ai" at the end of its link - the reel then shows "AI Illustration"
+
+
+def ai_link(url):
+    """the link of a picture the AI made, marked (real photos, the owner's pictures and NOIMAGE are never marked)"""
+    url = str(url)
+    return url if url.endswith(AI_MARK) or not url.startswith("http") else url + AI_MARK
+
+
 def _upload_image(data):
     """owner 24 Nov: Cloudinary first; when it refuses (credits used up / disabled) the picture is kept in the page's GitHub repository"""
     sys.path.insert(0, str(HERE.parent / "poster"))
@@ -643,7 +652,7 @@ def make_images(group, log=None):
                         data = again if imagegen.matches(again, st.get("english_headline", "")) else data
                     except Exception as e:
                         print(f"second wide try not made for '{sid}' (the first one is used): {str(e)[:120]}")
-                st["images"] = [_upload_image(data)]
+                st["images"] = [ai_link(_upload_image(data))]
                 st["note"] = "carousel news - " + str(st.get("note", ""))
                 print(f"carousel news: one wide picture made for '{sid}'")
                 if log is not None:
@@ -667,7 +676,7 @@ def make_images(group, log=None):
                     data = imagegen.generate((STYLE + pr)[:1800], seed=random.randint(1, 10**6), cheap=i > 0)      # cover: dev; scenes 2-3: schnell
                     if imagegen.matches(data, st.get("english_headline", "")):
                         break
-                return _upload_image(data)
+                return ai_link(_upload_image(data))
             # credit guard: the first image is made alone; if it fails, the rest of this story is NOT attempted (no credits wasted on half a story)
             first = one((0, prompts[0]))
             rest = []
