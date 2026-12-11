@@ -53,7 +53,7 @@ REGIONAL REALISM (always): Tamil Nadu town or village - red-tiled and concrete h
  narrow tar roads, TNSTC buses, two-wheelers, autorickshaws; men in shirts with veshti or trousers, women in sarees or salwar;
  Tamil Nadu police in khaki uniform; TNEB linemen; Namakkal poultry farms, lorries, Kolli hills, Cauvery river at Paramathi / Pallipalayam / Mohanur.
 CITY LOOK: Namakkal town: the Namakkal Anjaneyar temple and the Namakkal fort rock, the Namakkal bus stand with TNSTC buses, lorries and poultry farms with egg trays, hosiery and lorry body-building units, paddy and fields, Tamil Nadu police in khaki, TNEB linemen, two-wheelers and autorickshaws.
-NAMED PLACES: when the article names a school, a government office (collectorate, taluk office, panchayat office, hospital, police station, TNEB office, corporation office), a temple, a fort, a bridge, a market or a bus stand, the photograph shows THAT real place, recognisable by its architecture (e.g. Rockfort with its rock and temple steps, a government school gate and two-storey block, a government office with its front board). If the article names a school or an office, put ONE clear board at its gate with the exact name in English capitals (max 4 words) - the only text allowed. Otherwise no text at all.
+NAMED PLACES: when the article names a school, a government office (collectorate, taluk office, panchayat office, hospital, police station, TNEB office, corporation office), a temple, a fort, a bridge, a market or a bus stand, the photograph shows THAT real place, recognisable by its architecture (e.g. Rockfort with its rock and temple steps, a government school gate and two-storey block, a government office building). No board, no name and no text on it (owner 11 Dec: AI lettering comes out wrong).
 CATEGORY GUIDE: accident = the vehicles after the crash on that road, police and onlookers at a distance, no injured people; death or crime =
  the place only (house exterior, police vehicle, police station gate), never a body or weapon; power cut = substation / transformer / linemen /
  a dark street; rain or flood = water on that road or field, people wading; prices or market = the goods and the market stalls; protest = a crowd
@@ -61,20 +61,18 @@ CATEGORY GUIDE: accident = the vehicles after the crash on that road, police and
  school or exam = students in Tamil Nadu school uniform from behind; temple festival = the temple gopuram, chariot, devotees;
  seized goods (liquor, gutka, ganja, sand) = the goods laid out on a table or a lorry with police in khaki behind; civic problem = the problem
  itself (garbage heap, pothole with rain water, overflowing drain, broken street light, people waiting with water pots, workers fixing it).
-NEVER: readable text except the ONE named board (see NAMED PLACES), other letters or numbers, logos, brand or company names, product labels, watermarks, a recognisable face of any real person or politician, blood, injuries,
+NEVER: readable text, letters, numbers, signboards, logos, brand or company names, product labels, watermarks, a recognisable face of any real person or politician, blood, injuries,
  dead bodies, weapons pointed at people, collages or split frames. People only from behind, far away or slightly blurred.
 Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene"]}"""
 
 # owner 29 Oct: the news scene comes FIRST (some image models read only the start of a long prompt), the photo style after it
 IMG_TEMPLATE = ("{scene} "
-                "Vivid, colourful, eye-catching Tamil Nadu news photograph from Namakkal city and its local area, Tamil Nadu, India. "
-                "Real local setting: red-tiled and concrete houses, palm and neem trees, dry red-brown soil, TNSTC buses, two-wheelers, autorickshaws, "
-                "Tamil Nadu police in khaki uniform. Rich saturated natural colours, bright clear daylight unless the article describes night or rain, "
-                "warm sunlight, high contrast, crisp sharp detail. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, "
-                "the main subject large in the centre, professional DSLR 35 mm news photojournalism. No text except ONE short named board "
-                "(English capitals, max 4 words) when the article names a school or government office; no other letters or numbers; no logos, "
+                "Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), "
+                "tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, "
+                "natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, "
                 "no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple "
-                "(road, wall, ground, sky).")      # owner 6 Dec: more colour, district and local-area realism in every picture
+                "(road, wall, ground, sky).")      # owner 11 Dec: Kovai Minnal's realistic news-photo style - the 6 Dec stock look (palm trees,
+#  TNSTC buses, warm saturated colours, a named board) looked dull and the same in every reel; same scene, same free service, compared side by side
 
 
 _STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "with", "near", "by", "from", "as", "is", "are", "was", "were", "after",
