@@ -672,7 +672,7 @@ class ReviewFixes2Nov(unittest.TestCase):
         self.assertIn("Tell the KEY facts of the article once each", rules)
         self.assertNotIn("ராஜா\", \"14 வயதான கவுசிக்", rules)
         run_py = (ROOT / "research_free" / "run.py").read_text(encoding="utf-8")
-        self.assertIn("55-75 words: the reel is about 35-45 seconds", run_py)
+        self.assertIn("66-103 words: the voice is 40-60 seconds", run_py)
         self.assertNotIn("the reel is at most 60 seconds", run_py)
 
     def test_event_cache_is_thread_safe_and_followers_tracked(self):

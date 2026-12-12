@@ -14,9 +14,9 @@ class FullNewsLength(unittest.TestCase):
     def test_reel_up_to_90_seconds_and_160_words(self):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
         self.assertEqual(88, c["reel_max_seconds"])
-        self.assertEqual(75, c["reach"]["script_max_words"])
+        self.assertEqual(103, c["reach"]["script_max_words"])
         rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
-        self.assertIn("55-75 words", rules)
+        self.assertIn("66-103 words", rules)
         self.assertNotIn("60-90 words", rules)
 
 
