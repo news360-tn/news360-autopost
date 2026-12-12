@@ -53,11 +53,15 @@ def urgent_topic(text):
     return topic(text) in (load().get("urgent_topics") or [])
 
 
+# owner 12 Dec: no topic gets a weight below 0 when news is picked or scored (a weak topic only loses its bonus)
+TOPIC_FLOOR = 0.0
+
+
 def boost(text):
     """score adjustment for a candidate headline from its topic's measured performance (weights are already clamped by insights.py)"""
     t = topic(text)
     w = (load().get("topic_weight") or {}).get(t)
-    return float(w) if w is not None else PRIOR.get(t, 0.0)
+    return max(TOPIC_FLOOR, float(w) if w is not None else PRIOR.get(t, 0.0))      # owner 12 Dec: no topic below 0
 
 
 def hints():
@@ -199,9 +203,11 @@ def engine_score(text, data=None):
     ps, tier = area_of(head)
     parts, s = [], 0.0
     if t in e.get("topic", {}):
-        s += e["topic"][t][0]; parts.append(f"{t} {e['topic'][t][0]:+.2f}")
+        tw = max(TOPIC_FLOOR, e["topic"][t][0])      # owner 12 Dec: a topic never counts against a news (floor 0)
+        s += tw; parts.append(f"{t} {tw:+.2f}")
     elif t in ENGINE_PRIOR:      # a topic with too few reels yet: its starting value until the page has measured it
-        s += ENGINE_PRIOR[t]; parts.append(f"{t} {ENGINE_PRIOR[t]:+.2f} (start)")
+        tw = max(TOPIC_FLOOR, ENGINE_PRIOR[t])
+        s += tw; parts.append(f"{t} {tw:+.2f} (start)")
     fine = (e.get("reels") or 0) >= ENGINE_FINE_MIN
     a = next((p for p in ps if p in e.get("area", {})), None) if fine else None
     if a:
