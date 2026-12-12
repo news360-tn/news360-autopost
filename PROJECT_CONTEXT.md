@@ -70,6 +70,12 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-12 | `27cbfcd` | Missed news (Kovai Minnal comparison, 12 Dec): Claude Haiku always writes when the free models fail (one more try after a transient error / bad JSON; no credit / wrong key stops Claude for the run, logged as an error, news kept for the next round); Groq 413 skips that model 30 min, one more Groq model; writer-busy news offered 4 times (was 2); Dinamalar own-story block read by newsid; a draft that shares no word with its article's headline is not filed; a story the paper filed on our district page is not refused for another place in its first lines |
+| 2026-12-12 | `9241973` | stories shared / Instagram pause |
+| 2026-12-12 | `f838dbe` | stories shared / Instagram pause |
+| 2026-12-12 | `43d6896` | stories shared / Instagram pause |
+| 2026-12-12 | `f7ba4a2` | stories shared / Instagram pause |
+| 2026-12-12 | `18744ee` | stories shared / Instagram pause |
 | 2026-12-12 | `95090c4` | Facebook only for news that did well on Instagram: 2 h after the post, the page's top 30% of views (last 3 days) go to Facebook, the rest stays Instagram only; a power cut never waits (config facebook_views, all pages) |
 | 2026-12-12 | `7b6a320` | stories shared / Instagram pause |
 | 2026-12-12 | `7722190` | Facebook on Meta-limited pages (Erode, Karur, Tirupur, Trichy - 368 since 7-8 Dec): only important news (power cut / urgent, best topics, owner news), 5 a day, only today's news, no rasipalan / gold / carousel / top 5; a repeated limit waits up to 48 h (config facebook_limited) |
@@ -94,10 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-12 | `f5a8fc0` | comments: normal comments recorded (not e-mailed) |
 | 2026-12-12 | `690bb20` | stories shared / Instagram pause |
 | 2026-12-12 | `37dcd29` | autofix: corrected held news |
-| 2026-12-12 | `f2b2a7a` | stories shared / Instagram pause |
-| 2026-12-12 | `3a74e1d` | stories shared / Instagram pause |
-| 2026-12-12 | `07e372d` | stories shared / Instagram pause |
-| 2026-12-12 | `09809e1` | stories shared / Instagram pause |
-| 2026-12-12 | `7ad39f6` | top5 posted |
-| 2026-12-12 | `b3462f7` | powercut: daily report |
 <!-- recent-changes:end -->
