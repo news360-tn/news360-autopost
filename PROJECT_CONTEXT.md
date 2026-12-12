@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-12 | `a6797bd` | Gold, rasipalan, top-5 reels: page / 360 logo on the right |
-| 2026-12-12 | `eb9661f` | stories shared / Instagram pause |
-| 2026-12-12 | `8200e31` | stories shared / Instagram pause |
-| 2026-12-12 | `56c5ecd` | Stories: no adult ages, family told as relation + count, name only the main person |
-| 2026-12-12 | `c263028` | stories shared / Instagram pause |
-| 2026-12-12 | `209145c` | stories shared / Instagram pause |
-| 2026-12-12 | `e1c5f0d` | stories shared / Instagram pause |
-| 2026-12-12 | `549c7fe` | stories shared / Instagram pause |
-| 2026-12-12 | `544b601` | stories shared / Instagram pause |
-| 2026-12-12 | `b91130f` | stories shared / Instagram pause |
-| 2026-12-12 | `00a4974` | stories shared / Instagram pause |
-| 2026-12-12 | `5bb835e` | stories shared / Instagram pause |
-| 2026-12-12 | `1f18188` | powercut: notices written |
-| 2026-12-12 | `0077eef` | stories shared / Instagram pause |
-| 2026-12-12 | `7af69c2` | stories shared / Instagram pause |
-| 2026-12-12 | `9c4297c` | stories shared / Instagram pause |
-| 2026-12-12 | `38a4ed3` | rasipalan posted |
-| 2026-12-12 | `7293a2e` | stories shared / Instagram pause |
-| 2026-12-12 | `fc7f1f1` | stories shared / Instagram pause |
-| 2026-12-12 | `ebec0e2` | stories shared / Instagram pause |
-| 2026-12-12 | `b3bb5cd` | stories shared / Instagram pause |
-| 2026-12-12 | `45d68e3` | comments: normal comments recorded (not e-mailed) |
-| 2026-12-12 | `1213437` | stories shared / Instagram pause |
-| 2026-12-12 | `454809a` | autofix: corrected held news |
-| 2026-12-12 | `f5000c5` | facebook RN-1193 |
-| 2026-12-12 | `bc7b038` | posted RN-1193 |
-| 2026-12-12 | `6c59d75` | stories shared / Instagram pause |
-| 2026-12-12 | `e163abe` | powercut: notices written |
-| 2026-12-12 | `24b9bff` | stories shared / Instagram pause |
-| 2026-12-12 | `0c46733` | facebook RN-1194 |
+| 2026-12-12 | `b58d53e` | Stop e-mails the owner does not need (12 Dec): no per-news POSTED e-mail, no YouTube details e-mail, no images-needed reminders, posted report only once a day (daily summary), no Top 5 mail; the watchdog no longer starts them |
+| 2026-12-12 | `77c0159` | stories shared / Instagram pause |
+| 2026-12-12 | `2dcfc67` | stories shared / Instagram pause |
+| 2026-12-12 | `1ae7af7` | stories shared / Instagram pause |
+| 2026-12-12 | `4f812cd` | stories shared / Instagram pause |
+| 2026-12-12 | `f5a8fc0` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-12 | `690bb20` | stories shared / Instagram pause |
+| 2026-12-12 | `37dcd29` | autofix: corrected held news |
+| 2026-12-12 | `f2b2a7a` | stories shared / Instagram pause |
+| 2026-12-12 | `3a74e1d` | stories shared / Instagram pause |
+| 2026-12-12 | `07e372d` | stories shared / Instagram pause |
+| 2026-12-12 | `09809e1` | stories shared / Instagram pause |
+| 2026-12-12 | `7ad39f6` | top5 posted |
+| 2026-12-12 | `b3462f7` | powercut: daily report |
+| 2026-12-12 | `c1ff969` | powercut: notices written |
+| 2026-12-12 | `e2d2990` | stories shared / Instagram pause |
+| 2026-12-12 | `10778a0` | top5 mail sent |
+| 2026-12-12 | `21764da` | stories shared / Instagram pause |
+| 2026-12-12 | `ee991b2` | stories shared / Instagram pause |
+| 2026-12-12 | `fd14344` | stories shared / Instagram pause |
+| 2026-12-12 | `fb1be54` | stories shared / Instagram pause |
+| 2026-12-12 | `b7ffda2` | stories shared / Instagram pause |
+| 2026-12-12 | `4c6a15b` | stories shared / Instagram pause |
+| 2026-12-12 | `9ababf0` | stories shared / Instagram pause |
+| 2026-12-12 | `7462b34` | stories shared / Instagram pause |
+| 2026-12-12 | `93d046f` | stories shared / Instagram pause |
+| 2026-12-12 | `621cc02` | stories shared / Instagram pause |
+| 2026-12-12 | `2dcc9df` | powercut: notices written |
+| 2026-12-12 | `8f1bb09` | stories shared / Instagram pause |
+| 2026-12-12 | `a8658a6` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
