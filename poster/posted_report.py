@@ -230,8 +230,23 @@ def email(since, until, pages, daily=False):
     return subject, "\n".join(text), html_body
 
 
+def read_state():
+    try:
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def daily_day(now):
+    """the IST day ('2026-12-11') the daily summary run at `now` is about"""
+    return day_window(now)[0].strftime("%Y-%m-%d")
+
+
 def main(dry=False, daily=False):
     now = datetime.now(timezone.utc)
+    if daily and not dry and read_state().get("daily") == daily_day(now):      # owner 12 Dec: GitHub's late run + the watchdog's
+        log("daily summary for", daily_day(now), "already sent - not sent again")      # backup run never send it twice
+        return
     since, until, pages = collect(now, day_window(now) if daily else None)
     subject, text, html_body = email(since, until, pages, daily)
     if dry:
@@ -242,10 +257,14 @@ def main(dry=False, daily=False):
         log("not sent (PROMO_URL / PROMO_KEY not set)\n" + text)
         return
     promo.hub_post("digest", {"subject": subject, "text": text, "html": html_body})
-    if daily:      # the daily summary never moves the 4-a-day report's window
+    st = read_state()
+    if daily:      # the daily summary never moves the 4-a-day report's window; owner 12 Dec: it remembers its day (sent once)
+        st["daily"] = daily_day(now)
+        STATE.write_text(json.dumps(st, indent=1), encoding="utf-8")
         log("sent:", subject)
         return
-    STATE.write_text(json.dumps({"last": until.isoformat(timespec="seconds")}, indent=1), encoding="utf-8")
+    st["last"] = until.isoformat(timespec="seconds")
+    STATE.write_text(json.dumps(st, indent=1), encoding="utf-8")
     log("sent:", subject)
 
 
