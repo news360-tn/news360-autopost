@@ -70,6 +70,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-12 | `82d087b` | First comment off (owner 12 Dec): no source comment on Instagram or Facebook; the 📰 Source line stays in the caption |
+| 2026-12-12 | `5eb2a3b` | stories shared / Instagram pause |
+| 2026-12-12 | `423016c` | stories shared / Instagram pause |
+| 2026-12-12 | `1c31d6b` | stories shared / Instagram pause |
 | 2026-12-12 | `27cbfcd` | Missed news (Kovai Minnal comparison, 12 Dec): Claude Haiku always writes when the free models fail (one more try after a transient error / bad JSON; no credit / wrong key stops Claude for the run, logged as an error, news kept for the next round); Groq 413 skips that model 30 min, one more Groq model; writer-busy news offered 4 times (was 2); Dinamalar own-story block read by newsid; a draft that shares no word with its article's headline is not filed; a story the paper filed on our district page is not refused for another place in its first lines |
 | 2026-12-12 | `9241973` | stories shared / Instagram pause |
 | 2026-12-12 | `f838dbe` | stories shared / Instagram pause |
@@ -96,8 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-12 | `77c0159` | stories shared / Instagram pause |
 | 2026-12-12 | `2dcfc67` | stories shared / Instagram pause |
 | 2026-12-12 | `1ae7af7` | stories shared / Instagram pause |
-| 2026-12-12 | `4f812cd` | stories shared / Instagram pause |
-| 2026-12-12 | `f5a8fc0` | comments: normal comments recorded (not e-mailed) |
-| 2026-12-12 | `690bb20` | stories shared / Instagram pause |
-| 2026-12-12 | `37dcd29` | autofix: corrected held news |
 <!-- recent-changes:end -->
