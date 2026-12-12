@@ -4,11 +4,6 @@ name: top5 mail
 # owner can make carousel posts by hand. Sent through the Promo Hub "digest" action (the same Gmail flow as the posted report).
 # It only reads the public poster/posted records of the 7 repositories; the posting automation is not touched.
 on:
-  schedule:
-    - cron: "20 1 * * *"      # 06:50 IST - morning mail (GitHub often starts it late)
-    - cron: "50 1 * * *"      # 07:20 IST - backup: sends only when the morning mail has not gone out
-    - cron: "20 10 * * *"     # 15:50 IST - evening mail
-    - cron: "50 10 * * *"     # 16:20 IST - backup: sends only when the evening mail has not gone out
   workflow_dispatch:
     inputs:
       dry:
