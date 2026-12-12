@@ -70,6 +70,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-12 | `95090c4` | Facebook only for news that did well on Instagram: 2 h after the post, the page's top 30% of views (last 3 days) go to Facebook, the rest stays Instagram only; a power cut never waits (config facebook_views, all pages) |
+| 2026-12-12 | `7b6a320` | stories shared / Instagram pause |
 | 2026-12-12 | `7722190` | Facebook on Meta-limited pages (Erode, Karur, Tirupur, Trichy - 368 since 7-8 Dec): only important news (power cut / urgent, best topics, owner news), 5 a day, only today's news, no rasipalan / gold / carousel / top 5; a repeated limit waits up to 48 h (config facebook_limited) |
 | 2026-12-12 | `f20ed2b` | stories shared / Instagram pause |
 | 2026-12-12 | `0af80b9` | stories shared / Instagram pause |
@@ -98,6 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-12 | `09809e1` | stories shared / Instagram pause |
 | 2026-12-12 | `7ad39f6` | top5 posted |
 | 2026-12-12 | `b3462f7` | powercut: daily report |
-| 2026-12-12 | `c1ff969` | powercut: notices written |
-| 2026-12-12 | `e2d2990` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
