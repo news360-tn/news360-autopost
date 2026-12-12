@@ -70,6 +70,7 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `2deb1c0` | One news carousel a day (owner 12 Dec): only with 5-7 news (low-interest news and the news over the day's reel limit), at the page's best evening time from its own views (16:00 / 18:00 / 20:00, default 18:00); the watchdog follows that time |
 | 2026-12-12 | `cae94b4` | stories shared / Instagram pause |
 | 2026-12-13 | `4651cfd` | News reel voice 40-60 s (owner 13 Dec): 66-103 words (Anbu +5% 14.6 letters/s, our scripts 7.96 letters/word, ~4 s cards), about 40 s by default, longer only for key points; never incomplete - a script that never says the place or leaves out a headline number is rewritten (follow line + ending already required); power cuts keep up to 160 words |
 | 2026-12-12 | `a5543fd` | stories shared / Instagram pause |
@@ -99,5 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-12 | `f20ed2b` | stories shared / Instagram pause |
 | 2026-12-12 | `0af80b9` | stories shared / Instagram pause |
 | 2026-12-12 | `a0ad50e` | stories shared / Instagram pause |
-| 2026-12-12 | `713e4ad` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
