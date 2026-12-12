@@ -70,6 +70,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-12 | `2096e11` | stories shared / Instagram pause |
+| 2026-12-12 | `ab3918c` | Audit 12 Dec: held news are rewritten by Claude Haiku when the free models fail (every page, not only power cuts); a picked news that is ready and waiting its turn in the posting queue no longer turns the pick run red |
+| 2026-12-12 | `aebc769` | stories shared / Instagram pause |
 | 2026-12-12 | `82d087b` | First comment off (owner 12 Dec): no source comment on Instagram or Facebook; the 📰 Source line stays in the caption |
 | 2026-12-12 | `5eb2a3b` | stories shared / Instagram pause |
 | 2026-12-12 | `423016c` | stories shared / Instagram pause |
@@ -97,7 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-12 | `13ee0f4` | Daily posted-news summary: sent once a day; the watchdog sends it from 00:40 IST when GitHub has not (11 Dec's came at 3:25 PM) |
 | 2026-12-12 | `6ab901e` | stories shared / Instagram pause |
 | 2026-12-12 | `b58d53e` | Stop e-mails the owner does not need (12 Dec): no per-news POSTED e-mail, no YouTube details e-mail, no images-needed reminders, posted report only once a day (daily summary), no Top 5 mail; the watchdog no longer starts them |
-| 2026-12-12 | `77c0159` | stories shared / Instagram pause |
-| 2026-12-12 | `2dcfc67` | stories shared / Instagram pause |
-| 2026-12-12 | `1ae7af7` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
