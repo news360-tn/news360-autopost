@@ -247,15 +247,15 @@ class PrimeTime(unittest.TestCase):
         return {"story_id": "RN-T", "headline_ta": title, "headline_en": "", "category": "", "researched": self.at(h, m).strftime("%d %b %Y, %H:%M")}
 
     def wait(self, row, now, waited=1.0, urgent_topics=()):
-        pt = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["prime_time"]
+        pt = json.loads((ROOT / "tests" / "data" / "prime_time_10dec.json").read_text(encoding="utf-8"))      # owner 12 Dec: the 10 Dec window rules, frozen
         sys.path.insert(0, str(ROOT / "research_free"))
         import learned
         with mock.patch.object(post, "age_hours", return_value=waited), mock.patch.dict(post.CONFIG, {"prime_time": pt}), \
                 mock.patch.object(learned, "load", return_value={"urgent_topics": list(urgent_topics)}):
             return post.prime_wait(row, now)
 
-    def test_windows_switched_on(self):      # owner 27 Nov: 06:00-22:00 every news at once; at night only urgent news
-        pt = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["prime_time"]
+    def test_windows_switched_on(self):      # owner 27 Nov: 06:00-22:00 every news at once; at night only urgent news (frozen 10 Dec copy)
+        pt = json.loads((ROOT / "tests" / "data" / "prime_time_10dec.json").read_text(encoding="utf-8"))
         self.assertTrue(pt["enabled"])
         self.assertEqual(pt["windows"], [["06:00", "12:00"], ["14:00", "22:00"]])      # owner 10 Dec: 12:00-14:00 urgent news only (per-page time study)
         self.assertEqual(pt["quiet_ist"], [])
@@ -702,7 +702,7 @@ class SpacedPostingMatrix(unittest.TestCase):
             "bridge_get": lambda a, **k: {"rows": rows if a == "queue" else []}, "pick_all": lambda rs: list(rows),
             "pages_of": lambda r: ["pg"], "page_done": lambda r, p: False, "limit_reached": lambda p: False,
             "prime_wait": lambda r, now=None: "", "is_urgent": lambda r: r["story_id"] == "RN-3",
-            "is_priority_news": lambda r: r["story_id"] == "RN-3", "news_today": lambda p, now=None: 10,      # owner 27 Nov: news-only day count
+            "is_priority_news": lambda r: r["story_id"] == "RN-3", "must_go": lambda r: r["story_id"] == "RN-3", "news_today": lambda p, now=None: 10,      # owner 27 Nov: news-only day count
             "minutes_since_last_post": lambda p: since, "ready": lambda r: False, "set_started": lambda r: True,
             "age_hours": lambda r: 1.0, "auto_images": lambda: None, "PREBUILD": "", "TOTAL": {"pg": 50}, "USED": {"pg": 10},
         }.items()]

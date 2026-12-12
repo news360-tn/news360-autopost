@@ -3,7 +3,7 @@ name: research-free
 # (quality-checked) and sends ONE images-needed e-mail - only when there is news. Stories still waiting for images from an earlier round are listed again in it.
 on:
   schedule:
-    - cron: "30 0,2,4,6,8,10,12,14,16,18,20,22 * * *"      # owner 27 Nov: collection every 2 hours, day and night (IST 06:00, 08:00 ... 04:00; at night only urgent news posts)
+    - cron: "45 2,6,10,14,18,22 * * *"      # owner 12 Dec: 6 rounds 00:15 / 04:15 / 08:15 / 12:15 / 16:15 / 20:15 IST (was every 2 hours)
   workflow_dispatch:
     inputs:
       dry:
@@ -81,7 +81,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           AUTO_IMAGES: "1"          # owner request 24 Oct: images made automatically (Cloudflare FLUX, then NVIDIA FLUX.1-dev); stories without all images go to the e-mail as before
           WRITE_STORIES: '1'
-          DAILY_CAP: "30"          # owner 22 Nov: 30 of TODAY's published news a day (Namakkal 360 + Rasipuram 360); yesterday's pending news and urgent news go on top
+          DAILY_CAP: "25"          # owner 12 Dec: 25 of TODAY\'s news a day (was 30)
           COLLECT_MODE: ${{ github.event.inputs.manual_url != '' && 'both' || 'collect' }}      # a link given by hand is written at once
           WRITE_WORKERS: "3"        # stories written at the same time
           FRESH_DAYS: "2"           # owner 22 Nov: today's news + yesterday's pending news
