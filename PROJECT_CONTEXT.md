@@ -70,6 +70,18 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-12 | `7722190` | Facebook on Meta-limited pages (Erode, Karur, Tirupur, Trichy - 368 since 7-8 Dec): only important news (power cut / urgent, best topics, owner news), 5 a day, only today's news, no rasipalan / gold / carousel / top 5; a repeated limit waits up to 48 h (config facebook_limited) |
+| 2026-12-12 | `f20ed2b` | stories shared / Instagram pause |
+| 2026-12-12 | `0af80b9` | stories shared / Instagram pause |
+| 2026-12-12 | `a0ad50e` | stories shared / Instagram pause |
+| 2026-12-12 | `713e4ad` | stories shared / Instagram pause |
+| 2026-12-12 | `c1a7ca5` | stories shared / Instagram pause |
+| 2026-12-12 | `fb63deb` | stories shared / Instagram pause |
+| 2026-12-12 | `f637293` | stories shared / Instagram pause |
+| 2026-12-12 | `7c5f776` | stories shared / Instagram pause |
+| 2026-12-12 | `eaa3a9a` | stories shared / Instagram pause |
+| 2026-12-12 | `f4bdcf9` | powercut: notices written |
+| 2026-12-12 | `f8254cf` | stories shared / Instagram pause |
 | 2026-12-12 | `13ee0f4` | Daily posted-news summary: sent once a day; the watchdog sends it from 00:40 IST when GitHub has not (11 Dec's came at 3:25 PM) |
 | 2026-12-12 | `6ab901e` | stories shared / Instagram pause |
 | 2026-12-12 | `b58d53e` | Stop e-mails the owner does not need (12 Dec): no per-news POSTED e-mail, no YouTube details e-mail, no images-needed reminders, posted report only once a day (daily summary), no Top 5 mail; the watchdog no longer starts them |
@@ -88,16 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-12 | `b3462f7` | powercut: daily report |
 | 2026-12-12 | `c1ff969` | powercut: notices written |
 | 2026-12-12 | `e2d2990` | stories shared / Instagram pause |
-| 2026-12-12 | `10778a0` | top5 mail sent |
-| 2026-12-12 | `21764da` | stories shared / Instagram pause |
-| 2026-12-12 | `ee991b2` | stories shared / Instagram pause |
-| 2026-12-12 | `fd14344` | stories shared / Instagram pause |
-| 2026-12-12 | `fb1be54` | stories shared / Instagram pause |
-| 2026-12-12 | `b7ffda2` | stories shared / Instagram pause |
-| 2026-12-12 | `4c6a15b` | stories shared / Instagram pause |
-| 2026-12-12 | `9ababf0` | stories shared / Instagram pause |
-| 2026-12-12 | `7462b34` | stories shared / Instagram pause |
-| 2026-12-12 | `93d046f` | stories shared / Instagram pause |
-| 2026-12-12 | `621cc02` | stories shared / Instagram pause |
-| 2026-12-12 | `2dcc9df` | powercut: notices written |
 <!-- recent-changes:end -->
