@@ -1,10 +1,12 @@
-writing [N]: பாா்சல், கூரியா் நிறுவனங்களில் 
-போலீஸாா் சோதனை
 writing [N]: பெட்ரோல் குண்டு வீசிய வாலிபர், சிறுவன் கைது - Dinakaran - Di
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.6-flash (22s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  sentence 1 (one-line story) has 16 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): சேந்தமங்கலம் ('இவர் சேந்தமங்கலம் பகுதியைச் சேர்ந்த சஞ்சய் (25) என்பவரது சகோ')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -15,139 +17,59 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3.6-flash (11s)
-attempt 1 gemini/gemini-3.6-flash: 4 problems
-  place opening: tamil_headline starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
-  place opening: reel_script starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
-  place opening: hl1 starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (10s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (7s)
-factcheck by gemini/gemini-3-flash-preview: 1 problems
-  The date 'December 13' is not mentioned in the article; it only states that the search took place on a Sunday.
-attempt 2 gemini/gemini-3-flash-preview: 1 problems
-  fact-check: The date 'December 13' is not mentioned in the article; it only states that the search took place on a Sunday.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
-free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  hl1 (the first headline on screen) must name the place 'பாலமேடு', e.g. 'பாலமேடு: ...' or 'பாலமேடு-இல் ...' - viewers share news of their own area
 ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  hl1 (the first headline on screen) must name the place 'அலங்காநல்லூர்', e.g. 'அலங்காநல்லூர்: ...' or 'அலங்காநல்லூர்-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('இவர் சேந்தமங்கலம் பகுதியைச் சேர்ந்த சஞ்சய் (25) என்பவரது சகோ'); 3 ('நேற்று முன்தினம் இரவு இருசக்கர வாகனத்தில் 17 வயது சிறுவனுடன்')
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('இவர் சேந்தமங்கலம் பகுதியைச் சேர்ந்த சஞ்சய் (25) என்பவரது சகோ')
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  Reel script says the petrol bombs were thrown at the house ('வீட்டின் மீது') and slides say 'வீடு தாக்கப்பட்டது', while the article says they were thrown in the open area (மந்தை) in front of the house; the place is misstated.
-  Reel script and slides state the dispute arose from the girlfriend claim, but the article says the girlfriend claim is the reason and the dispute preceded the attack; the slide 'யார் இவர்கள்?' says Sanjay was 'வீசியவர் என போலீசார் கைது' which is roughly consistent, but the headline says 'வீட்டில் பெட்ரோல் குண்டு வீச்சு' which places the attack inside the house, contrary to the article.
-  Caption and reel script say the 2-day-earlier dispute was followed by reconciliation, which the article attributes only as 'கூறப்படுகிறது' (reported); this is acceptable, but the reel script omits that Sanjay also threatened to kill Manojkumar's family specifically only via the threat, which is present; no major omission found otherwise.
-  Slide 2 says 'மேட்டுப்பட்டியைச் சேர்ந்த இளைஞர் வீடு தாக்கப்பட்டது' which is a garbled sentence with unclear meaning, and it does not clearly state the victim's identity (Manojkumar, 19) as the target of the attack.
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: Reel script says the petrol bombs were thrown at the house ('வீட்டின் மீது') and slides say 'வீடு தாக்கப்பட்டது', while the article says they were thrown in the open area (மந்தை) in front of the house; the place is misstated.
-  fact-check: Reel script and slides state the dispute arose from the girlfriend claim, but the article says the girlfriend claim is the reason and the dispute preceded the attack; the slide 'யார் இவர்கள்?' says Sanjay was 'வீசியவர் என போலீசார் கைது' which is roughly consistent, but the headline says 'வீட்டில் பெட்ரோல் குண்டு வீச்சு' which places the attack inside the house, contrary to the article.
-  fact-check: Caption and reel script say the 2-day-earlier dispute was followed by reconciliation, which the article attributes only as 'கூறப்படுகிறது' (reported); this is acceptable, but the reel script omits that Sanjay also threatened to kill Manojkumar's family specifically only via the threat, which is present; no major omission found otherwise.
-  fact-check: Slide 2 says 'மேட்டுப்பட்டியைச் சேர்ந்த இளைஞர் வீடு தாக்கப்பட்டது' which is a garbled sentence with unclear meaning, and it does not clearly state the victim's identity (Manojkumar, 19) as the target of the attack.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
-free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - மதுரை பாலமேடு அருகே பெட்ரோல் குண்டு வீசிய வாலிபர், சிறுவன் கைது
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  place opening: tamil_headline starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
-  place opening: reel_script starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
-  place opening: hl1 starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The reel_script says the police checks were made 'அருகே வெப்படையில் கூரியர் நிறுவனங்களில்' and in the headline the checks are placed only in Veppadai, but the article says the checks covered courier companies in the Pallipalayam and Veppadai areas (the article's first paragraph covers the surrounding areas of Pallipalayam, not only Veppadai)
-  The reel_script and slides say the complaint was that drugs are sent to 'வெளிமாநிலத் தொழிலாளர்களுக்கு' via courier, which matches the article, but the slides_spec line 'சந்தேகத்துக்கிடமான பார்சல் இருந்தால் போலீசாரிடம்' is an incomplete, ungrammatical sentence with no clear meaning
-  The caption's 'முழு விவரம்' section says the checks were on 'பார்சல், கூரியர் நிறுவனங்களில்' and the headline in caption says 'வெப்படையில் கூரியர் நிறுவனங்களில்', which mixes the broader Pallipalayam-area scope with a Veppadai-only location
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: The reel_script says the police checks were made 'அருகே வெப்படையில் கூரியர் நிறுவனங்களில்' and in the headline the checks are placed only in Veppadai, but the article says the checks covered courier companies in the Pallipalayam and Veppadai areas (the article's first paragraph covers the surrounding areas of Pallipalayam, not only Veppadai)
-  fact-check: The reel_script and slides say the complaint was that drugs are sent to 'வெளிமாநிலத் தொழிலாளர்களுக்கு' via courier, which matches the article, but the slides_spec line 'சந்தேகத்துக்கிடமான பார்சல் இருந்தால் போலீசாரிடம்' is an incomplete, ungrammatical sentence with no clear meaning
-  fact-check: The caption's 'முழு விவரம்' section says the checks were on 'பார்சல், கூரியர் நிறுவனங்களில்' and the headline in caption says 'வெப்படையில் கூரியர் நிறுவனங்களில்', which mixes the broader Pallipalayam-area scope with a Veppadai-only location
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  place opening: tamil_headline starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
-  place opening: reel_script starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
-  place opening: hl1 starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
-proofread skipped: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_request_error","param":"messages","code":"context_length_exceeded"}}
-
-viral: voice send line, caption - நாமக்கல் பள்ளிபாளையம் அருகே கூரியர் நிறுவனங்களில் போலீசார் அதிரடி சோதனை
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  reel_script says the petrol bombs were thrown at the house of the man being courted (wrong target: the article says they were thrown in the 'மந்தை' in front of the house, which is a fine detail but the reel_script says 'வீட்டின் முன்' - acceptable); however the reel_script says 'சகோதரியைக் காதலிப்பதாகக் கூறியவரின் வீட்டின் முன்' which matches the article, so no issue there
+  slides_spec 'என்ன நடந்தது?' slide says 'மனோஜ்குமார் வீட்டில் பெட்ரோல் குண்டுகள் வீசப்பட்டன' - the article says they were thrown in the மந்தை in front of his house, not inside the house, so 'வீட்டில்' is an inaccurate location
+  reel_script omits the arrival on a two-wheeler with the 17-year-old being described as a boy who accompanied Sanjay, but the reel_script says 'சஞ்சய் இளைஞர்' and '17 வயது சிறுவனுடன்' which is fine; the key missing fact is that the attack was carried out by Sanjay with the boy arriving together is present, so no omission
+  slides_spec 'யார் இவர்கள்?' slide says 'இருவரும் இருசக்கர வாகனத்தில் தப்பிச் சென்றனர்' which is consistent with the article
+  slides_spec 'போலீஸ் நடவடிக்கை' slide says 'பாலமேடு போலீசார் விசாரணை நடத்துகின்றனர்' - the article does not mention an ongoing investigation, only that a case was registered and arrests made, so this is an invented detail
+claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: reel_script says the petrol bombs were thrown at the house of the man being courted (wrong target: the article says they were thrown in the 'மந்தை' in front of the house, which is a fine detail but the reel_script says 'வீட்டின் முன்' - acceptable); however the reel_script says 'சகோதரியைக் காதலிப்பதாகக் கூறியவரின் வீட்டின் முன்' which matches the article, so no issue there
+  fact-check: slides_spec 'என்ன நடந்தது?' slide says 'மனோஜ்குமார் வீட்டில் பெட்ரோல் குண்டுகள் வீசப்பட்டன' - the article says they were thrown in the மந்தை in front of his house, not inside the house, so 'வீட்டில்' is an inaccurate location
+  fact-check: reel_script omits the arrival on a two-wheeler with the 17-year-old being described as a boy who accompanied Sanjay, but the reel_script says 'சஞ்சய் இளைஞர்' and '17 வயது சிறுவனுடன்' which is fine; the key missing fact is that the attack was carried out by Sanjay with the boy arriving together is present, so no omission
+  fact-check: slides_spec 'யார் இவர்கள்?' slide says 'இருவரும் இருசக்கர வாகனத்தில் தப்பிச் சென்றனர்' which is consistent with the article
+  fact-check: slides_spec 'போலீஸ் நடவடிக்கை' slide says 'பாலமேடு போலீசார் விசாரணை நடத்துகின்றனர்' - the article does not mention an ongoing investigation, only that a case was registered and arrests made, so this is an invented detail
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-ok anthropic/claude-haiku-5-5
+proofread skipped: no free model answered: None
+viral: caption - பாலமேடு அருகே வீட்டில் பெட்ரோல் குண்டு வீசிய வாலிபர், சிறுவன் கைது
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match: True The photo shows police officers in khaki uniform with sniffer dogs inside a courier or office space looking towards a de
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Police conduct surprise search with snif'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261214-0440","first":"RN-1240"}
-posting job started at once
-write_stories.yml started
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 10 news waiting in the queue (written in priority order)
-candidate filter: collected=6, already filed=4
-to write: 0 Rasipuram + 6 other district candidates (max 200 + 200 stories)
-daily maximum 30: 4 written today - this round writes at most 0 + 26
-candidates waiting: 0 Rasipuram, 6 Namakkal; time left 29 min
+write round: 1 news waiting in the queue (written in priority order)
+candidate filter: collected=1
+to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)
+daily maximum 30: 5 written today - this round writes at most 0 + 25
+candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min
 try (N) manual=False: பெட்ரோல் குண்டு வீசிய வாலிபர், சிறுவன் கைது - Dinakaran - Di
-try (N) manual=False: புகையிலைப் பொருள்கள் 
-விற்ற 6 போ் கைது
-try (N) manual=False: நாமக்கல்லில் முட்டை கொள்முதல் விலை 10 காசுகள் உயர்வு..!
-skip (N) similar to a filed story: புகையிலைப் பொருள்கள் 
-விற்ற 6 போ் கைது
-try (N) manual=False: முட்டை விலை 10 காசுகள் உயா்ந்து
-ரூ. 5.60-ஆக நிா்ணயம்
-skip (N) similar to a filed story: நாமக்கல்லில் முட்டை கொள்முதல் விலை 10 காசுகள் உயர்
-try (N) manual=False: கிறிஸ்துமஸ், புத்தாண்டால் முட்டை விலை ‘கிடுகிடு’
-skip (N) similar to a filed story: முட்டை விலை 10 காசுகள் உயா்ந்து
-ரூ. 5.60-ஆக நிா்ணய
-try (N) manual=False: பாா்சல், கூரியா் நிறுவனங்களில் 
-போலீஸாா் சோதனை
-skip (N) same event as RN-1216: கிறிஸ்துமஸ், புத்தாண்டால் முட்டை விலை ‘கிடுகிடு’
 NOT filed (N) பெட்ரோல் குண்டு வீசிய வாலிபர், சிறுவன் கைது - Dina: not Namakkal district news (the story's first lines name another place and no Namakkal place)
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
-posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 6}, done={'R': 0, 'N': 1}, time left 27 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 0}, time left 27 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
 queue: 1 news waiting to be written
-write_stories.yml started
-All News sheet: {"ok":true,"added":2,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":0,"updated":1} 
+stories: 0
