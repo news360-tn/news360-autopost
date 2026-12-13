@@ -70,6 +70,16 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `0b7ad39` | Voice numbers (owner 13 Dec, Tirupur RN-717 'same words heard again and again'): phone / landline / toll-free / 6+ digit codes read digit by digit; clock minutes 'இரண்டு மணி இரண்டு நிமிடம்' (was 'இரண்டு இரண்டு'); two-digit decimals as a number (7.44 -> ஏழு புள்ளி நாற்பத்து நான்கு); a failed voice try never leaves an old line; contact numbers stay in the caption (rules.md + validator) |
+| 2026-12-13 | `7d03115` | stories shared / Instagram pause |
+| 2026-12-13 | `8c1280b` | powercut: notices written |
+| 2026-12-13 | `95d4b6b` | facebook RN-1227 |
+| 2026-12-13 | `b6c1618` | posted RN-1227 |
+| 2026-12-13 | `f2a226a` | stories shared / Instagram pause |
+| 2026-12-13 | `2c72e35` | stories shared / Instagram pause |
+| 2026-12-13 | `d24b0d9` | goldrate posted |
+| 2026-12-13 | `8027b10` | facebook RN-1222 |
+| 2026-12-13 | `3b3485f` | posted RN-1222 |
 | 2026-12-13 | `1e66a6a` | Captions like Kovai Minnal (owner 13 Dec): news body, English search line, the page's 5 tags from reach.hashtag_profiles (page tag last), then the 📰 Source line; no 🔎 keyword line (hashtag_rule null, keywords false) |
 | 2026-12-13 | `eaf50f0` | stories shared / Instagram pause |
 | 2026-12-13 | `25f1ee8` | AI Illustration label (owner 13 Dec 09:34/09:36): back to its original size and look on every reel with an AI picture (the night's small style undone, same place); the carousel's slides and cover now carry it too when their picture is AI-made |
@@ -90,14 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-13 | `30c86a4` | facebook RN-1220 |
 | 2026-12-13 | `7e236c4` | posted RN-1220 |
 | 2026-12-13 | `91f42b7` | stories shared / Instagram pause |
-| 2026-12-13 | `8bb4e64` | stories shared / Instagram pause |
-| 2026-12-13 | `a705f0e` | powercut: notices written |
-| 2026-12-13 | `067d6d0` | facebook RN-1219 |
-| 2026-12-13 | `d998b42` | posted RN-1219 |
-| 2026-12-13 | `287b686` | stories shared / Instagram pause |
-| 2026-12-13 | `68b9a1a` | stories shared / Instagram pause |
-| 2026-12-13 | `037b118` | stories shared / Instagram pause |
-| 2026-12-13 | `8b2c82c` | stories shared / Instagram pause |
-| 2026-12-13 | `4416d01` | stories shared / Instagram pause |
-| 2026-12-13 | `8c3ad4a` | powercut: notices written |
 <!-- recent-changes:end -->
