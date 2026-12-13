@@ -381,6 +381,14 @@ def script_story_problems(d):
     return p
 
 
+PHONE_RE = re.compile(r"(?:\+\s?91[\s-]?)?(?<![\d,.])(?:\d{5}[\s-]\d{5}|[6-9]\d{9}|0\d{2,4}[\s-]\d{6,8}|1800[\s-]?\d{3}[\s-]?\d{3,4})(?!\d|[,.]\d)")
+
+
+def phone_numbers(text):
+    """owner 13 Dec: phone / landline / toll-free numbers in a text (the voice must not read them)"""
+    return [m.group().strip() for m in PHONE_RE.finditer(text or "")]
+
+
 def validate(d, article, today_digits=("2026",)):
     p = []
     if not isinstance(d, dict):
@@ -402,6 +410,10 @@ def validate(d, article, today_digits=("2026",)):
         hit = [w for w in META if w.lower() in t.lower()]
         if hit:
             p.append(f"{k} talks about the article instead of the news ({hit[0]}) - if the article has no real news, return an empty reel_script")
+    phones = phone_numbers(str(d.get("reel_script") or ""))
+    if phones:      # owner 13 Dec (Tirupur RN-717): nobody can note a phone number from a reel - the voice points to the caption
+        p.append(f"reel_script reads out phone / contact numbers ({', '.join(phones[:3])}) - keep every contact number in the caption "
+                 "only; in the voice say: 'தொடர்பு எண்கள், முழு விவரம் விவரப்பகுதியில் உள்ளன'")
     sp = d["slides_spec"]
     if sp.get("v") != 3:
         p.append("slides_spec.v must be 3")

@@ -221,6 +221,7 @@ def edge_lines(work, texts, voice="ta-IN-ValluvarNeural", rate="+8%", pitch="+0H
         mp3, wav = work / f"line{i}.mp3", work / f"line{i}.wav"
         say = tts.clean(names.spoken(t))
         for k in range(4):      # the free voice service fails now and then: try again
+            mp3.unlink(missing_ok=True)      # owner 13 Dec: a failed try never leaves an old / half line to be used (a line heard twice)
             r = subprocess.run([sys.executable, "-m", "edge_tts", "--voice", voice, f"--rate={rate}", f"--pitch={pitch}", "--text", say, "--write-media", str(mp3)], timeout=90)
             if r.returncode == 0 and mp3.exists() and mp3.stat().st_size > 1000:
                 break
