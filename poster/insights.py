@@ -127,6 +127,11 @@ def read_row(i, page, tok, old, now):
     if kind == "FEED":
         row["type"] = "FEED"
     row.update(metrics(i["id"], tok, MET if kind == "REELS" else MET_FEED))
+    try:      # owner 13 Dec: sends (shares) per reach - Instagram's strongest signal for non-follower reach
+        if (row.get("reach") or 0) > 0:
+            row["spr"] = round((row.get("shares") or 0) / row["reach"], 5)
+    except Exception:
+        pass
     row["final"] = age_h > FINAL_H
     row["read"] = now.isoformat(timespec="minutes")
     for key, lo, hi in SAME_AGE:

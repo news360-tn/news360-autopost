@@ -862,7 +862,7 @@ class HashtagPattern2Nov(unittest.TestCase):
 
     def test_rasipuram_reel(self):
         t = self.tags("#Rasipuram360", "ஆண்டகலூர் கேட்டில் சர்வீஸ் சாலை பணி முடியாததால் விபத்துகள்")
-        self.assertEqual(sorted(t), sorted(["#Rasipuram360", "#Rasipuram", "#Namakkal", "#RasipuramNews", "#ராசிபுரம்"]))
+        self.assertEqual(sorted(t), sorted(["#Rasipuram360", "#Rasipuram", "#Namakkal", "#RasipuramAccident", "#ராசிபுரம்"]))      # 13 Dec: #<City><Topic>
         self.assertIn("#Namagiripettai", self.tags("#Rasipuram360", "நாமகிரிப்பேட்டையில் விபத்து"))
         self.assertIn("#RasipuramPowerCut", self.tags("#Rasipuram360", "ராசிபுரத்தில் நாளை மின் தடை"))
 
@@ -1591,8 +1591,8 @@ class ReachPlan29Oct(unittest.TestCase):
         return out, [l for l in out.strip().split("\n") if l.startswith("#")][-1].split()
 
     def test_five_focused_hashtags_both_pages(self):
-        for page_tag, want in (("#Namakkal360", ("#Namakkal360", "#Namakkal", "#Rasipuram", "#NamakkalNews", "#நாமக்கல்")),
-                               ("#Rasipuram360", ("#Rasipuram360", "#Rasipuram", "#Namakkal", "#RasipuramNews", "#ராசிபுரம்"))):
+        for page_tag, want in (("#Namakkal360", ("#Namakkal360", "#Namakkal", "#Rasipuram", "#NamakkalCrime", "#நாமக்கல்")),      # 13 Dec: #<City><Topic>
+                               ("#Rasipuram360", ("#Rasipuram360", "#Rasipuram", "#Namakkal", "#RasipuramCrime", "#ராசிபுரம்"))):
             out, tags = self.tags(page_tag)
             self.assertEqual(sorted(want), sorted(tags), page_tag)      # owner 2 Nov pattern
 

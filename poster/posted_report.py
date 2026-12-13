@@ -154,6 +154,28 @@ def day_window(now):
     return end - timedelta(days=1), end
 
 
+def top_shares(repo, pg, since, until, n=3):
+    """owner 13 Dec (viral pattern): the day's best reels by SENDS PER REACH (shares / reach, Instagram's strongest signal for
+    non-follower reach) from the page's insights history - [(shares per 1,000 reached, shares, reach, first caption line)]"""
+    try:
+        h = json.loads(raw(repo, "poster/insights/history.json") or "{}")
+    except Exception:
+        return []
+    out = []
+    for r in h.values():
+        try:
+            if r.get("page") != pg or r.get("type", "REELS") != "REELS":
+                continue
+            t = datetime.fromisoformat(str(r.get("t")).replace("+0000", "+00:00"))
+            reach, sh = int(r.get("reach") or 0), int(r.get("shares") or 0)
+            if not (since <= t < until) or reach < 100:
+                continue
+            out.append((round(1000 * sh / reach, 1), sh, reach, str(r.get("caption") or "").split("\n")[0][:90]))
+        except Exception:
+            continue
+    return sorted(out, reverse=True)[:n]
+
+
 def collect(now, span=None):
     since, until = span or window(now)
     day_start = (until - timedelta(seconds=1)).astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0)
@@ -179,7 +201,8 @@ def collect(now, span=None):
                           "today": counts.get(pg, 0), "ready": st["ready"] if i == 0 else None, "waits": st["waits"] if i == 0 else {},
                           "quota": st["quota"].get(pg, ""), "problems": problems,
                           **(daily_jobs(repo, pg, today) if not span else {"gold": "", "rasipalan": ""}),      # the state files keep only the latest day
-                          "shared": len(pgs) > 1})
+                          "shared": len(pgs) > 1,
+                          "top": top_shares(repo, pg, since, until) if span else []})
     return since, until, pages
 
 
@@ -216,6 +239,10 @@ def email(since, until, pages, daily=False):
                             for r in p["posted"])
             blocks.append(f"<h3 style='margin:16px 0 4px'>{E(p['label'])} - {len(p['posted'])} posted</h3><ul style='margin:0'>{items}</ul>")
             text += [f"   {ist_time(r.get('at', ''))}  {r.get('headline') or r.get('story')}  {r.get('link') or ''}" for r in p["posted"]]
+        if p.get("top"):      # owner 13 Dec: the day's most SENT reels (shares per 1,000 reached)
+            tl = "; ".join(f"{a}/1000 ({s} shares / {rc} reach) {h}" for a, s, rc, h in p["top"])
+            blocks.append(f"<p style='margin:4px 0 0;font-size:13px'><b>Top 3 by shares / reach:</b> {E(tl)}</p>")
+            text.append(f"   Top 3 by shares/reach: {tl}")
     head = ("<tr>" + "".join(f"<th style='padding:6px;border:1px solid #ddd;background:#f3f3f3'>{h}</th>" for h in
                              ("Page", "Posted now", "Today", "Ready now", "Gold rate", "Rasipalan", "Problem")) + "</tr>")
     probs = ("<div style='background:#fdecea;border:1px solid #f5c2c0;border-radius:8px;padding:10px;margin:10px 0'><b>Problems:</b><br>"
