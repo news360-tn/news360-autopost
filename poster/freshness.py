@@ -189,6 +189,11 @@ POWER = re.compile(r"மின்\s*தடை|மின்\s*நிறுத்�
 _POWER_COMMON = ("மின்", "தடை", "நாளை", "இன்று", "இன்றை", "காலை", "மதியம", "மாலை", "வரை", "முதல்", "பகுதி", "துணை", "நிலைய",
                  "பராமர", "பணி", "காரண", "அறிவி", "மணி", "நாமக்", "மாவட", "எந்தெ", "power", "cut", "shut", "tomorr", "today",
                  "areas", "mainte", "substa", "namakk", "from", "till", "will", "the")
+# owner 13 Dec (Tirupur: two cuts on 14 Dec in different areas shared only "டிசம்பர்"): a month, weekday or date word is never a place
+_DATE_WORDS = ("ஜனவரி", "பிப்ரவ", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்", "செப்டம", "அக்டோ", "நவம்ப", "டிசம்ப",
+               "திங்கள", "செவ்வா", "புதன்", "வியாழ", "வெள்ளி", "சனிக்", "ஞாயிற", "கிழமை", "தேதி", "அன்று", "வரும்",
+               "january", "februa", "march", "april", "june", "july", "august", "septem", "octobe", "novemb", "decemb")
+_POWER_COMMON = _POWER_COMMON + _DATE_WORDS
 
 
 def different_power_cut(a, b, other_filed=None, today=None):
