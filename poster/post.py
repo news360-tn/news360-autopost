@@ -3561,6 +3561,26 @@ def wide_news(r, full=None):
         return False
 
 
+def owner_powercut_pictures(r):
+    """owner 13 Dec: a POWER CUT story gets 5 of the owner's power-cut pictures (poster/powercut_pics.py, cover turning with the
+    story number) instead of AI pictures - uploaded and set on the row like any picture, so the reel, the cover and Facebook use them.
+    False (the usual AI pictures) when it is not a power cut, the folder is empty or the upload fails."""
+    try:
+        if not is_power_cut(r):
+            return False
+        import powercut_pics
+        pics = powercut_pics.choose(r.get("story_id"))
+        if not pics:
+            return False
+        urls = [ai_link(upload(p, "image")) for p in pics]      # the label stays (owner 13 Dec: "AI Illustration" kept on these)
+        bridge_post("setImages", {"row": r["row"], "story_id": r["story_id"], "images": urls})
+        log("power cut: owner's pictures queued:", r["story_id"], ", ".join(p.stem for p in pics))
+        return True
+    except Exception as e:
+        log("owner's power-cut pictures not used (AI pictures instead):", r.get("story_id"), str(e)[:160])
+        return False
+
+
 def auto_images():
     """stories whose owner did not answer within 2 hours: new AI pictures only (free first: Cloudflare, NVIDIA; then fal.ai) (NVIDIA; earlier pictures are never reused);
     if neither works, the reel is made without pictures (setImages with NOIMAGE). Credit guard: at most 40 images per run."""
@@ -3587,6 +3607,8 @@ def auto_images():
         except Exception as e:
             log("queue rows for the carousel check not read:", str(e)[:120])
     for r in pend:
+        if owner_powercut_pictures(r):      # owner 13 Dec: a power cut gets the owner's own pictures, no AI picture is made
+            continue
         prompts = [p.strip() for p in str(r.get("prompts", "")).split("\n---\n") if p.strip()][:int((CONFIG.get("free_images") or {}).get("pictures_per_reel", 3))]      # owner 30 Oct: 2 per reel
         if not prompts:
             continue
