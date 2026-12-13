@@ -70,6 +70,16 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `cbf7e6c` | Power cuts use the owner's pictures: 5 per reel, cover turning with the story (owner 13 Dec) |
+| 2026-12-13 | `1917ef9` | stories shared / Instagram pause |
+| 2026-12-13 | `7e9a048` | stories shared / Instagram pause |
+| 2026-12-13 | `d2a70db` | stories shared / Instagram pause |
+| 2026-12-13 | `782e1d3` | stories shared / Instagram pause |
+| 2026-12-13 | `057d783` | autofix: corrected held news |
+| 2026-12-13 | `af4a9f7` | stories shared / Instagram pause |
+| 2026-12-13 | `579d206` | powercut: notices written |
+| 2026-12-13 | `a369fe2` | stories shared / Instagram pause |
+| 2026-12-13 | `ba7bb3f` | stories shared / Instagram pause |
 | 2026-12-13 | `4bd2769` | Popular place first (headline, voice sentence 1, cover hl1) + power cuts open with the district; role abbreviations inside names not expanded |
 | 2026-12-13 | `651690b` | stories shared / Instagram pause |
 | 2026-12-13 | `a6e8f55` | stories shared / Instagram pause |
@@ -90,14 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-13 | `35e8b26` | stories shared / Instagram pause |
 | 2026-12-13 | `b79a333` | stories shared / Instagram pause |
 | 2026-12-13 | `e4b0fce` | stories shared / Instagram pause |
-| 2026-12-13 | `a1aba29` | stories shared / Instagram pause |
-| 2026-12-13 | `a045920` | stories shared / Instagram pause |
-| 2026-12-13 | `bf992f4` | stories shared / Instagram pause |
-| 2026-12-13 | `a43a2d6` | stories shared / Instagram pause |
-| 2026-12-13 | `7277efe` | powercut: notices written |
-| 2026-12-13 | `d71d66a` | stories shared / Instagram pause |
-| 2026-12-13 | `d39fa02` | stories shared / Instagram pause |
-| 2026-12-13 | `1c8d6dc` | stories shared / Instagram pause |
-| 2026-12-13 | `3303ebc` | stories shared / Instagram pause |
-| 2026-12-13 | `dfc5901` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
