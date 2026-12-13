@@ -47,6 +47,7 @@ _DATE_WORDS = ("ஜனவரி", "பிப்ரவ", "மார்ச்", "�
                "திங்கள", "செவ்வா", "புதன்", "வியாழ", "வெள்ளி", "சனிக்", "ஞாயிற", "கிழமை", "தேதி", "அன்று", "வரும்",
                "january", "februa", "march", "april", "june", "july", "august", "septem", "octobe", "novemb", "decemb")
 _POWER_COMMON = _POWER_COMMON + _DATE_WORDS
+_POWER_COMMON = _POWER_COMMON + ("மாநகர", "உட்பட", "கூடுதல", "நீடிக்", "பகுதிக", "குடும்ப", "நண்பர்", "ஷேர்", "share")      # owner 13 Dec: the power-cut share headline's own words (research_free/cutshare.py)
 
 
 _PLACE_COMMON = _POWER_COMMON + ("நகர்", "நகரில்", "காலனி", "சாலை", "ரோடு", "வீதி", "தெரு", "கிராம", "ஊராட்", "பஞ்சா", "மற்றும்", "உள்ளிட்",

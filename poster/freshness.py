@@ -135,7 +135,15 @@ def power_cut_over(headline_ta, headline_en, published, now=None):
         return ""
     m = (re.search(r"(மதியம்|மாலை|இரவு|பிற்பகல்)?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி\s*)?வரை", headline_ta or "")
          or re.search(r"(?:till|to|until)\s*(\d{1,2})(?:[.:](\d{2}))?\s*(pm|am)?", headline_en or "", re.I))
-    if not m:
+    if not m:      # owner 13 Dec (Salem 360, 8 Dec 17:01: 'ஜலகண்டாபுரத்தில் இன்று மின்தடை: காலை 10 மணி முதல்'): no end time - the START decides
+        s_ = re.search(r"(காலை|முற்பகல்|மதியம்|பிற்பகல்|மாலை|இரவு)?\s*(\d{1,2})(?:[.:](\d{2}))?\s*(?:மணி\s*)?(?:முதல்|மணிமுதல்)", headline_ta or "")
+        if s_:
+            h_, mi_ = int(s_.group(2)), int(s_.group(3) or 0)
+            if s_.group(1) in ("மதியம்", "பிற்பகல்", "மாலை", "இரவு") and h_ < 12 or (not s_.group(1) and h_ <= 5):
+                h_ += 12
+            start_ = now.replace(hour=min(h_, 23), minute=mi_, second=0, microsecond=0)
+            if now >= start_ + datetime.timedelta(minutes=60):
+                return f"power cut started today at {start_:%H:%M} (no end time given) - too late to post"
         return ""
     if m.re.pattern.startswith("(மதியம்"):
         pm, h, mi = bool(m.group(1)) or int(m.group(2)) <= 7, int(m.group(2)), int(m.group(3) or 0)
@@ -194,6 +202,7 @@ _DATE_WORDS = ("ஜனவரி", "பிப்ரவ", "மார்ச்", "�
                "திங்கள", "செவ்வா", "புதன்", "வியாழ", "வெள்ளி", "சனிக்", "ஞாயிற", "கிழமை", "தேதி", "அன்று", "வரும்",
                "january", "februa", "march", "april", "june", "july", "august", "septem", "octobe", "novemb", "decemb")
 _POWER_COMMON = _POWER_COMMON + _DATE_WORDS
+_POWER_COMMON = _POWER_COMMON + ("மாநகர", "உட்பட", "கூடுதல", "நீடிக்", "பகுதிக", "குடும்ப", "நண்பர்", "ஷேர்", "share")      # owner 13 Dec: the power-cut share headline's own words (research_free/cutshare.py)
 
 
 def different_power_cut(a, b, other_filed=None, today=None):
