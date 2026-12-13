@@ -323,6 +323,7 @@ def collect(log):
         except Exception as e:
             log.append(f"source {label or fn.__name__} FAILED: {str(e)[:120]}")
     add(from_dinamalar_list, label="dinamalar list")
+    add(from_dinamalar_siblings, label="dinamalar neighbour lists")      # owner 13 Dec: our news filed on a neighbour district's page
     for q in QUERIES:
         add(from_google, q, label=f"google '{q}'")
         add(from_bing, q, label=f"bing '{q}'")
@@ -670,3 +671,13 @@ NEIGHBOUR_TOWNS = ["நாமக்கல்", "ராசிபுரம்", "�
                    "கோவை", "கோயம்புத்தூர்", "பொள்ளாச்சி", "மேட்டுப்பாளையம்", "சூலூர்", "அன்னூர்", "வால்பாறை", "கிணத்துக்கடவு", "காரமடை",
                    "திருச்சி", "திருச்சிராப்பள்ளி", "ஸ்ரீரங்கம்", "மணப்பாறை", "துறையூர்", "முசிறி", "லால்குடி", "மண்ணச்சநல்லூர்", "தொட்டியம்", "சமயபுரம்", "திருவெறும்பூர்"]
 OTHER_PLACES += [w for w in NEIGHBOUR_TOWNS if w not in OTHER_PLACES and not has_place(w)]
+
+
+def from_dinamalar_siblings():
+    """owner 13 Dec: links from the neighbour districts' Dinamalar pages (sources.SIBLINGS) - 'listing' items, so they must name our place"""
+    try:
+        links = dinamalar.sibling_links(60)
+    except Exception:
+        return []
+    return [{"key": u, "url": u, "title": "", "source": "தினமலர்", "published": "", "via": "listing", "query": "neighbour district list",
+             "snippet": "", "sibling": True} for u in links]

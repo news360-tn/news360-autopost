@@ -203,3 +203,22 @@ def long_lines(h):
         if x not in seen:
             seen.add(x); out.append(x)
     return "\n".join(out)
+
+
+# owner 13 Dec: neighbour districts' Dinamalar pages - they also carry some of OUR district's news (taken only when it names our place)
+SIBLINGS = ['tamil-nadu-district-news-karur']
+
+
+def sibling_links(limit=40):
+    links = []
+    for d in SIBLINGS:
+        try:
+            h = _get("https://www.dinamalar.com/news/" + d)
+        except Exception:
+            continue
+        for m in re.finditer(r'/news/(' + re.escape(d) + r')/(?:(\d{6,})/([a-z0-9-]+)|([a-z0-9-]+)/(\d{6,}))', h):
+            slug, nid = (m.group(3), m.group(2)) if m.group(2) else (m.group(4), m.group(5))
+            u = f"https://www.dinamalar.com/news/{m.group(1)}/{slug}/{nid}"
+            if u not in links:
+                links.append(u)
+    return links[:limit]

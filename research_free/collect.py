@@ -1138,8 +1138,16 @@ def main():
             queues[n["area"]].append(n)
         elif n["status"] == "collected":
             n["status"] = "old"
+    must_n = {"R": 0, "N": 0}
+    try:      # owner 13 Dec: news of a MUST topic (most views on this page) goes first after links given by hand, on top of the round's count
+        import learned as _lm
+        _mt = lambda q: (not q.get("manual")) and _lm.is_must(q.get("title") or "")
+    except Exception:
+        _mt = lambda q: False
     for a_ in ("R", "N"):      # links given by hand go first, before any time is used up
-        queues[a_] = [q for q in queues[a_] if q.get("manual")] + [q for q in queues[a_] if not q.get("manual")]
+        must_n[a_] = sum(1 for q in queues[a_] if _mt(q))
+        queues[a_] = ([q for q in queues[a_] if q.get("manual")] + [q for q in queues[a_] if _mt(q)]
+                      + [q for q in queues[a_] if not q.get("manual") and not _mt(q)])
     if os.environ.get("RASI_NEAR", "0") == "1" and not PRIORITY_ONLY[0] and len(queues["R"]) < MAX_RASIPURAM:
         # off by default (owner 26 Oct: only real Rasipuram news goes to Rasipuram 360; all other district news to Namakkal 360)
         have = {q["key"] for q in queues["R"]}
@@ -1149,7 +1157,7 @@ def main():
     from collections import Counter
     log.append("candidate filter: " + ", ".join(f"{k.split(':')[0][:40]}={v}" for k, v in Counter(n["status"] for n in news).most_common()))
     log.append(f"to write: {len(queues['R'])} Rasipuram + {len(queues['N'])} other district candidates (max {MAX_RASIPURAM} + {MAX_NAMAKKAL} stories)")
-    target, done, tried = {"R": MAX_RASIPURAM, "N": MAX_NAMAKKAL}, {"R": 0, "N": 0}, {"R": 0, "N": 0}
+    target, done, tried = {"R": MAX_RASIPURAM + must_n["R"], "N": MAX_NAMAKKAL + must_n["N"]}, {"R": 0, "N": 0}, {"R": 0, "N": 0}      # owner 13 Dec: + must topics
     room = DAILY_CAP - TODAY[0]      # owner 21 Nov: at most 30-35 news a day per page - two pages here (DAILY_CAP 70 = 35 each);
     if 0 < room < target["R"] + target["N"]:      # a round never takes the day past the maximum
         # owner 22 Nov: Rasipuram gets only as many places as it has news - the rest is Namakkal's (it took all 65 with 0 news,
