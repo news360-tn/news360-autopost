@@ -1,2 +1,53 @@
-03:40:55 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-03:40:55 0 held news to fix: []
+05:03:47 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+05:03:48 1 held news to fix: ['RN-1240']
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.6-flash (12s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  place opening: tamil_headline starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
+  place opening: reel_script starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+ok gemini/gemini-3.5-flash (13s)
+attempt 2 gemini/gemini-3.5-flash: 1 problems
+  sentence 1 (one-line story) has 17 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.5-flash (14s)
+attempt 3 gemini/gemini-3.5-flash: 4 problems
+  place opening: tamil_headline starts with the small place 'பள்ளிபாளையம்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையம்', 'CITY பள்ளிபாளையம்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
+  place opening: reel_script starts with the small place 'பள்ளிபாளையத்தில்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையத்தில்', 'CITY பள்ளிபாளையத்தில்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
+  place opening: hl1 starts with the small place 'பள்ளிபாளையத்தில்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே பள்ளிபாளையத்தில்', 'CITY பள்ளிபாளையத்தில்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (20s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+ok groq/openai/gpt-oss-120b (4s)
+factcheck by groq/openai/gpt-oss-120b: 0 problems
+attempt 4 gemini/gemini-3-flash-preview: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok groq/openai/gpt-oss-120b (6s)
+proofread rejected (3 problems)
+  missing key: reel_script
+  missing key: caption
+  missing key: scenes
+viral: voice send line, caption - நாமக்கல் பள்ளிபாளையம் அருகே கூரியர் நிறுவனங்களில் போலீஸ் அதிரடி சோதனை
+05:05:02 RN-1240 FIXED - posts with the corrected text: நாமக்கல் பள்ளிபாளையம் அருகே கூரியர் நிறுவனங்களில் போலீஸ் அதிரடி சோதனை
