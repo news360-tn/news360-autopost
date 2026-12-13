@@ -70,6 +70,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `863bc71` | Source links without their #fragment in captions, the Facebook text and the source comment (owner 13 Dec: '#district-section' showed as a hashtag) |
+| 2026-12-13 | `8df208e` | stories shared / Instagram pause |
+| 2026-12-13 | `cf52767` | facebook RN-1226 |
+| 2026-12-13 | `089ec1c` | posted RN-1226 |
 | 2026-12-13 | `e97edad` | Power cuts (owner 13 Dec, Coimbatore RN-1181): one story per cut day and per district (a notice read substation by substation, built from the notice, no AI text); opening '<district> <main area> பகுதியில் நாளை மின்தடை'; area count, not substations; owner pictures always; cut-day date chip; both days named; never an officer's name; 5 tags; RN-1181 notice as a test fixture |
 | 2026-12-13 | `d713988` | stories shared / Instagram pause |
 | 2026-12-13 | `1c8ed99` | stories shared / Instagram pause |
@@ -96,8 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-13 | `4115569` | stories shared / Instagram pause |
 | 2026-12-13 | `3937bcd` | stories shared / Instagram pause |
 | 2026-12-13 | `4981b74` | stories shared / Instagram pause |
-| 2026-12-13 | `333f9a7` | stories shared / Instagram pause |
-| 2026-12-13 | `bbe29f0` | stories shared / Instagram pause |
-| 2026-12-13 | `e01b4cf` | stories shared / Instagram pause |
-| 2026-12-13 | `6efa71d` | powercut: notices written |
 <!-- recent-changes:end -->
