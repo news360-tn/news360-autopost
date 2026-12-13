@@ -70,6 +70,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `570c075` | Viral news pattern (owner 13 Dec): specific headline (soft check), targeted send line in voice + caption, caption key lines first, save / follow-up lines, 5 tags page-city-topic-area-Tamil, sends per reach in the learning engine |
+| 2026-12-13 | `77ce34b` | powercut: notices written |
+| 2026-12-13 | `667e855` | stories shared / Instagram pause |
 | 2026-12-13 | `05740b4` | Evening reserve (before 17:00 at most 20 - reserve normal reels; the rest posts 17:00-23:30, reserve from this page's views) + power-cut check at :15 / :45 IST (owner 13 Dec) |
 | 2026-12-13 | `123dbb3` | stories shared / Instagram pause |
 | 2026-12-13 | `1062d2f` | autofix: corrected held news |
@@ -97,7 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-13 | `ef715ef` | stories shared / Instagram pause |
 | 2026-12-13 | `39d575c` | stories shared / Instagram pause |
 | 2026-12-13 | `cbf7e6c` | Power cuts use the owner's pictures: 5 per reel, cover turning with the story (owner 13 Dec) |
-| 2026-12-13 | `1917ef9` | stories shared / Instagram pause |
-| 2026-12-13 | `7e9a048` | stories shared / Instagram pause |
-| 2026-12-13 | `d2a70db` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
