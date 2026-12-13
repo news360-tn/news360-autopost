@@ -70,6 +70,20 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `210ff57` | Deep check 13 Dec: one news once per posting run (two outlets' copies went out together: Erode RN-695/696, Coimbatore 11 Dec power cut x2); numbers in words / ranges no longer hold correct news (RN-1162 100, RN-456 10000, RN-767 7-9) |
+| 2026-12-13 | `c5826ec` | stories shared / Instagram pause |
+| 2026-12-13 | `972f6e3` | stories shared / Instagram pause |
+| 2026-12-13 | `a58b550` | stories shared / Instagram pause |
+| 2026-12-13 | `4cb30f3` | stories shared / Instagram pause |
+| 2026-12-13 | `0900433` | stories shared / Instagram pause |
+| 2026-12-13 | `26d2d46` | powercut: notices written |
+| 2026-12-13 | `48823a9` | facebook RN-1235 |
+| 2026-12-13 | `f8c71d1` | posted RN-1235 |
+| 2026-12-13 | `11fd07d` | goldrate posted |
+| 2026-12-13 | `3a9ca15` | stories shared / Instagram pause |
+| 2026-12-13 | `a5cd564` | stories shared / Instagram pause |
+| 2026-12-13 | `8b9ad41` | stories shared / Instagram pause |
+| 2026-12-13 | `6e68674` | stories shared / Instagram pause |
 | 2026-12-13 | `1339b8a` | Power-cut share headline keeps a big-town lead (most-shared cuts of 14 days opened with a big town) |
 | 2026-12-13 | `9085877` | autofix: corrected held news |
 | 2026-12-13 | `b96e7c6` | stories shared / Instagram pause |
@@ -86,18 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-13 | `782e1d3` | stories shared / Instagram pause |
 | 2026-12-13 | `057d783` | autofix: corrected held news |
 | 2026-12-13 | `af4a9f7` | stories shared / Instagram pause |
-| 2026-12-13 | `579d206` | powercut: notices written |
-| 2026-12-13 | `a369fe2` | stories shared / Instagram pause |
-| 2026-12-13 | `ba7bb3f` | stories shared / Instagram pause |
-| 2026-12-13 | `4bd2769` | Popular place first (headline, voice sentence 1, cover hl1) + power cuts open with the district; role abbreviations inside names not expanded |
-| 2026-12-13 | `651690b` | stories shared / Instagram pause |
-| 2026-12-13 | `a6e8f55` | stories shared / Instagram pause |
-| 2026-12-13 | `b919f66` | stories shared / Instagram pause |
-| 2026-12-13 | `029124d` | autofix: corrected held news |
-| 2026-12-13 | `fc25574` | stories shared / Instagram pause |
-| 2026-12-13 | `f835cec` | Review 13 Dec: watchdog starts autofix every 40 min (GitHub ran it 1-2x a day); every due Facebook views check judged together; a news carousel no longer counts toward the 25-reel cap |
-| 2026-12-13 | `2910f2e` | stories shared / Instagram pause |
-| 2026-12-13 | `056cb6a` | powercut: notices written |
-| 2026-12-13 | `1d81e70` | Carousels: up to 2 a day (5-7 news each, 2nd 2-3 h later only with 5+), fresh leftovers roll over; sources in caption with first comment off; a clean duplicate draft replaces its held earlier version (one posts) |
-| 2026-12-13 | `cb47e30` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
