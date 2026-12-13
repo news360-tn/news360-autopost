@@ -1,2 +1,52 @@
-21:32:36 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
-21:32:36 0 held news to fix: []
+11:52:56 hold lifted: RN-422 - not grounded: location 'நகரம்' is not in the article - the location IS in the article (checked again)
+11:52:56 2 held news to fix: ['RN-1223', 'RN-1224']
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+11:54:08 RN-1223 FIXED - posts with the corrected text: பள்ளிப்பாளையத்தில் டிஜிட்டல் ஆயுள் சான்று சிறப்பு முகாம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 285, ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 4401321 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 440132120261212071811 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 300 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 06 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 57 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 285, ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 4401321 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 440132120261212071811 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 300 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 06 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':')
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 285, ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 4401321 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 440132120261212071811 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 300 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 12 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':'); 06 ('{'title': 'இதையும் படிங்க', 'maincat': 'கரூர்', 'maincatid':')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+11:54:31 RN-1224 FIXED - posts with the corrected text: திருச்செங்கோடு சின்ன ஓங்காளியம்மன் கோவிலில் 8ம் ஆண்டு கும்பாபிஷேக விழா
