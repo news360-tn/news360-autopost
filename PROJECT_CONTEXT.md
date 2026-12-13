@@ -70,6 +70,12 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-13 | `4bd2769` | Popular place first (headline, voice sentence 1, cover hl1) + power cuts open with the district; role abbreviations inside names not expanded |
+| 2026-12-13 | `651690b` | stories shared / Instagram pause |
+| 2026-12-13 | `a6e8f55` | stories shared / Instagram pause |
+| 2026-12-13 | `b919f66` | stories shared / Instagram pause |
+| 2026-12-13 | `029124d` | autofix: corrected held news |
+| 2026-12-13 | `fc25574` | stories shared / Instagram pause |
 | 2026-12-13 | `f835cec` | Review 13 Dec: watchdog starts autofix every 40 min (GitHub ran it 1-2x a day); every due Facebook views check judged together; a news carousel no longer counts toward the 25-reel cap |
 | 2026-12-13 | `2910f2e` | stories shared / Instagram pause |
 | 2026-12-13 | `056cb6a` | powercut: notices written |
@@ -94,10 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-13 | `1c8d6dc` | stories shared / Instagram pause |
 | 2026-12-13 | `3303ebc` | stories shared / Instagram pause |
 | 2026-12-13 | `dfc5901` | stories shared / Instagram pause |
-| 2026-12-13 | `28a0366` | stories shared / Instagram pause |
-| 2026-12-13 | `fef3a05` | stories shared / Instagram pause |
-| 2026-12-13 | `fbeb552` | powercut: notices written |
-| 2026-12-13 | `f13ef83` | stories shared / Instagram pause |
-| 2026-12-13 | `469a7c7` | facebook RN-1234 |
-| 2026-12-13 | `f1084b2` | posted RN-1234 |
 <!-- recent-changes:end -->
