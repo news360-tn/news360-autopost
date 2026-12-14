@@ -1,20 +1,85 @@
+writing [N]: Namakkal | சட்டென்று வெடித்த லாரி டயர்.. டன் கணக்கில் ரோட்டி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~19413 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~19413 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  reel_script has 39 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  not grounded: only 44% of the words come from the article (e.g. சாலையில், ஏற்றிச், சென்ற, சாலையெங்கும், கிடந்தன); use the article's own words and facts
+  known issue meta_article: cards talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  not grounded: only 29% of the words come from the article (e.g. திடீரென்று, சாலையில், இருந்த, சாலையெங்கும், விழுந்து); use the article's own words and facts
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  slides must have 3 or 4 items
+  reel_script has 26 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+too large for groq/allam-2-7b - skipped for 30 min
+proofread skipped: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_request_error","param":"messages","code":"context_length_exceeded"}}
+
+viral: caption - நாமக்கல்லில் லாரி டயர் வெடித்து சாலையில் மரங்கள் சிதறின
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing."}
+images NOT made for 'Namakkal: Lorry tyre bursts suddenly, to': all image models failed: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing."}
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261214-2040","first":"RN-1259"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 7 news waiting in the queue (written in priority order)
-candidate filter: collected=4, already filed=3
-to write: 0 Rasipuram + 4 other district candidates (max 200 + 200 stories)
+write round: 10 news waiting in the queue (written in priority order)
+candidate filter: already filed=5, collected=5
+to write: 0 Rasipuram + 5 other district candidates (max 200 + 200 stories)
 daily maximum 30: 23 written today - this round writes at most 0 + 7
-candidates waiting: 0 Rasipuram, 4 Namakkal; time left 29 min
+candidates waiting: 0 Rasipuram, 5 Namakkal; time left 29 min
+try (N) manual=False: நாமக்கல்லில் தொடர்ந்து 4-வது நாளாக முட்டை விலை உயர்வு
 try (N) manual=False: நாமக்கல்லில் முட்டை கொள்முதல் விலை 10 காசுகள் உயர்வு..!
-try (N) manual=False: முட்டை விலை உயர்வு
-try (N) manual=False: கடுங்குளிரால் நுகர்வு அதிகரிப்பு: நாமக்கல் மண்டலத்தில் முட்ட
+try (N) manual=False: எகிறிய முட்டை விலை! இன்று என்ன விலை தெரியுமா?
 skip (N) similar to a filed story: நாமக்கல்லில் முட்டை கொள்முதல் விலை 10 காசுகள் உயர்
-try (N) manual=False: கிறிஸ்துமஸ், புத்தாண்டால் முட்டை விலை ‘கிடுகிடு’
-skip (N) similar to a filed story: கடுங்குளிரால் நுகர்வு அதிகரிப்பு: நாமக்கல் மண்டலத்
-skip (N) similar to a filed story: முட்டை விலை உயர்வு
-skip (N) same event as RN-1216: கிறிஸ்துமஸ், புத்தாண்டால் முட்டை விலை ‘கிடுகிடு’
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 4}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+try (N) manual=False: Namakkal | Egg Price | முட்டை விலை திடீர் உயர்வு?
+skip (N) same event as RN-1216: நாமக்கல்லில் தொடர்ந்து 4-வது நாளாக முட்டை விலை உயர
+try (N) manual=False: Namakkal | சட்டென்று வெடித்த லாரி டயர்.. டன் கணக்கில் ரோட்டி
+skip (N) similar to a filed story: எகிறிய முட்டை விலை! இன்று என்ன விலை தெரியுமா?
+skip (N) similar to a filed story: Namakkal | Egg Price | முட்டை விலை திடீர் உயர்வு?
+auto images failed for 'Namakkal: Lorry tyre bursts suddenly, to': all image models failed: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your bala -> images-needed email
+auto images: 0 of 1 stories ({})
+posting job started at once
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 5}, done={'R': 0, 'N': 1}, time left 29 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":1} 
+stories: 1
