@@ -70,6 +70,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-15 | `6e3af78` | First comment back on, short: config switch, shorter comment text and test |
+| 2026-12-14 | `ca0efeb` | stories shared / Instagram pause |
 | 2026-12-15 | `f9971e2` | First comment back on, short: source + link, news date, one short line for sensitive news, DM line |
 | 2026-12-14 | `292c650` | Workflows: state merge driver, always-saved posting records, red runs on lost saves, env-passed inputs, verify job, Actions for Node 24 |
 | 2026-12-14 | `504eded` | stories shared / Instagram pause |
@@ -98,6 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-14 | `204e9bd` | stories shared / Instagram pause |
 | 2026-12-14 | `e7b0a2c` | stories shared / Instagram pause |
 | 2026-12-14 | `d3de385` | stories shared / Instagram pause |
-| 2026-12-14 | `bbc34b5` | stories shared / Instagram pause |
-| 2026-12-14 | `af04932` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
