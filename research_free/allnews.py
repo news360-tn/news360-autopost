@@ -147,7 +147,7 @@ def other_district(title):
     """headline names another district / town / the whole state and no Namakkal-district place"""
     t = re.sub(r"பழனி\s*ச?சாமி", " ", title or "")      # owner 23 Nov: Palaniswami is a person (EPS, K.C. Palaniswami), not the town Palani
     low = t.lower()
-    return not has_place(t) and (any(f in t for w in OTHER_PLACES for f in _forms(w)) or any(w in t for w in STATE_WIDE)
+    return not has_place(t) and (any(_word_start(f, t) for w in OTHER_PLACES for f in _forms(w)) or any(w in t for w in STATE_WIDE)
                                  or any(re.search(r"\b" + w + r"\b", low) for w in OTHER_EN))
 
 
@@ -165,7 +165,7 @@ RASI_NEAR = ["சேந்தமங்கலம்", "எருமப்பட�
 
 # Tamil joins a place name to its ending (சேந்தமங்கலம் -> சேந்தமங்கலத்தில், திருச்செங்கோடு -> திருச்செங்கோட்டில்), so match the stems too
 PLACE_STEMS = [w[:-1] if w.endswith("ம்") else w for w in NAMAKKAL_WORDS if not w.isascii()] + [
-    "திருச்செங்கோட்", "ராசிபுரத்", "குமாரபாளையத்", "பள்ளிபாளையத்", "ப.வேலூ", "ப.வேலு", "பொத்தனூ", "பொத்தனு", "தும்மங்குறிச்சி", "பேளுக்குறிச்சி",
+    "திருச்செங்கோட்", "ராசிபுரத்", "இராசிபுரத்", "இராசிபுர", "குமாரபாளையத்", "பள்ளிபாளையத்", "ப.வேலூ", "ப.வேலு", "பொத்தனூ", "பொத்தனு", "தும்மங்குறிச்சி", "பேளுக்குறிச்சி",
     "தலைமலை", "கபிலக்குறிச்சி", "அணியாபுரம்", "ஆண்டகளூர்", "பிள்ளாநல்லுார்", "பரமத்தி", "சீராப்பள்ளி", "மல்லசமுத்திர", "நாமகிரிப்பேட்", "வெண்ணந்துார்",
     "பள்ளிப்பாளைய", "குமாரப்பாளைய", "எலச்சிப்பாளைய", "கொக்கராயன்பேட்"]      # 29 Oct: spellings with ப் (பள்ளிப்பாளையம்) were not found
 
@@ -190,9 +190,54 @@ PLACE_STEMS += [f for w in NAMAKKAL_WORDS + RASIPURAM if not w.isascii() for f i
 NEAR_RASIPURAM, NEAR_NAMAKKAL = [], []
 
 
+def _word_start(f, t):
+    """owner 14 Dec (Karur: சின்னதாராபுரம் is not Dharapuram): the place name starts a word (or follows கீழ் / மேல் / புது ...), never the middle of a longer name"""
+    i = t.find(f)
+    while i >= 0:
+        if i == 0 or not re.match(r"[\u0B80-\u0BFF]", t[i - 1]) or t[:i].endswith(_PRE_OK):
+            return True
+        i = t.find(f, i + 1)
+    return False
+
+
+_PRE_OK = ("கீழ்", "மேல்", "கீழ", "மேல", "புது", "பழைய", "தென்", "வட", "மில்")      # சின்ன / பெரிய are NOT here: சின்னதாராபுரம் is not தாராபுரம்
+_SFX = ("்", "ு", "ார்", "ார", "ம்", "த்", "ில்", "ின்", "ிலிருந்து", "ிற்கு", "ிலுள்ள", "ை", "ுக்கு", "ுடன்", "ால்", "ாவ", "ோடு", "ொடு", "ே", "ோ", "ும்", "உம்",
+        "யில்", "யின்", "யை", "யிலிருந்து", "யிலுள்ள", "க்கு", "ப்", "ச்", "ட்", "ற்", "ய்", "ந்", "ன்", "ுள்ள", "ர்")
+
+
+def _stem_in(stem, t):
+    """owner 14 Dec (Karur RN-558, a trough 'தொட்டியின்' matched the stem of Thottiyam): a place stem counts only at the start of a word and
+    followed by a proper ending of the place name (a name ending in ம் takes ம் / த்த..., never ின்)"""
+    if not stem:
+        return False
+    mt = None
+    i = t.find(stem)
+    while i >= 0:
+        if stem.startswith("பரமத்") and re.search(r"(?<![\u0B80-\u0BFF])க\.\s*$", t[:i]):      # owner 14 Dec: க.பரமத்தி is Karur's, not Paramathi Velur
+            i = t.find(stem, i + 1)
+            continue
+        if i == 0 or not re.match(r"[\u0B80-\u0BFF]", t[i - 1]) or t[:i].endswith(_PRE_OK):
+            j = k = i + len(stem)
+            while k < len(t) and re.match(r"[\u0B80-\u0BFF]", t[k]):
+                k += 1
+            rest = t[j:k]
+            if not rest:
+                return True
+            if mt is None:
+                ws = {_place_norm(x) for n, v in globals().items() if n.endswith(("_WORDS", "TOWNS", "RASIPURAM")) and isinstance(v, list) for x in v if isinstance(x, str)}
+                mt = (_place_norm(stem) + "ம்") in ws
+            if mt:
+                if rest.startswith(("ம்", "த்")):
+                    return True
+            elif rest.startswith(_SFX) or (stem.endswith("்") and len(stem) > 2 and rest.startswith(stem[-2])):      # திருச்செங்கோட் + டில்
+                return True
+        i = t.find(stem, i + 1)
+    return False
+
+
 def has_place(text):
     t = text or ""
-    return (any(w in t for w in PLACE_STEMS) or any(w in t for w in NAMAKKAL_WORDS if w.isascii())
+    return (any(_stem_in(w, t) for w in PLACE_STEMS) or any(w in t for w in NAMAKKAL_WORDS if w.isascii())
             or any(w[:-1] in t if w.endswith("ர்") else w in t for w in NEAR_RASIPURAM + NEAR_NAMAKKAL))
 
 
@@ -752,7 +797,7 @@ def places_in(text):
     if "_no_city_roads" in globals():
         t = globals()["_no_city_roads"](t)      # 'மேட்டுப்பாளையம் சாலை' is a road inside the city
     t = _place_norm(t)
-    return {w for w in CANON_PLACES if any(_place_norm(f) in t for f in _stem_forms(w) if len(f) >= 4)}
+    return {w for w in CANON_PLACES if any(_stem_in(_place_norm(f), t) for f in _stem_forms(w) if len(f) >= 4)}
 
 
 def different_places(a, b):
