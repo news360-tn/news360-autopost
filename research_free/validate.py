@@ -434,6 +434,16 @@ NUM_WORDS = {"1": ("ஒரு", "ஒன்று", "ஒருவர்"), "2": (
              "16": ("பதினாறு",), "17": ("பதினேழு",), "18": ("பதினெட்டு",), "19": ("பத்தொன்பது",), "20": ("இருபது",)}
 
 
+def says_number(text, x):
+    """owner 14 Dec: the number x said in words - each word at a word start ('பத்து' is not inside 'இருபத்து'); the short 'இரு' / 'ஒரு'
+    as whole words only (they were found inside இருந்த / ஒருங்கிணைந்த, so the check always passed)"""
+    for w in NUM_WORDS.get(x, ()):
+        tail = r"(?![\u0B80-\u0BFF])" if w in ("இரு", "ஒரு") else ""
+        if re.search(r"(?<![\u0B80-\u0BFF])" + w + tail, text or ""):
+            return True
+    return False
+
+
 def script_story_problems(d):
     """owner 12 Dec: a shorter reel must still tell the WHOLE news - the voice says WHERE (slides_spec.loc) and every number the headline
     shows (date / time / count / amount). A draft that misses one is sent back (rewritten), never posted shorter-but-incomplete."""
@@ -445,7 +455,7 @@ def script_story_problems(d):
         p.append(f"reel_script never says the place '{loc.split(',')[0].strip()}' - say WHERE it happened (shorter must not mean incomplete)")
     shown = _digits_in(" ".join([str(d.get("tamil_headline") or ""), str(sp.get("hl1", "")), str(sp.get("hl2", ""))]))
     miss = sorted(x for x in shown - _digits_in(rs) if not re.fullmatch(r"20\d\d", x)
-                  and not any(w in rs for w in NUM_WORDS.get(x, ())))      # 'ஐந்து பேர்' says the 5 of the headline
+                  and not says_number(rs, x))      # 'ஐந்து பேர்' says the 5 of the headline
     if miss:
         p.append("reel_script leaves out the headline's key number(s) " + ", ".join(miss[:4]) + " (date / time / count / amount) - "
                  "say them; shorten by dropping repetition and side details instead")
@@ -456,8 +466,16 @@ PHONE_RE = re.compile(r"(?:\+\s?91[\s-]?)?(?<![\d,.])(?:\d{5}[\s-]\d{5}|[6-9]\d{
 
 
 def phone_numbers(text):
-    """owner 13 Dec: phone / landline / toll-free numbers in a text (the voice must not read them)"""
-    return [m.group().strip() for m in PHONE_RE.finditer(text or "")]
+    """owner 13 Dec: phone / landline / toll-free numbers in a text (the voice must not read them). owner 14 Dec: a number with a unit
+    or a range of round numbers ('25000-50000 பேர்', '120000 கனஅடி') is an amount, not a phone number (tamilnum.is_amount)"""
+    text = text or ""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "reel"))
+        import tamilnum
+        amount = tamilnum.is_amount
+    except Exception:
+        amount = lambda t, a, b: False      # noqa: E731
+    return [m.group().strip() for m in PHONE_RE.finditer(text) if not amount(text, m.start(), m.end())]
 
 
 # owner 13 Dec (Salem 360 viewer comment): in "X அருகே Y" / "X அடுத்த Y" the place X is the BIGGER, better-known one that people
@@ -611,6 +629,64 @@ def lead_places(d, rank=None):
     return out
 
 
+# owner 14 Dec (Trichy RN-478: "சமயபுரத்தில் லாரி மோதி தாய், மகன், மகள் பலி" - the family LIVED in சமயபுரம, the accident was at பழைய
+# பால்பண்ணை; viewers said the place is wrong): a place the article gives only as a person's home / where they were going is never the
+# event place of the headline, 📍 இடம், slides_spec.loc
+_HOME_RE = re.compile(r"((?:[஀-௿]+[,\s]+){0,2}[஀-௿]+)\s+(?:சேர்ந்த|வசிக்கும்|வசித்து|வசிப்பவர்|வசித்த)")
+_GOING_RE = re.compile(r"([஀-௿]+)\s+(?:நோக்கி[஀-௿]*|புறப்பட[஀-௿]*|திரும்பி[஀-௿]*)")
+_EVENT_SENT = re.compile(r"மோத|விபத்து|உயிரிழ|பலி|கொலை|வெட்டி|தாக்கி|திருட|கொள்ளை|கவிழ்|தற்கொலை|சடலம|தீப்பிடி|தீ\s*விபத்து|நடந்த|ஏற்பட்ட|நிகழ்ந்த")
+_NEAR_EV = re.compile(r"((?:[஀-௿]+\s+)?[஀-௿]+)\s+(?:அருகே|அருகில்|பகுதியில்|சந்திப்பில்|சாலையில்)")
+_EV_SKIP4 = GENERIC4 | {"சம்ப", "இடத்", "சென்", "கொண்", "வந்த", "போது", "பழைய", "புதி"}
+
+
+def _ev_stems(t):
+    return {w[:4] for w in re.findall(r"[஀-௿]{3,}", _old_print(t))} - _EV_SKIP4
+
+
+def event_place_problems(d, article, rank=None):
+    """owner 14 Dec (Trichy RN-478): the headline / hl1 / slides_spec.loc / 📍 இடம் names a place the article gives only as where a person
+    lives ('X-ஐச் சேர்ந்த') or was going ('X புறப்பட்டார்', 'X நோக்கி') while the article's event sentence names another place"""
+    art = _old_print(article or "")
+    if not art:
+        return []
+    sents = re.split(r"(?<=[.!?])\s+|\n", art)
+    event = set()
+    for s in sents:
+        if not _EVENT_SENT.search(s):
+            continue
+        s_wo = _HOME_RE.sub(" ", s)      # 'சமயபுரத்தைச் சேர்ந்த X ... பலி': the home in an event sentence is still a home
+        for m in _NEAR_EV.finditer(s_wo):
+            event |= _ev_stems(m.group(1))
+        for w in re.findall(r"[஀-௿]+(?:த்தில்|யில்|வில்|இல்|ல்)(?=\s)", s_wo):      # 'சமயபுரத்தில் நடந்த'
+            if rank and any(k[:4] == _old_print(w)[:4] for k in rank):
+                event |= _ev_stems(w)
+    if not event:
+        return []
+    home = {}
+    for rx in (_HOME_RE, _GOING_RE):
+        for m in rx.finditer(art):
+            for st in _ev_stems(m.group(1)):
+                home.setdefault(st, m.group(0).strip()[:60])
+    district = {k[:4] for k, v in (rank or {}).items() if v == 3}
+    sp = d.get("slides_spec") if isinstance(d.get("slides_spec"), dict) else {}
+    cap = str(d.get("instagram_caption") or d.get("caption") or "")
+    fields = [("tamil_headline", str(d.get("tamil_headline") or "")), ("hl1", str(sp.get("hl1", "") or "")), ("slides_spec.loc", str(sp.get("loc", "") or "")),
+              ("📍 இடம்", " ".join(ln for ln in cap.split("\n") if "இடம்" in ln))]
+    out = []
+    for name, txt in fields:
+        txt = _HOME_RE.sub(" ", _old_print(txt))      # the draft may say 'சமயபுரத்தைச் சேர்ந்த ...' - that is right
+        for w in re.findall(r"[஀-௿]{3,}", txt):
+            st = _old_print(w)[:4]
+            if st in home and st not in event and st not in district and st not in _EV_SKIP4:
+                where = sorted(event)[:3]
+                ev_words = [x for x in re.findall(r"[஀-௿]{3,}", art) if x[:4] in event][:3]
+                out.append(f"event place wrong (இடம் தவறு) in {name}: '{w}' is where the people in the news live / were going "
+                           f"('{home[st]}'); the article says it happened at {' / '.join(dict.fromkeys(ev_words)) or ', '.join(where)} - write THAT "
+                           f"place in the headline, hl1, slides_spec.loc and 📍 இடம், and '{w}' only as 'X-ஐச் சேர்ந்த' in the story")
+                break
+    return out
+
+
 def lead_place_problems(d, rank=None):
     out = []
     for field, w, r in lead_places(d, rank):
@@ -666,7 +742,7 @@ def fix_lead_places(d, rank=None):
 def fame_order(areas, rank=None, counts=None):
     """power-cut areas, best-known first: by the page's rank (town > village > area), then by how often our news named them"""
     rank = _place_rank() if rank is None else rank
-    counts = counts or {}
+    counts = {} if counts is None else counts      # owner 14 Dec: an empty Counter is falsy - only a missing one is replaced
 
     def key(a):
         r = _lead_rank(a, rank) if rank else None
@@ -704,6 +780,10 @@ def validate(d, article, today_digits=("2026",)):
         p.append(f"place order is wrong ({'; '.join(near[:3])}): in 'X அருகே Y' / 'X அடுத்த Y' X must be the BIGGER, well-known town "
                  "and Y the smaller village - swap them, e.g. 'பெரிய ஊர் அருகே சிறிய கிராமத்தில்'")
     p += lead_place_problems(d)
+    try:      # owner 14 Dec (Trichy RN-478): the event place, never the victims' hometown
+        p += event_place_problems(d, article, _place_rank())
+    except Exception as e:
+        print("event place check skipped:", str(e)[:100])
     try:      # owner 13 Dec: the viral pattern - a vague headline while the article names the specifics (SOFT: one more try only)
         import viral
         p += viral.headline_problems(d, article)
@@ -747,7 +827,8 @@ def validate(d, article, today_digits=("2026",)):
         lo = min(lo, max(45, int(len(_tamil_words(article)) * 0.6)))      # (an article of 110+ Tamil words keeps the full 66)
     import powercut_compat      # owner 19 Nov: a power cut reads EVERY area (up to 90 s), the same rule as every other page
     if powercut_compat.is_power_cut(d.get("tamil_headline"), d.get("english_headline"), d.get("category")):
-        maxw = int(_power_cut().get("script_max_words") or maxw)      # only the upper limit grows; the minimum stays the normal one
+        maxw = int(_power_cut().get("script_max_words") or maxw)      # the upper limit grows
+        lo = min(lo, 20)      # owner 14 Dec: the power-cut voice format (opening + reason + substations + areas) is short for a small cut - never padded
     if not lo <= wc <= maxw + 5:      # owner 13 Dec: 40-60 s for every news (the key-facts check keeps it complete)
         p.append(f"reel_script has {wc} words; need {lo}-{maxw} (the key facts once each, in about 40-{60 if maxw <= 110 else 90} seconds; "
                  "every other detail goes in the caption's 📰 முழு விவரம் block)")

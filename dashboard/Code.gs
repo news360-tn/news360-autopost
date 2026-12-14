@@ -7,6 +7,8 @@
  *   DASH_USERS              a login per person: "siva:password1,team1:password2"  (no comma or colon inside a password)
  *   DASH_WRITE_KEY          long random text; the collector (GitHub Actions) sends numbers with it
  *   DASH_POSTERS            owner 28 Nov: the usernames that may ADD NEWS ("siva,manju"); every other login stays view-only
+ *   SESSION_SECRET          owner 14 Dec: long random text that signs the login tokens (only here, never in GitHub). Until it is set
+ *                           the tokens are signed with DASH_WRITE_KEY as before (a warning is logged); setting it logs everyone out once.
  * Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone  (without a correct login the page shows nothing).
  * Files in this project: Code.gs (this file) and Index.html (the page).
  */
@@ -34,8 +36,20 @@ function same_(a, b) {            // compare without stopping at the first diffe
   return d === 0;
 }
 
+// owner 14 Dec: the login tokens are signed with their own secret (SESSION_SECRET); DASH_WRITE_KEY is a GitHub secret in 7 repos
+var secretWarned_ = false;
+function secret_() {
+  var s = prop_('SESSION_SECRET');
+  if (s) return s;
+  if (prop_('DASH_WRITE_KEY') && !secretWarned_ && typeof console !== 'undefined') {
+    secretWarned_ = true;
+    console.warn('SESSION_SECRET is not set - login tokens are still signed with DASH_WRITE_KEY');
+  }
+  return prop_('DASH_WRITE_KEY');
+}
+
 function sign_(msg) {
-  var key = prop_('DASH_WRITE_KEY') + '|dash-token';
+  var key = secret_() + '|dash-token';
   var sig = Utilities.computeHmacSha256Signature(msg, key);
   return Utilities.base64EncodeWebSafe(sig);
 }
@@ -49,7 +63,7 @@ function makeToken_(user) {
 function checkToken_(token) {
   token = String(token || '');
   var i = token.indexOf('.');
-  if (i < 1 || !prop_('DASH_WRITE_KEY')) return '';
+  if (i < 1 || !secret_()) return '';
   var body = token.slice(0, i);
   if (!same_(token.slice(i + 1), sign_(body))) return '';
   var parts = Utilities.newBlob(Utilities.base64DecodeWebSafe(body)).getDataAsString().split('|');
@@ -66,7 +80,7 @@ function login(user, pass) {
   var all = users_();
   var ok = false;
   Object.keys(all).forEach(function (u) { if (same_(u, user) && same_(all[u], pass)) ok = true; });
-  if (!ok || !prop_('DASH_WRITE_KEY')) {
+  if (!ok || !secret_()) {
     cache.put(id, String(fails + 1), LOCK_SECONDS);
     return { ok: false, error: 'Wrong username or password.' };
   }

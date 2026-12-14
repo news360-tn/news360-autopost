@@ -13,6 +13,8 @@
  *    5-minute schedule, in practice about once an hour) sees no timer run in the last 20 minutes and restarts the old
  *    self-starting chain - so a stopped timer costs at most about an hour, and a failure e-mail is sent;
  *  - what is posted, how many and the gaps between posts are decided by the repositories exactly as before.
+ *  - owner 14 Dec: every 30 minutes it also starts backend_news.yml (news typed in the News360 Backend) on each repository:
+ *    GitHub's own "11,41 * * * *" schedule for it fired only about twice a day. The run only looks and ends when nothing waits.
  *
  * Setup (once):
  *  1. Project Settings -> Script properties -> add GH_TOKEN = a fine-grained GitHub token: owner news360-tn, only these
@@ -25,6 +27,8 @@
 var OWNER = 'news360-tn';
 var REPOS = ['coimbatore360-autopost', 'erode360-autopost', 'karur360-autopost', 'salem360-autopost',
              'tirupur360-autopost', 'trichy360-autopost', 'news360-autopost'];
+var BACKEND_WORKFLOW = 'backend_news.yml';      // owner 14 Dec: started every BACKEND_EVERY_MIN minutes on each repository
+var BACKEND_EVERY_MIN = 30;
 
 function props_() { return PropertiesService.getScriptProperties(); }
 
@@ -117,7 +121,29 @@ function tick_(now) {
     else failed.push(repo + ': ' + res[i].code + ' ' + res[i].text.slice(0, 300));
   });
   p.setProperty('LAST_TICK', ist.toISOString().slice(0, 16) + ' IST: started ' + started + ', busy ' + (REPOS.length - start.length - failed.filter(function (f) { return f.indexOf('could not check') >= 0; }).length) + ', failed ' + failed.length);
+  backendTick_(p, token, now, failed);
   if (failed.length) problem_(failed.join('\n'));
+}
+
+/**
+ * owner 14 Dec: news added in the News360 Backend waited for hours because GitHub ran backend_news.yml's own 30-minute schedule
+ * only about twice a day. Every BACKEND_EVERY_MIN minutes this starts it once on each repository (its concurrency group
+ * "backend-news" keeps it to one at a time; with nothing waiting the run ends after its first step). Main timer only.
+ */
+function backendTick_(p, token, now, failed) {
+  var last = Number(p.getProperty('BACKEND_LAST') || 0);
+  if (now.getTime() - last < (BACKEND_EVERY_MIN - 2) * 60000) return 0;      // 2 minutes slack: a 5-minute tick never skips a round
+  p.setProperty('BACKEND_LAST', String(now.getTime()));
+  var res = fetchAll_(REPOS.map(function (repo) {
+    return req_(token, 'post', '/repos/' + OWNER + '/' + repo + '/actions/workflows/' + BACKEND_WORKFLOW + '/dispatches', { ref: 'main' });
+  }));
+  var n = 0;
+  REPOS.forEach(function (repo, i) {
+    if (res[i].ok) n++;
+    else failed.push(repo + ': backend-news not started: ' + res[i].code + ' ' + res[i].text.slice(0, 300));
+  });
+  Logger.log('backend-news started on ' + n + ' of ' + REPOS.length + ' repositories');
+  return n;
 }
 
 /**

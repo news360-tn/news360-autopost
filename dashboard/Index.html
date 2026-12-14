@@ -348,6 +348,7 @@ function store(k, v) { try { if (v === undefined) return localStorage.getItem(k)
 function logo(p) { return '<svg class="logo"><use href="#i-' + p + '"/></svg>'; }
 function fmt(n) { return n === null || n === undefined ? '<span class="na" title="Not available yet - see the note on the platform screen">n/a</span>' : Number(n).toLocaleString('en-IN'); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+function safeUrl(u) { u = String(u || '').trim(); return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; }      // owner 14 Dec: links only to https: (never javascript: / data:)
 function istDay(d) { return new Date(d.getTime() + 330 * 60000).toISOString().slice(0, 10); }
 function col(p) { return 'var(--' + (p === 'instagram' ? 'ig' : p === 'facebook' ? 'fb' : 'yt') + ')'; }
 function sum(list, k) { var n = null; list.forEach(function (p) { if (p[k] !== null && p[k] !== undefined) n = (n || 0) + p[k]; }); return n; }
@@ -536,7 +537,7 @@ function postsTable(list, opt) {
   var shown = Math.min(list.length, S.more);
   var rows = list.slice(0, shown).map(function (x) {
     var when = new Date(x.t).toLocaleString('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
-    var title = esc(x.title); if (x.url) title = '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + title + '</a>';
+    var title = esc(x.title); if (safeUrl(x.url)) title = '<a href="' + esc(safeUrl(x.url)) + '" target="_blank" rel="noopener">' + title + '</a>';
     return '<tr>' + (opt.plat ? '<td class="c-plat" data-l="Platform">' + logo(x.platform) + '</td>' : '') + (opt.page ? '<td class="c-page" data-l="Page"><a class="pg" href="' + href(x.page) + '" data-go="' + x.page + '">' + plogo(x.page) + esc(pageName(x.page)) + '</a></td>' : '') +
       '<td class="title" data-l="Title">' + title + '</td><td class="c-when" data-l="Posted">' + when + '</td><td class="n" data-l="Views">' + fmt(x.views) + '</td><td class="n" data-l="Likes">' + fmt(x.likes) + '</td><td class="n" data-l="Comments">' + fmt(x.comments) +
       (x._new ? '<span class="pill new">+' + x._new + ' new</span>' : '') + '</td>' + (opt.ig ? '<td class="n" data-l="Saves">' + fmt(x.saves) + '</td><td class="n" data-l="Shares">' + fmt(x.shares) + '</td>' : '') + '</tr>';
@@ -548,7 +549,7 @@ function topPosts(list) {
   var top = list.filter(function (p) { return p.views != null; }).sort(function (a, b) { return b.views - a.views; }).slice(0, 5);
   if (!top.length) return '';
   return '<div class="card"><div class="chead"><h2>Top posts</h2><span class="hint">most views in this period</span></div><div class="toplist">' + top.map(function (p) {
-    var tt = esc(p.title); if (p.url) tt = '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + tt + '</a>';
+    var tt = esc(p.title); if (safeUrl(p.url)) tt = '<a href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener">' + tt + '</a>';
     return '<div class="row">' + logo(p.platform) + '<span class="mute" style="width:118px;flex:none;display:flex;align-items:center;gap:6px">' + plogo(p.page) + esc(pageName(p.page)) + '</span><span class="tt">' + tt + '</span><b>' + fmt(p.views) + '</b></div>';
   }).join('') + '</div></div>';
 }
@@ -585,8 +586,8 @@ function manField(id, label, hint, html) {
 function manList() {
   var rows = MAN.items.map(function (r) {
     var s = MSTAT[r.status] || [r.status, ''], l = r.links || {};
-    var links = PL.filter(function (p) { return /^https:\/\//.test(l[p] || ''); }).map(function (p) {
-      return '<a href="' + esc(l[p]) + '" target="_blank" rel="noopener noreferrer" title="Open on ' + NAMES[p] + '">' + logo(p) + '</a>'; }).join(' ');
+    var links = PL.filter(function (p) { return !!safeUrl(l[p]); }).map(function (p) {
+      return '<a href="' + esc(safeUrl(l[p])) + '" target="_blank" rel="noopener noreferrer" title="Open on ' + NAMES[p] + '">' + logo(p) + '</a>'; }).join(' ');
     return '<tr><td>' + esc(new Date(r.at).toLocaleString('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'})) + '</td>' +
       '<td>' + plogo(r.page) + ' ' + esc(pageName(r.page)) + '</td>' +
       '<td>' + (r.format && r.format !== 'reel' && MFORMAT[r.format] ? '<span class="pill wait">' + MFORMAT[r.format][0] + '</span> ' : '') + (r.kind === 'followup' ? '<span class="pill wait">Follow-up</span> ' : '') + esc(r.head) + (r.msg ? '<div class="mute fmwhy">' + esc(r.msg) + '</div>' : '') + '</td>' +
@@ -710,7 +711,7 @@ function campCard(c) {
   var s = CSTAT[c.status] || [c.status, ''], id = esc(c.id);
   var rule = c.mode === 'all' ? 'every news' : c.mode === 'per_day' ? c.count + ' news a day (each page)' : c.count + ' news in total';
   var kind = {mixed: 'normal and priority news', normal: 'normal news only', priority: 'priority news only'}[c.news] || c.news;
-  var ok = c.sample && /^https:\/\//.test(c.sample.url || '');
+  var ok = c.sample && !!safeUrl(c.sample.url);
   var vid = ok ? '<div class="cvid"><video controls preload="metadata" playsinline src="' + esc(c.sample.url) + '"></video><div class="mute" style="font-size:12px;margin-top:6px">Sample of ' +
       esc(campWhen(c.sample.at)) + ' on a real ' + esc(pageName(c.sample.page)) + ' news · <a href="' + esc(c.sample.url) + '" target="_blank" rel="noopener noreferrer">open the video</a></div></div>' : '<div></div>';
   var act = '';

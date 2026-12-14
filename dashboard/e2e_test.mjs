@@ -131,3 +131,19 @@ j = await (await call('/api/camp_decide', {token: siva, id: CP, decision: 'rejec
 j = await (await call('/api/camp', Object.assign({}, CAMPAIGN, {mode: 'total', count: 50, news: 'priority', pages: ['trichy'], image: null}))).json();
 j = storeAsk({action: 'camp_feed', key: KEY}); t('a total-count campaign for priority news', j.promos.length === 1 && j.promos[0].total === '50' && j.promos[0].per_day === 'all' && j.promos[0].news === 'priority' && j.promos[0].file_ids === '');
 r = await call('/', null, 'GET'); t('sample videos may play in the page (and nothing else is loosened)', /media-src https:;/.test(r.headers.get('content-security-policy')) && /default-src 'self'/.test(r.headers.get('content-security-policy')));
+// owner 14 Dec: login tokens signed with SESSION_SECRET (not DASH_WRITE_KEY, a GitHub secret)
+const oldTok = ctx.login('siva', 'abc123').token;
+t('without SESSION_SECRET the old token signing still works', !!ctx.checkToken_(oldTok));
+props.SESSION_SECRET = 's'.repeat(48);
+t('a token signed with DASH_WRITE_KEY stops working once SESSION_SECRET is set', ctx.checkToken_(oldTok) === '');
+const forged = (() => { const body = Buffer.from('siva|' + (Date.now() + 3600e3)).toString('base64url'); return body + '.' + crypto.createHmac('sha256', 'k'.repeat(40) + '|dash-token').update(body).digest('base64url'); })();
+t('the collector key cannot make a login token', ctx.checkToken_(forged) === '');
+const newTok = ctx.login('siva', 'abc123').token; t('a new login works with SESSION_SECRET', ctx.checkToken_(newTok) === 'siva');
+for (const k of Object.keys(cache)) delete cache[k];
+for (let i = 0; i < 40; i++) ctx.login('guess' + i, 'x');
+t('wrong logins on other names never lock the owner out', ctx.login('siva', 'abc123').ok);
+h = fs.readFileSync(dir + '/Index.html', 'utf8');
+const safeUrlSrc = h.match(/function safeUrl\(u\)[^\n]*/)[0];
+const safeUrl = vm.runInNewContext('(' + safeUrlSrc.replace(/\s*\/\/ owner.*$/, '') + ')');
+t('page links: only https', safeUrl('https://www.instagram.com/p/x') && !safeUrl('javascript:alert(1)') && !safeUrl('JAVASCRIPT:alert(1)') && !safeUrl('data:text/html,x') && !safeUrl('http://x.com') && !safeUrl(' javascript:x'));
+t('no page link is written without the https check', !/href="' \+ esc\((x|p)\.url\)/.test(h));

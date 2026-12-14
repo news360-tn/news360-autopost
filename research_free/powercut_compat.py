@@ -4,7 +4,7 @@ import datetime, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "poster"))
-from freshness import IST, TOMORROW, dates_in, power_cut_over, pub_date, _cutdate      # noqa: E402,F401
+from freshness import IST, TOMORROW, dates_in, power_cut_over, pub_date, _cutdate, word_day, _date_word      # noqa: E402,F401
 
 
 def text_cut_day(text, published, today=None):
@@ -43,8 +43,9 @@ _POWER_COMMON = ("மின்", "தடை", "நாளை", "இன்று",
                  "பராமர", "பணி", "காரண", "அறிவி", "மணி", "கோவை", "கோயம்", "மாவட", "எந்தெ", "power", "cut", "shut", "tomorr", "today",
                  "areas", "mainte", "substa", "kovai", "coimb", "நாமக்", "namak", "from", "till", "will", "the")
 # owner 13 Dec (Tirupur: two cuts on 14 Dec in different areas shared only "டிசம்பர்"): a month, weekday or date word is never a place
-_DATE_WORDS = ("ஜனவரி", "பிப்ரவ", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்", "செப்டம", "அக்டோ", "நவம்ப", "டிசம்ப",
-               "திங்கள", "செவ்வா", "புதன்", "வியாழ", "வெள்ளி", "சனிக்", "ஞாயிற", "கிழமை", "தேதி", "அன்று", "வரும்",
+# owner 14 Dec: 'மே' and the weekdays are matched as WHOLE words (freshness._date_word) - மேட்டுப்பாளையம், மேட்டூர், செவ்வாய்ப்பேட்டை are places
+_DATE_WORDS = ("ஜனவரி", "பிப்ரவ", "மார்ச்", "ஏப்ரல்", "ஜூன்", "ஜூலை", "ஆகஸ்", "செப்டம", "அக்டோ", "நவம்ப", "டிசம்ப",
+               "கிழமை", "தேதி", "அன்று", "வரும்",
                "january", "februa", "march", "april", "june", "july", "august", "septem", "octobe", "novemb", "decemb")
 _POWER_COMMON = _POWER_COMMON + _DATE_WORDS
 _POWER_COMMON = _POWER_COMMON + ("மாநகர", "உட்பட", "கூடுதல", "நீடிக்", "பகுதிக", "குடும்ப", "நண்பர்", "ஷேர்", "share")      # owner 13 Dec: the power-cut share headline's own words (research_free/cutshare.py)
@@ -52,6 +53,7 @@ _POWER_COMMON = _POWER_COMMON + ("மாநகர", "உட்பட", "கூ�
 
 _PLACE_COMMON = _POWER_COMMON + ("நகர்", "நகரில்", "காலனி", "சாலை", "ரோடு", "வீதி", "தெரு", "கிராம", "ஊராட்", "பஞ்சா", "மற்றும்", "உள்ளிட்",
                                  "இடங்க", "இடங்கள", "விநியோ", "நிறுத்", "பகுதிக", "தமிழ்", "முக்கி", "அறிவிப்")
+_PLACE_COMMON = _PLACE_COMMON + ("மறுநா", "மறுதின")      # owner 14 Dec: '(டிசம்பர் 16) நாளை மறுநாள்' in two headlines is no shared place
 
 
 def cut_day(headline, published):
@@ -63,8 +65,9 @@ def cut_day(headline, published):
     ds = ds or _cutdate().day_only_dates(headline, ref)      # owner 11 Dec: '11ம் தேதி' / '11ல்' with no month = the next 11th
     if ds:
         return max(ds), True
-    if pub and TOMORROW.search(headline or ""):
-        return pub + datetime.timedelta(days=1), False
+    wd = word_day(headline, pub)      # owner 14 Dec: நாளை = +1, நாளை மறுநாள் = +2
+    if wd:
+        return wd, False
     return pub, False
 
 
@@ -79,7 +82,7 @@ def same_power_cut(a, a_published, b, b_published):
     if not da or not db or abs((da - db).days) > (0 if fa and fb else 1):
         return False
     def places(t):
-        return {w[:6] for w in re.findall(r"[\u0B80-\u0BFFa-zA-Z]{4,}", (t or "").lower()) if not w.startswith(_PLACE_COMMON)}
+        return {w[:6] for w in re.findall(r"[\u0B80-\u0BFFa-zA-Z]{4,}", (t or "").lower()) if not w.startswith(_PLACE_COMMON) and not _date_word(w)}
     return bool(places(a) & places(b))
 
 

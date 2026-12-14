@@ -18,6 +18,8 @@
  *        + > File upload > title "Logo / picture" > allow only Image > 1 file > 10 MB.
  *
  * The "Promos" sheet can also be edited by hand: Status "stopped" stops an ad at once; "approved" starts it.
+ * owner 14 Dec: only the owner approves - an "APPROVED" reply counts only when the owner sent it (From = the owner, and it is in Sent),
+ * and the page repos (PROMO_KEY) can never set a request to "approved".
  */
 
 var PAGES = {
@@ -128,12 +130,14 @@ function checkReplies() {
     var th = null;
     try { th = r.sample_thread ? GmailApp.getThreadById(r.sample_thread) : null; } catch (err) { th = null; }
     if (!th) {      // the thread id was not saved (Gmail was slow): find the sample e-mail by its subject
-      th = GmailApp.search('subject:"[360 PROMO SAMPLE] ' + r.id + ' - " newer_than:30d', 0, 1)[0];
+      // owner 14 Dec: only the hub's own sent sample (in:sent from the owner), never a look-alike e-mail someone else sent
+      th = GmailApp.search('in:sent from:' + owner_() + ' subject:"[360 PROMO SAMPLE] ' + r.id + ' - " newer_than:30d', 0, 1)[0];
       if (!th) return;
       set_(r.row, { sample_thread: th.getId() });
     }
     var msgs = th.getMessages(), seen = Number(r.sample_msgs || 1);
     for (var i = seen; i < msgs.length; i++) {
+      if (!fromOwner_(msgs[i])) continue;      // owner 14 Dec: a reply from anyone else is never read as APPROVED / REJECTED / STOP
       var body = String(msgs[i].getPlainBody() || '').split(/\n\s*On .{0,120}wrote:|\n>/)[0].trim();
       var first = body.split('\n')[0].trim().toUpperCase();
       if (/^(APPROVED?|OK|YES)\b/.test(first)) {
@@ -153,26 +157,67 @@ function checkReplies() {
   });
 }
 
+// owner 14 Dec: true only for a message the owner sent from this account: From is the owner's address AND the message is in Sent
+// (a forged From header never lands in Sent)
+function fromOwner_(msg) {
+  var from = String(msg.getFrom() || ''), m = from.match(/<([^>]+)>/);
+  var addr = (m ? m[1] : from).trim().toLowerCase();
+  if (!addr || addr !== String(owner_()).toLowerCase()) return false;
+  var mid = '';
+  try { mid = String(msg.getHeader('Message-ID') || '').replace(/^\s*<|>\s*$/g, ''); } catch (err) { mid = ''; }
+  if (!mid) return false;
+  try { return GmailApp.search('in:sent rfc822msgid:' + mid, 0, 1).length > 0; } catch (err) { return false; }
+}
+
 // ------------------------------------------------------------------ setup from the phone (no editor needed)
 // Open  <Web app URL>?setup=1  once, signed in as the owner, and allow the permissions: setup() runs and the page shows the links
 // and the KEY. It shows the KEY only that first time; after that the KEY is in Project Settings > Script properties.
+// owner 14 Dec: only the owner's own signed-in session may run it (anyone else gets a short text), and the answer is plain text,
+// never an HtmlService page (an HtmlService page lets a visitor call setup / checkReplies ... through google.script.run as the owner).
+function text_(t) { return ContentService.createTextOutput(t).setMimeType(ContentService.MimeType.TEXT); }
 function setupPage_() {
+  var me = '';
+  try { me = String(Session.getActiveUser().getEmail() || '').toLowerCase(); } catch (err) { me = ''; }
+  if (!me || me !== String(owner_()).toLowerCase()) return text_('Not available.');
   var first = !props_().getProperty('KEY');
-  if (!first) return HtmlService.createHtmlOutput('<h2>360 Promo Hub is already set up.</h2>' +
-      '<p>The KEY is in the Apps Script project: Project Settings &gt; Script properties.</p>');
+  if (!first) return text_('360 Promo Hub is already set up.\nThe KEY is in the Apps Script project: Project Settings > Script properties.');
   setup();
   var p = props_(), form = FormApp.openById(p.getProperty('FORM_ID')), ss = SpreadsheetApp.openById(p.getProperty('SHEET_ID'));
-  var a = function (u, t) { return '<p><b>' + t + '</b><br><a href="' + u + '">' + u + '</a></p>'; };
-  return HtmlService.createHtmlOutput('<meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<div style="font-family:Arial;font-size:16px;padding:12px"><h2>360 Promo Hub - set up</h2>' +
-      a(form.getPublishedUrl(), 'FORM LINK (fill / share)') + a(form.getEditUrl(), 'EDIT FORM (add the File upload question)') +
-      a(ss.getUrl(), 'SHEET (requests and status)') +
-      '<p><b>KEY</b> - copy it into GitHub secret <b>PROMO_KEY</b> in all 7 repos (shown only this once):</p>' +
-      '<p style="font-family:monospace;font-size:18px;background:#eee;padding:10px;word-break:break-all">' + p.getProperty('KEY') + '</p></div>');
+  return text_('360 Promo Hub - set up\n\n' +
+      'FORM LINK (fill / share):\n' + form.getPublishedUrl() + '\n\n' +
+      'EDIT FORM (add the File upload question):\n' + form.getEditUrl() + '\n\n' +
+      'SHEET (requests and status):\n' + ss.getUrl() + '\n\n' +
+      'KEY - copy it into GitHub secret PROMO_KEY in all 7 repos (shown only this once):\n' + p.getProperty('KEY') + '\n');
 }
 
 // ------------------------------------------------------------------ the page repos (GitHub) talk to the hub
-function authorized_(e) { return e && e.parameter && e.parameter.key && e.parameter.key === props_().getProperty('KEY'); }
+// owner 14 Dec: constant-time compare (SHA-256 of both, every byte looked at); the key may also come in the JSON body of a POST
+// ({"key": ...}) so it stays out of URLs; the old ?key= still works for the current page repos
+function keyEq_(given, key) {
+  given = String(given || ''); key = String(key || '');
+  if (!given || !key) return false;
+  var a = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, given, Utilities.Charset.UTF_8);
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, key, Utilities.Charset.UTF_8);
+  var diff = 0;
+  for (var i = 0; i < a.length; i++) diff |= (a[i] ^ b[i]);
+  return diff === 0;
+}
+function authorized_(e) {
+  var key = props_().getProperty('KEY');
+  if (!key || !e) return false;
+  if (e.parameter && keyEq_(e.parameter.key, key)) return true;
+  if (e.postData && e.postData.contents) {
+    try { return keyEq_(JSON.parse(e.postData.contents).key, key); } catch (err) { return false; }
+  }
+  return false;
+}
+// owner 14 Dec: action=file gives only a picture that a promotion request uploaded (its id is in the file_ids column), never any
+// other Drive file of the owner
+function promoFileIds_() {
+  var ids = {};
+  rows_().forEach(function (r) { String(r.file_ids || '').split(',').forEach(function (x) { x = x.trim(); if (x) ids[x] = true; }); });
+  return ids;
+}
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.setup === '1') return setupPage_();
@@ -181,7 +226,9 @@ function doGet(e) {
     var a = e.parameter.action;
     if (a === 'promos') return json_({ ok: true, promos: rows_(), used: used_() });
     if (a === 'file') {
-      var f = DriveApp.getFileById(e.parameter.id), b = f.getBlob();
+      var fid = String(e.parameter.id || '').trim();
+      if (!fid || !promoFileIds_()[fid]) return json_({ ok: false, error: 'not a promotion file' });
+      var f = DriveApp.getFileById(fid), b = f.getBlob();
       return json_({ ok: true, name: f.getName(), mime: b.getContentType(), data: Utilities.base64Encode(b.getBytes()) });
     }
     if (a === 'ping') return json_({ ok: true, time: now_() });
@@ -203,18 +250,24 @@ function used_() {
   return out;
 }
 
+var PIPELINE_STATUS = ['sample_needed', 'changes', 'stopped'];
+
 function doPost(e) {
   if (!authorized_(e)) return json_({ ok: false, error: 'unauthorized' });
   var lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
     var b = JSON.parse(e.postData.contents || '{}');
+    delete b.key;      // owner 14 Dec: the key (when sent in the body) is never passed on
     var r = b.id ? rows_().filter(function (x) { return x.id === b.id; })[0] : null;
     if (b.action === 'used') {
       sheet_('Used').appendRow([b.id, b.page, b.date, b.story || '', now_()]);
       return json_({ ok: true });
     }
     if (b.action === 'update' && r) {
+      // owner 14 Dec: the page repos only move a request back to a new sample (or stop it); "approved" is the owner's alone
+      // (APPROVED reply from the owner, or the owner editing the sheet)
+      if (b.status !== undefined && PIPELINE_STATUS.indexOf(String(b.status)) < 0) return json_({ ok: false, error: 'status not allowed: ' + b.status });
       var f = {};
       ['title', 'message', 'status'].forEach(function (k) { if (b[k] !== undefined) f[k] = b[k]; });
       set_(r.row, f);
