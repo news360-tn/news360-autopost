@@ -70,6 +70,19 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-14 | `b015664` | Power cut format: '<district> மாவட்டத்தில் <day> மின்தடை' opening, no total or count in the voice, time on screen only |
+| 2026-12-14 | `b09654e` | stories shared / Instagram pause |
+| 2026-12-14 | `fce7b77` | stories shared / Instagram pause |
+| 2026-12-14 | `1f3aeaf` | stories shared / Instagram pause |
+| 2026-12-14 | `bbdb3e7` | powercut: notices written |
+| 2026-12-14 | `066ee8b` | stories shared / Instagram pause |
+| 2026-12-14 | `1741ab6` | goldrate posted |
+| 2026-12-14 | `16c07fb` | stories shared / Instagram pause |
+| 2026-12-14 | `52e03d0` | autofix: corrected held news |
+| 2026-12-14 | `47a6915` | powercut: notices written |
+| 2026-12-14 | `24051b5` | autofix: corrected held news |
+| 2026-12-14 | `a496172` | stories shared / Instagram pause |
+| 2026-12-14 | `ccd297f` | stories shared / Instagram pause |
 | 2026-12-14 | `72f4f6b` | collect_only: read-only today's news list (workflow_dispatch only, posts nothing) |
 | 2026-12-14 | `e16c083` | facebook RN-1244 |
 | 2026-12-14 | `c260078` | posted RN-1244 |
@@ -87,17 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-14 | `5cfd674` | powercut: notices written |
 | 2026-12-14 | `fb56cae` | stories shared / Instagram pause |
 | 2026-12-14 | `ac67b25` | stories shared / Instagram pause |
-| 2026-12-14 | `9725e53` | stories shared / Instagram pause |
-| 2026-12-14 | `852c0fa` | autofix: corrected held news |
-| 2026-12-14 | `785cb20` | stories shared / Instagram pause |
-| 2026-12-14 | `c311614` | stories shared / Instagram pause |
-| 2026-12-14 | `65d2bac` | stories shared / Instagram pause |
-| 2026-12-14 | `26f278e` | powercut: notices written |
-| 2026-12-14 | `725035e` | stories shared / Instagram pause |
-| 2026-12-14 | `16d1aeb` | stories shared / Instagram pause |
-| 2026-12-14 | `81b32c9` | stories shared / Instagram pause |
-| 2026-12-14 | `1a04121` | stories shared / Instagram pause |
-| 2026-12-14 | `13bfecb` | stories shared / Instagram pause |
-| 2026-12-14 | `af64c0e` | stories shared / Instagram pause |
-| 2026-12-14 | `6052ef0` | powercut: notices written |
 <!-- recent-changes:end -->
