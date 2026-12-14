@@ -1,18 +1,285 @@
+writing [R]: நாளைய மின்தடை: ராசிபுரம்
+writing [R]: ஏலச்சீட்டு நடத்தி ரூ. 50 லட்சம் மோசடி: பணத்தை மீட்டுத் தரக் 
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~20762 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~20762 tokens, model takes 4096 - not sent
+writing [R]: விபத்து டூவீலர் மோதி மூதாட்டி - Dinakaran
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  slide 2 line 1 longer than 60 characters
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~20429 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~20429 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  hl1 (the first headline on screen) must name the place 'புதுச்சத்திரம்', e.g. 'புதுச்சத்திரம்: ...' or 'புதுச்சத்திரம்-இல் ...' - viewers share news of their own area
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3402 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3402 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  Article says the accident happened near Pachal Pirivu bus stop, but the reel_script places it as 'சேந்தமங்கலம் பகுதியில்' which is an added location not in the article (the article dateline is Senthamangalam, so this is arguably the dateline, but the reel frames it as the accident location).
+  Death date stated as 'டிசம்பர் 13ஆம் தேதி' in reel_script and caption; article only says she died 'நேற்று முன்தினம்' relative to the article date (Dec 15), which implies Dec 13, so this is consistent, but the caption also says 'சனிக்கிழமை' for the bank visit which matches the article's 'கடந்த சனிக்கிழமை'.
+  Caption states 'டிசம்பர் 13 உயிரிழந்தார்' without the word for the date form, a minor grammatical gap, though the meaning is clear.
+  The caption's English line 'Elderly woman dies after two-wheeler hits her on national highway near Pudhuchatram | Namakkal news' is an English addition not present in the article, though it summarizes the same facts.
+claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: Article says the accident happened near Pachal Pirivu bus stop, but the reel_script places it as 'சேந்தமங்கலம் பகுதியில்' which is an added location not in the article (the article dateline is Senthamangalam, so this is arguably the dateline, but the reel frames it as the accident location).
+  fact-check: Death date stated as 'டிசம்பர் 13ஆம் தேதி' in reel_script and caption; article only says she died 'நேற்று முன்தினம்' relative to the article date (Dec 15), which implies Dec 13, so this is consistent, but the caption also says 'சனிக்கிழமை' for the bank visit which matches the article's 'கடந்த சனிக்கிழமை'.
+  fact-check: Caption states 'டிசம்பர் 13 உயிரிழந்தார்' without the word for the date form, a minor grammatical gap, though the meaning is clear.
+  fact-check: The caption's English line 'Elderly woman dies after two-wheeler hits her on national highway near Pudhuchatram | Namakkal news' is an English addition not present in the article, though it summarizes the same facts.
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  numbers not found in the article: 18
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'புதுச்சத்திரம்: ஏலச்சீட்டு மோசடி, ரூ.50 லட்சம்' -> 'புதுச்சத்திரம்: ஏலச்சீட்டு ரூ.50 லட்சம்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3356 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3356 tokens, model takes 4096 - not sent
+viral: voice send line, caption - புதுச்சத்திரம்: ஏலச்சீட்டு நடத்தி ரூ.50 லட்சம் மோசடி, பணம் மீட்கக் கோரி மனு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m5enxj94ehaa5
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 53 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'புதுச்சத்திரம் அருகே டூவீலர் மோதி மூதாட்டி உயிரிழப்பு' -> 'புதுச்சத்திரம் அருகே மூதாட்டி உயிரிழப்பு'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: voice send line, caption - புதுச்சத்திரம் அருகே டூவீலர் மோதி மூதாட்டி உயிரிழப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m5enxj94ehaa5
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The reel_script says 'பட்டணம்' while the article says 'பட்டணம் முனியப்பம்பாளையம்' (the caption has the full name, but the script drops 'முனியப்பம்பாளையம்'); this is a minor omission of a place name.
+  The reel_script omits the places 'கூனவேலம்பட்டிபுதூா்' (Koonavelampatti Pudur) and 'கண்ணூா்பட்டி' (Kannurpatti) from the article's list, which are only partially covered in the slides; the reel_script lists 'கண்ணூர்பட்டி' only in slides, not in the script, so affected-area coverage is incomplete.
+  The reel_script states the power cut is 'நாளை 5 மணி நேரம்' and the headline says 'நாளை' (tomorrow); the article is dated for Wednesday (டிச.16), but the draft's 'tomorrow' framing depends on the posting date and cannot be verified against the article itself.
+  The reel_script says 'கதிராநல்லூர்' but the article spells it 'கதிராநல்லூா்' — spelling variant only, not a factual error; not a problem on its own.
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The reel_script says 'பட்டணம்' while the article says 'பட்டணம் முனியப்பம்பாளையம்' (the caption has the full name, but the script drops 'முனியப்பம்பாளையம்'); this is a minor omission of a place name.
+  fact-check: The reel_script omits the places 'கூனவேலம்பட்டிபுதூா்' (Koonavelampatti Pudur) and 'கண்ணூா்பட்டி' (Kannurpatti) from the article's list, which are only partially covered in the slides; the reel_script lists 'கண்ணூர்பட்டி' only in slides, not in the script, so affected-area coverage is incomplete.
+  fact-check: The reel_script states the power cut is 'நாளை 5 மணி நேரம்' and the headline says 'நாளை' (tomorrow); the article is dated for Wednesday (டிச.16), but the draft's 'tomorrow' framing depends on the posting date and cannot be verified against the article itself.
+  fact-check: The reel_script says 'கதிராநல்லூர்' but the article spells it 'கதிராநல்லூா்' — spelling variant only, not a factual error; not a problem on its own.
+hl1 shortened at a natural break: 'ராசிபுரம் உட்பட பல பகுதிகளில் டிசம்பர் 16' -> 'ராசிபுரம் உட்பட பல டிசம்பர் 16'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3099 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3099 tokens, model takes 4096 - not sent
+cut share: headline, voice (owner form), caption, cover hl1/hl2/loc - நாமக்கல் மாவட்டத்தில் நாளை (டிசம்பர் 16) மின்தடை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' fo
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m5enxj94ehaa5
+switching away from groq/allam-2-7b for 10 min
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261215-0440","first":"RN-1261"}
+posting job started at once
+imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+ok anthropic/claude-haiku-5-5
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+writing [N]: நாமக்கல் மண்டலத்தில் முட்டை விலை தொடர் உயர்வு 570 காசாக நிர்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: None
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The reel_script says the 10-paise increase was on டிசம்பர் 14ஆம் தேதி, but the article only says 'நேற்று' (yesterday) without giving a date; the date 14 is not in the article.
+  The caption repeats the same invented date 'டிசம்பர் 14' for the 10-paise increase, which is not stated in the article.
+  The slides_spec also states 'டிசம்பர் 14' as the date of the increase, which is not in the article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The reel_script says the 10-paise increase was on டிசம்பர் 14ஆம் தேதி, but the article only says 'நேற்று' (yesterday) without giving a date; the date 14 is not in the article.
+  fact-check: The caption repeats the same invented date 'டிசம்பர் 14' for the 10-paise increase, which is not stated in the article.
+  fact-check: The slides_spec also states 'டிசம்பர் 14' as the date of the increase, which is not in the article.
+imagegen: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing."}
+images NOT made for 'Elderly woman dies after two-wheeler hit': all image models failed: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing."}
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script leaves out the headline's key number(s) 15 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261215-0440","first":"RN-1262"}
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261215-0440","first":"RN-1263"}
+writing [N]: நாமக்கல்லின் அடையாளங்களை பறைசாற்றும் சுவர் ஓவியங்கள்!
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+writing [N]: கலெக்டர் அலுவலக வளாகத்தில் தனியாக போராட்ட களம் அமைப்பு - Din
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  The reel_script, slides_spec and caption state the 10-paisa increase happened on 'டிசம்பர் 14' (December 14), but the article only says 'நேற்று' (yesterday) without giving the date; the date is not stated in the article.
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: The reel_script, slides_spec and caption state the 10-paisa increase happened on 'டிசம்பர் 14' (December 14), but the article only says 'நேற்று' (yesterday) without giving the date; the date is not stated in the article.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+viral: caption - நாமக்கல்லில் முட்டை விலை 570 காசாக உயர்வு: கிறிஸ்துமஸ், புத்தாண்டு தேவை அதிகரிப்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 61 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('நாமக்கல் நகரில் இருந்து 6 கிமீ தொலைவில், திருச்செங்கோடு ரோட்')
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): கொல்லிமலை ('இதில் மலைக்கோட்டை, நரசிம்மா், ஆஞ்சனேயா், நைனாமலை கோயில்கள், ')
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 47 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  stray Tamil sign '்' after 'ா' in «சிம்மா், ஆ»
+  stray Tamil sign '்' after 'ா' in «்சனேயா், ந»
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261215-0440","first":"RN-1264"}
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('நாமக்கல் நகரில் இருந்து 6 கிமீ தொலைவில், திருச்செங்கோடு ரோட்'); திருச்செங்கோடு ('நாமக்கல் நகரில் இருந்து 6 கிமீ தொலைவில், திருச்செங்கோடு ரோட்')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+viral: caption - நாமக்கல்: கலெக்டர் அலுவலகத்தில் தனி போராட்ட களம் அமைப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The reel_script and slides say the wall paintings are being drawn in several named places, but the article lists these only as places where paintings are being drawn; 'பள்ளிபாளையம்' etc. are fine, however the slide 'எங்கே' omits that work is first-phase only at the two main places, which the draft does not mention as first phase (minor omission, not a factual error).
+  The reel_script says the painting group is led by artist கௌசிகா; the article names her as the artist and says the team is 'தலைமையிலான' which matches, but the reel_script states 'கௌசிகா தலைமையிலான குழுவினர் இந்தப் பணியை மேற்கொள்கின்றனர்' – consistent with article.
+  The reel_script states that 'மாவட்ட நிர்வாகம் கொண்டாட உள்ளது' and the slides say 'சேந்தமங்கலம் பள்ளி மாணவர் கண்காட்சி நடந்தது' – the article says the exhibition was at a private school in Senthamangalam, which is consistent.
+  The slide 'ஏன் ஓவியங்கள்?' says the festival is held 'in 2027 January' ('2027ஆம் ஆண்டு ஜனவரியில் நாமக்கல் 30 விழா'), but the article only says the district was formed 30 years before 2027 and the festival is in January, without stating the festival year; this is an invented detail.
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The reel_script and slides say the wall paintings are being drawn in several named places, but the article lists these only as places where paintings are being drawn; 'பள்ளிபாளையம்' etc. are fine, however the slide 'எங்கே' omits that work is first-phase only at the two main places, which the draft does not mention as first phase (minor omission, not a factual error).
+  fact-check: The reel_script says the painting group is led by artist கௌசிகா; the article names her as the artist and says the team is 'தலைமையிலான' which matches, but the reel_script states 'கௌசிகா தலைமையிலான குழுவினர் இந்தப் பணியை மேற்கொள்கின்றனர்' – consistent with article.
+  fact-check: The reel_script states that 'மாவட்ட நிர்வாகம் கொண்டாட உள்ளது' and the slides say 'சேந்தமங்கலம் பள்ளி மாணவர் கண்காட்சி நடந்தது' – the article says the exhibition was at a private school in Senthamangalam, which is consistent.
+  fact-check: The slide 'ஏன் ஓவியங்கள்?' says the festival is held 'in 2027 January' ('2027ஆம் ஆண்டு ஜனவரியில் நாமக்கல் 30 விழா'), but the article only says the district was formed 30 years before 2027 and the festival is in January, without stating the festival year; this is an invented detail.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+viral: caption - நாமக்கல்லில் நாமக்கல் 30 விழாவுக்காக சுவர் ஓவியங்கள் வரையப்படுகின்றன
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261215-0441","first":"RN-1265"}
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261215-0441","first":"RN-1266"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 7 news waiting in the queue (written in priority order)
-candidate filter: already filed=4, collected=3
-to write: 0 Rasipuram + 3 other district candidates (max 200 + 200 stories)
-daily maximum 30: 1 written today - this round writes at most 0 + 29
-candidates waiting: 0 Rasipuram, 3 Namakkal; time left 29 min
+write round: 14 news waiting in the queue (written in priority order)
+candidate filter: collected=11, already filed=3
+to write: 3 Rasipuram + 8 other district candidates (max 200 + 200 stories)
+daily maximum 30: 1 written today - this round writes at most 3 + 26
+candidates waiting: 3 Rasipuram, 8 Namakkal; time left 29 min
+try (R) manual=False: ஏலச்சீட்டு நடத்தி ரூ. 50 லட்சம் மோசடி: பணத்தை மீட்டுத் தரக் 
+try (R) manual=False: நாளைய மின்தடை: ராசிபுரம்
 try (N) manual=False: ஏலச்சீட்டு நடத்தி ரூ.50 லட்சம் மோசடி தத்தாத்திரிபுரம் மக்கள்
-try (N) manual=False: நாமக்கல்லில் முட்டை கொள்முதல் விலை ரூ.5.70-ஆக உயர்வு: தொடர்ந
-try (N) manual=False: எகிறிய முட்டை விலை! இன்று என்ன விலை தெரியுமா?
-skip (N) similar to a filed story: நாமக்கல்லில் முட்டை கொள்முதல் விலை ரூ.5.70-ஆக உயர்
-skip (N) similar to a filed story: எகிறிய முட்டை விலை! இன்று என்ன விலை தெரியுமா?
 skip (N) similar to a filed story: ஏலச்சீட்டு நடத்தி ரூ.50 லட்சம் மோசடி தத்தாத்திரிபு
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 3}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+try (N) manual=False: திருச்செங்கோட்டில் லாரி டயா் வெடித்து மோதியதில் பெண் காயம்
+skip (N) similar to a filed story: திருச்செங்கோட்டில் லாரி டயா் வெடித்து மோதியதில் பெ
+try (R) manual=False: விபத்து டூவீலர் மோதி மூதாட்டி - Dinakaran
+auto images: 0 of 1 stories ({})
+posting job started at once
+try (N) manual=False: நாமக்கல் மண்டலத்தில் முட்டை விலை தொடர் உயர்வு 570 காசாக நிர்
+auto images failed for 'Elderly woman dies after two-wheeler hit': all image models failed: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your bala -> images-needed email
+auto images: 0 of 1 stories ({})
+try (N) manual=False: எகிறிய முட்டை விலை! இன்று என்ன விலை தெரியுமா?
+auto images: 0 of 1 stories ({})
+try (N) manual=False: முட்டை விலை மேலும் 10 காசுகள் உயா்வு: ரூ. 5.70 ஆக நிா்ணயம்
+skip (N) similar to a filed story: எகிறிய முட்டை விலை! இன்று என்ன விலை தெரியுமா?
+try (N) manual=False: நாமக்கல்லில் முட்டை கொள்முதல் விலை ரூ.5.70-ஆக உயர்வு: தொடர்ந
+skip (N) similar to a filed story: முட்டை விலை மேலும் 10 காசுகள் உயா்வு: ரூ. 5.70 ஆக 
+try (N) manual=False: கலெக்டர் அலுவலக வளாகத்தில் தனியாக போராட்ட களம் அமைப்பு - Din
+skip (N) similar to a filed story: நாமக்கல்லில் முட்டை கொள்முதல் விலை ரூ.5.70-ஆக உயர்
+try (N) manual=False: நாமக்கல்லின் அடையாளங்களை பறைசாற்றும் சுவர் ஓவியங்கள்!
+auto images: 0 of 1 stories ({})
+auto images: 0 of 1 stories ({})
+auto images: 0 of 1 stories ({})
+candidate loop ended: left R=0 N=0, tried={'R': 3, 'N': 8}, done={'R': 3, 'N': 3}, time left 27 min
+carousel for 0 of 6 stories, the rest reel only
+filed: 3 Rasipuram + 3 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":6} 
+stories: 6
