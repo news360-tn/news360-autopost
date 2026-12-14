@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-14 | `b015664` | Power cut format: '<district> மாவட்டத்தில் <day> மின்தடை' opening, no total or count in the voice, time on screen only |
-| 2026-12-14 | `b09654e` | stories shared / Instagram pause |
-| 2026-12-14 | `fce7b77` | stories shared / Instagram pause |
-| 2026-12-14 | `1f3aeaf` | stories shared / Instagram pause |
-| 2026-12-14 | `bbdb3e7` | powercut: notices written |
-| 2026-12-14 | `066ee8b` | stories shared / Instagram pause |
-| 2026-12-14 | `1741ab6` | goldrate posted |
-| 2026-12-14 | `16c07fb` | stories shared / Instagram pause |
-| 2026-12-14 | `52e03d0` | autofix: corrected held news |
-| 2026-12-14 | `47a6915` | powercut: notices written |
-| 2026-12-14 | `24051b5` | autofix: corrected held news |
-| 2026-12-14 | `a496172` | stories shared / Instagram pause |
-| 2026-12-14 | `ccd297f` | stories shared / Instagram pause |
-| 2026-12-14 | `72f4f6b` | collect_only: read-only today's news list (workflow_dispatch only, posts nothing) |
-| 2026-12-14 | `e16c083` | facebook RN-1244 |
-| 2026-12-14 | `c260078` | posted RN-1244 |
-| 2026-12-14 | `247bf38` | Log the Anthropic error message (not the raw body) so a failed Haiku call shows its real cause |
-| 2026-12-14 | `bd0e516` | stories shared / Instagram pause |
-| 2026-12-14 | `91302fd` | stories shared / Instagram pause |
-| 2026-12-14 | `e280011` | powercut: notices written |
-| 2026-12-14 | `af54844` | stories shared / Instagram pause |
-| 2026-12-14 | `a03c646` | autofix: corrected held news |
-| 2026-12-14 | `35e83e4` | stories shared / Instagram pause |
-| 2026-12-14 | `502074a` | stories shared / Instagram pause |
-| 2026-12-14 | `ded4d74` | stories shared / Instagram pause |
-| 2026-12-14 | `3a4130f` | stories shared / Instagram pause |
-| 2026-12-14 | `1272697` | stories shared / Instagram pause |
-| 2026-12-14 | `5cfd674` | powercut: notices written |
-| 2026-12-14 | `fb56cae` | stories shared / Instagram pause |
-| 2026-12-14 | `ac67b25` | stories shared / Instagram pause |
+| 2026-12-14 | `27c9df5` | Fix posting, power cuts, reels, state saves and bridge security |
+| 2026-12-14 | `35db96f` | stories shared / Instagram pause |
+| 2026-12-14 | `0e7c52b` | powercut: notices written |
+| 2026-12-14 | `335740e` | stories shared / Instagram pause |
+| 2026-12-14 | `fd14c9f` | facebook RN-1253 |
+| 2026-12-14 | `4bb31c8` | posted RN-1253 |
+| 2026-12-14 | `0245a59` | stories shared / Instagram pause |
+| 2026-12-14 | `b98fc70` | stories shared / Instagram pause |
+| 2026-12-14 | `946123f` | powercut: notices written |
+| 2026-12-14 | `088eb19` | facebook RN-1257 |
+| 2026-12-14 | `9b508e3` | posted RN-1257 |
+| 2026-12-14 | `3aaeaad` | autofix: corrected held news |
+| 2026-12-14 | `57f2aaf` | stories shared / Instagram pause |
+| 2026-12-14 | `412b1df` | stories shared / Instagram pause |
+| 2026-12-14 | `46cb862` | facebook RN-1251 |
+| 2026-12-14 | `f49d96c` | posted RN-1251 |
+| 2026-12-14 | `eb490bb` | stories shared / Instagram pause |
+| 2026-12-14 | `a950874` | stories shared / Instagram pause |
+| 2026-12-14 | `20cb872` | powercut: notices written |
+| 2026-12-14 | `16b2adb` | autofix: corrected held news |
+| 2026-12-14 | `eb350bf` | facebook RN-1245 |
+| 2026-12-14 | `00a8be2` | posted RN-1245 |
+| 2026-12-14 | `cbcaa3f` | stories shared / Instagram pause |
+| 2026-12-14 | `b60741b` | stories shared / Instagram pause |
+| 2026-12-14 | `30b960e` | facebook RN-1256 |
+| 2026-12-14 | `341c480` | posted RN-1256 |
+| 2026-12-14 | `8f9c409` | stories shared / Instagram pause |
+| 2026-12-14 | `449eb98` | stories shared / Instagram pause |
+| 2026-12-14 | `1386c8b` | powercut: notices written |
+| 2026-12-14 | `1649ed8` | facebook RN-1258 |
 <!-- recent-changes:end -->
