@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-14 | `193b7fd` | rasipalan: sources online before 5 AM (Daily Thanthi 00:59, Maalaimalar one-rasi pages ~02:10); own-calculation content removed; second early timers (owner 14 Dec) |
-| 2026-12-14 | `0a37522` | stories shared / Instagram pause |
-| 2026-12-14 | `7b18f30` | powercut: notices written |
-| 2026-12-14 | `d60b313` | autofix: corrected held news |
-| 2026-12-14 | `435c730` | facebook RN-1243 |
-| 2026-12-14 | `756a999` | posted RN-1243 |
-| 2026-12-14 | `b5e2d4a` | stories shared / Instagram pause |
-| 2026-12-14 | `f42b8c5` | stories shared / Instagram pause |
-| 2026-12-14 | `897b743` | facebook RN-1242 |
-| 2026-12-14 | `5704f6e` | posted RN-1242 |
-| 2026-12-14 | `54c960b` | stories shared / Instagram pause |
-| 2026-12-14 | `a441e00` | stories shared / Instagram pause |
-| 2026-12-14 | `d0522b4` | facebook RN-1241 |
-| 2026-12-14 | `c0c66a2` | posted RN-1241 |
-| 2026-12-14 | `8f7e429` | powercut: notices written |
-| 2026-12-14 | `5402e5e` | stories shared / Instagram pause |
-| 2026-12-14 | `577e590` | stories shared / Instagram pause |
-| 2026-12-14 | `4033ec1` | stories shared / Instagram pause |
-| 2026-12-14 | `8c1f724` | stories shared / Instagram pause |
-| 2026-12-14 | `a209e81` | autofix: corrected held news |
-| 2026-12-14 | `57700f7` | stories shared / Instagram pause |
-| 2026-12-14 | `a9aab68` | stories shared / Instagram pause |
-| 2026-12-14 | `27c012b` | stories shared / Instagram pause |
-| 2026-12-14 | `86c4baa` | powercut: notices written |
-| 2026-12-14 | `549ed59` | stories shared / Instagram pause |
-| 2026-12-14 | `322e36d` | rasipalan posted |
-| 2026-12-14 | `508513d` | stories shared / Instagram pause |
-| 2026-12-14 | `8312dba` | stories shared / Instagram pause |
-| 2026-12-14 | `5aff4b8` | rasipalan: one outlet is enough from 05:30 + our own Swiss Ephemeris moon-transit source as second source; own data alone from 08:30 (owner 14 Dec) |
-| 2026-12-14 | `72f35c1` | stories shared / Instagram pause |
+| 2026-12-14 | `91ef52b` | Google News RSS circuit breaker: after 3 failures (5xx/429/timeout) in a row it is skipped for 10 min (power-cut run lasted 33 min when Google answered 503 to all 48 searches, owner check 14 Dec) |
+| 2026-12-14 | `fe9bbcb` | stories shared / Instagram pause |
+| 2026-12-14 | `e689075` | powercut: notices written |
+| 2026-12-14 | `5157611` | stories shared / Instagram pause |
+| 2026-12-14 | `e07ce4a` | stories shared / Instagram pause |
+| 2026-12-14 | `e4b72c2` | goldrate posted |
+| 2026-12-14 | `00abcc1` | stories shared / Instagram pause |
+| 2026-12-14 | `aac1599` | autofix: corrected held news |
+| 2026-12-14 | `f184f91` | stories shared / Instagram pause |
+| 2026-12-14 | `fa39674` | stories shared / Instagram pause |
+| 2026-12-14 | `4594963` | stories shared / Instagram pause |
+| 2026-12-14 | `b9e9fc3` | powercut: notices written |
+| 2026-12-14 | `faff382` | stories shared / Instagram pause |
+| 2026-12-14 | `dd2524b` | stories shared / Instagram pause |
+| 2026-12-14 | `a319897` | stories shared / Instagram pause |
+| 2026-12-14 | `7bd5548` | stories shared / Instagram pause |
+| 2026-12-14 | `2fae614` | stories shared / Instagram pause |
+| 2026-12-14 | `df8f23c` | powercut: notices written |
+| 2026-12-14 | `b4b43b6` | autofix: corrected held news |
+| 2026-12-14 | `da571fb` | stories shared / Instagram pause |
+| 2026-12-14 | `0c7c61e` | stories shared / Instagram pause |
+| 2026-12-14 | `88f8253` | stories shared / Instagram pause |
+| 2026-12-14 | `0d1fa97` | stories shared / Instagram pause |
+| 2026-12-14 | `9866430` | stories shared / Instagram pause |
+| 2026-12-14 | `549451c` | stories shared / Instagram pause |
+| 2026-12-14 | `6870d2c` | powercut: notices written |
+| 2026-12-14 | `ebb7f10` | stories shared / Instagram pause |
+| 2026-12-14 | `043b5c8` | stories shared / Instagram pause |
+| 2026-12-14 | `2f9f8bd` | stories shared / Instagram pause |
+| 2026-12-14 | `c0f8959` | autofix: corrected held news |
 <!-- recent-changes:end -->
