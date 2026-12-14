@@ -70,34 +70,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-13 | `200d7b5` | rasipalan / கிளி ஜோசியம்: starts 5:00 AM IST (owner 14 Dec) - same content, format and sources |
-| 2026-12-13 | `55f3bde` | stories shared / Instagram pause |
-| 2026-12-13 | `7b936b6` | stories shared / Instagram pause |
-| 2026-12-13 | `ff0f55b` | stories shared / Instagram pause |
-| 2026-12-13 | `449a1ed` | stories shared / Instagram pause |
-| 2026-12-13 | `f3ca64e` | stories shared / Instagram pause |
-| 2026-12-13 | `25a5189` | stories shared / Instagram pause |
-| 2026-12-13 | `b23ce56` | stories shared / Instagram pause |
-| 2026-12-13 | `c385f1a` | stories shared / Instagram pause |
-| 2026-12-13 | `be088f8` | stories shared / Instagram pause |
-| 2026-12-13 | `2ded17d` | stories shared / Instagram pause |
-| 2026-12-13 | `9de624b` | stories shared / Instagram pause |
-| 2026-12-13 | `49d6670` | stories shared / Instagram pause |
-| 2026-12-13 | `5a42c82` | stories shared / Instagram pause |
-| 2026-12-13 | `1510f03` | stories shared / Instagram pause |
-| 2026-12-13 | `301acdf` | Power-cut standard locked (owner 22:32): voice lists in one piece, long days split by substation, duplicates per area + day, neighbour listings / multi-district articles routed to their own page |
-| 2026-12-13 | `930a95c` | stories shared / Instagram pause |
-| 2026-12-13 | `ef37e01` | stories shared / Instagram pause |
-| 2026-12-13 | `98b397f` | facebook RN-1225 |
-| 2026-12-13 | `b999e94` | posted RN-1225 |
-| 2026-12-13 | `ce6b775` | stories shared / Instagram pause |
-| 2026-12-13 | `34dcb97` | Power cuts (owner 13 Dec 22:21): an article laid out by DISTRICT (Samayam 136694710: Salem, Coimbatore, Tiruppur, Pudukkottai) - each page writes only its own district's section; main area from the page's own place lists |
-| 2026-12-13 | `76b350c` | stories shared / Instagram pause |
-| 2026-12-13 | `0e5ba33` | autofix: corrected held news |
-| 2026-12-13 | `beb348d` | facebook RN-1232 |
-| 2026-12-13 | `c4c8114` | posted RN-1232 |
-| 2026-12-13 | `863bc71` | Source links without their #fragment in captions, the Facebook text and the source comment (owner 13 Dec: '#district-section' showed as a hashtag) |
-| 2026-12-13 | `8df208e` | stories shared / Instagram pause |
-| 2026-12-13 | `cf52767` | facebook RN-1226 |
-| 2026-12-13 | `089ec1c` | posted RN-1226 |
+| 2026-12-14 | `5aff4b8` | rasipalan: one outlet is enough from 05:30 + our own Swiss Ephemeris moon-transit source as second source; own data alone from 08:30 (owner 14 Dec) |
+| 2026-12-14 | `72f35c1` | stories shared / Instagram pause |
+| 2026-12-14 | `ec0bf59` | facebook RN-1239 |
+| 2026-12-14 | `f8fe731` | posted RN-1239 |
+| 2026-12-14 | `4794612` | stories shared / Instagram pause |
+| 2026-12-14 | `fe3dae1` | powercut: notices written |
+| 2026-12-14 | `afb633f` | stories shared / Instagram pause |
+| 2026-12-14 | `b15c7d9` | autofix: corrected held news |
+| 2026-12-14 | `7b9cbd6` | facebook RN-1236 |
+| 2026-12-14 | `579c3ff` | posted RN-1236 |
+| 2026-12-14 | `e0e9d82` | stories shared / Instagram pause |
+| 2026-12-14 | `2efb40c` | stories shared / Instagram pause |
+| 2026-12-14 | `7fc1bd0` | facebook RN-1240 |
+| 2026-12-14 | `29a7486` | posted RN-1240 |
+| 2026-12-14 | `6ba2db2` | stories shared / Instagram pause |
+| 2026-12-14 | `375da84` | powercut: notices written |
+| 2026-12-14 | `93db14e` | stories shared / Instagram pause |
+| 2026-12-14 | `534ee90` | facebook RN-1237 |
+| 2026-12-14 | `1904cf0` | posted RN-1237 |
+| 2026-12-14 | `34f7970` | stories shared / Instagram pause |
+| 2026-12-14 | `821869e` | stories shared / Instagram pause |
+| 2026-12-14 | `473106a` | powercut: notices written |
+| 2026-12-14 | `65f9558` | autofix: corrected held news |
+| 2026-12-14 | `35de1d1` | facebook RN-1238 |
+| 2026-12-14 | `66a39bd` | posted RN-1238 |
+| 2026-12-14 | `39fae5e` | stories shared / Instagram pause |
+| 2026-12-14 | `7133c7b` | stories shared / Instagram pause |
+| 2026-12-14 | `6cebf32` | stories shared / Instagram pause |
+| 2026-12-14 | `71c4bf2` | stories shared / Instagram pause |
+| 2026-12-13 | `4b867bb` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
