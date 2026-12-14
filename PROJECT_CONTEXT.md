@@ -70,6 +70,7 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-15 | `088cefb` | Lowcar carousel: first comment uses the short text (fixes IndexError), tests updated for the short first comment |
 | 2026-12-15 | `6e3af78` | First comment back on, short: config switch, shorter comment text and test |
 | 2026-12-14 | `ca0efeb` | stories shared / Instagram pause |
 | 2026-12-15 | `f9971e2` | First comment back on, short: source + link, news date, one short line for sensitive news, DM line |
@@ -99,5 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-14 | `4e32500` | stories shared / Instagram pause |
 | 2026-12-14 | `204e9bd` | stories shared / Instagram pause |
 | 2026-12-14 | `e7b0a2c` | stories shared / Instagram pause |
-| 2026-12-14 | `d3de385` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
