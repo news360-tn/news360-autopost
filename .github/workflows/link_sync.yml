@@ -21,10 +21,12 @@ jobs:
       WEBSITE_INGEST_KEY: ${{ secrets.WEBSITE_INGEST_KEY }}
       GITHUB_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.11"}
       - run: pip install -q requests==2.32.5 pillow
-      - run: python dashboard/link_sync.py --days "${{ github.event.inputs.days || '3' }}"
+      - env:
+          IN_DAYS: ${{ github.event.inputs.days || '3' }}
+        run: python dashboard/link_sync.py --days "$IN_DAYS"
       # owner 26 Nov: the website keeps its own small copy of each story's pictures (the R2 links are deleted after 24 hours)
       - run: python dashboard/thumb_sync.py
