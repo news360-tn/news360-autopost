@@ -1,12 +1,287 @@
+writing [N]: குடிசை வீடு தீப்பிடித்து நாசம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+writing [R]: முட்புதர் மண்டிய வாச்சுக்கல் ஆறு தூர்வார விவசாயிகள் கோரிக்கை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+writing [R]: கடன் தகராறில் முதியவரை கத்தியால் வெட்டிய கடை உரிமையாளர் கைது
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  place opening: hl1 starts with the small place 'முள்ளுக்குறிச்சியில்' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே முள்ளுக்குறிச்சியில்', 'CITY முள்ளுக்குறிச்சியில்'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok gemini/gemini-3.6-flash (12s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('பள்ளிப்பாளையம்:பள்ளிப்பாளையம் அருகே, தாஜ்நகர் பகுதியை சேர்ந்')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('பள்ளிப்பாளையம்:பள்ளிப்பாளையம் அருகே, தாஜ்நகர் பகுதியை சேர்ந்')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script writes ages as newspaper shorthand (கோபி, 30,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  place opening: hl1 starts with the small place 'முள்ளுக்குறிச்சி' - start with the district / its city or the big town people know (e.g. 'BIGTOWN அருகே முள்ளுக்குறிச்சி', 'CITY முள்ளுக்குறிச்சி'; a power cut: 'DISTRICT மாவட்டத்தில் நாளை (date) மின்தடை'), then the small place
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script must tell how the story ENDED, as the article's last lines say ('முட்புதர் மண்டிய வாச்சுக்கல் ஆறு தூர்வார விவசாயிகள் கோரிக்கை') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('பள்ளிப்பாளையம்:பள்ளிப்பாளையம் அருகே, தாஜ்நகர் பகுதியை சேர்ந்')
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl1 (the first headline on screen) must name the place 'ஆயில்பட்டி', e.g. 'ஆயில்பட்டி: ...' or 'ஆயில்பட்டி-இல் ...' - viewers share news of their own area
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl1 (the first headline on screen) must name the place 'முள்ளுக்குறிச்சி', e.g. 'முள்ளுக்குறிச்சி: ...' or 'முள்ளுக்குறிச்சி-இல் ...' - viewers share news of their own area
+hl1 shortened at a natural break: 'நாமகிரிப்பேட்டை அருகே ஆறு தூர்வார கோரிக்கை' -> 'நாமகிரிப்பேட்டை அருகே தூர்வார கோரிக்கை'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
+
+viral: caption - நாமக்கல் ராசிபுரம் அருகே கடன் தகராறில் முதியவரை கத்தியால் வெட்டிய கடை உரிமையாளர்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 40 ('பள்ளிப்பாளையம்:பள்ளிப்பாளையம் அருகே, தாஜ்நகர் பகுதியை சேர்ந்')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+proofread skipped: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_request_error","param":"messages","code":"context_length_exceeded"}}
+
+viral: voice send line, caption - பள்ளிப்பாளையம் அருகே குடிசை வீடு தீப்பிடித்து நாசம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org
+ok groq/openai/gpt-oss-20b (2s)
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
+
+viral: caption - நாமகிரிப்பேட்டை அருகே முள்ளுக்குறிச்சி வாச்சுக்கல் ஆறு தூர்வார கோரிக்கை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+image brief failed, using the writer's scenes: anthropic 429 {"type":"error","error":{"type":"rate_limit_error","message":"This request would exceed your rate limit of
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match: False The image is an AI-generated rendering featuring distorted facial features and anatomical anomalies (such as misaligned 
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Shop owner arrested for stabbing elderly'
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+image brief failed, using the writer's scenes: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to acces
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261214-0748","first":"RN-1241"}
+posting job started at once
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org
+writing [N]: உரம் பயன்படுத்த பயிற்சி முகாம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+claude rewrite failed: anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go
+::error title=Claude backup cannot write::anthropic 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits - the news is kept for the next round
+ok groq/openai/gpt-oss-20b (1s)
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 3 for 'Farmers demand desilting of Vachukkal ri'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261214-0748","first":"RN-1242"}
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' fo
+image brief failed, using the writer's scenes: no free model answered: groq allam-2-7b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. Se
+image match: False The photo shows a fully intact thatched hut without any signs of fire damage or being gutted.
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Hut gutted by fire near Pallipalayam, Na'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261214-0749","first":"RN-1243"}
+writing [R]: சாலையை ஆக்கிரமித்து சுவாமி சிலை போக்குவரத்து பாதிப்பால் மக்க
+writing [N]: அறுவடைக்கு தயாராக உள்ள கரும்புகள் அறிவிப்புக்காக காத்திருக்க
+writing [N]: வேளாண் மாணவியரின் கலாஜாதா நிகழ்ச்சி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: 48 டன் காய்கறி ரூ.27 லட்சத்துக்கு விற்பனை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: பள்ளிப்பாளையத்தில் கும்பாபிஷேக விழா
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [R]: கிறிஸ்துமஸ் விழாவை முன்னிட்டு ராசிபுரத்தில் கீத பவனி ஊர்வலம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: அரசு பங்களிப்புடன் உழவர் உற்பத்தியாளர் நிறுவனங்கள் அமைக்க கல
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: ஆற்றங்கரையோரத்தில் 370 வீடுகள் கண்டுபிடிப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: வைகுண்ட ஏகாதசி முன்னேற்பாடு பணி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: ப.வேலூரில் உடைந்த முட்டைகள் பயன்பாடு அதிகரிப்பால் மக்கள் அச்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+writing [N]: பாரா மெடிக்கல், பாலிடெக்னிக் கல்வி படிப்பிற்கு 7.5 சதவீதம் ஒ
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: ரூ.28 கோடி நிலுவையை வழங்காவிட்டால் கான்ட்ராக்டர்கள் போராட்டம
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [R]: விவசாய தொழிலாளர் சங்க பேரவை கூட்டம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+free models unavailable: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+write_stories.yml started
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 1 news waiting in the queue (written in priority order)
-candidate filter: checked earlier=1
-to write: 0 Rasipuram + 0 other district candidates (max 200 + 200 stories)
-daily maximum 30: 5 written today - this round writes at most 0 + 25
-candidates waiting: 0 Rasipuram, 0 Namakkal; time left 29 min
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+write round: 26 news waiting in the queue (written in priority order)
+candidate filter: collected=23, already filed=3
+to write: 5 Rasipuram + 18 other district candidates (max 200 + 200 stories)
+daily maximum 30: 5 written today - this round writes at most 5 + 20
+candidates waiting: 5 Rasipuram, 18 Namakkal; time left 29 min
+try (R) manual=False: கடன் தகராறில் முதியவரை கத்தியால் வெட்டிய கடை உரிமையாளர் கைது
+try (N) manual=False: புகையிலைப் பொருள்கள் 
+விற்ற 6 போ் கைது
+try (R) manual=False: முட்புதர் மண்டிய வாச்சுக்கல் ஆறு தூர்வார விவசாயிகள் கோரிக்கை
+skip (N) similar to a filed story: புகையிலைப் பொருள்கள் 
+விற்ற 6 போ் கைது
+try (N) manual=False: குடிசை வீடு தீப்பிடித்து நாசம்
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+posting job started at once
+try (N) manual=False: உரம் பயன்படுத்த பயிற்சி முகாம்
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 9})
+try (R) manual=False: சாலையை ஆக்கிரமித்து சுவாமி சிலை போக்குவரத்து பாதிப்பால் மக்க
+try (N) manual=False: அறுவடைக்கு தயாராக உள்ள கரும்புகள் அறிவிப்புக்காக காத்திருக்க
+NOT filed (N) உரம் பயன்படுத்த பயிற்சி முகாம்: all free models failed: no usable answer from the models; claude: anthropic 400 {"type":"error","error":
+try (N) manual=False: கடுங்குளிரால் நுகர்வு அதிகரிப்பு: நாமக்கல் மண்டலத்தில் முட்ட
+skip (N) similar to a filed story: கடுங்குளிரால் நுகர்வு அதிகரிப்பு: நாமக்கல் மண்டலத்
+try (N) manual=False: வேளாண் மாணவியரின் கலாஜாதா நிகழ்ச்சி
+NOT filed (R) சாலையை ஆக்கிரமித்து சுவாமி சிலை போக்குவரத்து பாதிப: all free models failed: no free model answered: None
+try (N) manual=False: 48 டன் காய்கறி ரூ.27 லட்சத்துக்கு விற்பனை
+NOT filed (N) வேளாண் மாணவியரின் கலாஜாதா நிகழ்ச்சி: all free models failed: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce 
+try (N) manual=False: பள்ளிப்பாளையத்தில் கும்பாபிஷேக விழா
+NOT filed (N) அறுவடைக்கு தயாராக உள்ள கரும்புகள் அறிவிப்புக்காக க: all free models failed: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce 
+try (N) manual=False: முட்டை விலை 10 காசுகள் உயா்ந்து
+ரூ. 5.60-ஆக நிா்ணயம்
+skip (N) similar to a filed story: முட்டை விலை 10 காசுகள் உயா்ந்து
+ரூ. 5.60-ஆக நிா்ணய
+try (N) manual=False: ப.வேலூர் லாரி பார்சல் சர்வீஸ், கூரியர் நிறுவனங்களில் சோதனை
+NOT filed (N) 48 டன் காய்கறி ரூ.27 லட்சத்துக்கு விற்பனை: all free models failed: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce 
+try (R) manual=False: கிறிஸ்துமஸ் விழாவை முன்னிட்டு ராசிபுரத்தில் கீத பவனி ஊர்வலம்
+skip (N) same event as RN-1230: ப.வேலூர் லாரி பார்சல் சர்வீஸ், கூரியர் நிறுவனங்களி
+try (N) manual=False: அரசு பங்களிப்புடன் உழவர் உற்பத்தியாளர் நிறுவனங்கள் அமைக்க கல
+NOT filed (N) பள்ளிப்பாளையத்தில் கும்பாபிஷேக விழா: all free models failed: no free model answered: None
+try (N) manual=False: மாரியம்மன், பகவதி அம்மன் கோவில் கும்பாபிஷேக விழா
+NOT filed (R) கிறிஸ்துமஸ் விழாவை முன்னிட்டு ராசிபுரத்தில் கீத பவ: all free models failed: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce 
+try (N) manual=False: ஆற்றங்கரையோரத்தில் 370 வீடுகள் கண்டுபிடிப்பு
+NOT filed (N) அரசு பங்களிப்புடன் உழவர் உற்பத்தியாளர் நிறுவனங்கள்: all free models failed: no free model answered: None
+try (N) manual=False: வைகுண்ட ஏகாதசி முன்னேற்பாடு பணி
+skip (N) similar to a filed story: மாரியம்மன், பகவதி அம்மன் கோவில் கும்பாபிஷேக விழா
+try (N) manual=False: ப.வேலூரில் உடைந்த முட்டைகள் பயன்பாடு அதிகரிப்பால் மக்கள் அச்
+NOT filed (N) ஆற்றங்கரையோரத்தில் 370 வீடுகள் கண்டுபிடிப்பு: all free models failed: no free model answered: None
+try (N) manual=False: பாரா மெடிக்கல், பாலிடெக்னிக் கல்வி படிப்பிற்கு 7.5 சதவீதம் ஒ
+NOT filed (N) வைகுண்ட ஏகாதசி முன்னேற்பாடு பணி: all free models failed: no free model answered: None
+try (N) manual=False: ரூ.28 கோடி நிலுவையை வழங்காவிட்டால் கான்ட்ராக்டர்கள் போராட்டம
+NOT filed (N) ப.வேலூரில் உடைந்த முட்டைகள் பயன்பாடு அதிகரிப்பால் : all free models failed: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce 
+try (R) manual=False: விவசாய தொழிலாளர் சங்க பேரவை கூட்டம்
+NOT filed (N) பாரா மெடிக்கல், பாலிடெக்னிக் கல்வி படிப்பிற்கு 7.5: all free models failed: no free model answered: None
+try (N) manual=False: தொகுதி மறுவரையறையால் பார்லி.,யில் ஆரோக்கியமான விவாதம் நடத்த 
+NOT filed (N) ரூ.28 கோடி நிலுவையை வழங்காவிட்டால் கான்ட்ராக்டர்கள: all free models failed: no free model answered: None
+skip (N) same event as RN-1239: தொகுதி மறுவரையறையால் பார்லி.,யில் ஆரோக்கியமான விவா
+NOT filed (R) விவசாய தொழிலாளர் சங்க பேரவை கூட்டம்: all free models failed: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce 
+candidate loop ended: left R=0 N=0, tried={'R': 5, 'N': 18}, done={'R': 2, 'N': 1}, time left 27 min
+carousel for 0 of 3 stories, the rest reel only
+filed: 2 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 14 news waiting to be written
+write_stories.yml started
+All News sheet: {"ok":true,"added":0,"updated":17} 
+stories: 3
