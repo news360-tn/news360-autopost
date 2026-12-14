@@ -70,6 +70,7 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-14 | `d70852c` | district guard: a story the paper filed under our district but whose own place is another district's (Coimbatore RN-1188 Meemisal / Pudukkottai) is held |
 | 2026-12-14 | `91ef52b` | Google News RSS circuit breaker: after 3 failures (5xx/429/timeout) in a row it is skipped for 10 min (power-cut run lasted 33 min when Google answered 503 to all 48 searches, owner check 14 Dec) |
 | 2026-12-14 | `fe9bbcb` | stories shared / Instagram pause |
 | 2026-12-14 | `e689075` | powercut: notices written |
@@ -99,5 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-14 | `ebb7f10` | stories shared / Instagram pause |
 | 2026-12-14 | `043b5c8` | stories shared / Instagram pause |
 | 2026-12-14 | `2f9f8bd` | stories shared / Instagram pause |
-| 2026-12-14 | `c0f8959` | autofix: corrected held news |
 <!-- recent-changes:end -->
