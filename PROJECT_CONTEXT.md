@@ -70,6 +70,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-14 | `6cd5ec5` | Power-cut e-mails: true skip reasons, MyEB short town names, clean Dinamalar text, whole brackets in headlines |
+| 2026-12-14 | `d0f2931` | autofix: corrected held news |
+| 2026-12-14 | `b972515` | stories shared / Instagram pause |
 | 2026-12-14 | `b10c765` | Power cuts: a new substation on the same cut day is not an Instagram duplicate |
 | 2026-12-14 | `9ea4172` | stories shared / Instagram pause |
 | 2026-12-14 | `90e5754` | stories shared / Instagram pause |
@@ -97,7 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-14 | `5d1d1f6` | stories shared / Instagram pause |
 | 2026-12-14 | `8e53206` | stories shared / Instagram pause |
 | 2026-12-14 | `cd10505` | stories shared / Instagram pause |
-| 2026-12-14 | `0b0e3a8` | stories shared / Instagram pause |
-| 2026-12-14 | `18694a5` | powercut: daily report |
-| 2026-12-14 | `5d5201c` | Fix recurring news faults from the 7-day post audit (upcoming news only) |
 <!-- recent-changes:end -->
