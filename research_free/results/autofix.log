@@ -1,10 +1,4 @@
-05:06:59 2 held news to fix: ['RN-1260', 'RN-1259']
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (17s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  reel_script must tell how the story ENDED, as the article's last lines say ('ஏலச்சீட்டு நடத்தி ரூ.50 லட்சம் மோசடி தத்தாத்திரிபுரம் மக்கள் தம்பதி மீது புகார்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+05:51:31 2 held news to fix: ['RN-1259', 'RN-1264']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -17,56 +11,71 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  reel_script must tell how the story ENDED, as the article's last lines say ('ஏலச்சீட்டு நடத்தி ரூ.50 லட்சம் மோசடி தத்தாத்திரிபுரம் மக்கள் தம்பதி மீது புகார்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  event place wrong (இடம் தவறு) in 📍 இடம்: 'கிராமம்' is where the people in the news live / were going ('எங்கள் கிராமத்தை சேர்ந்த'); the article says it happened at நாமக்கல் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'கிராமம்' only as 'X-ஐச் சேர்ந்த' in the story
-  hl1 is 52 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  slide 3 line 3 longer than 60 characters
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2878 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2878 tokens, model takes 4096 - not sent
-viral: voice send line, caption - நாமக்கல்லில் ஏலச்சீட்டு மோசடி: ரூ.50 லட்சத்துக்கு மேல் பணம் இழப்பு, மீட்கக் கோரி
-05:08:46 RN-1260 FIXED - posts with the corrected text: நாமக்கல்லில் ஏலச்சீட்டு மோசடி: ரூ.50 லட்சத்துக்கு மேல் பணம் இழப்பு, மீட்கக் கோரி
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~20395 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~20395 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
   slides must have 3 or 4 items
-  reel_script has 28 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue meta_article: cards talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+  reel_script has 33 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
-  slides must have 3 or 4 items
-  reel_script has 35 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  not grounded: only 47% of the words come from the article (e.g. திடீரென, சாலையில், ஏற்றப்பட்டிருந்த, விழுந்து, அந்தப்); use the article's own words and facts
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  reel_script has 41 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  not grounded: only 28% of the words come from the article (e.g. திடீரென, சாலையில், ஏற்றிச், செல்லப்பட்ட, சாலை); use the article's own words and facts
   slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
   slides must have 3 or 4 items
-  reel_script has 27 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue meta_article: cards talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
+  reel_script has 30 words; need 45-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo
-proofread skipped: no free model answered: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":"உள்ள்கள்கள்ட்டிக்டடிக்டள்டிடடிடிடடடிடடடடடடிடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடடட"}}
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' fo
+proofread skipped: no free model answered: groq allam-2-7b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
 
-viral: caption - நாமக்கல்லில் லாரி டயர் வெடித்து டன் கணக்கில் மரங்கள் சாலையில் சிதறின
-05:09:00 RN-1259 NOT fixed (try 1 of 2 ): still held: held: voice script too short (27 words, needs 45+ for 40-60 s) - rewritten with every key fact
+viral: caption - நாமக்கல்லில் லாரி டயர் வெடித்து சாலையில் டன் கணக்கில் மரங்கள் சிதறின
+05:51:49 RN-1259 NOT fixed (try 2 of 2 ): still held: held: voice script too short (30 words, needs 45+ for 40-60 s) - rewritten with every key fact
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~20839 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~20839 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  slides must have 3 or 4 items
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  The article never gives the date 14 December; the draft's 'டிசம்பர் 14' (in reel_script, slides_spec and caption) is an invented date. The article only says the price was raised 'நேற்று' (yesterday) without a date.
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: The article never gives the date 14 December; the draft's 'டிசம்பர் 14' (in reel_script, slides_spec and caption) is an invented date. The article only says the price was raised 'நேற்று' (yesterday) without a date.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2894 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2894 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  reel_script states the price was raised on 'டிசம்பர் 14ஆம் தேதி' (December 14), but the article only says 'நேற்று' (yesterday) without giving a date
+  slides_spec and caption repeat the unsupported date 'டிசம்பர் 14' for the 10-paisa increase
+  reel_script says the rise is 'தொடர்ந்து உயர்த்தப்பட்டு வருகிறது' attributed to the association secretary's statement; the article attributes the reasons (festival demand, north India cold) to the secretary, which is acceptable, but reel_script wording 'இதன் காரணமாக விலை தொடர்ந்து உயர்த்தப்பட்டு வருகிறது' places the cause after the nationwide consumption sentence, mixing the cold-region demand and the general consumption claim into one causal chain not stated as such in the article
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: reel_script states the price was raised on 'டிசம்பர் 14ஆம் தேதி' (December 14), but the article only says 'நேற்று' (yesterday) without giving a date
+  fact-check: slides_spec and caption repeat the unsupported date 'டிசம்பர் 14' for the 10-paisa increase
+  fact-check: reel_script says the rise is 'தொடர்ந்து உயர்த்தப்பட்டு வருகிறது' attributed to the association secretary's statement; the article attributes the reasons (festival demand, north India cold) to the secretary, which is acceptable, but reel_script wording 'இதன் காரணமாக விலை தொடர்ந்து உயர்த்தப்பட்டு வருகிறது' places the cause after the nationwide consumption sentence, mixing the cold-region demand and the general consumption claim into one causal chain not stated as such in the article
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2788 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2788 tokens, model takes 4096 - not sent
+viral: caption - நாமக்கல் மண்டலத்தில் முட்டை விலை 570 காசாக உயர்வு
+05:52:13 RN-1264 NOT fixed (try 1 of 2 ): still held: held: fact-check problems - fact-check: The article never gives the date 14 December; the draft's 'டிசம்பர் 14' (in reel_script, slides_spec and caption) is an invented date. The article o
