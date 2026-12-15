@@ -1,24 +1,203 @@
+writing [N]: ப.வேலூர் காவிரி ஆற்றில் மணல் கடத்தல் மர்ம நபர்கள் ஓட்டம்; 3 
+writing [R]: ரூ.2 கோடி துண்டுகள் தேக்கம் நெசவுத்தொழில் கடும் பாதிப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+writing [R]: நாமகிரிப்பேட்டையில் மஞ்சள் ஏலம் ரத்து
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+switching away from gemini/gemini-3.6-flash for 10 min
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing 
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing 
+switching away from gemini/gemini-3-flash-preview for 10 min
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3337 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3337 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The reel_script says the auction was cancelled on 'Dec 15' as the scheduled weekly auction, which matches the article; however the reel_script states the auction is 'வாராந்திர' (weekly) — consistent. No mismatch found there.
+  The reel_script says 'ஏமாற்றத்துடன் திரும்பிய விவசாயிகள் நிலவரத்தை அறிந்து செல்லுங்கள்', a call-to-action sentence that is not in the article and mixes an invented instruction into the news content.
+  The slides_spec 'அடுத்து என்ன?' slide line 'விவசாயிகள் நிலவரத்தை அறிந்து செல்லுங்கள்' is an invented advice not found in the article.
+  The caption's headline and body state the auction was cancelled because arrivals were low, and the claim that the reel says the auction 'நாமகிரிப்பேட்டையில் ... ரத்து செய்யப்பட்டுள்ளது' is accurate; however the reel_script's first sentence and the slides 'என்ன நடந்தது?' describe the cancellation as already 'ரத்து' for an auction 'நடைபெற இருந்த' which is consistent with the article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The reel_script says the auction was cancelled on 'Dec 15' as the scheduled weekly auction, which matches the article; however the reel_script states the auction is 'வாராந்திர' (weekly) — consistent. No mismatch found there.
+  fact-check: The reel_script says 'ஏமாற்றத்துடன் திரும்பிய விவசாயிகள் நிலவரத்தை அறிந்து செல்லுங்கள்', a call-to-action sentence that is not in the article and mixes an invented instruction into the news content.
+  fact-check: The slides_spec 'அடுத்து என்ன?' slide line 'விவசாயிகள் நிலவரத்தை அறிந்து செல்லுங்கள்' is an invented advice not found in the article.
+  fact-check: The caption's headline and body state the auction was cancelled because arrivals were low, and the claim that the reel says the auction 'நாமகிரிப்பேட்டையில் ... ரத்து செய்யப்பட்டுள்ளது' is accurate; however the reel_script's first sentence and the slides 'என்ன நடந்தது?' describe the cancellation as already 'ரத்து' for an auction 'நடைபெற இருந்த' which is consistent with the article.
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): நாமக்கல் ('ராசிபுரம்: நாமக்கல் மாவட்டம், நாமகிரிப்பேட்டை ஒழுங்குமுறை வி')
+ok gemini/gemini-3.5-flash (47s)
+attempt 1 gemini/gemini-3.5-flash: 3 problems
+  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
+  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  reel_script says the auction 'was to be held on December 15' and was cancelled; the article says it was cancelled because of low arrivals, which is correct, but the caption and slides say 'ஏலம் தொடர முடியாததால்' - acceptable. However the reel_script and caption state 'ஏலம் ரத்து' applies to ரசிபுரம் அமைப்பு; the reel_script also lists the Rasipuram cooperative and private mandis as part of the same cancelled auction, which the article does not say was cancelled (article only says these hold weekly auctions)
+  slides_spec 'யாருக்கு பாதிப்பு?' slide says 'சுற்றுவட்டார கிராம விவசாயிகள் ஏமாற்றத்துடன் திரும்பினர்', but the article says only 'ஒரு சில விவசாயிகள்' returned disappointed; the generalization to all surrounding village farmers is not in the article
+  slides_spec 'விவசாயிகள் அதற்கேற்ப திட்டமிடுங்கள்' is an advice line not stated in the article
+  slides_spec 'விற்பனையாளர்களின் ஏலம் தொடர்ந்து நடப்பது சந்தேகம்' garbles the officials' statement; the article says the auction continuing in coming weeks is doubtful, not that 'sellers' auction' is doubtful
+  caption says 'ஏலத்தை தொடர்ந்து நடத்த முடியவில்லை' and the reel_script says 'ஏலம் தொடர முடியாததால்', which is fine, but caption's 'இதனால் மஞ்சளுடன் வந்த ஒரு சில விவசாயிகள் ஏமாற்றத்துடன் திரும்பிச் சென்றனர்' implies the cancellation caused the disappointment, consistent with the article; no problem there
+claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: reel_script says the auction 'was to be held on December 15' and was cancelled; the article says it was cancelled because of low arrivals, which is correct, but the caption and slides say 'ஏலம் தொடர முடியாததால்' - acceptable. However the reel_script and caption state 'ஏலம் ரத்து' applies to ரசிபுரம் அமைப்பு; the reel_script also lists the Rasipuram cooperative and private mandis as part of the same cancelled auction, which the article does not say was cancelled (article only says these hold weekly auctions)
+  fact-check: slides_spec 'யாருக்கு பாதிப்பு?' slide says 'சுற்றுவட்டார கிராம விவசாயிகள் ஏமாற்றத்துடன் திரும்பினர்', but the article says only 'ஒரு சில விவசாயிகள்' returned disappointed; the generalization to all surrounding village farmers is not in the article
+  fact-check: slides_spec 'விவசாயிகள் அதற்கேற்ப திட்டமிடுங்கள்' is an advice line not stated in the article
+  fact-check: slides_spec 'விற்பனையாளர்களின் ஏலம் தொடர்ந்து நடப்பது சந்தேகம்' garbles the officials' statement; the article says the auction continuing in coming weeks is doubtful, not that 'sellers' auction' is doubtful
+  fact-check: caption says 'ஏலத்தை தொடர்ந்து நடத்த முடியவில்லை' and the reel_script says 'ஏலம் தொடர முடியாததால்', which is fine, but caption's 'இதனால் மஞ்சளுடன் வந்த ஒரு சில விவசாயிகள் ஏமாற்றத்துடன் திரும்பிச் சென்றனர்' implies the cancellation caused the disappointment, consistent with the article; no problem there
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3344 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3344 tokens, model takes 4096 - not sent
+viral: caption - நாமகிரிப்பேட்டையில் மஞ்சள் ஏலம் ரத்து: மஞ்சள் வரத்து குறைவு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+too large for groq/allam-2-7b - skipped for 30 min
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 6 problems
+  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
+  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  slide 2 line 1 longer than 60 characters
+  slide 3 line 1 longer than 60 characters
+  reel_script has 64 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  slide 2 line 1 longer than 60 characters
+  hl1 (the first headline on screen) must name the place 'நன்செய் இடையாறு', e.g. 'நன்செய் இடையாறு: ...' or 'நன்செய் இடையாறு-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 10 ('இந்நிலையில் நேற்று காலை, 7:00 மணிக்கு ப.வேலூர் அருகே, நன்செய')
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,800 ('40ம் நம்பர் பருத்தி நூல், இரு மாதங்களுக்கு முன் கிலோ, 30 ரூப'); 3,000 ('இந்நிலையில், பொங்கலையொட்டி துண்டு விற்பனை அதிகரிக்கும் என நி')
+ok anthropic/claude-haiku-5-5
+claude answer not JSON (Expecting ',' delimiter: line 1 column 3647 (char 3646)); stop_reason=end_turn blocks=['text'] usage={'input_tokens': 1866, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 20495, 'cache_creation': {'ephemeral_5m_input_tokens': 0, 'ephemeral_1h_input_tokens': 0}, 'output_tokens': 2627, 'output_tokens_details': {'thinking_tokens': 0}, 'service_tier': 'standard', 'inference_geo': 'global', 'speed': 'standard'} head='{"tamil_headline": "நன்செய் இடையாறு காவிரியில் மணல் கடத்தல்: மர்ம நபர்கள் தப்பி ஓட்டம், 3 டூ-வீலர் பறிமுதல்", "english_headline": "Sand smuggling in Kaveri river at Nanseiyidaiyaru near Paramathi Velu'
+claude rewrite failed: Expecting ',' delimiter: line 1 column 3647 (char 3646)
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 17 ('40ம் நம்பர் பருத்தி நூல், இரு மாதங்களுக்கு முன் கிலோ, 30 ரூப'); 20 ('இந்நிலையில், பொங்கலையொட்டி துண்டு விற்பனை அதிகரிக்கும் என நி')
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 17 ('40ம் நம்பர் பருத்தி நூல், இரு மாதங்களுக்கு முன் கிலோ, 30 ரூப'); 20 ('இந்நிலையில், பொங்கலையொட்டி துண்டு விற்பனை அதிகரிக்கும் என நி')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+viral: caption - வெண்ணந்தூர் துண்டு தேக்கம்: ரூ.2 கோடி மதிப்பு, நூல் விலை உயர்வால் நெசவு தொழில் ப
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The article says the place is P. Velur (ப.வேலூர்), but the draft consistently calls it Paramathi Velur (பரமத்தி வேலூர்) in the reel script, slides and caption; the police station is also named as Paramathi Velur instead of P. Velur.
+  The date 'டிசம்பர் 14' (December 14) is not stated in the article; the article only says 'நேற்று' (yesterday) with no date given.
+  The article says the Oruvanthur sand quarry was closed from 2023 September 12 due to irregularities complaints; the draft's reel script and slides omit the reason, but the caption adds that the closure was due to irregularities, which is consistent. However the slide claim 'மணல் விற்பனை சட்டவிரோதமாக நடைபெறுகிறது' (sand sales are happening illegally) is an invented claim not stated in the article.
+  The article says the sand was sold online after being stored at the government depot, and that the gang loaded sand into sacks; the draft's slides add 'மணல் விற்பனை சட்டவிரோதமாக நடைபெறுகிறது', which is an unsupported characterization.
+  The caption states 'மணல் மூட்டைகளாக அள்ளப்பட்டு ... கடத்தி விற்கப்படுவதாகத் தெரிகிறது' - this mostly matches, but the reel script omits the important background that the quarry was closed amid complaints of irregularities in a way that is clear; minor.
+claude rewrite 4 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The article says the place is P. Velur (ப.வேலூர்), but the draft consistently calls it Paramathi Velur (பரமத்தி வேலூர்) in the reel script, slides and caption; the police station is also named as Paramathi Velur instead of P. Velur.
+  fact-check: The date 'டிசம்பர் 14' (December 14) is not stated in the article; the article only says 'நேற்று' (yesterday) with no date given.
+  fact-check: The article says the Oruvanthur sand quarry was closed from 2023 September 12 due to irregularities complaints; the draft's reel script and slides omit the reason, but the caption adds that the closure was due to irregularities, which is consistent. However the slide claim 'மணல் விற்பனை சட்டவிரோதமாக நடைபெறுகிறது' (sand sales are happening illegally) is an invented claim not stated in the article.
+  fact-check: The article says the sand was sold online after being stored at the government depot, and that the gang loaded sand into sacks; the draft's slides add 'மணல் விற்பனை சட்டவிரோதமாக நடைபெறுகிறது', which is an unsupported characterization.
+  fact-check: The caption states 'மணல் மூட்டைகளாக அள்ளப்பட்டு ... கடத்தி விற்கப்படுவதாகத் தெரிகிறது' - this mostly matches, but the reel script omits the important background that the quarry was closed amid complaints of irregularities in a way that is clear; minor.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: None
+viral: caption - மோகனூர் அருகே காவிரியில் மணல் கடத்தல்: 3 டூ-வீலர் பறிமுதல்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
+images made: 2 for 'Turmeric auction cancelled in Namagiripe'
+bridge: 200 <!DOCTYPE html><html><head><script nonce="tqPAavDoumxPr_u4oJsfjQ">window['ppConfig'] = {productName: '26981ed0d57bbad37e728ff58134270c', deleteIsEnforced:  false , sealIsEnforced:  false , heartbeatRate:  0.5 , periodicReportingRateMillis:  60000.0 , disableAllReporting:  false };(function(){'use st
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261215-2043","first":"RN-1284"}
+posting job started at once
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Vennandur towel weaving hit: Rs 2 crore '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261215-2043","first":"RN-1285"}
+image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
+image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
+images made: 2 for 'Sand smuggling in Cauvery near Mohanur: '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261215-2044","first":"RN-1286"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 8 news waiting in the queue (written in priority order)
-candidate filter: collected=6, already filed=2
-to write: 0 Rasipuram + 6 other district candidates (max 200 + 200 stories)
-daily maximum 30: 24 written today - this round writes at most 0 + 6
-candidates waiting: 0 Rasipuram, 6 Namakkal; time left 29 min
-try (N) manual=False: முட்டை கொள்முதல் விலை 5 காசுகள் உயர்வு
-try (N) manual=False: எகிறிய முட்டை விலை! இன்று என்ன விலை தெரியுமா?
-try (N) manual=False: விநாயகர் கோவில் கும்பாபிஷேக விழா
-skip (N) similar to a filed story: முட்டை கொள்முதல் விலை 5 காசுகள் உயர்வு
-try (N) manual=False: நாமக்கல்-30 கொண்டாட்டத்தையொட்டி சுவர்களில் மாவட்டத்தின் பெரு
-skip (N) today's price is already filed: எகிறிய முட்டை விலை! இன்று என்ன விலை தெரியுமா?
-try (N) manual=False: நாமக்கல்லின் அடையாளங்களை பறைசாற்றும் சுவர் ஓவியங்கள்!
-skip (N) similar to a filed story: நாமக்கல்லின் அடையாளங்களை பறைசாற்றும் சுவர் ஓவியங்க
-try (N) manual=False: தொகுதி மறுவரையறை விளக்க பொதுக்கூட்டம்
-skip (N) similar to a filed story: நாமக்கல்-30 கொண்டாட்டத்தையொட்டி சுவர்களில் மாவட்டத
-skip (N) similar to a filed story: விநாயகர் கோவில் கும்பாபிஷேக விழா
-skip (N) same event as RN-1252: தொகுதி மறுவரையறை விளக்க பொதுக்கூட்டம்
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 6}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+write round: 6 news waiting in the queue (written in priority order)
+candidate filter: collected=4, already filed=2
+to write: 2 Rasipuram + 2 other district candidates (max 200 + 200 stories)
+daily maximum 30: 24 written today - this round writes at most 2 + 4
+candidates waiting: 2 Rasipuram, 2 Namakkal; time left 29 min
+try (N) manual=False: ப.வேலூர் காவிரி ஆற்றில் மணல் கடத்தல் மர்ம நபர்கள் ஓட்டம்; 3 
+try (R) manual=False: நாமகிரிப்பேட்டையில் மஞ்சள் ஏலம் ரத்து
+try (N) manual=False: நாமக்கல்லில் தொடர்ந்து 4-வது நாளாக முட்டை விலை உயர்வு
+skip (N) today's price is already filed: நாமக்கல்லில் தொடர்ந்து 4-வது நாளாக முட்டை விலை உயர
+try (R) manual=False: ரூ.2 கோடி துண்டுகள் தேக்கம் நெசவுத்தொழில் கடும் பாதிப்பு
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+posting job started at once
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 6})
+candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 2}, done={'R': 2, 'N': 1}, time left 25 min
+carousel for 0 of 3 stories, the rest reel only
+filed: 2 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":3,"updated":0} 
+stories: 3
