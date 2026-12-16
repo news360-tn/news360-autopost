@@ -70,6 +70,7 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-16 | `94106bb` | Request form: one required question for email or phone number |
 | 2026-12-16 | `5920674` | Promo Hub form becomes the public request form for all pages |
 | 2026-12-16 | `84c04e4` | stories shared / Instagram pause |
 | 2026-12-16 | `26e9ba9` | stories shared / Instagram pause |
@@ -99,5 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-16 | `d0090f0` | Legal rules: no guilt words before a verdict, no private phones in crime news, no suicide method, identity protection for adult sexual-offence victims and children in crime news; caption carries the presumption-of-innocence / appeal / Tele-MANAS 14416 line |
 | 2026-12-16 | `76fd073` | stories shared / Instagram pause |
 | 2026-12-16 | `e4bac04` | stories shared / Instagram pause |
-| 2026-12-16 | `fc52c5f` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
