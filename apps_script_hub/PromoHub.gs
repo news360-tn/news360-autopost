@@ -116,9 +116,7 @@ function buildRequestForm_(form) {
   form.setDescription(
     'வரவேற்கிறோம் / Welcome to News 360\n\n' +
     'எங்கள் Instagram செய்திப் பக்கங்களுக்கு செய்தி அனுப்ப, தவறைத் திருத்த, பதிவை நீக்கக் கோர, விளம்பரம் செய்ய இந்தப் படிவம்.\n' +
-    'Use this form to send news, ask for a correction or removal, or ask about promotion.\n\n' +
-    '🔒 உங்கள் மின்னஞ்சல், தொலைபேசி எண் இந்தக் கோரிக்கைக்குப் பதில் அளிக்க மட்டுமே பயன்படும். யாருடனும் பகிரப்படாது; செய்தியில் வெளியிடப்படாது.\n' +
-    '🔒 Your email and phone are used only to reply to this request. They are never shared or published.');
+    'Use this form to send news, ask for a correction or removal, or ask about promotion.');
   form.setCollectEmail(false);      // the email is our own question, so nobody has to sign in
   form.setLimitOneResponsePerUser(false);
   form.setAllowResponseEdits(false);
@@ -130,7 +128,7 @@ function buildRequestForm_(form) {
     'Your request was submitted successfully. We will act on it soon.');
 
   // the first screen: which page, then email or phone, then what they want
-  form.addListItem().setTitle(RQ.page).setRequired(true)
+  form.addMultipleChoiceItem().setTitle(RQ.page).setRequired(true)
       .setChoiceValues(Object.keys(PAGES).map(function (k) { return k + ' (@' + HANDLES[PAGES[k]] + ')'; }));
   step('தொடர்பு / Contact', 'ஏதேனும் ஒன்று போதும் / Either one is enough.');
   // owner 16 Dec: email OR phone - one of them is enough (Google Forms cannot require "one of two" questions, so it is one question)
