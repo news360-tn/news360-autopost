@@ -232,6 +232,23 @@ function buildRequestForm_(form) {
   delYN.setChoices([delYN.createChoice('ஆம் / Yes', NEXT), delYN.createChoice('இல்லை / No', END)]);
   type.setChoices([type.createChoice(RT.news, first.news), type.createChoice(RT.corr, first.corr), type.createChoice(RT.del, first.del),
                    type.createChoice(RT.promo, first.promo), type.createChoice(RT.other, first.other)]);
+  // owner 16 Dec: every optional question says "விருப்பம் / Optional" under its title (the title itself is not changed,
+  // because the sheet and the e-mail read the answers by title)
+  form.getItems().forEach(function (it) {
+    if (it.getType() === FormApp.ItemType.PAGE_BREAK) return;
+    var help = it.getHelpText() || '';
+    if (!isRequired_(it) && help.indexOf('Optional') < 0) {
+      it.setHelpText(help ? 'விருப்பம் / Optional. ' + help : 'விருப்பம் / Optional');
+    }
+  });
+}
+
+function isRequired_(it) {
+  var casts = ['asTextItem', 'asParagraphTextItem', 'asMultipleChoiceItem', 'asCheckboxItem', 'asListItem', 'asDateItem', 'asTimeItem', 'asScaleItem'];
+  for (var i = 0; i < casts.length; i++) {
+    try { return it[casts[i]]().isRequired(); } catch (err) {}
+  }
+  return false;
 }
 
 // ------------------------------------------------------------------ the sheet
