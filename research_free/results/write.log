@@ -1,18 +1,130 @@
+writing [N]: முட்டை கொள்முதல் விலை 6-வது நாளாக உயர்வு..!
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+writing [N]: கான்ட்ராக்டர்களுக்கு ரூ.30 கோடி நிலுவை பி.டி.ஓ., அலுவலகம் மு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+ok gemini/gemini-3.5-flash (27s)
+attempt 1 gemini/gemini-3.5-flash: 3 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 26 ('இந்த ஒன்றியக்களில், 2024–26 வரை, மகாத்மா காந்தி தேசிய ஊரக வே')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.5-flash
+ok gemini/gemini-3.5-flash (33s)
+attempt 2 gemini/gemini-3.5-flash: 1 problems
+  numbers not found in the article: 100
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok gemini/gemini-3-flash-preview (13s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  numbers not found in the article: 1000
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 75 ('இந்த முட்டைகளுக்கு தேசிய முட்டை ஒருங்கிணைப்பு குழு(என்.இ.சி.')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~23021 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23021 tokens, model takes 4096 - not sent
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 26 ('இந்த ஒன்றியக்களில், 2024–26 வரை, மகாத்மா காந்தி தேசிய ஊரக வே'); 200 ('இந்நிலையில், நாமக்கல் மாவட்டத்தில், 200க்கும் மேற்பட்ட அரசு ')
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  numbers not found in the article: 1000
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  slide 2 line 1 longer than 60 characters
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3531 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3531 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The reel_script says the egg price rose 'for the sixth day continuously' in the headline/context, but the article only says the price rose 6 days in a row with 50 paise total; the headline's '6-வது நாளாக' is supported, so no issue there. However, the reel_script states the Tamil sentence 'இதற்கு முன் விலை ரூ.5.75 ஆக இருந்தது' is accurate, but the reel_script's statement that the NECC meeting took the decision is accurate as well. Problem: the caption and slides mention 'கடந்த 6 நாட்களில் மட்டும் ... 50 காசுகள்' which is consistent with the article.
+  The reel_script omits the fact that the NECC meeting was chaired by Singaraj (சிங்கராஜ்), which is an important detail only if considered essential; this is minor and not a required fact.
+  The reel_script and slides say the egg production happens daily in Namakkal, Salem, Erode, Coimbatore 'பண்ணைகளில்', which the article supports, but the reel_script's final sentence mixes two facts (production location and page follow prompt) into one line without grammatical break, which is acceptable in Tamil but the reel_script's sentence 'நாமக்கல், சேலம், ஈரோடு, கோவை உள்ளிட்ட பகுதிகளில் உள்ள பண்ணைகளில் நாள்தோறும் முட்டை உற்பத்தி நடைபெறுகிறது' omits the key figure of 1,000+ farms and 7 crore eggs per day from the article, which is an important fact missing from the reel_script.
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The reel_script says the egg price rose 'for the sixth day continuously' in the headline/context, but the article only says the price rose 6 days in a row with 50 paise total; the headline's '6-வது நாளாக' is supported, so no issue there. However, the reel_script states the Tamil sentence 'இதற்கு முன் விலை ரூ.5.75 ஆக இருந்தது' is accurate, but the reel_script's statement that the NECC meeting took the decision is accurate as well. Problem: the caption and slides mention 'கடந்த 6 நாட்களில் மட்டும் ... 50 காசுகள்' which is consistent with the article.
+  fact-check: The reel_script omits the fact that the NECC meeting was chaired by Singaraj (சிங்கராஜ்), which is an important detail only if considered essential; this is minor and not a required fact.
+  fact-check: The reel_script and slides say the egg production happens daily in Namakkal, Salem, Erode, Coimbatore 'பண்ணைகளில்', which the article supports, but the reel_script's final sentence mixes two facts (production location and page follow prompt) into one line without grammatical break, which is acceptable in Tamil but the reel_script's sentence 'நாமக்கல், சேலம், ஈரோடு, கோவை உள்ளிட்ட பகுதிகளில் உள்ள பண்ணைகளில் நாள்தோறும் முட்டை உற்பத்தி நடைபெறுகிறது' omits the key figure of 1,000+ farms and 7 crore eggs per day from the article, which is an important fact missing from the reel_script.
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 26 ('இந்த ஒன்றியக்களில், 2024–26 வரை, மகாத்மா காந்தி தேசிய ஊரக வே')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - நாமக்கல்: ரூ.30 கோடி நிலுவை; ஒப்பந்ததாரர்கள் பி.டி.ஓ. அலுவலகம் முன் ஆர்ப்பாட்டம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  reel_script leaves out the headline's key number(s) 16 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - நாமக்கல் மண்டலத்தில் முட்டை கொள்முதல் விலை 10 காசு உயர்வு: ரூ.5.85
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2619 tokens, model takes 4096 - not sent
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+image match: False The image is AI-generated, as indicated by garbled text on the building signs ('MURAL LASTEMMATI CONTRACTRS'), blank pap
+image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
+image match: True The image shows a protest setting with people holding signs outside a building and a large stack of MGNREGS-related comp
+images made: 2 for 'Namakkal contractors protest in front of'
+bridge: 200 <!DOCTYPE html><html><head><script nonce="bc2AdEDnGoogVbFjxU-ITw">window['ppConfig'] = {productName: '26981ed0d57bbad37e728ff58134270c', deleteIsEnforced:  false , sealIsEnforced:  false , heartbeatRate:  0.5 , periodicReportingRateMillis:  60000.0 , disableAllReporting:  false };(function(){'use st
+bridge: 200 <!DOCTYPE html><html><head><script nonce="Wia2VteERMKttyXnnJImRg">window['ppConfig'] = {productName: '26981ed0d57bbad37e728ff58134270c', deleteIsEnforced:  false , sealIsEnforced:  false , heartbeatRate:  0.5 , periodicReportingRateMillis:  60000.0 , disableAllReporting:  false };(function(){'use st
+bridge: 200 <!DOCTYPE html><html><head><script nonce="DLDxaceKy7z-BkunfG2Yow">window['ppConfig'] = {productName: '26981ed0d57bbad37e728ff58134270c', deleteIsEnforced:  false , sealIsEnforced:  false , heartbeatRate:  0.5 , periodicReportingRateMillis:  60000.0 , disableAllReporting:  false };(function(){'use st
+bridge failed: Expecting value: line 1 column 1 (char 0)
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+image match: True The photo shows a worker in an egg warehouse with stacked egg trays, perfectly illustrating an egg trade news story from
+images made: 2 for 'Namakkal zone egg purchase price rises 1'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261216-2100","first":"RN-1300"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 4 news waiting in the queue (written in priority order)
-candidate filter: collected=3, already filed=1
-to write: 0 Rasipuram + 3 other district candidates (max 200 + 200 stories)
+write round: 5 news waiting in the queue (written in priority order)
+candidate filter: collected=4, already filed=1
+to write: 0 Rasipuram + 4 other district candidates (max 200 + 200 stories)
 daily maximum 30: 13 written today - this round writes at most 0 + 17
-candidates waiting: 0 Rasipuram, 3 Namakkal; time left 29 min
-try (N) manual=False: செம்மண் கடத்திய லாரி பறிமுதல் தப்பி ஓடிய டிரைவருக்கு வலை
-try (N) manual=False: காதல் ஜோடி போலீசில் தஞ்சம்
-try (N) manual=False: வைகுண்ட ஏகாதசி: அரங்கநாதர் கோவிலில் முன்னேற்பாடு பணி
-skip (N) similar to a filed story: காதல் ஜோடி போலீசில் தஞ்சம்
-skip (N) similar to a filed story: வைகுண்ட ஏகாதசி: அரங்கநாதர் கோவிலில் முன்னேற்பாடு ப
-skip (N) similar to a filed story: செம்மண் கடத்திய லாரி பறிமுதல் தப்பி ஓடிய டிரைவருக்
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 3}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+candidates waiting: 0 Rasipuram, 4 Namakkal; time left 29 min
+try (N) manual=False: முட்டை கொள்முதல் விலை 6-வது நாளாக உயர்வு..!
+try (N) manual=False: சென்னையில் முட்டை விலை அதிகரிக்குமா? நாமக்கல் கோழிப்பண்ணையாள
+try (N) manual=False: கான்ட்ராக்டர்களுக்கு ரூ.30 கோடி நிலுவை பி.டி.ஓ., அலுவலகம் மு
+skip (N) similar to a filed story: சென்னையில் முட்டை விலை அதிகரிக்குமா? நாமக்கல் கோழி
+try (N) manual=False: #JUST ,IN : அ.தி.மு.க.வில் பெரும் சோகம்! ஜெயலலிதாவால் எம்.பி
+skip (N) same event as RN-1283: #JUST ,IN : அ.தி.மு.க.வில் பெரும் சோகம்! ஜெயலலிதாவ
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+addStories failed: Expecting value: line 1 column 1 (char 0)
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
+posting job started at once
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 4}, done={'R': 0, 'N': 2}, time left 19 min
+carousel for 0 of 2 stories, the rest reel only
+filed: 0 Rasipuram + 2 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":2} 
+stories: 2
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261216-2101","first":"RN-1301"}
