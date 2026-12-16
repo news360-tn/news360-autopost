@@ -70,6 +70,23 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-16 | `5920674` | Promo Hub form becomes the public request form for all pages |
+| 2026-12-16 | `84c04e4` | stories shared / Instagram pause |
+| 2026-12-16 | `26e9ba9` | stories shared / Instagram pause |
+| 2026-12-16 | `20f14b0` | powercut: notices written |
+| 2026-12-16 | `8308939` | stories shared / Instagram pause |
+| 2026-12-16 | `05a6c71` | stories shared / Instagram pause |
+| 2026-12-16 | `5cb5358` | stories shared / Instagram pause |
+| 2026-12-16 | `854cfc8` | autofix: corrected held news |
+| 2026-12-16 | `e3e872b` | stories shared / Instagram pause |
+| 2026-12-16 | `65c9fd4` | stories shared / Instagram pause |
+| 2026-12-16 | `3dd1d85` | stories shared / Instagram pause |
+| 2026-12-16 | `c7949a4` | powercut: notices written |
+| 2026-12-16 | `d34280a` | stories shared / Instagram pause |
+| 2026-12-16 | `57ac0c3` | stories shared / Instagram pause |
+| 2026-12-16 | `88efcf4` | stories shared / Instagram pause |
+| 2026-12-16 | `2de1855` | stories shared / Instagram pause |
+| 2026-12-16 | `59f3a5b` | stories shared / Instagram pause |
 | 2026-12-16 | `da4cee5` | tests: AI-tag test follows the removed real-photo code |
 | 2026-12-16 | `cc7ef1e` | stories shared / Instagram pause |
 | 2026-12-16 | `b0302ec` | autofix: corrected held news |
@@ -83,21 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-16 | `76fd073` | stories shared / Instagram pause |
 | 2026-12-16 | `e4bac04` | stories shared / Instagram pause |
 | 2026-12-16 | `fc52c5f` | stories shared / Instagram pause |
-| 2026-12-16 | `271f541` | powercut: notices written |
-| 2026-12-16 | `1d92d1d` | stories shared / Instagram pause |
-| 2026-12-16 | `702e488` | stories shared / Instagram pause |
-| 2026-12-16 | `c8da84f` | autofix: corrected held news |
-| 2026-12-16 | `bfe612f` | stories shared / Instagram pause |
-| 2026-12-16 | `6a07ea5` | stories shared / Instagram pause |
-| 2026-12-16 | `b25cb20` | autofix: corrected held news |
-| 2026-12-16 | `1a2cffd` | facebook RN-1297 |
-| 2026-12-16 | `d72149c` | posted RN-1297 |
-| 2026-12-16 | `234bd69` | stories shared / Instagram pause |
-| 2026-12-16 | `76e70a7` | powercut: notices written |
-| 2026-12-16 | `200fb7c` | stories shared / Instagram pause |
-| 2026-12-16 | `4bd84d7` | facebook RN-1298 |
-| 2026-12-16 | `3bc1241` | posted RN-1298 |
-| 2026-12-16 | `95d420b` | stories shared / Instagram pause |
-| 2026-12-16 | `8b13f3b` | stories shared / Instagram pause |
-| 2026-12-16 | `5ac947d` | facebook RN-1290 |
 <!-- recent-changes:end -->
