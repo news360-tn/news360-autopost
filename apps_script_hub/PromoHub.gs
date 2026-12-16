@@ -141,7 +141,7 @@ function buildRequestForm_(form) {
 
   // news tip
   first.news = step(RT.news, 'உறுதிப்படுத்திய பிறகே வெளியிடுவோம். / We publish only after checking.');
-  form.addTextItem().setTitle('உங்கள் பெயர் / Your name').setHelpText('விருப்பம் / Optional');
+  form.addTextItem().setTitle('உங்கள் பெயர் / Your name');
   step(RT.news);
   form.addParagraphTextItem().setTitle('என்ன நடந்தது? / What happened?').setRequired(true);
   step(RT.news);
@@ -158,8 +158,8 @@ function buildRequestForm_(form) {
       .setChoiceValues(['வேண்டாம், ரகசியமாக வையுங்கள் / No, keep it secret', 'வெளியிடலாம் / Yes, you can']);
 
   // correction
-  first.corr = step(RT.corr, 'உங்கள் பெயர் விருப்பம் / Your name is optional.');
-  form.addTextItem().setTitle('உங்கள் பெயர் / Your name').setHelpText('விருப்பம் / Optional');
+  first.corr = step(RT.corr);
+  form.addTextItem().setTitle('உங்கள் பெயர் / Your name');
   step(RT.corr);
   form.addTextItem().setTitle('பதிவின் இணைப்பு / Post link').setRequired(true).setHelpText(POST_LINK_HELP);
   step(RT.corr);
@@ -178,7 +178,7 @@ function buildRequestForm_(form) {
   step(RT.del, 'காப்புரிமை காரணமாக இந்தச் செய்தியை உங்கள் கோரிக்கைப்படி நீக்கலாமா? / Remove this news at your request on copyright grounds?');
   var delYN = form.addMultipleChoiceItem().setTitle('நீக்கலாமா? / Remove it?').setRequired(true);
   step(RT.del);
-  form.addTextItem().setTitle('உங்கள் பெயர் / Your name').setHelpText('விருப்பம் / Optional');
+  form.addTextItem().setTitle('உங்கள் பெயர் / Your name');
   step(RT.del);
   form.addTextItem().setTitle('பதிவின் இணைப்பு / Post link').setRequired(true).setHelpText(POST_LINK_HELP);
   step(RT.del);
@@ -232,23 +232,6 @@ function buildRequestForm_(form) {
   delYN.setChoices([delYN.createChoice('ஆம் / Yes', NEXT), delYN.createChoice('இல்லை / No', END)]);
   type.setChoices([type.createChoice(RT.news, first.news), type.createChoice(RT.corr, first.corr), type.createChoice(RT.del, first.del),
                    type.createChoice(RT.promo, first.promo), type.createChoice(RT.other, first.other)]);
-  // owner 16 Dec: every optional question says "விருப்பம் / Optional" under its title (the title itself is not changed,
-  // because the sheet and the e-mail read the answers by title)
-  form.getItems().forEach(function (it) {
-    if (it.getType() === FormApp.ItemType.PAGE_BREAK) return;
-    var help = it.getHelpText() || '';
-    if (!isRequired_(it) && help.indexOf('Optional') < 0) {
-      it.setHelpText(help ? 'விருப்பம் / Optional. ' + help : 'விருப்பம் / Optional');
-    }
-  });
-}
-
-function isRequired_(it) {
-  var casts = ['asTextItem', 'asParagraphTextItem', 'asMultipleChoiceItem', 'asCheckboxItem', 'asListItem', 'asDateItem', 'asTimeItem', 'asScaleItem'];
-  for (var i = 0; i < casts.length; i++) {
-    try { return it[casts[i]]().isRequired(); } catch (err) {}
-  }
-  return false;
 }
 
 // ------------------------------------------------------------------ the sheet
