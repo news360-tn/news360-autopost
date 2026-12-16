@@ -27,13 +27,23 @@ The hub's web address is already in the workflows. A `PROMO_URL` secret is neede
 
 Repos: news360-autopost, coimbatore360, salem360, erode360, karur360, tirupur360, trichy360.
 
-## 4. Add the logo / picture question to the form
-Google does not let a script add this question, so add it by hand:
-1. Open the EDIT FORM link.
-2. Click **+**, then **File upload**. Title: `Logo / picture`.
-3. Allow only **Image**, 1 file, 10 MB.
+## 4. Public request form (owner 16 Dec)
+The hub's form is also the public request form for all 8 pages: news tip, correction, removal, promotion, or something else.
+To switch the existing form over (same form, same sheet, same link):
+1. Open the "360 Promo Hub" project. Replace all the code with the new `apps_script_hub/PromoHub.gs`. Click **Save**.
+2. Pick `setupRequestForm` in the function box and click **Run**. Allow any new permissions.
+3. Open **Execution log** and copy the **BIO LINK** (forms.gle). Put it in every page's Instagram bio.
+4. Open the link in a private window, send one test request, and check that the e-mail arrives.
 
-People who upload a file must be signed in to Google.
+What the form does:
+- Required: the page, the person's email, and the request type. Everything else is optional.
+- Every response comes to the owner's Gmail as **[360 REQUEST] page - type**. Corrections and removals start with **[URGENT]**.
+  Click Reply to answer the person.
+- Only a promotion makes a row in the Promos sheet. With pages, brand, title, start and end date filled in, it gets a sample
+  reel as before. Without them, its Status is `incomplete` and no sample is made until the owner sets it to `sample_needed`.
+- The person's email and phone go only to the e-mail and the form responses, never to the Promos sheet.
+- There is no File upload question (Google makes people sign in for it). Pictures, videos and screenshots come as Drive links
+  or by Instagram DM. The old "Logo / picture" upload question is removed. Do not add it back: it would force everyone to sign in.
 
 ## 5. Stop the per-reel POSTED e-mails
 Do this for each page's own bridge Apps Script (the one that already runs the Sheet):

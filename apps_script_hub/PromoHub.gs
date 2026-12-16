@@ -17,6 +17,11 @@
  *   d) Open the EDIT FORM link and add the upload question (Google does not let a script add it):
  *        + > File upload > title "Logo / picture" > allow only Image > 1 file > 10 MB.
  *
+ * owner 16 Dec: the same form is now the PUBLIC request form for every page (link in the Instagram bios): page, email (required),
+ * request type -> news tip / correction / removal / promotion / other. Every response is e-mailed to the owner (Reply goes to the
+ * person). Only a promotion makes a "Promos" row; it still needs the owner's APPROVED before any ad runs. No file upload (that
+ * forces a Google sign-in): pictures come as links. To switch the old form over: paste this file, Save, run setupRequestForm().
+ *
  * The "Promos" sheet can also be edited by hand: Status "stopped" stops an ad at once; "approved" starts it.
  * owner 14 Dec: only the owner approves - an "APPROVED" reply counts only when the owner sent it (From = the owner, and it is in Sent),
  * and the page repos (PROMO_KEY) can never set a request to "approved".
@@ -32,6 +37,21 @@ var COLS = ['id', 'created', 'pages', 'brand', 'title', 'message', 'start', 'end
 var Q = { pages: 'Page(s) / பக்கம்', brand: 'Sponsor / brand name (நிறுவனத்தின் பெயர்)', title: 'Ad title - shown big (max 40 letters)',
           message: 'Ad message - 2 short lines (max 80 letters)', start: 'Start date (ad starts on this day)',
           end: 'End date (last day of the ad)', per_day: 'How many news reels per day, per page', notes: 'Notes (optional)' };
+
+// owner 16 Dec: the public request form
+var HANDLES = { namakkal: 'namakkal360.official', rasipuram: 'rasipuram360.official', coimbatore: 'coimbatore360.official',
+                salem: 'salem360.official', erode: 'erode360.official', karur: 'karur360.official', tirupur: 'tiruppur360.official',
+                trichy: 'trichy360.official' };
+var RQ = { page: 'எந்தப் பக்கம்? / Which page?', name: 'உங்கள் பெயர் / Your name', email: 'மின்னஞ்சல் / Email',
+           phone: 'தொலைபேசி / WhatsApp எண் / Phone number', type: 'உங்கள் கோரிக்கை என்ன? / What is your request?',
+           logo: 'லோகோ / படம் இணைப்பு / Logo or picture link' };
+var RT = { news: '📰 புதிய செய்தி தர / Give us a news tip', corr: '✏️ வெளியான செய்தியில் திருத்தம் / Correction to a posted news',
+           del: '🗑️ செய்தியை நீக்கக் கோரிக்கை / Request to remove a post', promo: '📢 விளம்பரம் / Promotion',
+           other: '💬 வேறு ஏதேனும் / Something else' };
+var LINK_HELP = 'படம் / வீடியோ / ஸ்கிரீன்ஷாட் இருந்தால்: Google Drive-ல் ஏற்றி \'Anyone with the link\' என மாற்றி இணைப்பை இங்கே ஒட்டுங்கள். ' +
+  'அல்லது எங்கள் Instagram DM-க்கு அனுப்பி, இங்கே \'DM-ல் அனுப்பினேன்\' என்று எழுதுங்கள்.\n' +
+  'Photo / video / screenshot: upload to Google Drive, set \'Anyone with the link\', paste the link here. Or send it to our Instagram DM and write \'sent in DM\'.';
+var POST_LINK_HELP = 'Instagram-ல் அந்தப் பதிவைத் திறந்து ⋯ → \'Copy link\' அழுத்தி இங்கே ஒட்டுங்கள். / Open the post → ⋯ → Copy link → paste here.';
 
 function props_() { return PropertiesService.getScriptProperties(); }
 function owner_() { return Session.getEffectiveUser().getEmail(); }
@@ -67,20 +87,115 @@ function setup() {
 }
 
 function createForm_() {
-  var form = FormApp.create('360 News - Promotion / விளம்பரம் request');
-  form.setDescription('One form for every page. The ad shows at the bottom of the news reels, during the news only, on the pages ' +
-                      'and dates below - only after the owner approves the sample sent by e-mail.');
-  form.addCheckboxItem().setTitle(Q.pages).setChoiceValues([ALL].concat(Object.keys(PAGES))).setRequired(true);
-  form.addTextItem().setTitle(Q.brand).setRequired(true);
-  form.addTextItem().setTitle(Q.title)
-      .setValidation(FormApp.createTextValidation().requireTextLengthLessThanOrEqualTo(40).build()).setRequired(true);
-  form.addParagraphTextItem().setTitle(Q.message)
-      .setValidation(FormApp.createParagraphTextValidation().requireTextLengthLessThanOrEqualTo(80).build()).setRequired(true);
-  form.addDateItem().setTitle(Q.start).setRequired(true);
-  form.addDateItem().setTitle(Q.end).setRequired(true);
-  form.addMultipleChoiceItem().setTitle(Q.per_day).setChoiceValues(['All news reels', '1', '2', '3', '5']).setRequired(true);
-  form.addParagraphTextItem().setTitle(Q.notes);
+  var form = FormApp.create('360 News - Request form');
+  buildRequestForm_(form);
   return form;
+}
+
+// owner 16 Dec: run once after pasting this file - turns the existing promotion form into the public request form (same form, same
+// sheet, same link). Old responses stay in Responses. Prints the link for the Instagram bios.
+function setupRequestForm() {
+  var p = props_();
+  if (!p.getProperty('FORM_ID') || !p.getProperty('SHEET_ID')) setup();
+  var form = FormApp.openById(p.getProperty('FORM_ID'));
+  buildRequestForm_(form);
+  var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'onPromoSubmit'; });
+  if (!has) ScriptApp.newTrigger('onPromoSubmit').forForm(form).onFormSubmit().create();
+  try { form.setPublished(true); } catch (err) {}
+  var link = form.getPublishedUrl(), short = link;
+  try { short = form.shortenFormUrl(link); } catch (err) {}
+  Logger.log('BIO LINK (put this in every Instagram bio): ' + short);
+  Logger.log('FORM LINK: ' + link);
+  Logger.log('EDIT FORM: ' + form.getEditUrl());
+}
+
+function buildRequestForm_(form) {
+  form.getItems().forEach(function (it) { form.deleteItem(it); });      // also removes the old File upload (it forces a sign-in)
+  form.setTitle('360 News - செய்தி / திருத்தம் / நீக்கம் / விளம்பரம் | News, Correction, Removal, Promotion');
+  form.setDescription(
+    'எங்கள் Instagram செய்திப் பக்கங்களுக்கு செய்தி அனுப்ப, தவறைத் திருத்த, பதிவை நீக்கக் கோர, விளம்பரம் செய்ய இந்தப் படிவம்.\n' +
+    'Use this form to send news, ask for a correction or removal, or ask about promotion.\n\n' +
+    '🔒 உங்கள் மின்னஞ்சல், தொலைபேசி எண் இந்தக் கோரிக்கைக்குப் பதில் அளிக்க மட்டுமே பயன்படும். யாருடனும் பகிரப்படாது; செய்தியில் வெளியிடப்படாது.\n' +
+    '🔒 Your email and phone are used only to reply to this request. They are never shared or published.\n\n' +
+    '⚠️ அவசரம் என்றால் 112-ஐ அழையுங்கள். / In an emergency, call 112.');
+  form.setCollectEmail(false);      // the email is our own question, so nobody has to sign in
+  form.setLimitOneResponsePerUser(false);
+  form.setAllowResponseEdits(false);
+  form.setShowLinkToRespondAgain(true);
+  form.setProgressBar(true);
+  form.setAcceptingResponses(true);
+  try { form.setRequireLogin(false); } catch (err) {}      // exists only for Workspace accounts
+  form.setConfirmationMessage('நன்றி! உங்கள் கோரிக்கை கிடைத்தது. திருத்தம் / நீக்கக் கோரிக்கைகளை முன்னுரிமையுடன் பார்த்து, உங்கள் மின்னஞ்சலுக்குப் பதில் அளிப்போம்.\n' +
+    'Thank you! We received your request. Corrections and removals are handled first; we will reply to your email.');
+
+  // section 1 - everyone: only page, email and request type are required
+  form.addListItem().setTitle(RQ.page).setRequired(true)
+      .setChoiceValues(Object.keys(PAGES).map(function (k) { return k + ' (@' + HANDLES[PAGES[k]] + ')'; }));
+  form.addTextItem().setTitle(RQ.name).setHelpText('விருப்பம் / Optional');
+  form.addTextItem().setTitle(RQ.email).setRequired(true).setHelpText('பதில் அனுப்ப இது தேவை. / We need this to reply to you.')
+      .setValidation(FormApp.createTextValidation().setHelpText('சரியான மின்னஞ்சல் / Enter a valid email').requireTextIsEmail().build());
+  form.addTextItem().setTitle(RQ.phone).setHelpText('விருப்பம் / Optional')
+      .setValidation(FormApp.createTextValidation().setHelpText('எண்கள் மட்டும் / Digits only, e.g. 9876543210')
+                     .requireTextMatchesPattern('^\\+?[0-9 -]{10,15}$').build());
+  var type = form.addMultipleChoiceItem().setTitle(RQ.type).setRequired(true);
+
+  // news tip
+  var sNews = form.addPageBreakItem().setTitle(RT.news).setHelpText('உறுதிப்படுத்திய பிறகே வெளியிடுவோம். / We publish only after checking.');
+  form.addParagraphTextItem().setTitle('என்ன நடந்தது? / What happened?');
+  form.addTextItem().setTitle('எங்கே? (ஊர் / பகுதி) / Where? (town / area)');
+  form.addTextItem().setTitle('எப்போது? (தேதி, நேரம்) / When? (date, time)');
+  form.addMultipleChoiceItem().setTitle('இந்தத் தகவல் எப்படித் தெரியும்? / How do you know this?').showOtherOption(true)
+      .setChoiceValues(['நேரில் பார்த்தேன் / I saw it myself', 'அதிகாரப்பூர்வ அறிவிப்பு / Official notice', 'மற்றவர்கள் சொன்னார்கள் / Heard from others']);
+  form.addParagraphTextItem().setTitle('படம் / வீடியோ இணைப்பு / Photo or video link').setHelpText(LINK_HELP);
+  form.addMultipleChoiceItem().setTitle('உங்கள் பெயரை வெளியிடலாமா? / Can we publish your name?')
+      .setChoiceValues(['வேண்டாம், ரகசியமாக வையுங்கள் / No, keep it secret', 'வெளியிடலாம் / Yes, you can']);
+
+  // correction
+  var sCorr = form.addPageBreakItem().setTitle(RT.corr);
+  form.addTextItem().setTitle('பதிவின் இணைப்பு / Post link').setHelpText(POST_LINK_HELP);
+  form.addTextItem().setTitle('பதிவின் தேதி அல்லது தலைப்பு / Post date or headline');
+  form.addParagraphTextItem().setTitle('எது தவறு? / What is wrong?');
+  form.addParagraphTextItem().setTitle('சரியான தகவல் என்ன? / What is the correct information?');
+  form.addParagraphTextItem().setTitle('ஆதாரம் / ஸ்கிரீன்ஷாட் இணைப்பு / Proof or screenshot link').setHelpText(LINK_HELP);
+
+  // removal
+  var sDel = form.addPageBreakItem().setTitle(RT.del)
+      .setHelpText('குழந்தைகள், பாதிக்கப்பட்டவர்கள் தொடர்பான கோரிக்கைகளை உடனே பார்க்கிறோம். / Requests about children or victims are handled at once.');
+  form.addTextItem().setTitle('பதிவின் இணைப்பு / Post link').setHelpText(POST_LINK_HELP);
+  form.addTextItem().setTitle('பதிவின் தேதி அல்லது தலைப்பு / Post date or headline');
+  form.addMultipleChoiceItem().setTitle('செய்தியுடன் உங்கள் தொடர்பு / Your relation to the news').showOtherOption(true)
+      .setChoiceValues(['செய்தியில் உள்ள நபர் நான் / I am the person in the news', 'குடும்ப உறுப்பினர் / Family member', 'வழக்கறிஞர் / Lawyer for the person']);
+  form.addCheckboxItem().setTitle('நீக்கக் காரணம் / Reason for removal').showOtherOption(true)
+      .setChoiceValues(['தவறான தகவல் / Wrong information', 'தனியுரிமை / Privacy',
+                        'குழந்தை அல்லது பாதிக்கப்பட்டவரின் அடையாளம் தெரிகிறது / A child\'s or victim\'s identity is shown',
+                        'வழக்கு முடிந்தது / விடுதலை / Case closed or acquitted', 'என் படம் அனுமதியின்றி / My photo used without permission']);
+  form.addParagraphTextItem().setTitle('விவரம் / Details');
+  form.addParagraphTextItem().setTitle('ஸ்கிரீன்ஷாட் / ஆவண இணைப்பு / Screenshot or document link').setHelpText(LINK_HELP);
+
+  // promotion - the same questions (Q) the Promos pipeline reads; none is required, an incomplete one is not sampled
+  var sPromo = form.addPageBreakItem().setTitle(RT.promo)
+      .setHelpText('உரிமையாளர் மாதிரி வீடியோவை ஒப்புதல் அளித்த பிறகே விளம்பரம் வரும்; அது "Sponsored" என்று குறிக்கப்படும்.\n' +
+                   'The ad runs only after the owner approves a sample, and it is marked "Sponsored".');
+  form.addCheckboxItem().setTitle(Q.pages).setChoiceValues([ALL].concat(Object.keys(PAGES)))
+      .setHelpText('காலியாக விட்டால் மேலே தேர்ந்தெடுத்த பக்கம். / Empty = the page chosen above.');
+  form.addTextItem().setTitle(Q.brand);
+  form.addTextItem().setTitle(Q.title).setValidation(FormApp.createTextValidation().requireTextLengthLessThanOrEqualTo(40).build());
+  form.addParagraphTextItem().setTitle(Q.message).setValidation(FormApp.createParagraphTextValidation().requireTextLengthLessThanOrEqualTo(80).build());
+  form.addDateItem().setTitle(Q.start);
+  form.addDateItem().setTitle(Q.end);
+  form.addMultipleChoiceItem().setTitle(Q.per_day).setChoiceValues(['All news reels', '1', '2', '3', '5']);
+  form.addParagraphTextItem().setTitle(Q.notes);
+  form.addParagraphTextItem().setTitle(RQ.logo).setHelpText(LINK_HELP);
+
+  // other
+  var sOther = form.addPageBreakItem().setTitle(RT.other);
+  form.addParagraphTextItem().setTitle('உங்கள் கோரிக்கை / Your message');
+  form.addParagraphTextItem().setTitle('இணைப்பு / Link').setHelpText(LINK_HELP);
+
+  // each section ends the form (set on the NEXT section's page break)
+  [sCorr, sDel, sPromo, sOther].forEach(function (b) { b.setGoToPage(FormApp.PageNavigationType.SUBMIT); });
+  type.setChoices([type.createChoice(RT.news, sNews), type.createChoice(RT.corr, sCorr), type.createChoice(RT.del, sDel),
+                   type.createChoice(RT.promo, sPromo), type.createChoice(RT.other, sOther)]);
 }
 
 // ------------------------------------------------------------------ the sheet
@@ -106,21 +221,52 @@ function set_(row, fields) {
 }
 
 // ------------------------------------------------------------------ a new request from the form
+// owner 16 Dec: every response -> one e-mail to the owner (Reply goes to the person); a promotion also makes a Promos row
 function onPromoSubmit(e) {
-  var a = {}, files = [];
+  var a = {}, files = [], lines = [];
   e.response.getItemResponses().forEach(function (ir) {
     var t = ir.getItem().getTitle(), r = ir.getResponse();
     if (ir.getItem().getType() === FormApp.ItemType.FILE_UPLOAD) { files = files.concat(r || []); return; }
     a[t] = r;
+    var v = Array.isArray(r) ? r.join(', ') : String(r == null ? '' : r);
+    if (v.trim()) lines.push(t + '\n  ' + v);
   });
+  var type = String(a[RQ.type] || RT.promo);      // a response from the old promotion-only form has no type
+  var promo = type === RT.promo ? addPromo_(a, files) : null;
+  try { notifyOwner_(a, type, promo, lines); } catch (err) { console.log('owner e-mail not sent: ' + err); }
+}
+
+function addPromo_(a, files) {
   var chosen = [].concat(a[Q.pages] || []);
+  if (!chosen.length && a[RQ.page]) chosen = [String(a[RQ.page]).split(' (@')[0]];
   var pages = chosen.indexOf(ALL) >= 0 ? Object.keys(PAGES).map(function (k) { return PAGES[k]; })
-                                       : chosen.map(function (k) { return PAGES[k]; }).filter(String);
+                                       : chosen.map(function (k) { return PAGES[k]; }).filter(Boolean);
   var n = Math.max(0, sheet_().getLastRow() - 1) + 1;
   var per = String(a[Q.per_day] || 'All news reels');
-  sheet_().appendRow(['PR-' + n, now_(), pages.join(','), a[Q.brand] || '', a[Q.title] || '', a[Q.message] || '',
-                      a[Q.start] || '', a[Q.end] || '', /^\d+$/.test(per) ? per : 'all', a[Q.notes] || '', files.join(','),
-                      'sample_needed', '', '', '', '', '', now_()]);
+  var notes = [a[Q.notes], a[RQ.logo] ? 'Logo link: ' + a[RQ.logo] : ''].filter(Boolean).join('\n');
+  var ready = !!(pages.length && a[Q.brand] && a[Q.title] && a[Q.start] && a[Q.end]);
+  var id = 'PR-' + n, status = ready ? 'sample_needed' : 'incomplete';
+  // the sponsor's email / phone are never put in the Promos sheet (the page repos read it); they stay in the form responses
+  sheet_().appendRow([id, now_(), pages.join(','), a[Q.brand] || '', a[Q.title] || '', a[Q.message] || '',
+                      a[Q.start] || '', a[Q.end] || '', /^\d+$/.test(per) ? per : 'all', notes, files.join(','),
+                      status, '', '', '', '', '', now_()]);
+  return { id: id, status: status };
+}
+
+function notifyOwner_(a, type, promo, lines) {
+  var page = String(a[RQ.page] || a[Q.pages] || '?').split(' (@')[0];
+  var urgent = type === RT.corr || type === RT.del ? '[URGENT] ' : '';
+  var subject = urgent + '[360 REQUEST] ' + page + ' - ' + type.replace(/^\S+\s+/, '') + (promo ? ' ' + promo.id : '');
+  var body = lines.join('\n\n');
+  if (promo) {
+    body += '\n\n---\n' + (promo.status === 'sample_needed'
+      ? promo.id + ': a sample reel will be e-mailed to you. The ad runs only after you reply APPROVED.'
+      : promo.id + ': details missing (pages, brand, title, start or end date), so no sample is made. Fill them in the Promos ' +
+        'sheet and set Status to "sample_needed" to get a sample.');
+  }
+  var email = String(a[RQ.email] || '').trim(), opts = {};
+  if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) opts.replyTo = email;
+  GmailApp.sendEmail(owner_(), subject, body, opts);
 }
 
 // ------------------------------------------------------------------ the owner's reply to a sample
