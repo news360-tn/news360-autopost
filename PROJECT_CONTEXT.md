@@ -70,6 +70,28 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-16 | `d0090f0` | Legal rules: no guilt words before a verdict, no private phones in crime news, no suicide method, identity protection for adult sexual-offence victims and children in crime news; caption carries the presumption-of-innocence / appeal / Tele-MANAS 14416 line |
+| 2026-12-16 | `76fd073` | stories shared / Instagram pause |
+| 2026-12-16 | `e4bac04` | stories shared / Instagram pause |
+| 2026-12-16 | `fc52c5f` | stories shared / Instagram pause |
+| 2026-12-16 | `271f541` | powercut: notices written |
+| 2026-12-16 | `1d92d1d` | stories shared / Instagram pause |
+| 2026-12-16 | `702e488` | stories shared / Instagram pause |
+| 2026-12-16 | `c8da84f` | autofix: corrected held news |
+| 2026-12-16 | `bfe612f` | stories shared / Instagram pause |
+| 2026-12-16 | `6a07ea5` | stories shared / Instagram pause |
+| 2026-12-16 | `b25cb20` | autofix: corrected held news |
+| 2026-12-16 | `1a2cffd` | facebook RN-1297 |
+| 2026-12-16 | `d72149c` | posted RN-1297 |
+| 2026-12-16 | `234bd69` | stories shared / Instagram pause |
+| 2026-12-16 | `76e70a7` | powercut: notices written |
+| 2026-12-16 | `200fb7c` | stories shared / Instagram pause |
+| 2026-12-16 | `4bd84d7` | facebook RN-1298 |
+| 2026-12-16 | `3bc1241` | posted RN-1298 |
+| 2026-12-16 | `95d420b` | stories shared / Instagram pause |
+| 2026-12-16 | `8b13f3b` | stories shared / Instagram pause |
+| 2026-12-16 | `5ac947d` | facebook RN-1290 |
+| 2026-12-16 | `d7da127` | posted RN-1290 |
 | 2026-12-16 | `6d5d1ed` | tests: follow the 15 Dec power-cut headline form (<district> <area> பகுதியில்), cover limit 64; must-topics test checks the rule, not a fixed topic |
 | 2026-12-16 | `c5c0faf` | stories shared / Instagram pause |
 | 2026-12-16 | `2d59baf` | powercut: notices written |
@@ -78,26 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-16 | `7f6b83f` | autofix: corrected held news |
 | 2026-12-16 | `5fe2e59` | facebook RN-1292 |
 | 2026-12-16 | `6fb8873` | posted RN-1292 |
-| 2026-12-16 | `be38ff4` | stories shared / Instagram pause |
-| 2026-12-16 | `dfead82` | stories shared / Instagram pause |
-| 2026-12-16 | `1d64037` | facebook RN-1295 |
-| 2026-12-16 | `6be36d6` | posted RN-1295 |
-| 2026-12-16 | `74e7d49` | stories shared / Instagram pause |
-| 2026-12-16 | `6c0d8fa` | powercut: notices written |
-| 2026-12-16 | `20a145e` | stories shared / Instagram pause |
-| 2026-12-16 | `3ed888b` | facebook RN-1289 |
-| 2026-12-16 | `76e6a43` | posted RN-1289 |
-| 2026-12-16 | `6ea5003` | stories shared / Instagram pause |
-| 2026-12-16 | `a4e3413` | stories shared / Instagram pause |
-| 2026-12-16 | `97b00c8` | autofix: corrected held news |
-| 2026-12-16 | `baaec65` | facebook RN-1291 |
-| 2026-12-16 | `ec95f7a` | posted RN-1291 |
-| 2026-12-16 | `f6e1560` | stories shared / Instagram pause |
-| 2026-12-16 | `05b63a5` | powercut: notices written |
-| 2026-12-16 | `3a3a0bf` | stories shared / Instagram pause |
-| 2026-12-16 | `c2d23aa` | facebook RN-1288 |
-| 2026-12-16 | `439dba6` | posted RN-1288 |
-| 2026-12-16 | `3a2bbd2` | stories shared / Instagram pause |
-| 2026-12-16 | `e1b62aa` | stories shared / Instagram pause |
-| 2026-12-16 | `b58ad16` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
