@@ -70,6 +70,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-16 | `cd889a7` | stories shared / Instagram pause |
+| 2026-12-16 | `a6f331e` | Request form: general success message; per-type thank-you e-mail to people who gave an e-mail |
 | 2026-12-16 | `0a75ad7` | Request form: one question per screen, disclaimer and yes/no for removals, welcome line |
 | 2026-12-16 | `beb7a42` | stories shared / Instagram pause |
 | 2026-12-16 | `0c7f279` | Request mail: add a clear ACTION line per request type |
@@ -98,6 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-16 | `c7949a4` | powercut: notices written |
 | 2026-12-16 | `d34280a` | stories shared / Instagram pause |
 | 2026-12-16 | `57ac0c3` | stories shared / Instagram pause |
-| 2026-12-16 | `88efcf4` | stories shared / Instagram pause |
-| 2026-12-16 | `2de1855` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
