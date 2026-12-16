@@ -114,6 +114,7 @@ function buildRequestForm_(form) {
   form.getItems().forEach(function (it) { form.deleteItem(it); });      // also removes the old File upload (it forces a sign-in)
   form.setTitle('360 News - செய்தி / திருத்தம் / நீக்கம் / விளம்பரம் | News, Correction, Removal, Promotion');
   form.setDescription(
+    'வரவேற்கிறோம் / Welcome to News 360\n\n' +
     'எங்கள் Instagram செய்திப் பக்கங்களுக்கு செய்தி அனுப்ப, தவறைத் திருத்த, பதிவை நீக்கக் கோர, விளம்பரம் செய்ய இந்தப் படிவம்.\n' +
     'Use this form to send news, ask for a correction or removal, or ask about promotion.\n\n' +
     '🔒 உங்கள் மின்னஞ்சல், தொலைபேசி எண் இந்தக் கோரிக்கைக்குப் பதில் அளிக்க மட்டுமே பயன்படும். யாருடனும் பகிரப்படாது; செய்தியில் வெளியிடப்படாது.\n' +
@@ -129,75 +130,120 @@ function buildRequestForm_(form) {
   form.setConfirmationMessage('நன்றி! உங்கள் கோரிக்கை கிடைத்தது. திருத்தம் / நீக்கக் கோரிக்கைகளை முன்னுரிமையுடன் பார்த்து, உங்கள் மின்னஞ்சலுக்குப் பதில் அளிப்போம்.\n' +
     'Thank you! We received your request. Corrections and removals are handled first; we will reply to your email.');
 
-  // section 1 - everyone: only page, email and request type are required
+  // owner 16 Dec (one question per screen): every question is its own section. The section break that starts the next
+  // branch ends the previous branch (same convention as before), and the type question routes to the first section of its branch.
+  var DISCLAIMER = '⚠️ முக்கிய அறிவிப்பு: நாங்கள் பொருந்தும் சட்டங்களைப் பின்பற்றுகிறோம். பொதுவில் கிடைக்கும் ஆதாரங்களின் அடிப்படையில் ' +
+    'செய்திகளை வெளியிடுகிறோம். காப்புரிமை அல்லது தனிப்பட்ட உரிமை சார்ந்த நீக்கக் கோரிக்கைகளை கவனமாகப் பரிசீலிப்போம்.\n' +
+    'We follow applicable laws. Copyright or personal-rights removal requests are carefully reviewed.';
+  var NEXT = FormApp.PageNavigationType.CONTINUE, END = FormApp.PageNavigationType.SUBMIT;
+  function step(group, help) { return form.addPageBreakItem().setTitle(group).setHelpText(help || ''); }
+  var first = {};
+
+  // the first screen: which page, then email or phone, then what they want
   form.addListItem().setTitle(RQ.page).setRequired(true)
       .setChoiceValues(Object.keys(PAGES).map(function (k) { return k + ' (@' + HANDLES[PAGES[k]] + ')'; }));
-  form.addTextItem().setTitle(RQ.name).setHelpText('விருப்பம் / Optional');
+  step('தொடர்பு / Contact', 'ஏதேனும் ஒன்று போதும் / Either one is enough.');
   // owner 16 Dec: email OR phone - one of them is enough (Google Forms cannot require "one of two" questions, so it is one question)
   form.addTextItem().setTitle(RQ.contact).setRequired(true)
-      .setHelpText('ஏதேனும் ஒன்று போதும் - பதில் அளிக்க இது தேவை. / Either one is enough - we need it to reply to you.')
       .setValidation(FormApp.createTextValidation()
                      .setHelpText('சரியான மின்னஞ்சல் அல்லது 10 இலக்க எண் / A valid email or a 10-digit phone number')
                      .requireTextMatchesPattern(CONTACT_RE).build());
+  step('கோரிக்கை / Request', 'ஒன்றைத் தேர்ந்தெடுங்கள் / Choose one.');
   var type = form.addMultipleChoiceItem().setTitle(RQ.type).setRequired(true);
 
   // news tip
-  var sNews = form.addPageBreakItem().setTitle(RT.news).setHelpText('உறுதிப்படுத்திய பிறகே வெளியிடுவோம். / We publish only after checking.');
-  form.addParagraphTextItem().setTitle('என்ன நடந்தது? / What happened?');
+  first.news = step(RT.news, 'உறுதிப்படுத்திய பிறகே வெளியிடுவோம். / We publish only after checking.');
+  form.addTextItem().setTitle('உங்கள் பெயர் / Your name').setHelpText('விருப்பம் / Optional');
+  step(RT.news);
+  form.addParagraphTextItem().setTitle('என்ன நடந்தது? / What happened?').setRequired(true);
+  step(RT.news);
   form.addTextItem().setTitle('எங்கே? (ஊர் / பகுதி) / Where? (town / area)');
+  step(RT.news);
   form.addTextItem().setTitle('எப்போது? (தேதி, நேரம்) / When? (date, time)');
+  step(RT.news);
   form.addMultipleChoiceItem().setTitle('இந்தத் தகவல் எப்படித் தெரியும்? / How do you know this?').showOtherOption(true)
       .setChoiceValues(['நேரில் பார்த்தேன் / I saw it myself', 'அதிகாரப்பூர்வ அறிவிப்பு / Official notice', 'மற்றவர்கள் சொன்னார்கள் / Heard from others']);
+  step(RT.news);
   form.addParagraphTextItem().setTitle('படம் / வீடியோ இணைப்பு / Photo or video link').setHelpText(LINK_HELP);
+  step(RT.news);
   form.addMultipleChoiceItem().setTitle('உங்கள் பெயரை வெளியிடலாமா? / Can we publish your name?')
       .setChoiceValues(['வேண்டாம், ரகசியமாக வையுங்கள் / No, keep it secret', 'வெளியிடலாம் / Yes, you can']);
 
   // correction
-  var sCorr = form.addPageBreakItem().setTitle(RT.corr);
-  form.addTextItem().setTitle('பதிவின் இணைப்பு / Post link').setHelpText(POST_LINK_HELP);
+  first.corr = step(RT.corr, 'உங்கள் பெயர் விருப்பம் / Your name is optional.');
+  form.addTextItem().setTitle('உங்கள் பெயர் / Your name').setHelpText('விருப்பம் / Optional');
+  step(RT.corr);
+  form.addTextItem().setTitle('பதிவின் இணைப்பு / Post link').setRequired(true).setHelpText(POST_LINK_HELP);
+  step(RT.corr);
   form.addTextItem().setTitle('பதிவின் தேதி அல்லது தலைப்பு / Post date or headline');
-  form.addParagraphTextItem().setTitle('எது தவறு? / What is wrong?');
-  form.addParagraphTextItem().setTitle('சரியான தகவல் என்ன? / What is the correct information?');
+  step(RT.corr);
+  form.addParagraphTextItem().setTitle('எது தவறு? / What is wrong?').setRequired(true);
+  step(RT.corr);
+  form.addParagraphTextItem().setTitle('சரியான தகவல் என்ன? / What is the correct information?').setRequired(true);
+  step(RT.corr);
   form.addParagraphTextItem().setTitle('ஆதாரம் / ஸ்கிரீன்ஷாட் இணைப்பு / Proof or screenshot link').setHelpText(LINK_HELP);
 
-  // removal
-  var sDel = form.addPageBreakItem().setTitle(RT.del)
-      .setHelpText('குழந்தைகள், பாதிக்கப்பட்டவர்கள் தொடர்பான கோரிக்கைகளை உடனே பார்க்கிறோம். / Requests about children or victims are handled at once.');
-  form.addTextItem().setTitle('பதிவின் இணைப்பு / Post link').setHelpText(POST_LINK_HELP);
+  // removal: disclaimer -> read -> yes/no -> details -> final agreement
+  first.del = step(RT.del, DISCLAIMER);
+  form.addCheckboxItem().setTitle('☐ படித்தேன் / I have read the above').setRequired(true)
+      .setChoiceValues(['படித்தேன் / I have read it']);
+  step(RT.del, 'காப்புரிமை காரணமாக இந்தச் செய்தியை உங்கள் கோரிக்கைப்படி நீக்கலாமா? / Remove this news at your request on copyright grounds?');
+  var delYN = form.addMultipleChoiceItem().setTitle('நீக்கலாமா? / Remove it?').setRequired(true);
+  step(RT.del);
+  form.addTextItem().setTitle('உங்கள் பெயர் / Your name').setHelpText('விருப்பம் / Optional');
+  step(RT.del);
+  form.addTextItem().setTitle('பதிவின் இணைப்பு / Post link').setRequired(true).setHelpText(POST_LINK_HELP);
+  step(RT.del);
   form.addTextItem().setTitle('பதிவின் தேதி அல்லது தலைப்பு / Post date or headline');
-  form.addMultipleChoiceItem().setTitle('செய்தியுடன் உங்கள் தொடர்பு / Your relation to the news').showOtherOption(true)
+  step(RT.del);
+  form.addMultipleChoiceItem().setTitle('செய்தியுடன் உங்கள் தொடர்பு / Your relation to the news').setRequired(true).showOtherOption(true)
       .setChoiceValues(['செய்தியில் உள்ள நபர் நான் / I am the person in the news', 'குடும்ப உறுப்பினர் / Family member', 'வழக்கறிஞர் / Lawyer for the person']);
+  step(RT.del);
   form.addCheckboxItem().setTitle('நீக்கக் காரணம் / Reason for removal').showOtherOption(true)
-      .setChoiceValues(['தவறான தகவல் / Wrong information', 'தனியுரிமை / Privacy',
+      .setChoiceValues(['காப்புரிமை / Copyright', 'தவறான தகவல் / Wrong information', 'தனியுரிமை / Privacy',
                         'குழந்தை அல்லது பாதிக்கப்பட்டவரின் அடையாளம் தெரிகிறது / A child\'s or victim\'s identity is shown',
                         'வழக்கு முடிந்தது / விடுதலை / Case closed or acquitted', 'என் படம் அனுமதியின்றி / My photo used without permission']);
-  form.addParagraphTextItem().setTitle('விவரம் / Details');
+  step(RT.del);
+  form.addParagraphTextItem().setTitle('விவரம் / Details').setRequired(true);
+  step(RT.del);
   form.addParagraphTextItem().setTitle('ஸ்கிரீன்ஷாட் / ஆவண இணைப்பு / Screenshot or document link').setHelpText(LINK_HELP);
+  step(RT.del);
+  form.addCheckboxItem().setTitle('☐ இந்தச் செய்தியை நீக்குவதற்கு ஒப்புகிறேன் / I agree to remove this news').setRequired(true)
+      .setChoiceValues(['ஒப்புகிறேன் / I agree']);
 
   // promotion - the same questions (Q) the Promos pipeline reads; none is required, an incomplete one is not sampled
-  var sPromo = form.addPageBreakItem().setTitle(RT.promo)
-      .setHelpText('உரிமையாளர் மாதிரி வீடியோவை ஒப்புதல் அளித்த பிறகே விளம்பரம் வரும்; அது "Sponsored" என்று குறிக்கப்படும்.\n' +
+  first.promo = step(RT.promo, 'உரிமையாளர் மாதிரி வீடியோவை ஒப்புதல் அளித்த பிறகே விளம்பரம் வரும்; அது "Sponsored" என்று குறிக்கப்படும்.\n' +
                    'The ad runs only after the owner approves a sample, and it is marked "Sponsored".');
   form.addCheckboxItem().setTitle(Q.pages).setChoiceValues([ALL].concat(Object.keys(PAGES)))
       .setHelpText('காலியாக விட்டால் மேலே தேர்ந்தெடுத்த பக்கம். / Empty = the page chosen above.');
+  step(RT.promo);
   form.addTextItem().setTitle(Q.brand);
+  step(RT.promo);
   form.addTextItem().setTitle(Q.title).setValidation(FormApp.createTextValidation().requireTextLengthLessThanOrEqualTo(40).build());
+  step(RT.promo);
   form.addParagraphTextItem().setTitle(Q.message).setValidation(FormApp.createParagraphTextValidation().requireTextLengthLessThanOrEqualTo(80).build());
+  step(RT.promo);
   form.addDateItem().setTitle(Q.start);
+  step(RT.promo);
   form.addDateItem().setTitle(Q.end);
+  step(RT.promo);
   form.addMultipleChoiceItem().setTitle(Q.per_day).setChoiceValues(['All news reels', '1', '2', '3', '5']);
+  step(RT.promo);
   form.addParagraphTextItem().setTitle(Q.notes);
+  step(RT.promo);
   form.addParagraphTextItem().setTitle(RQ.logo).setHelpText(LINK_HELP);
 
   // other
-  var sOther = form.addPageBreakItem().setTitle(RT.other);
-  form.addParagraphTextItem().setTitle('உங்கள் கோரிக்கை / Your message');
+  first.other = step(RT.other);
+  form.addParagraphTextItem().setTitle('உங்கள் கோரிக்கை / Your message').setRequired(true);
+  step(RT.other);
   form.addParagraphTextItem().setTitle('இணைப்பு / Link').setHelpText(LINK_HELP);
 
-  // each section ends the form (set on the NEXT section's page break)
-  [sCorr, sDel, sPromo, sOther].forEach(function (b) { b.setGoToPage(FormApp.PageNavigationType.SUBMIT); });
-  type.setChoices([type.createChoice(RT.news, sNews), type.createChoice(RT.corr, sCorr), type.createChoice(RT.del, sDel),
-                   type.createChoice(RT.promo, sPromo), type.createChoice(RT.other, sOther)]);
+  // a branch ends where the next branch starts (the removal's "no" answer ends at once)
+  [first.corr, first.del, first.promo, first.other].forEach(function (b) { b.setGoToPage(END); });
+  delYN.setChoices([delYN.createChoice('ஆம் / Yes', NEXT), delYN.createChoice('இல்லை / No', END)]);
+  type.setChoices([type.createChoice(RT.news, first.news), type.createChoice(RT.corr, first.corr), type.createChoice(RT.del, first.del),
+                   type.createChoice(RT.promo, first.promo), type.createChoice(RT.other, first.other)]);
 }
 
 // ------------------------------------------------------------------ the sheet
