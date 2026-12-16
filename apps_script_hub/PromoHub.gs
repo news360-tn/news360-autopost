@@ -42,12 +42,13 @@ var Q = { pages: 'Page(s) / பக்கம்', brand: 'Sponsor / brand name (�
 var HANDLES = { namakkal: 'namakkal360.official', rasipuram: 'rasipuram360.official', coimbatore: 'coimbatore360.official',
                 salem: 'salem360.official', erode: 'erode360.official', karur: 'karur360.official', tirupur: 'tiruppur360.official',
                 trichy: 'trichy360.official' };
-var RQ = { page: 'எந்தப் பக்கம்? / Which page?', name: 'உங்கள் பெயர் / Your name', email: 'மின்னஞ்சல் / Email',
-           phone: 'தொலைபேசி / WhatsApp எண் / Phone number', type: 'உங்கள் கோரிக்கை என்ன? / What is your request?',
+var RQ = { page: 'எந்தப் பக்கம்? / Which page?', name: 'உங்கள் பெயர் / Your name',
+           contact: 'மின்னஞ்சல் அல்லது தொலைபேசி எண் / Email or phone number', type: 'உங்கள் கோரிக்கை என்ன? / What is your request?',
            logo: 'லோகோ / படம் இணைப்பு / Logo or picture link' };
 var RT = { news: '📰 புதிய செய்தி தர / Give us a news tip', corr: '✏️ வெளியான செய்தியில் திருத்தம் / Correction to a posted news',
            del: '🗑️ செய்தியை நீக்கக் கோரிக்கை / Request to remove a post', promo: '📢 விளம்பரம் / Promotion',
            other: '💬 வேறு ஏதேனும் / Something else' };
+var CONTACT_RE = '^\\s*([^\\s@<>"]+@[^\\s@<>"]+\\.[^\\s@<>"]+|\\+?[0-9][0-9 -]{8,14}[0-9])\\s*$';
 var LINK_HELP = 'படம் / வீடியோ / ஸ்கிரீன்ஷாட் இருந்தால்: Google Drive-ல் ஏற்றி \'Anyone with the link\' என மாற்றி இணைப்பை இங்கே ஒட்டுங்கள். ' +
   'அல்லது எங்கள் Instagram DM-க்கு அனுப்பி, இங்கே \'DM-ல் அனுப்பினேன்\' என்று எழுதுங்கள்.\n' +
   'Photo / video / screenshot: upload to Google Drive, set \'Anyone with the link\', paste the link here. Or send it to our Instagram DM and write \'sent in DM\'.';
@@ -132,11 +133,12 @@ function buildRequestForm_(form) {
   form.addListItem().setTitle(RQ.page).setRequired(true)
       .setChoiceValues(Object.keys(PAGES).map(function (k) { return k + ' (@' + HANDLES[PAGES[k]] + ')'; }));
   form.addTextItem().setTitle(RQ.name).setHelpText('விருப்பம் / Optional');
-  form.addTextItem().setTitle(RQ.email).setRequired(true).setHelpText('பதில் அனுப்ப இது தேவை. / We need this to reply to you.')
-      .setValidation(FormApp.createTextValidation().setHelpText('சரியான மின்னஞ்சல் / Enter a valid email').requireTextIsEmail().build());
-  form.addTextItem().setTitle(RQ.phone).setHelpText('விருப்பம் / Optional')
-      .setValidation(FormApp.createTextValidation().setHelpText('எண்கள் மட்டும் / Digits only, e.g. 9876543210')
-                     .requireTextMatchesPattern('^\\+?[0-9 -]{10,15}$').build());
+  // owner 16 Dec: email OR phone - one of them is enough (Google Forms cannot require "one of two" questions, so it is one question)
+  form.addTextItem().setTitle(RQ.contact).setRequired(true)
+      .setHelpText('ஏதேனும் ஒன்று போதும் - பதில் அளிக்க இது தேவை. / Either one is enough - we need it to reply to you.')
+      .setValidation(FormApp.createTextValidation()
+                     .setHelpText('சரியான மின்னஞ்சல் அல்லது 10 இலக்க எண் / A valid email or a 10-digit phone number')
+                     .requireTextMatchesPattern(CONTACT_RE).build());
   var type = form.addMultipleChoiceItem().setTitle(RQ.type).setRequired(true);
 
   // news tip
@@ -264,8 +266,9 @@ function notifyOwner_(a, type, promo, lines) {
       : promo.id + ': details missing (pages, brand, title, start or end date), so no sample is made. Fill them in the Promos ' +
         'sheet and set Status to "sample_needed" to get a sample.');
   }
-  var email = String(a[RQ.email] || '').trim(), opts = {};
-  if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) opts.replyTo = email;
+  var contact = String(a[RQ.contact] || '').trim(), opts = {};
+  if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(contact)) opts.replyTo = contact;      // Reply answers the person
+  else if (contact) body = '📞 Phone only - call or WhatsApp: ' + contact + '\n\n' + body;
   GmailApp.sendEmail(owner_(), subject, body, opts);
 }
 

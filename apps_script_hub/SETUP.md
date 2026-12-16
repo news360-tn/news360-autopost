@@ -36,9 +36,9 @@ To switch the existing form over (same form, same sheet, same link):
 4. Open the link in a private window, send one test request, and check that the e-mail arrives.
 
 What the form does:
-- Required: the page, the person's email, and the request type. Everything else is optional.
+- Required: the page, the person's email OR phone number (one question, either is accepted), and the request type. Everything else is optional.
 - Every response comes to the owner's Gmail as **[360 REQUEST] page - type**. Corrections and removals start with **[URGENT]**.
-  Click Reply to answer the person.
+  Click Reply to answer the person (when they gave a phone only, the number is at the top of the e-mail).
 - Only a promotion makes a row in the Promos sheet. With pages, brand, title, start and end date filled in, it gets a sample
   reel as before. Without them, its Status is `incomplete` and no sample is made until the owner sets it to `sample_needed`.
 - The person's email and phone go only to the e-mail and the form responses, never to the Promos sheet.

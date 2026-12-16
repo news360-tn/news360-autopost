@@ -1,4 +1,4 @@
-"""owner 16 Dec: the Promo Hub's form is the public request form for every page - page, email and request type are the only required
+"""owner 16 Dec: the Promo Hub's form is the public request form for every page - page, email-or-phone and request type are the only required
 questions, every response is e-mailed to the owner (Reply goes to the person), only a promotion makes a Promos row (an incomplete
 one is never sampled), the sponsor's email / phone never go into the Promos sheet, and there is no File upload (it forces a sign-in).
 Runs the real PromoHub.gs in node with stand-ins for Google."""
@@ -47,13 +47,15 @@ out.typeChoices = items.find(i => i.title === ctx.RQ.type).choices;
 out.pageChoices = items.find(i => i.title === ctx.RQ.page).choices;
 const submit = a => ctx.onPromoSubmit({response: {getItemResponses: () => Object.keys(a).map(t => ({
   getItem: () => ({getTitle: () => t, getType: () => 'TEXT'}), getResponse: () => a[t]}))}});
-const P = ctx.RQ.page, E = ctx.RQ.email, T = ctx.RQ.type, Q = ctx.Q;
-submit({[P]: 'ஈரோடு 360 (@erode360.official)', [E]: 'a@b.in', [ctx.RQ.phone]: '9876543210', [T]: ctx.RT.news, 'என்ன நடந்தது? / What happened?': 'x'});
-submit({[P]: 'கரூர் 360 (@karur360.official)', [E]: 'c@d.in', [T]: ctx.RT.del});
-submit({[P]: 'சேலம் 360 (@salem360.official)', [E]: 'e@f.in', [ctx.RQ.phone]: '9123456789', [T]: ctx.RT.promo, [Q.brand]: 'Shop',
+const P = ctx.RQ.page, E = ctx.RQ.contact, T = ctx.RQ.type, Q = ctx.Q;
+submit({[P]: 'ஈரோடு 360 (@erode360.official)', [E]: 'a@b.in', [T]: ctx.RT.news, 'என்ன நடந்தது? / What happened?': '9876543210 called'});
+submit({[P]: 'கரூர் 360 (@karur360.official)', [E]: '98765 43210', [T]: ctx.RT.del});
+submit({[P]: 'சேலம் 360 (@salem360.official)', [E]: '9123456789', [T]: ctx.RT.promo, [Q.brand]: 'Shop',
         [Q.title]: 'Sale', [Q.start]: '2026-12-20', [Q.end]: '2026-12-25', [ctx.RQ.logo]: 'https://drive.google.com/x'});
 submit({[P]: 'சேலம் 360 (@salem360.official)', [E]: 'g@h.in', [T]: ctx.RT.promo, [Q.brand]: 'Half'});
 submit({[Q.pages]: ['ஈரோடு 360'], [Q.brand]: 'Old', [Q.title]: 'T', [Q.start]: '2026-12-20', [Q.end]: '2026-12-21'});
+const re = new RegExp(ctx.CONTACT_RE);
+out.re = ['a@b.in', '9876543210', '+91 98765 43210', ' x@y.co ', 'abc', '12345', 'a@b', '98765'].map(x => re.test(x));
 out.mails = mails; out.rows = rows;
 process.stdout.write(JSON.stringify(out));
 """
@@ -70,7 +72,7 @@ class RequestForm(unittest.TestCase):
 
     def test_only_page_email_type_required(self):
         self.assertEqual(3, len(self.o["required"]))
-        self.assertTrue(any("Email" in t for t in self.o["required"]))
+        self.assertTrue(any("Email or phone" in t for t in self.o["required"]))
         self.assertTrue(any("Which page" in t for t in self.o["required"]))
         self.assertTrue(any("request" in t for t in self.o["required"]))
 
@@ -93,7 +95,12 @@ class RequestForm(unittest.TestCase):
         self.assertIn("ஈரோடு 360", m[0]["s"])
         self.assertIn("9876543210", m[0]["b"])
         self.assertTrue(m[1]["s"].startswith("[URGENT] "))
+        self.assertNotIn("replyTo", m[1]["o"])      # phone only: no Reply-To, the number is at the top
+        self.assertTrue(m[1]["b"].startswith("📞 Phone only - call or WhatsApp: 98765 43210"))
         self.assertFalse(m[0]["s"].startswith("[URGENT]"))
+
+    def test_email_or_phone_accepted(self):
+        self.assertEqual([True, True, True, True, False, False, False, False], self.o["re"])
 
     def test_only_promotions_make_rows(self):
         rows = self.o["rows"]
