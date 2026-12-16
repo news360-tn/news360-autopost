@@ -70,6 +70,12 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-16 | `8cfa673` | Request form: no optional wording anywhere |
+| 2026-12-16 | `1a1d5cc` | stories shared / Instagram pause |
+| 2026-12-16 | `c4789a7` | stories shared / Instagram pause |
+| 2026-12-16 | `872139a` | stories shared / Instagram pause |
+| 2026-12-16 | `14de9c5` | powercut: notices written |
+| 2026-12-16 | `36a3200` | stories shared / Instagram pause |
 | 2026-12-16 | `9e93eed` | Request form: label every optional question as optional (help text only) |
 | 2026-12-16 | `f5536e8` | Request form: welcome first, privacy lines removed, page as visible choices |
 | 2026-12-16 | `106f9bb` | Request form: remove the emergency 112 line from the description |
@@ -94,10 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-16 | `212a985` | stories shared / Instagram pause |
 | 2026-12-16 | `e0af7cf` | stories shared / Instagram pause |
 | 2026-12-16 | `e78ca7e` | stories shared / Instagram pause |
-| 2026-12-16 | `cb3a0c1` | stories shared / Instagram pause |
-| 2026-12-16 | `94106bb` | Request form: one required question for email or phone number |
-| 2026-12-16 | `5920674` | Promo Hub form becomes the public request form for all pages |
-| 2026-12-16 | `84c04e4` | stories shared / Instagram pause |
-| 2026-12-16 | `26e9ba9` | stories shared / Instagram pause |
-| 2026-12-16 | `20f14b0` | powercut: notices written |
 <!-- recent-changes:end -->
