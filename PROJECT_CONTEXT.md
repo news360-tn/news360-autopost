@@ -70,6 +70,7 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-16 | `f5536e8` | Request form: welcome first, privacy lines removed, page as visible choices |
 | 2026-12-16 | `106f9bb` | Request form: remove the emergency 112 line from the description |
 | 2026-12-16 | `465aa74` | stories shared / Instagram pause |
 | 2026-12-16 | `dcbd6f5` | stories shared / Instagram pause |
@@ -99,5 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-16 | `26e9ba9` | stories shared / Instagram pause |
 | 2026-12-16 | `20f14b0` | powercut: notices written |
 | 2026-12-16 | `8308939` | stories shared / Instagram pause |
-| 2026-12-16 | `05a6c71` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
