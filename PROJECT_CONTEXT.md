@@ -70,6 +70,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-16 | `edca9fc` | AI label on (only for AI pictures; YouTube synthetic-media flag); source photos never used: real-photo / watermark-removal code removed |
+| 2026-12-16 | `bec6dda` | powercut: notices written |
+| 2026-12-16 | `570a609` | stories shared / Instagram pause |
+| 2026-12-16 | `80f97b6` | stories shared / Instagram pause |
+| 2026-12-16 | `0b18f81` | stories shared / Instagram pause |
 | 2026-12-16 | `d0090f0` | Legal rules: no guilt words before a verdict, no private phones in crime news, no suicide method, identity protection for adult sexual-offence victims and children in crime news; caption carries the presumption-of-innocence / appeal / Tele-MANAS 14416 line |
 | 2026-12-16 | `76fd073` | stories shared / Instagram pause |
 | 2026-12-16 | `e4bac04` | stories shared / Instagram pause |
@@ -95,9 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-16 | `6d5d1ed` | tests: follow the 15 Dec power-cut headline form (<district> <area> பகுதியில்), cover limit 64; must-topics test checks the rule, not a fixed topic |
 | 2026-12-16 | `c5c0faf` | stories shared / Instagram pause |
 | 2026-12-16 | `2d59baf` | powercut: notices written |
-| 2026-12-16 | `f692b26` | stories shared / Instagram pause |
-| 2026-12-16 | `5d157b9` | goldrate posted |
-| 2026-12-16 | `7f6b83f` | autofix: corrected held news |
-| 2026-12-16 | `5fe2e59` | facebook RN-1292 |
-| 2026-12-16 | `6fb8873` | posted RN-1292 |
 <!-- recent-changes:end -->
