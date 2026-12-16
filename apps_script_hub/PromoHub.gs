@@ -118,8 +118,7 @@ function buildRequestForm_(form) {
     'எங்கள் Instagram செய்திப் பக்கங்களுக்கு செய்தி அனுப்ப, தவறைத் திருத்த, பதிவை நீக்கக் கோர, விளம்பரம் செய்ய இந்தப் படிவம்.\n' +
     'Use this form to send news, ask for a correction or removal, or ask about promotion.\n\n' +
     '🔒 உங்கள் மின்னஞ்சல், தொலைபேசி எண் இந்தக் கோரிக்கைக்குப் பதில் அளிக்க மட்டுமே பயன்படும். யாருடனும் பகிரப்படாது; செய்தியில் வெளியிடப்படாது.\n' +
-    '🔒 Your email and phone are used only to reply to this request. They are never shared or published.\n\n' +
-    '⚠️ அவசரம் என்றால் 112-ஐ அழையுங்கள். / In an emergency, call 112.');
+    '🔒 Your email and phone are used only to reply to this request. They are never shared or published.');
   form.setCollectEmail(false);      // the email is our own question, so nobody has to sign in
   form.setLimitOneResponsePerUser(false);
   form.setAllowResponseEdits(false);
