@@ -1,11 +1,8 @@
-08:59:45 3 held news to fix: ['RN-1290', 'RN-1293', 'RN-1294']
+09:45:18 2 held news to fix: ['RN-1290', 'RN-1294']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: Expecting ',' delimiter: line 41 column 3 (char 1312)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
@@ -18,99 +15,62 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~21036 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~21036 tokens, model takes 4096 - not sent
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
   reel_script leaves out the headline's key number(s) 4 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  stray Tamil sign 'ா' after 'ு' in «ொத்தனுார் »
 ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
+  reel_script leaves out the headline's key number(s) 4 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
 ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3361 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3361 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The draft says the incident happened on December 15, but the article gives no date for the raid; it only says 'நேற்று' (yesterday), so the date is an invented detail.
+  The draft places the area as 'பரமத்தி வேலூர்' (Paramathi Velur), but the article says 'ப.வேலுார்' (P. Velur), which is the same town; this is acceptable, but the draft also says the inspector was 'பரமத்தி வேலூர் இன்ஸ்பெக்டர்' in the caption, consistent with the article, so no issue there. However, the draft's reel_script and caption both state the raid occurred in a 'மளிகைக் கடை' at Pothanur, which matches the article.
+  The draft's reel_script says 'டிசம்பர் 15ஆம் தேதி', a date not present in the article, which is an invented detail (repeated in the caption and slides_spec).
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The draft says the incident happened on December 15, but the article gives no date for the raid; it only says 'நேற்று' (yesterday), so the date is an invented detail.
+  fact-check: The draft places the area as 'பரமத்தி வேலூர்' (Paramathi Velur), but the article says 'ப.வேலுார்' (P. Velur), which is the same town; this is acceptable, but the draft also says the inspector was 'பரமத்தி வேலூர் இன்ஸ்பெக்டர்' in the caption, consistent with the article, so no issue there. However, the draft's reel_script and caption both state the raid occurred in a 'மளிகைக் கடை' at Pothanur, which matches the article.
+  fact-check: The draft's reel_script says 'டிசம்பர் 15ஆம் தேதி', a date not present in the article, which is an invented detail (repeated in the caption and slides_spec).
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The draft says the local police station/town is 'பரமத்தி வேலூர்' (Paramathi Velur), but the article says 'ப.வேலுார்' (P. Velur / Paramathi Velur is the same place name abbreviated, so this is acceptable) — however the draft wrongly places the 'பழைய பைபாஸ் சாலை' search under 'பரமத்தி வேலூர்' in the slides and caption, which is consistent with the article's ப.வேலுார் pass.
-  The article says the owner of the Pothanur grocery shop was Vadivel and that Murugavel was from the same area; the draft's caption says the 'கடை உரிமையாளர்கள்' (shop owners, plural) Vadivel and Murugavel were caught, while the article says only Vadivel is the shop owner and Murugavel is a separate person from the same area, so the description is inaccurate.
-  The date 'டிசம்பர் 15' (December 15) is not stated in the article, which only says 'நேற்று' (yesterday) without a date; this is an invented date.
-  The caption's 'நாள்: டிசம்பர் 15, 2026' presents an invented date, and the article does not give a year or a date at all.
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The draft says the local police station/town is 'பரமத்தி வேலூர்' (Paramathi Velur), but the article says 'ப.வேலுார்' (P. Velur / Paramathi Velur is the same place name abbreviated, so this is acceptable) — however the draft wrongly places the 'பழைய பைபாஸ் சாலை' search under 'பரமத்தி வேலூர்' in the slides and caption, which is consistent with the article's ப.வேலுார் pass.
-  fact-check: The article says the owner of the Pothanur grocery shop was Vadivel and that Murugavel was from the same area; the draft's caption says the 'கடை உரிமையாளர்கள்' (shop owners, plural) Vadivel and Murugavel were caught, while the article says only Vadivel is the shop owner and Murugavel is a separate person from the same area, so the description is inaccurate.
-  fact-check: The date 'டிசம்பர் 15' (December 15) is not stated in the article, which only says 'நேற்று' (yesterday) without a date; this is an invented date.
-  fact-check: The caption's 'நாள்: டிசம்பர் 15, 2026' presents an invented date, and the article does not give a year or a date at all.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2830 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2830 tokens, model takes 4096 - not sent
-viral: caption - பரமத்தி வேலூர் அருகே பொத்தனூரில் 10 கிலோ குட்கா பறிமுதல்: 4 பேருக்கு காப்பு
-09:00:17 RN-1290 NOT fixed (try 1 of 3 ): still held: held: fact-check problems - event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article bo
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~21437 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~21437 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3556 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3556 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The reel_script says the camp was 'conducted by' Namakkal Uzhavar Sandhai, which matches the article, but slide 2 line 'இலவச பஸ், குலுக்கல் முறையில் கடை ஒதுக்கீடு' mixes two facts into one line (free buses and stall allotment by lottery) - acceptable as listed, but slide 3 title 'யார் பங்கேற்பு?' lists Sekar as 'தலைமை' which is correct; no clear factual error found in the slides.
-  The caption describes the camp as 'உழவர் சந்தை நிர்வாக அலுவலர் சேகர் தலைமை வகித்தார்' with a 👮 police emoji, which is misleading decoration but not a factual claim.
-  The caption's 'விலை நிர்ணயம் பற்றி விவசாயிகள் தெரிந்துகொள்ளலாம்' in the 📌 line is a generic tip, not from the article but not a factual claim about events.
-  The reel_script states 'உழவர் சந்தை நடைமுறைகள், விலை நிர்ணயம், மொத்த விலை, சில்லரை விலை குறித்து அவர் விளக்கினார்' - the article says 'சேகரம் செய்தல்' (collection) of wholesale/retail prices, which is a slight meaning shift (accuracy of 'விளக்கினார்' vs. the article's topic list is fine).
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The reel_script says the camp was 'conducted by' Namakkal Uzhavar Sandhai, which matches the article, but slide 2 line 'இலவச பஸ், குலுக்கல் முறையில் கடை ஒதுக்கீடு' mixes two facts into one line (free buses and stall allotment by lottery) - acceptable as listed, but slide 3 title 'யார் பங்கேற்பு?' lists Sekar as 'தலைமை' which is correct; no clear factual error found in the slides.
-  fact-check: The caption describes the camp as 'உழவர் சந்தை நிர்வாக அலுவலர் சேகர் தலைமை வகித்தார்' with a 👮 police emoji, which is misleading decoration but not a factual claim.
-  fact-check: The caption's 'விலை நிர்ணயம் பற்றி விவசாயிகள் தெரிந்துகொள்ளலாம்' in the 📌 line is a generic tip, not from the article but not a factual claim about events.
-  fact-check: The reel_script states 'உழவர் சந்தை நடைமுறைகள், விலை நிர்ணயம், மொத்த விலை, சில்லரை விலை குறித்து அவர் விளக்கினார்' - the article says 'சேகரம் செய்தல்' (collection) of wholesale/retail prices, which is a slight meaning shift (accuracy of 'விளக்கினார்' vs. the article's topic list is fine).
-ok anthropic/claude-haiku-5-5
+proofread skipped: no free model answered: None
+viral: caption - பொத்தனூரில் 10 கிலோ குட்கா பறிமுதல்: 4 பேர் கைது
+09:46:06 RN-1290 FIXED - posts with the corrected text: பொத்தனூரில் 10 கிலோ குட்கா பறிமுதல்: 4 பேர் கைது
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
+free models unavailable: no free model answered: None
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 0 problems
-claude rewrite 2 anthropic/claude-haiku-5-5: 0 problems
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3411 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3411 tokens, model takes 4096 - not sent
-viral: caption - நாமக்கல் உழவர் சந்தை: கொல்லிமலை மங்களம்பட்டியில் விவசாயிகளுக்கான விழிப்புணர்வு ம
-09:00:44 RN-1293 FIXED - posts with the corrected text: நாமக்கல் உழவர் சந்தை: கொல்லிமலை மங்களம்பட்டியில் விவசாயிகளுக்கான விழிப்புணர்வு ம
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~21368 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~21368 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
   event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
   event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  slide 1 title longer than 18 characters
+  stray Tamil sign 'ா' after 'ு' in «ொத்தனுார் »
+  stray Tamil sign 'ா' after 'ு' in «ொத்தனுார் »
   caption misses facts of the article (put every one in 📰 முழு விவரம்): 063709939 ('https://images.dinamalar.com/data/gallery_2024/gallerye_0637'); 4404891 ('https://images.dinamalar.com/data/gallery_2024/gallerye_0637')
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
   event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
   event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  slide 1 title longer than 18 characters
   caption misses facts of the article (put every one in 📰 முழு விவரம்): 063709939 ('https://images.dinamalar.com/data/gallery_2024/gallerye_0637'); 4404891 ('https://images.dinamalar.com/data/gallery_2024/gallerye_0637')
 ok anthropic/claude-haiku-5-5
 claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
   event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
   event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  slide 1 title longer than 18 characters
+  hl1 is 52 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
   caption misses facts of the article (put every one in 📰 முழு விவரம்): 063709939 ('https://images.dinamalar.com/data/gallery_2024/gallerye_0637'); 4404891 ('https://images.dinamalar.com/data/gallery_2024/gallerye_0637')
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - பரமத்தி வேலூர் உட்பட பல கோவில்களில் சஷ்டி சிறப்பு வழிபாடு
-09:01:16 RN-1294 NOT fixed (try 1 of 2 ): still held: held: fact-check problems - event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article bo
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3509 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3509 tokens, model takes 4096 - not sent
+viral: caption - பரமத்தி வேலூர் சுற்றுப்பகுதி முருகன் கோவில்களில் சஷ்டி சிறப்பு வழிபாடு
+09:46:36 RN-1294 NOT fixed (try 2 of 2 ): still held: held: fact-check problems - event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article bo
