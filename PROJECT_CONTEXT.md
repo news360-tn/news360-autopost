@@ -70,6 +70,14 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-16 | `106f9bb` | Request form: remove the emergency 112 line from the description |
+| 2026-12-16 | `465aa74` | stories shared / Instagram pause |
+| 2026-12-16 | `dcbd6f5` | stories shared / Instagram pause |
+| 2026-12-16 | `84dc307` | autofix: corrected held news |
+| 2026-12-16 | `8f3934b` | stories shared / Instagram pause |
+| 2026-12-16 | `8dd9ad2` | stories shared / Instagram pause |
+| 2026-12-16 | `b5a6443` | stories shared / Instagram pause |
+| 2026-12-16 | `e873a6a` | powercut: notices written |
 | 2026-12-16 | `cd889a7` | stories shared / Instagram pause |
 | 2026-12-16 | `a6f331e` | Request form: general success message; per-type thank-you e-mail to people who gave an e-mail |
 | 2026-12-16 | `0a75ad7` | Request form: one question per screen, disclaimer and yes/no for removals, welcome line |
@@ -92,12 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-16 | `20f14b0` | powercut: notices written |
 | 2026-12-16 | `8308939` | stories shared / Instagram pause |
 | 2026-12-16 | `05a6c71` | stories shared / Instagram pause |
-| 2026-12-16 | `5cb5358` | stories shared / Instagram pause |
-| 2026-12-16 | `854cfc8` | autofix: corrected held news |
-| 2026-12-16 | `e3e872b` | stories shared / Instagram pause |
-| 2026-12-16 | `65c9fd4` | stories shared / Instagram pause |
-| 2026-12-16 | `3dd1d85` | stories shared / Instagram pause |
-| 2026-12-16 | `c7949a4` | powercut: notices written |
-| 2026-12-16 | `d34280a` | stories shared / Instagram pause |
-| 2026-12-16 | `57ac0c3` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
