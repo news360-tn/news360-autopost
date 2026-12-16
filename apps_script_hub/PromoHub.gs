@@ -127,17 +127,8 @@ function buildRequestForm_(form) {
   form.setProgressBar(true);
   form.setAcceptingResponses(true);
   try { form.setRequireLogin(false); } catch (err) {}      // exists only for Workspace accounts
-  form.setConfirmationMessage('நன்றி! உங்கள் கோரிக்கை கிடைத்தது. திருத்தம் / நீக்கக் கோரிக்கைகளை முன்னுரிமையுடன் பார்த்து, உங்கள் மின்னஞ்சலுக்குப் பதில் அளிப்போம்.\n' +
-    'Thank you! We received your request. Corrections and removals are handled first; we will reply to your email.');
-
-  // owner 16 Dec (one question per screen): every question is its own section. The section break that starts the next
-  // branch ends the previous branch (same convention as before), and the type question routes to the first section of its branch.
-  var DISCLAIMER = '⚠️ முக்கிய அறிவிப்பு: நாங்கள் பொருந்தும் சட்டங்களைப் பின்பற்றுகிறோம். பொதுவில் கிடைக்கும் ஆதாரங்களின் அடிப்படையில் ' +
-    'செய்திகளை வெளியிடுகிறோம். காப்புரிமை அல்லது தனிப்பட்ட உரிமை சார்ந்த நீக்கக் கோரிக்கைகளை கவனமாகப் பரிசீலிப்போம்.\n' +
-    'We follow applicable laws. Copyright or personal-rights removal requests are carefully reviewed.';
-  var NEXT = FormApp.PageNavigationType.CONTINUE, END = FormApp.PageNavigationType.SUBMIT;
-  function step(group, help) { return form.addPageBreakItem().setTitle(group).setHelpText(help || ''); }
-  var first = {};
+  form.setConfirmationMessage('✅ உங்கள் கோரிக்கை வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது! விரைவில் நடவடிக்கை எடுப்போம்.\n' +
+    'Your request was submitted successfully. We will act on it soon.');
 
   // the first screen: which page, then email or phone, then what they want
   form.addListItem().setTitle(RQ.page).setRequired(true)
@@ -282,7 +273,25 @@ function onPromoSubmit(e) {
   var type = String(a[RQ.type] || RT.promo);      // a response from the old promotion-only form has no type
   var promo = type === RT.promo ? addPromo_(a, files) : null;
   try { notifyOwner_(a, type, promo, lines); } catch (err) { console.log('owner e-mail not sent: ' + err); }
+  try { confirmRequester_(a, type); } catch (err) { console.log('requester e-mail not sent: ' + err); }
 }
+
+// owner 16 Dec: after a full submission, a short thank-you e-mail to the person (only if they gave an e-mail address).
+// Phone-only people get nothing here. Wording is kept general: no details of what happens next.
+var CONFIRM = {};
+CONFIRM[RT.news] = ['உங்கள் செய்திக் குறிப்பு கிடைத்தது. விரைவில் பார்ப்போம்.', 'We received your news tip. We will look at it soon.'];
+CONFIRM[RT.corr] = ['உங்கள் திருத்தக் கோரிக்கை கிடைத்தது. சீக்கிரம் பண்ணிடுவோம்.', 'We received your correction request. We will act on it soon.'];
+CONFIRM[RT.del] = ['உங்கள் நீக்கக் கோரிக்கை கிடைத்தது. சீக்கிரம் பண்ணிடுவோம்.', 'We received your removal request. We will act on it soon.'];
+CONFIRM[RT.promo] = ['உங்கள் விளம்பரக் கோரிக்கை கிடைத்தது. சீக்கிரமாக கண்டக்ட் பண்ணுவோம்.', 'We received your promotion request. We will conduct it soon.'];
+CONFIRM[RT.other] = ['உங்கள் கோரிக்கை கிடைத்தது. விரைவில் பதில் அளிப்போம்.', 'We received your request. We will reply soon.'];
+
+function confirmRequester_(a, type) {
+  var to = String(a[RQ.contact] || '').trim();
+  if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(to) || !CONFIRM[type]) return;
+  var c = CONFIRM[type];
+  GmailApp.sendEmail(to, '360 News - கோரிக்கை கிடைத்தது / Request received', c[0] + '\n\n' + c[1] + '\n\n— 360 News');
+}
+
 
 function addPromo_(a, files) {
   var chosen = [].concat(a[Q.pages] || []);
