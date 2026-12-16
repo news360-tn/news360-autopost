@@ -259,7 +259,12 @@ function notifyOwner_(a, type, promo, lines) {
   var page = String(a[RQ.page] || a[Q.pages] || '?').split(' (@')[0];
   var urgent = type === RT.corr || type === RT.del ? '[URGENT] ' : '';
   var subject = urgent + '[360 REQUEST] ' + page + ' - ' + type.replace(/^\S+\s+/, '') + (promo ? ' ' + promo.id : '');
-  var body = lines.join('\n\n');
+  var next = type === RT.del ? 'ACTION: Check the post. If it matches, delete it (only after the requester confirmed).'
+           : type === RT.corr ? 'ACTION: Check the proof link. If correct, update the post and repost it.'
+           : type === RT.news ? 'ACTION: Check the tip and source. Decide whether to publish.'
+           : type === RT.promo ? 'ACTION: See the promo status below.'
+           : 'ACTION: Read and reply to the requester.';
+  var body = next + '\n\n' + lines.join('\n\n');
   if (promo) {
     body += '\n\n---\n' + (promo.status === 'sample_needed'
       ? promo.id + ': a sample reel will be e-mailed to you. The ad runs only after you reply APPROVED.'
