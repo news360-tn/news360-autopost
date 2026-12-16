@@ -70,6 +70,17 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-16 | `0c7f279` | Request mail: add a clear ACTION line per request type |
+| 2026-12-16 | `6f361c6` | stories shared / Instagram pause |
+| 2026-12-16 | `570cf80` | stories shared / Instagram pause |
+| 2026-12-16 | `d0077c3` | stories shared / Instagram pause |
+| 2026-12-16 | `58e3dcf` | stories shared / Instagram pause |
+| 2026-12-16 | `cdf966e` | powercut: notices written |
+| 2026-12-16 | `15fb959` | autofix: corrected held news |
+| 2026-12-16 | `212a985` | stories shared / Instagram pause |
+| 2026-12-16 | `e0af7cf` | stories shared / Instagram pause |
+| 2026-12-16 | `e78ca7e` | stories shared / Instagram pause |
+| 2026-12-16 | `cb3a0c1` | stories shared / Instagram pause |
 | 2026-12-16 | `94106bb` | Request form: one required question for email or phone number |
 | 2026-12-16 | `5920674` | Promo Hub form becomes the public request form for all pages |
 | 2026-12-16 | `84c04e4` | stories shared / Instagram pause |
@@ -89,15 +100,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-16 | `2de1855` | stories shared / Instagram pause |
 | 2026-12-16 | `59f3a5b` | stories shared / Instagram pause |
 | 2026-12-16 | `da4cee5` | tests: AI-tag test follows the removed real-photo code |
-| 2026-12-16 | `cc7ef1e` | stories shared / Instagram pause |
-| 2026-12-16 | `b0302ec` | autofix: corrected held news |
-| 2026-12-16 | `9f56ddc` | stories shared / Instagram pause |
-| 2026-12-16 | `edca9fc` | AI label on (only for AI pictures; YouTube synthetic-media flag); source photos never used: real-photo / watermark-removal code removed |
-| 2026-12-16 | `bec6dda` | powercut: notices written |
-| 2026-12-16 | `570a609` | stories shared / Instagram pause |
-| 2026-12-16 | `80f97b6` | stories shared / Instagram pause |
-| 2026-12-16 | `0b18f81` | stories shared / Instagram pause |
-| 2026-12-16 | `d0090f0` | Legal rules: no guilt words before a verdict, no private phones in crime news, no suicide method, identity protection for adult sexual-offence victims and children in crime news; caption carries the presumption-of-innocence / appeal / Tele-MANAS 14416 line |
-| 2026-12-16 | `76fd073` | stories shared / Instagram pause |
-| 2026-12-16 | `e4bac04` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
