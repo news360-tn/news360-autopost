@@ -1,4 +1,14 @@
-writing [R]: நகைக்கடை உரிமையாளரை மிரட்டி ரூ.21 லட்சம் பறிப்பு காரையும் எட
+writing [R]: வாரச்சந்தையில் டூவீலர் திருட்டு - Dinakaran
+writing [N]: திருச்செங்கோடு அருகே பள்ளி மாணவிகளுக்கு தற்காப்பு கலை பயிற்ச
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+writing [N]: மாநகராட்சியில் துப்புரவு ஆய்வாளருக்கு கூடுதல் பொறுப்பு - Din
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -11,76 +21,149 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (13s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok gemini/gemini-3.6-flash (43s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.6-flash (43s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  reel_script must tell how the story ENDED, as the article's last lines say ('மாநகராட்சியில் துப்புரவு ஆய்வாளருக்கு கூடுதல் பொறுப்பு - Dinakaran') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~23229 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~23229 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~21707 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~21707 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 26 ('இந்நிலையில், கிருஷ்ணகிரியை சேர்ந்த தனியார் நிறுவனம் மூலம், ந')
-  known issue guilt_word_before_verdict: cards calls a person guilty before any court verdict ('குற்றவாளிகள்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
+  slides must have 3 or 4 items
+  reel_script must tell how the story ENDED, as the article's last lines say ('மாநகராட்சியில் துப்புரவு ஆய்வாளருக்கு கூடுதல் பொறுப்பு - Dinakaran') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  slide 1 line 2 longer than 60 characters
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  slides must have 3 or 4 items
+  reel_script must tell how the story ENDED, as the article's last lines say ('மாநகராட்சியில் துப்புரவு ஆய்வாளருக்கு கூடுதல் பொறுப்பு - Dinakaran') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 26 ('இந்நிலையில், கிருஷ்ணகிரியை சேர்ந்த தனியார் நிறுவனம் மூலம், ந')
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  reel_script must tell how the story ENDED, as the article's last lines say ('மாநகராட்சியில் துப்புரவு ஆய்வாளருக்கு கூடுதல் பொறுப்பு - Dinakaran') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
 proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
 
-viral: voice send line, caption - ராசிபுரம் அருகே நகைக்கடை உரிமையாளரிடம் ரூ.21 லட்சம், கார் பறிப்பு: மர்ம நபர்கள் 
+viral: caption - நாமக்கல் மாநகராட்சியில் துப்புரவு ஆய்வாளருக்கு கூடுதல் பொறுப்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3495 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
+ok groq/allam-2-7b (0s)
+image brief failed, using the writer's scenes: 'list' object has no attribute 'get'
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-ok anthropic/claude-haiku-5-5
+ok groq/openai/gpt-oss-20b (2s)
 imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
 imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
 imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
 
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
 
 imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
 
 imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
 
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
 imagegen: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing."}
-images NOT made for 'Rasipuram: jewellery shop owner robbed o': all image models failed: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing."}
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261217-0139","first":"RN-1304"}
+images NOT made for 'Namakkal Corporation: sanitary inspector': all image models failed: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing."}
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2698 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2698 tokens, model takes 4096 - not sent
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261217-0444","first":"RN-1305"}
 posting job started at once
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The article says the theft happened 'yesterday evening' relative to the article date (டிச.17 dateline means 16 December), so the date December 16 is consistent; however the draft also adds the detail that the vehicle was 'the son's two-wheeler' (article: மகனின் டூவீலர் — consistent), so no issue there.
+  Caption and reel_script say Ezhumalai went 'with his wife' — the article says மனைவியுடன, consistent.
+  Slide 3 line 'வாகனங்களைப் பூட்டி பாதுகாப்பாக நிறுத்துங்கள்' is an added safety advice not present in the article, i.e. an invented detail in slides_spec and caption ('💡 வாகனங்களை எப்போதும் பூட்டி பாதுகாப்பான இடத்தில் நிறுத்துங்கள்').
+  Slide 1 line 'டிசம்பர் 16 மாலை காய்கறி வாங்கச் சென்றபோது சம்பவம்' and the caption's 'மகனின் டூவீலரில்' are consistent, but the caption's 'காய்கறி வாங்கச் சென்றார்' is consistent as well; no further unsupported facts found.
+claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The article says the theft happened 'yesterday evening' relative to the article date (டிச.17 dateline means 16 December), so the date December 16 is consistent; however the draft also adds the detail that the vehicle was 'the son's two-wheeler' (article: மகனின் டூவீலர் — consistent), so no issue there.
+  fact-check: Caption and reel_script say Ezhumalai went 'with his wife' — the article says மனைவியுடன, consistent.
+  fact-check: Slide 3 line 'வாகனங்களைப் பூட்டி பாதுகாப்பாக நிறுத்துங்கள்' is an added safety advice not present in the article, i.e. an invented detail in slides_spec and caption ('💡 வாகனங்களை எப்போதும் பூட்டி பாதுகாப்பான இடத்தில் நிறுத்துங்கள்').
+  fact-check: Slide 1 line 'டிசம்பர் 16 மாலை காய்கறி வாங்கச் சென்றபோது சம்பவம்' and the caption's 'மகனின் டூவீலரில்' are consistent, but the caption's 'காய்கறி வாங்கச் சென்றார்' is consistent as well; no further unsupported facts found.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+too large for groq/allam-2-7b - skipped for 30 min
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  The article gives the date as டிச.17 (dateline) and says the theft happened 'நேற்று மாலை', i.e. 16 December; the draft's date of December 16 is consistent with this, so no problem there. However, the reel_script and caption state the vehicle was stolen 'காய்கறி வாங்கிக்கொண்டு திரும்பி வந்தபோது' which matches the article, so no issue. (No confirmed problems found.)
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: The article gives the date as டிச.17 (dateline) and says the theft happened 'நேற்று மாலை', i.e. 16 December; the draft's date of December 16 is consistent with this, so no problem there. However, the reel_script and caption state the vehicle was stolen 'காய்கறி வாங்கிக்கொண்டு திரும்பி வந்தபோது' which matches the article, so no issue. (No confirmed problems found.)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: voice send line, caption - மல்லசமுத்திரத்தில் வாரச்சந்தையில் டூவீலர் திருட்டு: போலீசார் வழக்கு பதிவு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261217-0444","first":"RN-1306"}
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: voice send line, caption - திருச்செங்கோடு அருகே மாணவிகளுக்கு தற்காப்பு கலை பயிற்சி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261217-0445","first":"RN-1307"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
 write round: 4 news waiting in the queue (written in priority order)
-candidate filter: collected=3, already filed=1
-to write: 1 Rasipuram + 2 other district candidates (max 200 + 200 stories)
-daily maximum 30: 2 written today - this round writes at most 1 + 27
-candidates waiting: 1 Rasipuram, 2 Namakkal; time left 29 min
-try (N) manual=False: சென்னையில் முட்டை விலை அதிகரிக்குமா? நாமக்கல் கோழிப்பண்ணையாள
-try (N) manual=False: கிறிஸ்துமஸ், புத்தாண்டு எதிரொலி முட்டை விலை அடுத்தடுத்து உயர
-try (R) manual=False: நகைக்கடை உரிமையாளரை மிரட்டி ரூ.21 லட்சம் பறிப்பு காரையும் எட
-skip (N) similar to a filed story: சென்னையில் முட்டை விலை அதிகரிக்குமா? நாமக்கல் கோழி
-skip (N) similar to a filed story: கிறிஸ்துமஸ், புத்தாண்டு எதிரொலி முட்டை விலை அடுத்த
-auto images failed for 'Rasipuram: jewellery shop owner robbed o': all image models failed: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your bala -> images-needed email
+candidate filter: collected=4
+to write: 1 Rasipuram + 3 other district candidates (max 200 + 200 stories)
+daily maximum 30: 3 written today - this round writes at most 1 + 26
+candidates waiting: 1 Rasipuram, 3 Namakkal; time left 29 min
+try (R) manual=False: வாரச்சந்தையில் டூவீலர் திருட்டு - Dinakaran
+try (N) manual=False: திருச்செங்கோடு அருகே பள்ளி மாணவிகளுக்கு தற்காப்பு கலை பயிற்ச
+try (N) manual=False: முட்டை விலை ஒரு வாரத்தில் 40 காசு அதிகரிப்பு - Dinakaran - D
+skip (N) same event as RN-1300: முட்டை விலை ஒரு வாரத்தில் 40 காசு அதிகரிப்பு - Din
+try (N) manual=False: மாநகராட்சியில் துப்புரவு ஆய்வாளருக்கு கூடுதல் பொறுப்பு - Din
+auto images failed for 'Namakkal Corporation: sanitary inspector': all image models failed: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your bala -> images-needed email
 auto images: 0 of 1 stories ({})
 posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 2}, done={'R': 1, 'N': 0}, time left 27 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 1 Rasipuram + 0 Namakkal (targets 200 + 200)
+auto images: 0 of 1 stories ({})
+auto images: 0 of 1 stories ({})
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 3}, done={'R': 1, 'N': 2}, time left 27 min
+carousel for 0 of 3 stories, the rest reel only
+filed: 1 Rasipuram + 2 Namakkal (targets 200 + 200)
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
-stories: 1
+All News sheet: {"ok":true,"added":0,"updated":3} 
+stories: 3
