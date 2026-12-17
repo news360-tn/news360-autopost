@@ -1,6 +1,6 @@
-10:22:19 3 held news to fix: ['RN-1309', 'RN-1312', 'RN-1321']
+11:03:45 1 held news to fix: ['RN-1309']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -11,104 +11,40 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~21858 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~21858 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  known issue meta_article: cards talks about the article instead of the news ('விவரம் வெளியாகவில்லை') - rewrite so it does not happen again
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
   event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
   event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free fact-check unavailable, using Claude: no free model answered: None
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 1 problems
-  The article says the place is ப.வேலுார் (P. Velur), but the draft writes பரமத்தி வேலூர் (Paramathi Velur) in the reel_script, slides_spec loc/slide 3, and caption; the place name differs from the article.
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: The article says the place is ப.வேலுார் (P. Velur), but the draft writes பரமத்தி வேலூர் (Paramathi Velur) in the reel_script, slides_spec loc/slide 3, and caption; the place name differs from the article.
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2886 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2886 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2691 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2691 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  The article says the place is 'ப.வேலுார்' (Velur / P. Velur), but the draft changes it to 'பரமத்தி வேலூர்' (Paramathi Velur) in the reel_script, slides_spec loc, and caption. The article does not mention Paramathi.
+  The article says the police arrested him, but the caption adds 'பரமத்தி வேலூர் போலீசாரால்', which is a police-station detail not in the article (the article names only 'ப.வேலுார் போலீசார').
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: The article says the place is 'ப.வேலுார்' (Velur / P. Velur), but the draft changes it to 'பரமத்தி வேலூர்' (Paramathi Velur) in the reel_script, slides_spec loc, and caption. The article does not mention Paramathi.
+  fact-check: The article says the police arrested him, but the caption adds 'பரமத்தி வேலூர் போலீசாரால்', which is a police-station detail not in the article (the article names only 'ப.வேலுார் போலீசார').
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2799 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2799 tokens, model takes 4096 - not sent
 viral: voice send line, caption - பாண்டமங்கலத்தில் வெளி மாநில லாட்டரி விற்ற ஏஜென்ட் கைது
-10:23:50 RN-1309 NOT fixed (try 2 of 3 ): still held: held: fact-check problems - fact-check: The article says the place is ப.வேலுார் (P. Velur), but the draft writes பரமத்தி வேலூர் (Paramathi Velur) in the reel_script, slides_spec loc/slide 
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: None
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 5 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  slide 2 line 2 is cut off mid-phrase ('செயலாளர்: பிரசாத்') - write a complete short phrase
-  known issue card_cut_mid_phrase: card cut off mid-phrase ('செயலாளர்: பிரசாத்') - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  slide 2 line 2 is cut off mid-phrase ('செயலாளர்: பிரசாத்') - write a complete short phrase
-  known issue card_cut_mid_phrase: card cut off mid-phrase ('செயலாளர்: பிரசாத்') - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  hl1 is 45 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  slide 2 line 2 is cut off mid-phrase ('செயலாளர்: பிரசாத்') - write a complete short phrase
-  known issue card_cut_mid_phrase: card cut off mid-phrase ('செயலாளர்: பிரசாத்') - rewrite so it does not happen again
-hl1 shortened at a natural break: 'பரமத்தி வேலூர் சங்கத்துக்கு புதிய நிர்வாகிகள்' -> 'பரமத்தி வேலூர் புதிய நிர்வாகிகள்'
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-viral: caption - பரமத்தி வேலூர் போட்டோ, வீடியோ சங்கத்துக்கு புதிய நிர்வாகிகள் தேர்வு
-10:24:17 RN-1312 NOT fixed (try 2 of 2 ): still held: held: fact-check problems - event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article bo
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~21878 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~21878 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  slides must have 3 or 4 items
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  stray Tamil sign 'ா' after 'ு' in «ில் துாய்ம»
-  stray Tamil sign 'ா' after 'ு' in «ில் துாய்ம»
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
-too large for groq/allam-2-7b - skipped for 30 min
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 1 problems
-  The draft spells the Tamil word for cleaning as 'துய்மை' in the headline, reel script, slides and caption; the correct spelling is 'தூய்மை' (a spelling error, not a factual error, but the text is ungrammatical/misspelled throughout)
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: The draft spells the Tamil word for cleaning as 'துய்மை' in the headline, reel script, slides and caption; the correct spelling is 'தூய்மை' (a spelling error, not a factual error, but the text is ungrammatical/misspelled throughout)
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-free fact-check unavailable, using Claude: no free model answered: None
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The caption says the area was 'Pallipalayam' and the bridge is over the Cauvery, which matches; however the English line 'Garbage and soil cleared from old Cauvery bridge in Pallipalayam | Namakkal news' adds 'Namakkal' as a location not stated in the article (the caption footer exemption does not cover this English headline text)
-  The reel_script says the garbage and soil removal occurred and the caption calls the work 'அகற்றம்' - the article states the work was done 'நேற்று' (yesterday); the drafts omit the timing, which is acceptable, but the reel_script 'அகற்றப்பட்டன' with no time reference is not an error by itself
-  The reel_script states the danger as an 'அபாயம்' (danger) that the article does not use; the article only says the soil would block the drain pipes and rainwater could not flow smoothly, so 'அபாயம்' is an added characterization
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: The caption says the area was 'Pallipalayam' and the bridge is over the Cauvery, which matches; however the English line 'Garbage and soil cleared from old Cauvery bridge in Pallipalayam | Namakkal news' adds 'Namakkal' as a location not stated in the article (the caption footer exemption does not cover this English headline text)
-  fact-check: The reel_script says the garbage and soil removal occurred and the caption calls the work 'அகற்றம்' - the article states the work was done 'நேற்று' (yesterday); the drafts omit the timing, which is acceptable, but the reel_script 'அகற்றப்பட்டன' with no time reference is not an error by itself
-  fact-check: The reel_script states the danger as an 'அபாயம்' (danger) that the article does not use; the article only says the soil would block the drain pipes and rainwater could not flow smoothly, so 'அபாயம்' is an added characterization
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-viral: voice send line, caption - பள்ளிப்பாளையம் பழைய காவிரி பாலத்தில் துய்மை பணி: குப்பை, மண் அகற்றம்
-10:24:43 RN-1321 NOT fixed (try 2 of 2 ): still held: held: fact-check problems - fact-check: The draft spells the Tamil word for cleaning as 'துய்மை' in the headline, reel script, slides and caption
+11:04:13 RN-1309 NOT fixed (try 3 of 3 ): still held: held: fact-check problems - fact-check: The article says the place is 'ப.வேலுார்' (Velur / P. Velur), but the draft changes it to 'பரமத்தி வேலூர்' (Paramathi Velur) in the reel_script, sli
