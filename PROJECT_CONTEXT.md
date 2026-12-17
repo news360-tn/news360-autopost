@@ -71,6 +71,14 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-17 | `450fe43` | Power cut never lost: no Hold before its day is over; English in brackets out of the voice |
+| 2026-12-17 | `33162a6` | stories shared / Instagram pause |
+| 2026-12-17 | `3c55b43` | stories shared / Instagram pause |
+| 2026-12-17 | `556f12c` | powercut: daily report |
+| 2026-12-17 | `1b7b2ce` | powercut: notices written |
+| 2026-12-17 | `ca680a1` | stories shared / Instagram pause |
+| 2026-12-17 | `ceaea88` | autofix: corrected held news |
+| 2026-12-17 | `1687b9f` | stories shared / Instagram pause |
 | 2026-12-17 | `13613d0` | Power cut: a fast-lane notice whose cut day is over is never posted |
 | 2026-12-17 | `99f0aac` | stories shared / Instagram pause |
 | 2026-12-17 | `8a472a8` | Facebook / YouTube: power cut news, rasipalan and morning gold rate only; gold rate once a day (morning) |
@@ -93,12 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-17 | `5aed2c7` | stories shared / Instagram pause |
 | 2026-12-17 | `21e9d28` | powercut: notices written |
 | 2026-12-17 | `ce06785` | stories shared / Instagram pause |
-| 2026-12-17 | `85489ff` | stories shared / Instagram pause |
-| 2026-12-17 | `41520c2` | autofix: corrected held news |
-| 2026-12-17 | `aadf8b6` | stories shared / Instagram pause |
-| 2026-12-17 | `966a7bb` | stories shared / Instagram pause |
-| 2026-12-17 | `4f97074` | stories shared / Instagram pause |
-| 2026-12-17 | `17cc4b1` | stories shared / Instagram pause |
-| 2026-12-17 | `37635e7` | powercut: notices written |
-| 2026-12-17 | `55a7dbe` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
