@@ -2802,6 +2802,15 @@ def report_failure(row, kind, e):
             ig_pause(PAGE, e, "retry", minutes=wait)
         log(f"NOT POSTED {sid} {kind} (try {n} of {len(RETRY_PLAN_MIN) + 1}) - tried again in {wait} minutes:", str(e)[:200])
         return
+    if is_power_cut(row) and not power_cut_day_passed(row):
+        # owner 17 Dec (Tirupur RN-813, the 17 Dec cut: Hold after 3 Instagram errors, and the next notice of the same cut was refused as its
+        # duplicate - the cut was never posted): a power cut is never put on Hold while its day is not over - tried again every hour
+        v.update(n=len(RETRY_PLAN_MIN), last=datetime.now(timezone.utc).isoformat(timespec="seconds"), error=str(e)[:300],
+                 until=(datetime.now(timezone.utc) + timedelta(minutes=60)).isoformat(timespec="seconds"))
+        st[key] = v
+        _tries_save(st)
+        log(f"NOT POSTED {sid} {kind} (power cut, try {n}) - never on Hold before the cut day is over; tried again in 60 minutes:", str(e)[:200])
+        return
     st.pop(key, None)
     _tries_save(st)
     log(f"NOT POSTED {sid} {kind} after {n} tries - on Hold, the owner gets an e-mail:", str(e)[:200])
