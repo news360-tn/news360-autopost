@@ -1,79 +1,14 @@
-writing [N]: மணல் திருட்டு: 3 இருசக்கர வகனங்கள் பறிமுதல்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free fact-check unavailable, using Claude: no free model answered: None
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 5 problems
-  The draft says the police inspector Umashankar led the inspection/investigation; the article names him as the Velur inspector who went to the spot ("சோதனை நடத்தினா்"), but the reel_script's 'தலைமையிலான போலீசார்' and slide 'தலைமையில் விசாரணை' attribute the investigation to him, which the article does not state (the article says the police are investigating)
-  The reel_script says the 10+ people were 'அப்பகுதியினர் தகவல் தெரிவித்தனர்' and the draft's Tamil 'கட்டித் திருடிச் செல்வதாக' is fine, but the slide claims 'எப்படி நடந்தது' lists '10-க்கு மேற்பட்ட நபர்கள் மணல்' as an incomplete, ungrammatical line with no clear meaning
-  The caption says the 3 vehicles were seized from Nanselu Idaiyaru area but also that Namakkal police/Velur police; the article says 'வேலூர் காவல் துறையினர்' which matches, however the caption states '10-க்கு மேற்பட்டோர் ... திருடிச் சென்றதாக' as fact-like reporting consistent with article; no issue there
-  The slide 'அடுத்து என்ன?' line 'அனிச்சம்பாளையம், பொத்தனூர், ஜேடர்பாளையம், கூடுதுறை' is an incomplete, meaningless Tamil sentence with no verb and does not state what happens in those places (article says sand theft occurs there and activists demand action)
-  The reel_script omits the key fact that social activists have demanded action against sand theft in these areas as a request; it is mentioned, so not missing; however the slide says 'கொட்டப்பட்டன' (were dumped) while article says the sand bags were dumped by the people who fled, which is consistent
-claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
-  fact-check: The draft says the police inspector Umashankar led the inspection/investigation; the article names him as the Velur inspector who went to the spot ("சோதனை நடத்தினா்"), but the reel_script's 'தலைமையிலான போலீசார்' and slide 'தலைமையில் விசாரணை' attribute the investigation to him, which the article does not state (the article says the police are investigating)
-  fact-check: The reel_script says the 10+ people were 'அப்பகுதியினர் தகவல் தெரிவித்தனர்' and the draft's Tamil 'கட்டித் திருடிச் செல்வதாக' is fine, but the slide claims 'எப்படி நடந்தது' lists '10-க்கு மேற்பட்ட நபர்கள் மணல்' as an incomplete, ungrammatical line with no clear meaning
-  fact-check: The caption says the 3 vehicles were seized from Nanselu Idaiyaru area but also that Namakkal police/Velur police; the article says 'வேலூர் காவல் துறையினர்' which matches, however the caption states '10-க்கு மேற்பட்டோர் ... திருடிச் சென்றதாக' as fact-like reporting consistent with article; no issue there
-  fact-check: The slide 'அடுத்து என்ன?' line 'அனிச்சம்பாளையம், பொத்தனூர், ஜேடர்பாளையம், கூடுதுறை' is an incomplete, meaningless Tamil sentence with no verb and does not state what happens in those places (article says sand theft occurs there and activists demand action)
-  fact-check: The reel_script omits the key fact that social activists have demanded action against sand theft in these areas as a request; it is mentioned, so not missing; however the slide says 'கொட்டப்பட்டன' (were dumped) while article says the sand bags were dumped by the people who fled, which is consistent
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-viral: voice send line, caption - பரமத்தி வேலூர் அருகே மணல் திருட்டு: 3 இருசக்கர வாகனங்கள் பறிமுதல்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing."}
-images NOT made for 'Three two-wheelers seized in sand theft ': all image models failed: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your balance at fal.ai/dashboard/billing."}
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261217-1641","first":"RN-1328"}
-posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 2 news waiting in the queue (written in priority order)
-candidate filter: collected=2
-to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
-daily maximum 30: 26 written today - this round writes at most 0 + 4
-candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
-try (N) manual=False: மணல் திருட்டு: 3 இருசக்கர வகனங்கள் பறிமுதல்
-try (N) manual=False: பரமத்தி வேலூா் அருகே செம்மண் கடத்திய லாரி பறிமுதல்
-skip (N) similar to a filed story: பரமத்தி வேலூா் அருகே செம்மண் கடத்திய லாரி பறிமுதல்
-auto images failed for 'Three two-wheelers seized in sand theft ': all image models failed: fal fal-ai/flux/dev 403: {"detail":"User is locked. Reason: Exhausted balance. Top up your bala -> images-needed email
-auto images: 0 of 1 stories ({})
-posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 1}, time left 25 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
-stories: 1
+write round: 1 news waiting in the queue (written in priority order)
+candidate filter: collected=1
+to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)
+daily maximum 30: 27 written today - this round writes at most 0 + 3
+candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min
+try (N) manual=False: முட்டை கொள்முதல் விலை 7-வது நாளாக உயர்வு..!
+skip (N) same event as RN-1300: முட்டை கொள்முதல் விலை 7-வது நாளாக உயர்வு..!
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 0}, time left 29 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written 
+stories: 0
