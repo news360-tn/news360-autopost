@@ -19,7 +19,7 @@ function item(kind) {
   return chain(Object.assign(it, {
     setTitle(t) { it.title = t; return this; }, setRequired(r) { it.required = r; return this; },
     setChoiceValues(v) { it.choices = v; return this; }, setValidation() { it.validation = true; return this; },
-    setGoToPage(g) { it.goTo = g; return this; }, createChoice: (v, pg) => ({v, pg: pg.title}),
+    setGoToPage(g) { it.goTo = g; return this; }, createChoice: (v, pg) => ({v, pg: pg && pg.title !== undefined ? pg.title : pg}),
     setChoices(c) { it.choices = c; return this; },
   }));
 }
@@ -28,7 +28,7 @@ const form = chain({getItems: () => items.slice(), deleteItem: it => items.splic
   form['add' + k + 'Item'] = () => { const i = item(k); items.push(i); return i; };
 });
 const ctx = {
-  FormApp: {ItemType: {FILE_UPLOAD: 'FILE_UPLOAD'}, PageNavigationType: {SUBMIT: 'SUBMIT'},
+  FormApp: {ItemType: {FILE_UPLOAD: 'FILE_UPLOAD'}, PageNavigationType: {SUBMIT: 'SUBMIT', CONTINUE: 'CONTINUE'},
             createTextValidation: () => chain({}), createParagraphTextValidation: () => chain({})},
   Session: {getEffectiveUser: () => ({getEmail: () => 'owner@example.com'})},
   Utilities: {formatDate: () => '2026-12-16 10:00'},

@@ -127,6 +127,16 @@ function buildRequestForm_(form) {
   form.setConfirmationMessage('✅ உங்கள் கோரிக்கை வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது! விரைவில் நடவடிக்கை எடுப்போம்.\n' +
     'Your request was submitted successfully. We will act on it soon.');
 
+  // owner 16 Dec (one question per screen): every question is its own section. The section break that starts the next
+  // branch ends the previous branch (same convention as before), and the type question routes to the first section of its branch.
+  // owner 17 Dec: restored - the 16 Dec success-message change removed these helpers by mistake (step is not defined)
+  var DISCLAIMER = '⚠️ முக்கிய அறிவிப்பு: நாங்கள் பொருந்தும் சட்டங்களைப் பின்பற்றுகிறோம். பொதுவில் கிடைக்கும் ஆதாரங்களின் அடிப்படையில் ' +
+    'செய்திகளை வெளியிடுகிறோம். காப்புரிமை அல்லது தனிப்பட்ட உரிமை சார்ந்த நீக்கக் கோரிக்கைகளை கவனமாகப் பரிசீலிப்போம்.\n' +
+    'We follow applicable laws. Copyright or personal-rights removal requests are carefully reviewed.';
+  var NEXT = FormApp.PageNavigationType.CONTINUE, END = FormApp.PageNavigationType.SUBMIT;
+  function step(group, help) { return form.addPageBreakItem().setTitle(group).setHelpText(help || ''); }
+  var first = {};
+
   // the first screen: which page, then email or phone, then what they want
   form.addMultipleChoiceItem().setTitle(RQ.page).setRequired(true)
       .setChoiceValues(Object.keys(PAGES).map(function (k) { return k + ' (@' + HANDLES[PAGES[k]] + ')'; }));
