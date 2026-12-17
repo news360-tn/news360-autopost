@@ -71,34 +71,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-16 | `8cfa673` | Request form: no optional wording anywhere |
-| 2026-12-16 | `1a1d5cc` | stories shared / Instagram pause |
-| 2026-12-16 | `c4789a7` | stories shared / Instagram pause |
-| 2026-12-16 | `872139a` | stories shared / Instagram pause |
-| 2026-12-16 | `14de9c5` | powercut: notices written |
-| 2026-12-16 | `36a3200` | stories shared / Instagram pause |
-| 2026-12-16 | `9e93eed` | Request form: label every optional question as optional (help text only) |
-| 2026-12-16 | `f5536e8` | Request form: welcome first, privacy lines removed, page as visible choices |
-| 2026-12-16 | `106f9bb` | Request form: remove the emergency 112 line from the description |
-| 2026-12-16 | `465aa74` | stories shared / Instagram pause |
-| 2026-12-16 | `dcbd6f5` | stories shared / Instagram pause |
-| 2026-12-16 | `84dc307` | autofix: corrected held news |
-| 2026-12-16 | `8f3934b` | stories shared / Instagram pause |
-| 2026-12-16 | `8dd9ad2` | stories shared / Instagram pause |
-| 2026-12-16 | `b5a6443` | stories shared / Instagram pause |
-| 2026-12-16 | `e873a6a` | powercut: notices written |
-| 2026-12-16 | `cd889a7` | stories shared / Instagram pause |
-| 2026-12-16 | `a6f331e` | Request form: general success message; per-type thank-you e-mail to people who gave an e-mail |
-| 2026-12-16 | `0a75ad7` | Request form: one question per screen, disclaimer and yes/no for removals, welcome line |
-| 2026-12-16 | `beb7a42` | stories shared / Instagram pause |
-| 2026-12-16 | `0c7f279` | Request mail: add a clear ACTION line per request type |
-| 2026-12-16 | `6f361c6` | stories shared / Instagram pause |
-| 2026-12-16 | `570cf80` | stories shared / Instagram pause |
-| 2026-12-16 | `d0077c3` | stories shared / Instagram pause |
-| 2026-12-16 | `58e3dcf` | stories shared / Instagram pause |
-| 2026-12-16 | `cdf966e` | powercut: notices written |
-| 2026-12-16 | `15fb959` | autofix: corrected held news |
-| 2026-12-16 | `212a985` | stories shared / Instagram pause |
-| 2026-12-16 | `e0af7cf` | stories shared / Instagram pause |
-| 2026-12-16 | `e78ca7e` | stories shared / Instagram pause |
+| 2026-12-17 | `8a472a8` | Facebook / YouTube: power cut news, rasipalan and morning gold rate only; gold rate once a day (morning) |
+| 2026-12-17 | `50c8071` | stories shared / Instagram pause |
+| 2026-12-17 | `fc1289e` | stories shared / Instagram pause |
+| 2026-12-17 | `0110a1a` | stories shared / Instagram pause |
+| 2026-12-17 | `3c0499f` | powercut: notices written |
+| 2026-12-17 | `2f1fb20` | stories shared / Instagram pause |
+| 2026-12-17 | `6801eed` | stories shared / Instagram pause |
+| 2026-12-17 | `f2f7b95` | stories shared / Instagram pause |
+| 2026-12-17 | `f3da0b7` | powercut: notices written |
+| 2026-12-17 | `f36ce2e` | autofix: corrected held news |
+| 2026-12-17 | `8130a76` | facebook RN-1328 |
+| 2026-12-17 | `3f32664` | posted RN-1328 |
+| 2026-12-17 | `3e3c592` | stories shared / Instagram pause |
+| 2026-12-17 | `a0f99c5` | stories shared / Instagram pause |
+| 2026-12-17 | `5a14569` | stories shared / Instagram pause |
+| 2026-12-17 | `661e00e` | stories shared / Instagram pause |
+| 2026-12-17 | `2e7d7de` | stories shared / Instagram pause |
+| 2026-12-17 | `5aed2c7` | stories shared / Instagram pause |
+| 2026-12-17 | `21e9d28` | powercut: notices written |
+| 2026-12-17 | `ce06785` | stories shared / Instagram pause |
+| 2026-12-17 | `85489ff` | stories shared / Instagram pause |
+| 2026-12-17 | `41520c2` | autofix: corrected held news |
+| 2026-12-17 | `aadf8b6` | stories shared / Instagram pause |
+| 2026-12-17 | `966a7bb` | stories shared / Instagram pause |
+| 2026-12-17 | `4f97074` | stories shared / Instagram pause |
+| 2026-12-17 | `17cc4b1` | stories shared / Instagram pause |
+| 2026-12-17 | `37635e7` | powercut: notices written |
+| 2026-12-17 | `55a7dbe` | stories shared / Instagram pause |
+| 2026-12-17 | `3f69a3e` | stories shared / Instagram pause |
+| 2026-12-17 | `06cb086` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
