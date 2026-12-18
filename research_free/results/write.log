@@ -1,20 +1,95 @@
+writing [N]: ஏறுமுகத்தில் முட்டை விலை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (9s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+ok groq/openai/gpt-oss-120b (2s)
+factcheck by groq/openai/gpt-oss-120b: 4 problems
+  Reel script states the meeting was on December 18, which is not mentioned in the article
+  Slide 2 of slides_spec claims the meeting took place on December 18, which is not in the article
+  Caption says the meeting occurred on December 18, which is not in the article
+  Caption lists the date 19 December 2026, which is not provided in the article
+attempt 1 gemini/gemini-3-flash-preview: 4 problems
+  fact-check: Reel script states the meeting was on December 18, which is not mentioned in the article
+  fact-check: Slide 2 of slides_spec claims the meeting took place on December 18, which is not in the article
+  fact-check: Caption says the meeting occurred on December 18, which is not in the article
+  fact-check: Caption lists the date 19 December 2026, which is not provided in the article
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  The caption contains an English line 'Namakkal egg price raised to 605 paise | Namakkal news' which is not part of the Tamil news content; this is an extra English sentence not present as a claim in the article, though it repeats the same facts.
+  The reel_script and slides say the meeting was 'நேற்று' implicitly only in the article; the draft omits the day, which is acceptable, but the slide 'பண்ணையாளர்கள் விவாதித்து விலையை நிர்ணயம் செய்தனர்' is consistent with the article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: The caption contains an English line 'Namakkal egg price raised to 605 paise | Namakkal news' which is not part of the Tamil news content; this is an extra English sentence not present as a claim in the article, though it repeats the same facts.
+  fact-check: The reel_script and slides say the meeting was 'நேற்று' implicitly only in the article; the draft omits the day, which is acceptable, but the slide 'பண்ணையாளர்கள் விவாதித்து விலையை நிர்ணயம் செய்தனர்' is consistent with the article.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+too large for groq/allam-2-7b - skipped for 30 min
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The caption contains an English line 'Namakkal egg price rises to 605 paise | Namakkal news', which is not part of the Tamil draft requirement and is an added claim outside the article's Tamil text; the reel_script and slides say the price was fixed at 605 paise, which matches the article, but the caption's English line is an unrequested extra and should be reviewed.
+  The reel_script says 'இதுவரை 595 காசுக்கு விற்ற விலை' (the price so far sold at 595 paise), which is consistent with the article, but the phrase 'இதுவரை' adds a time nuance not stated in the article; minor.
+  The reel_script omits that the price was fixed at a meeting attended by farmers in the sense of the decision being made by the farmers; the article says the farmers themselves discussed and fixed the price, while the reel_script says the decision was taken at the coordination committee meeting, which is a mild mismatch in who set the price.
+claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The caption contains an English line 'Namakkal egg price rises to 605 paise | Namakkal news', which is not part of the Tamil draft requirement and is an added claim outside the article's Tamil text; the reel_script and slides say the price was fixed at 605 paise, which matches the article, but the caption's English line is an unrequested extra and should be reviewed.
+  fact-check: The reel_script says 'இதுவரை 595 காசுக்கு விற்ற விலை' (the price so far sold at 595 paise), which is consistent with the article, but the phrase 'இதுவரை' adds a time nuance not stated in the article; minor.
+  fact-check: The reel_script omits that the price was fixed at a meeting attended by farmers in the sense of the decision being made by the farmers; the article says the farmers themselves discussed and fixed the price, while the reel_script says the decision was taken at the coordination committee meeting, which is a mild mismatch in who set the price.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  The draft states the meeting was held on December 17 (டிசம்பர் 17), but the article only says 'நேற்று' (yesterday) without giving the date; the date is not in the article and is an invented detail.
+  The caption states the meeting was on 'டிசம்பர் 17' again, repeating the unsupported date.
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: The draft states the meeting was held on December 17 (டிசம்பர் 17), but the article only says 'நேற்று' (yesterday) without giving the date; the date is not in the article and is an invented detail.
+  fact-check: The caption states the meeting was on 'டிசம்பர் 17' again, repeating the unsupported date.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - நாமக்கல்லில் முட்டை விலை 10 காசு உயர்வு: இனி 605 காசு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 9 news waiting in the queue (written in priority order)
-candidate filter: already filed=5, collected=4
-to write: 0 Rasipuram + 4 other district candidates (max 200 + 200 stories)
-daily maximum 30: 22 written today - this round writes at most 0 + 8
-candidates waiting: 0 Rasipuram, 4 Namakkal; time left 29 min
-try (N) manual=False: ரூ.5 கோடி காசோலை மோசடி புகார்; அமைச்சர் ரஞ்சித் குமாருடன் இர
-try (N) manual=False: கிறிஸ்துமஸ், புத்தாண்டால்  தொடர்ந்து உயரும் முட்டை விலை!
+write round: 5 news waiting in the queue (written in priority order)
+candidate filter: collected=3, already filed=2
+to write: 0 Rasipuram + 3 other district candidates (max 200 + 200 stories)
+daily maximum 30: 0 written today - this round writes at most 0 + 30
+candidates waiting: 0 Rasipuram, 3 Namakkal; time left 29 min
+try (N) manual=False: புகார் அளித்தவருடன் அமைச்சர் போட்டோ வெளியாகி சர்ச்சை
 try (N) manual=False: ஏறுமுகத்தில் முட்டை விலை
-skip (N) similar to a filed story: கிறிஸ்துமஸ், புத்தாண்டால்  தொடர்ந்து உயரும் முட்டை
-try (N) manual=False: பண்டிகை காலத்தில் எகிறும் முட்டை விலை: 10 காசுகள் உயர்ந்து ர
-skip (N) similar to a filed story: பண்டிகை காலத்தில் எகிறும் முட்டை விலை: 10 காசுகள் 
-skip (N) today's price is already filed: ஏறுமுகத்தில் முட்டை விலை
-skip (N) similar to a filed story: ரூ.5 கோடி காசோலை மோசடி புகார்; அமைச்சர் ரஞ்சித் கு
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 4}, done={'R': 0, 'N': 0}, time left 29 min
+try (N) manual=False: முட்டை விலை மேலும் 10 காசுகள் உயா்ந்து ரூ.  6.05-ஆக நிா்ணயம்
+skip (N) similar to a filed story: முட்டை விலை மேலும் 10 காசுகள் உயா்ந்து ரூ.  6.05-ஆ
+skip (N) same event as RN-1327: புகார் அளித்தவருடன் அமைச்சர் போட்டோ வெளியாகி சர்ச்
+NOT filed (N) ஏறுமுகத்தில் முட்டை விலை: stale: price news from 18 Dec, not today
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 3}, done={'R': 0, 'N': 0}, time left 26 min
 carousel for 0 of 0 stories, the rest reel only
 filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
+queue: 1 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":1} 
 stories: 0
