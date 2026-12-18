@@ -1,16 +1,146 @@
+writing [N]: முட்டை கொள்முதல் விலை 8 நாட்களில் 70 காசுகள் உயர்வு..!
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+writing [N]: 8 நாட்களில் உச்சம் தொட்ட முட்டை விலை!
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  slide 4 must have 2-3 lines
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3572 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3572 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  reel_script states the new price of Rs 6.05 applies from December 18 (டிசம்பர் 18ஆம் தேதி), a date that does not appear in the article
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: reel_script states the new price of Rs 6.05 applies from December 18 (டிசம்பர் 18ஆம் தேதி), a date that does not appear in the article
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  The draft states the 10-paisa rise happened on 'டிசம்பர் 18' (December 18), but the article gives no date for the 10-paisa rise; the only date in the caption and reel is the posting date, not a fact from the article.
+  The reel_script and caption attribute the price rise to a specific date (December 18), which is an invented detail not present in the article.
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: The draft states the 10-paisa rise happened on 'டிசம்பர் 18' (December 18), but the article gives no date for the 10-paisa rise; the only date in the caption and reel is the posting date, not a fact from the article.
+  fact-check: The reel_script and caption attribute the price rise to a specific date (December 18), which is an invented detail not present in the article.
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  The reel_script and slides say the egg price 'rose by 10 paise' to Rs.6.05, but the article says the increase is 10 paise in this meeting while the 8-day total is 70 paise; the draft's 'reel_script' is mostly accurate, but the caption and headline mix the 10-paise and 70-paise figures ambiguously in one sentence in the caption (lists 'ரூ.6.05 ஆக உயர்வு' as the headline, which is fine).
+  The reel_script states the price 'rose from Rs.5.95' and that the decision was 'எடுக்கப்பட்டது' at the NECC meeting led by chairman Singhraj, which matches the article; however, the slides_spec line 'ஏன் உயர்வு?' presents the Christmas demand reason as a cause, which the article attributes only as 'கூறப்படுகிறது' (said to be), and the caption's 'ஆயிரத்திற்கும் மேற்பட்ட கோழிப்பண்ணைகள்' is listed as located in 'நாமக்கல், சேலம், ஈரோடு, கோவை' which the article describes as the zone, not the locations of the farms specifically.
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: The reel_script and slides say the egg price 'rose by 10 paise' to Rs.6.05, but the article says the increase is 10 paise in this meeting while the 8-day total is 70 paise; the draft's 'reel_script' is mostly accurate, but the caption and headline mix the 10-paise and 70-paise figures ambiguously in one sentence in the caption (lists 'ரூ.6.05 ஆக உயர்வு' as the headline, which is fine).
+  fact-check: The reel_script states the price 'rose from Rs.5.95' and that the decision was 'எடுக்கப்பட்டது' at the NECC meeting led by chairman Singhraj, which matches the article; however, the slides_spec line 'ஏன் உயர்வு?' presents the Christmas demand reason as a cause, which the article attributes only as 'கூறப்படுகிறது' (said to be), and the caption's 'ஆயிரத்திற்கும் மேற்பட்ட கோழிப்பண்ணைகள்' is listed as located in 'நாமக்கல், சேலம், ஈரோடு, கோவை' which the article describes as the zone, not the locations of the farms specifically.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: None
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 3 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2621 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2621 tokens, model takes 4096 - not sent
+viral: caption - நாமக்கல்லில் முட்டை விலை 8 நாட்களில் 70 காசு உயர்வு: ஒரு முட்டை ரூ.6.05
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  reel_script leaves out the headline's key number(s) 18 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: None
+viral: caption - நாமக்கல்: முட்டை கொள்முதல் விலை 10 காசு உயர்வு, ரூ.6.05 ஆக நிர்ணயம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2651 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+imagegen: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=100)
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Namakkal egg price rises 70 paise in 8 d'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261218-2043","first":"RN-1350"}
+posting job started at once
+write_stories.yml started
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 7 news waiting in the queue (written in priority order)
-candidate filter: already filed=5, collected=2
-to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
+write round: 11 news waiting in the queue (written in priority order)
+candidate filter: collected=6, already filed=5
+to write: 0 Rasipuram + 6 other district candidates (max 200 + 200 stories)
 daily maximum 30: 21 written today - this round writes at most 0 + 9
-candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
+candidates waiting: 0 Rasipuram, 6 Namakkal; time left 29 min
+try (N) manual=False: ரூ.5 கோடி காசோலை மோசடி புகார்; அமைச்சர் ரஞ்சித் குமாருடன் இர
 try (N) manual=False: செக் மோசடி: வனத்துறை அமைச்சர் ரஞ்சித்குமாருக்கு சிக்கல்
-try (N) manual=False: “ஐயப்பன் மீது சத்தியமா சொல்றேன்” - அடித்து சொன்ன வனத்துறை அம
-skip (N) same event as RN-1327: “ஐயப்பன் மீது சத்தியமா சொல்றேன்” - அடித்து சொன்ன வ
+try (N) manual=False: முட்டை கொள்முதல் விலை 8 நாட்களில் 70 காசுகள் உயர்வு..!
 skip (N) similar to a filed story: செக் மோசடி: வனத்துறை அமைச்சர் ரஞ்சித்குமாருக்கு சி
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+try (N) manual=False: கிறிஸ்துமஸ், புத்தாண்டால்  தொடர்ந்து உயரும் முட்டை விலை!
+skip (N) similar to a filed story: கிறிஸ்துமஸ், புத்தாண்டால்  தொடர்ந்து உயரும் முட்டை
+try (N) manual=False: 8 நாட்களில் உச்சம் தொட்ட முட்டை விலை!
+skip (N) similar to a filed story: ரூ.5 கோடி காசோலை மோசடி புகார்; அமைச்சர் ரஞ்சித் கு
+try (N) manual=False: பண்டிகை காலத்தில் எகிறும் முட்டை விலை: 10 காசுகள் உயர்ந்து ர
+skip (N) similar to a filed story: பண்டிகை காலத்தில் எகிறும் முட்டை விலை: 10 காசுகள் 
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 1, 'fal-ai/flux/schnell': 1})
+posting job started at once
+NOT filed (N) முட்டை கொள்முதல் விலை 8 நாட்களில் 70 காசுகள் உயர்வ: stale: announced date 05 Aug has passed
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 6}, done={'R': 0, 'N': 1}, time left 24 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 1 news waiting to be written
+write_stories.yml started
+All News sheet: {"ok":true,"added":0,"updated":2} 
+stories: 1
