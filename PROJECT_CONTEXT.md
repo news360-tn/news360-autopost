@@ -71,6 +71,18 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-18 | `8a7eb74` | Reels: 3 live designs take turns - A, FULL (red/yellow/black/white) and FULLG (green/orange) over the full picture; power cut stays A |
+| 2026-12-18 | `aeebf86` | stories shared / Instagram pause |
+| 2026-12-18 | `60b256e` | stories shared / Instagram pause |
+| 2026-12-18 | `8a8c144` | stories shared / Instagram pause |
+| 2026-12-18 | `97bb9e6` | stories shared / Instagram pause |
+| 2026-12-18 | `07889d0` | stories shared / Instagram pause |
+| 2026-12-18 | `f79ccc9` | stories shared / Instagram pause |
+| 2026-12-18 | `c1554e5` | stories shared / Instagram pause |
+| 2026-12-18 | `1135eeb` | powercut: notices written |
+| 2026-12-18 | `03b73bc` | stories shared / Instagram pause |
+| 2026-12-18 | `1229a1f` | stories shared / Instagram pause |
+| 2026-12-18 | `4364be2` | stories shared / Instagram pause |
 | 2026-12-18 | `cf5ab7e` | Reels: keep only the live design A, remove the unused designs |
 | 2026-12-18 | `96f3216` | stories shared / Instagram pause |
 | 2026-12-18 | `5b21fc3` | stories shared / Instagram pause |
@@ -89,16 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-18 | `96f9fe0` | stories shared / Instagram pause |
 | 2026-12-18 | `d486705` | stories shared / Instagram pause |
 | 2026-12-18 | `7844f59` | autofix: corrected held news |
-| 2026-12-18 | `1b41cbe` | stories shared / Instagram pause |
-| 2026-12-18 | `207805b` | stories shared / Instagram pause |
-| 2026-12-18 | `5b3377d` | stories shared / Instagram pause |
-| 2026-12-18 | `bc2f21d` | stories shared / Instagram pause |
-| 2026-12-18 | `71f9719` | stories shared / Instagram pause |
-| 2026-12-18 | `7bb2f0c` | powercut: notices written |
-| 2026-12-18 | `09243dc` | stories shared / Instagram pause |
-| 2026-12-18 | `f3d79aa` | autofix: corrected held news |
-| 2026-12-18 | `c7abddf` | stories shared / Instagram pause |
-| 2026-12-18 | `4d38598` | powercut: notices written |
-| 2026-12-18 | `b329b01` | stories shared / Instagram pause |
-| 2026-12-18 | `7a51829` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
