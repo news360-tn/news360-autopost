@@ -23,7 +23,6 @@ import reel3 as V3
 import clock360      # owner 20 Nov: the 360 clock branding layer over every news reel (never fails the reel)
 import live360      # owner 28 Nov: design A + improvements - pictures take turns, BREAKING tag, place card (never fails the reel)
 import reader360      # owner 28 Nov: the NEWS360-TN news reader in a round window, mouth moving with the voice (never fails the reel)
-import design360      # owner 20 Nov: the design team's reel look (off; poster/config.json reel_look: handoff switches it on)
 import source360      # owner 14 Dec: the small "செய்தி: <paper>" line under the date (poster/config.json reel_source)
 from digits import to_digits
 
@@ -107,62 +106,7 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #end .pl{font:800 44px 'NST','CT';color:var(--yellow)}
 """
 
-# three looks for the same layout and timing (REEL_STYLE=A|B|C, or config "reel_style"); A = the original v4 look
-STYLES = {
-    "A": "",
-    # B - TV broadcast: red headline band, yellow tags, dark cards, captions on a black bar
-    "B": """
-#hdr{background:rgba(7,20,51,.88);padding:12px 26px 12px 12px;border-radius:999px 24px 24px 999px}
-
-#pin{background:var(--yellow);color:var(--navy)}
-#pin .ic{color:var(--navy)}
-#hook{text-align:center}
-#hook .h1{display:inline-block;background:var(--acc);color:#fff;-webkit-text-stroke:0;padding:18px 34px 6px;border-radius:12px;font-size:92px;text-shadow:none;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-#hook .h2{background:#fff;color:var(--navy)}
-#mini{left:0;right:0;top:405px;background:var(--acc);border-left:0;padding:14px 48px 6px;font-size:42px;text-shadow:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.card{background:rgba(7,20,51,.94);border:3px solid var(--yellow)}
-.card .ico{background:var(--yellow);color:var(--navy)}
-.card .lb{color:var(--yellow)}
-.card .vl{color:#fff}
-#cap{left:48px;right:48px}
-.ph{text-align:center;-webkit-text-stroke:0;background:rgba(0,0,0,.78);padding:16px 30px 6px;border-radius:16px;font-size:62px;text-shadow:none;border-bottom:8px solid var(--acc)}
-#sum{background:rgba(7,20,51,.96);border:3px solid var(--yellow)}
-#sum .st{background:var(--yellow);color:var(--navy)}
-#sum .row{border-top:2px solid rgba(255,255,255,.12)}
-#sum .row .ic{color:var(--yellow)}
-#sum .row .l{color:#AAB4C8}
-#sum .row .v{color:#fff}
-#end .send{background:var(--yellow)}
-""",
-    # C - minimal glass: centred text, frosted cards, more of the photo visible
-    "C": """
-#shade{background:linear-gradient(180deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 75%,rgba(0,0,0,.85) 100%)}
-#hdr{left:0;right:0;justify-content:center}
-
-#hdr .nm{font-size:44px}
-#hdr .tag{background:transparent;border:2px solid #fff;padding:2px 14px 0}
-#pin{left:0;right:0;margin:0 auto;width:fit-content;transform-origin:50% 50%;background:rgba(255,255,255,.16);color:#fff;border:2px solid rgba(255,255,255,.45);backdrop-filter:blur(16px);box-shadow:none}
-#pin .ic{color:var(--yellow)}
-#hook{text-align:center;top:640px}
-#hook .h1{-webkit-text-stroke:0;font-size:100px;text-shadow:0 6px 40px rgba(0,0,0,.85)}
-#hook .h2{background:transparent;color:var(--yellow);box-shadow:none;padding:0;border-bottom:8px solid var(--yellow);border-radius:0;font-size:80px}
-#mini{left:90px;right:90px;text-align:center;border-left:0;padding:0;font-size:40px;top:420px;color:#F1F3F8}
-.card{left:90px;width:900px;background:rgba(255,255,255,.14);backdrop-filter:blur(22px);border:2px solid rgba(255,255,255,.4);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-.card .ico{width:130px;background:transparent;color:var(--yellow);font-size:66px}
-.card .lb{color:var(--yellow)}
-.card .vl{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-#cap{left:60px;right:60px}
-.ph{text-align:center;-webkit-text-stroke:0;font-size:68px;text-shadow:0 4px 24px rgba(0,0,0,.95),0 2px 4px rgba(0,0,0,.9)}
-.ph span.on{color:#fff;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:8px;text-underline-offset:12px}
-#sum{background:rgba(20,24,36,.55);backdrop-filter:blur(26px);border:2px solid rgba(255,255,255,.35)}
-#sum .st{background:transparent;border-bottom:2px solid rgba(255,255,255,.3)}
-#sum .row{border-top:1px solid rgba(255,255,255,.15)}
-#sum .row .ic{color:var(--yellow)}
-#sum .row .l{color:#C9D0DE}
-#sum .row .v{color:#fff}
-#end .send{background:rgba(255,255,255,.95)}
-""",
-}
+STYLES = {"A": ""}      # owner 18 Dec: only the live design A; the unused designs (B, C, P, colour looks, news themes) were removed
 
 ACCENT = {"மின் தடை": "#E3151B", "மழை": "#1E88E5", "வானிலை": "#1E88E5", "வெள்ள": "#1E88E5", "விபத்து": "#E3151B", "குற்ற": "#B91C1C",
           "கோவில்": "#C2410C", "திருவிழா": "#C2410C", "வேலை": "#059669", "கல்வி": "#2563EB", "தாக்குதல்": "#DC2626"}
@@ -968,14 +912,7 @@ def main(spec_path, out_mp4, page_key="namakkal"):
     hook_end = max(2.6, min(6.0, ends[0] + 0.3))      # the hook stays while the one-line story is spoken
     V3.build_audio(work, starts, shots, [dict(s, fact="") for s in sents], total)
     page = work / "reel4.html"
-    new_page = None
-    if design360.on():      # owner 20 Nov: the design team's design on every page; the earlier design if it cannot be made
-        try:
-            new_page = design360.page(spec, shots, sents, caps, end_t, total, R.PAGE,
-                                      {"a": starts[-1], "b": ends[-1], "text": outro.get("say", "")})
-        except Exception as e:
-            print("new design not made, the earlier design is used:", str(e)[:200])
-    page.write_text(reader360.add(live360.add(clock360.add(new_page or build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec), spec, work))
+    page.write_text(reader360.add(live360.add(clock360.add(build_html(spec, shots, sents, caps, hook_end, end_t, total, R.PAGE)), spec), spec, work))
     if os.environ.get("PROMO_JSON"):      # owner 20 Nov: the approved sponsor ad (poster/promo.py chose it; never stops the reel)
         try:
             import promo360
