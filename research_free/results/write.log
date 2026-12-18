@@ -1,70 +1,12 @@
-writing [N]: ரூ.5 கோடி மோசடி வழக்கு... “அமைச்சர் அருண்ராஜ் பெயரை சொல்லி ம
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 (the first headline on screen) must name the place 'திருச்செங்கோடு', e.g. 'திருச்செங்கோடு: ...' or 'திருச்செங்கோடு-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('தேர்தல் முடிவு அறிவிக்கப்பட்ட சில நாள்களில் 12% வட்டி விகிதத'); 3 ('இதையடுத்து 5-3-2026 அன்று ரஞ்சித் குமாரைச் சந்தித்து அவரிடம்'); 20 ('கடன் வாங்கவில்லை என்றால், 20 கோடி ரூபாய் மதிப்புள்ள சொத்து ஆ')
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~9048 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~9048 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 1 problems
-  Reel script says the 12% interest was promised 'after the election' and the caption says 'in the days after results', but the article's wording mentions 12% interest with repayment a few days after the election result - acceptable; however the slides say the money was given 'in 2026 March through police officer Senthilkumar' while the article says he met the minister in March 2026 via Senthilkumar, which is fine; main issue: the slides state 'ரூ.5 கோடி காசோலை வங்கிக் கணக்கில் பணம் இல்லாததால் இருமுறை' and '20 கோடி ரூபாய் மதிப்புள்ள சொத்து ஆவணங்களையும்' as a cut-off sentence with no verb, making it ungrammatical and meaningless; the reel_script states the minister gave 20 crore property documents, but the article says the complainant argues the minister gave property documents and a 5 crore cheque - the 20 crore value is attributed to the property documents, which is accurate; caption says the complainant met 'அமைச்சர் தங்கவேலுவைச் சந்தித்து' - the article says the minister met Thangavelu, but the caption attributes meeting Thangavelu to the minister, reversing who met whom; caption says the minister 'உறுதி அளித்ததாக' and 'பணம் கேட்டதாக' is consistent, but the caption says the minister 'தேர்தல் முடிவு அறிவிக்கப்பட்ட சில நாள்களில்' promise is correct; the reel_script omits that the minister said he never took any money and that the matter went to court with the minister personally appearing, which it does include; the caption also says the complainant filed a petition 'நீதிமன்றத்தில் மனு' which matches; the headline says 'ஜவுளி அதிபரிடம் ரூ.5 கோடி மோசடி புகார்' which implies the textile owner was defrauded by the minister, which is the complaint's framing but the headline's wording suggests the textile owner is the victim of a fraud claim against the minister, which matches the article; the caption says the minister 'கடன் வாங்கவில்லை என்றால்' argument came from the complainant, which is attributed correctly; the slide 'அமைச்சர் நீதிமன்ற விசாரணைக்கு நேரில் ஆஜரானார்' matches; the reel_script says the complaint was filed at Erode district munsif court, which matches the article; the slide 2 says 'பணம் கொடுத்த' and 'காவல்துறை அதிகாரி செந்தில்குமார் மூலம்' which is fine; the reel_script omits the article's important fact that the minister threatened and the police officer's transfer, which is not essential but the article's claim of pressure from officer Senthilkumar and the minister's allegation of extortion is missing from the reel_script
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: Reel script says the 12% interest was promised 'after the election' and the caption says 'in the days after results', but the article's wording mentions 12% interest with repayment a few days after the election result - acceptable; however the slides say the money was given 'in 2026 March through police officer Senthilkumar' while the article says he met the minister in March 2026 via Senthilkumar, which is fine; main issue: the slides state 'ரூ.5 கோடி காசோலை வங்கிக் கணக்கில் பணம் இல்லாததால் இருமுறை' and '20 கோடி ரூபாய் மதிப்புள்ள சொத்து ஆவணங்களையும்' as a cut-off sentence with no verb, making it ungrammatical and meaningless; the reel_script states the minister gave 20 crore property documents, but the article says the complainant argues the minister gave property documents and a 5 crore cheque - the 20 crore value is attributed to the property documents, which is accurate; caption says the complainant met 'அமைச்சர் தங்கவேலுவைச் சந்தித்து' - the article says the minister met Thangavelu, but the caption attributes meeting Thangavelu to the minister, reversing who met whom; caption says the minister 'உறுதி அளித்ததாக' and 'பணம் கேட்டதாக' is consistent, but the caption says the minister 'தேர்தல் முடிவு அறிவிக்கப்பட்ட சில நாள்களில்' promise is correct; the reel_script omits that the minister said he never took any money and that the matter went to court with the minister personally appearing, which it does include; the caption also says the complainant filed a petition 'நீதிமன்றத்தில் மனு' which matches; the headline says 'ஜவுளி அதிபரிடம் ரூ.5 கோடி மோசடி புகார்' which implies the textile owner was defrauded by the minister, which is the complaint's framing but the headline's wording suggests the textile owner is the victim of a fraud claim against the minister, which matches the article; the caption says the minister 'கடன் வாங்கவில்லை என்றால்' argument came from the complainant, which is attributed correctly; the slide 'அமைச்சர் நீதிமன்ற விசாரணைக்கு நேரில் ஆஜரானார்' matches; the reel_script says the complaint was filed at Erode district munsif court, which matches the article; the slide 2 says 'பணம் கொடுத்த' and 'காவல்துறை அதிகாரி செந்தில்குமார் மூலம்' which is fine; the reel_script omits the article's important fact that the minister threatened and the police officer's transfer, which is not essential but the article's claim of pressure from officer Senthilkumar and the minister's allegation of extortion is missing from the reel_script
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  hl1 (the first headline on screen) must name the place 'திருச்செங்கோடு', e.g. 'திருச்செங்கோடு: ...' or 'திருச்செங்கோடு-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3 ('இதையடுத்து 5-3-2026 அன்று ரஞ்சித் குமாரைச் சந்தித்து அவரிடம்'); 20 ('கடன் வாங்கவில்லை என்றால், 20 கோடி ரூபாய் மதிப்புள்ள சொத்து ஆ')
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4167 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~4167 tokens, model takes 4096 - not sent
-viral: caption - திருச்செங்கோடு: ஜவுளி அதிபரிடம் ரூ.5 கோடி மோசடி புகார்; அமைச்சர் ரஞ்சித் குமார் 
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
 write round: 1 news waiting in the queue (written in priority order)
-candidate filter: collected=1
-to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)
+candidate filter: checked earlier=1
+to write: 0 Rasipuram + 0 other district candidates (max 200 + 200 stories)
 daily maximum 30: 2 written today - this round writes at most 0 + 28
-candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min
-try (N) manual=False: ரூ.5 கோடி மோசடி வழக்கு... “அமைச்சர் அருண்ராஜ் பெயரை சொல்லி ம
-NOT filed (N) ரூ.5 கோடி மோசடி வழக்கு... “அமைச்சர் அருண்ராஜ் பெயர: duplicate after write
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 0}, time left 28 min
+candidates waiting: 0 Rasipuram, 0 Namakkal; time left 29 min
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
 carousel for 0 of 0 stories, the rest reel only
 filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 1 news waiting to be written
-All News sheet: <!DOCTYPE html><html><head><script nonce="UKXOKFwB1YgvJw_bHHMLDQ">window['ppConfig'] = {productName: 
+queue: 0 news waiting to be written 
 stories: 0
