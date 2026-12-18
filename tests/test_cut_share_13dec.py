@@ -37,13 +37,13 @@ def test_count_headline_cover_share():
     d = story(AREAS)
     assert C.apply(d, now=NOW)
     assert d["tamil_headline"].startswith(f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை")      # owner 14 Dec: district first, no area
-    assert "📌 4 பகுதிகளில் மின்தடை" in d["caption"]
+    assert "📌" not in d["caption"].split(chr(10))[1]      # owner 18 Dec: no area-count line
     assert d["caption"].splitlines()[0] == "⚡ " + d["tamil_headline"]
     assert C.SHARE_CAPTION in d["caption"] and C.TIP in d["caption"] and "PowerCut" in d["caption"]
     s = d["reel_script"]
     assert C.SHARE_VOICE not in s and "மணி" not in s and s.startswith(f"{D} மாவட்டத்தில் நாளை மின்தடை. ")      # owner 14 Dec: voice = owner form
     sp = d["slides_spec"]
-    assert sp["hl1"] == d["tamil_headline"] == f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை"
+    assert sp["hl1"] == d["tamil_headline"].split(": ")[0] == f"{D} மாவட்டத்தில் நாளை (டிசம்பர் 14) மின்தடை"
     assert sp["hl2"] == "காலை 9 மணி முதல் மதியம் 2 மணி வரை" and sp["cat"] == "மின் தடை" and sp["loc"].endswith(D)
 
 
@@ -145,7 +145,7 @@ def test_for_check_leaves_out_share_lines_and_count():
     d = story(AREAS)
     C.apply(d, now=NOW)
     c = C.for_check(d)
-    assert "பல பகுதிகளில்" in c["caption"] and C.SHARE_VOICE not in c["reel_script"] and C.TIP not in c["caption"]
+    assert C.SHARE_VOICE not in c["reel_script"] and C.TIP not in c["caption"]
 
 
 def test_big_town_lead_is_kept():
