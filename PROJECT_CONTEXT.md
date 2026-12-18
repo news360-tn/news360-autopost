@@ -71,34 +71,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-18 | `1dd083d` | Gold rate: price down = green, price up = red |
-| 2026-12-18 | `1f493ba` | stories shared / Instagram pause |
-| 2026-12-18 | `6d33e61` | powercut: notices written |
-| 2026-12-18 | `7782aad` | stories shared / Instagram pause |
-| 2026-12-18 | `7ad6fa6` | autofix: corrected held news |
-| 2026-12-18 | `cf3c002` | stories shared / Instagram pause |
-| 2026-12-18 | `2343841` | stories shared / Instagram pause |
-| 2026-12-18 | `40fb139` | stories shared / Instagram pause |
-| 2026-12-18 | `570e860` | stories shared / Instagram pause |
-| 2026-12-18 | `812fd6f` | powercut: notices written |
-| 2026-12-18 | `1d8aba9` | stories shared / Instagram pause |
-| 2026-12-18 | `3262efa` | stories shared / Instagram pause |
-| 2026-12-18 | `5acbcdc` | stories shared / Instagram pause |
-| 2026-12-18 | `c304e64` | stories shared / Instagram pause |
-| 2026-12-18 | `1101b9d` | autofix: corrected held news |
-| 2026-12-18 | `6e05d16` | stories shared / Instagram pause |
-| 2026-12-18 | `91108cb` | stories shared / Instagram pause |
-| 2026-12-18 | `43accbe` | powercut: notices written |
-| 2026-12-18 | `edaa239` | stories shared / Instagram pause |
-| 2026-12-18 | `3324ad3` | stories shared / Instagram pause |
-| 2026-12-18 | `f654694` | stories shared / Instagram pause |
-| 2026-12-18 | `061199c` | stories shared / Instagram pause |
-| 2026-12-18 | `3dbeaf1` | stories shared / Instagram pause |
-| 2026-12-18 | `0d663bf` | powercut: notices written |
-| 2026-12-18 | `e4ae08e` | stories shared / Instagram pause |
-| 2026-12-18 | `5370ec9` | autofix: corrected held news |
-| 2026-12-18 | `dc7d464` | stories shared / Instagram pause |
-| 2026-12-18 | `6b73a93` | stories shared / Instagram pause |
-| 2026-12-18 | `feefab1` | stories shared / Instagram pause |
-| 2026-12-18 | `47c6447` | stories shared / Instagram pause |
+| 2026-12-18 | `263dc62` | Power cut headline: notice stories name the most popular area ('<district> <area> பகுதியில் <day> மின்தடை'), not the district-only text |
+| 2026-12-18 | `77f8f0f` | stories shared / Instagram pause |
+| 2026-12-18 | `783fb6c` | stories shared / Instagram pause |
+| 2026-12-18 | `96f9fe0` | stories shared / Instagram pause |
+| 2026-12-18 | `d486705` | stories shared / Instagram pause |
+| 2026-12-18 | `7844f59` | autofix: corrected held news |
+| 2026-12-18 | `1b41cbe` | stories shared / Instagram pause |
+| 2026-12-18 | `207805b` | stories shared / Instagram pause |
+| 2026-12-18 | `5b3377d` | stories shared / Instagram pause |
+| 2026-12-18 | `bc2f21d` | stories shared / Instagram pause |
+| 2026-12-18 | `71f9719` | stories shared / Instagram pause |
+| 2026-12-18 | `7bb2f0c` | powercut: notices written |
+| 2026-12-18 | `09243dc` | stories shared / Instagram pause |
+| 2026-12-18 | `f3d79aa` | autofix: corrected held news |
+| 2026-12-18 | `c7abddf` | stories shared / Instagram pause |
+| 2026-12-18 | `4d38598` | powercut: notices written |
+| 2026-12-18 | `b329b01` | stories shared / Instagram pause |
+| 2026-12-18 | `7a51829` | stories shared / Instagram pause |
+| 2026-12-18 | `0dc064f` | stories shared / Instagram pause |
+| 2026-12-18 | `de82bec` | stories shared / Instagram pause |
+| 2026-12-18 | `833096b` | stories shared / Instagram pause |
+| 2026-12-18 | `d2354d6` | stories shared / Instagram pause |
+| 2026-12-18 | `68b4382` | stories shared / Instagram pause |
+| 2026-12-18 | `a744150` | powercut: notices written |
+| 2026-12-18 | `eeb40e0` | stories shared / Instagram pause |
+| 2026-12-18 | `0928187` | stories shared / Instagram pause |
+| 2026-12-18 | `12eb951` | autofix: corrected held news |
+| 2026-12-18 | `6ebc470` | stories shared / Instagram pause |
+| 2026-12-18 | `7dc7532` | stories shared / Instagram pause |
+| 2026-12-18 | `f3600bf` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
