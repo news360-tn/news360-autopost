@@ -71,34 +71,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-17 | `e1be39a` | Request form: restore the step() / first / DISCLAIMER / NEXT / END helpers |
-| 2026-12-17 | `f124f3a` | powercut: notices written |
-| 2026-12-17 | `61445b5` | stories shared / Instagram pause |
-| 2026-12-17 | `bc79c84` | stories shared / Instagram pause |
-| 2026-12-17 | `10720d7` | stories shared / Instagram pause |
-| 2026-12-17 | `8872134` | stories shared / Instagram pause |
-| 2026-12-17 | `e0f1778` | autofix: corrected held news |
-| 2026-12-17 | `46c6cf6` | stories shared / Instagram pause |
-| 2026-12-17 | `f6b324e` | powercut: notices written |
-| 2026-12-17 | `3584210` | stories shared / Instagram pause |
-| 2026-12-17 | `6bf3b5b` | stories shared / Instagram pause |
-| 2026-12-17 | `6cfdad7` | stories shared / Instagram pause |
-| 2026-12-17 | `6fd5696` | stories shared / Instagram pause |
-| 2026-12-17 | `450fe43` | Power cut never lost: no Hold before its day is over; English in brackets out of the voice |
-| 2026-12-17 | `33162a6` | stories shared / Instagram pause |
-| 2026-12-17 | `3c55b43` | stories shared / Instagram pause |
-| 2026-12-17 | `556f12c` | powercut: daily report |
-| 2026-12-17 | `1b7b2ce` | powercut: notices written |
-| 2026-12-17 | `ca680a1` | stories shared / Instagram pause |
-| 2026-12-17 | `ceaea88` | autofix: corrected held news |
-| 2026-12-17 | `1687b9f` | stories shared / Instagram pause |
-| 2026-12-17 | `13613d0` | Power cut: a fast-lane notice whose cut day is over is never posted |
-| 2026-12-17 | `99f0aac` | stories shared / Instagram pause |
-| 2026-12-17 | `8a472a8` | Facebook / YouTube: power cut news, rasipalan and morning gold rate only; gold rate once a day (morning) |
-| 2026-12-17 | `50c8071` | stories shared / Instagram pause |
-| 2026-12-17 | `fc1289e` | stories shared / Instagram pause |
-| 2026-12-17 | `0110a1a` | stories shared / Instagram pause |
-| 2026-12-17 | `3c0499f` | powercut: notices written |
-| 2026-12-17 | `2f1fb20` | stories shared / Instagram pause |
-| 2026-12-17 | `6801eed` | stories shared / Instagram pause |
+| 2026-12-18 | `1dd083d` | Gold rate: price down = green, price up = red |
+| 2026-12-18 | `1f493ba` | stories shared / Instagram pause |
+| 2026-12-18 | `6d33e61` | powercut: notices written |
+| 2026-12-18 | `7782aad` | stories shared / Instagram pause |
+| 2026-12-18 | `7ad6fa6` | autofix: corrected held news |
+| 2026-12-18 | `cf3c002` | stories shared / Instagram pause |
+| 2026-12-18 | `2343841` | stories shared / Instagram pause |
+| 2026-12-18 | `40fb139` | stories shared / Instagram pause |
+| 2026-12-18 | `570e860` | stories shared / Instagram pause |
+| 2026-12-18 | `812fd6f` | powercut: notices written |
+| 2026-12-18 | `1d8aba9` | stories shared / Instagram pause |
+| 2026-12-18 | `3262efa` | stories shared / Instagram pause |
+| 2026-12-18 | `5acbcdc` | stories shared / Instagram pause |
+| 2026-12-18 | `c304e64` | stories shared / Instagram pause |
+| 2026-12-18 | `1101b9d` | autofix: corrected held news |
+| 2026-12-18 | `6e05d16` | stories shared / Instagram pause |
+| 2026-12-18 | `91108cb` | stories shared / Instagram pause |
+| 2026-12-18 | `43accbe` | powercut: notices written |
+| 2026-12-18 | `edaa239` | stories shared / Instagram pause |
+| 2026-12-18 | `3324ad3` | stories shared / Instagram pause |
+| 2026-12-18 | `f654694` | stories shared / Instagram pause |
+| 2026-12-18 | `061199c` | stories shared / Instagram pause |
+| 2026-12-18 | `3dbeaf1` | stories shared / Instagram pause |
+| 2026-12-18 | `0d663bf` | powercut: notices written |
+| 2026-12-18 | `e4ae08e` | stories shared / Instagram pause |
+| 2026-12-18 | `5370ec9` | autofix: corrected held news |
+| 2026-12-18 | `dc7d464` | stories shared / Instagram pause |
+| 2026-12-18 | `6b73a93` | stories shared / Instagram pause |
+| 2026-12-18 | `feefab1` | stories shared / Instagram pause |
+| 2026-12-18 | `47c6447` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
