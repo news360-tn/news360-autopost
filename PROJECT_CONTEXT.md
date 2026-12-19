@@ -71,6 +71,12 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `553c2c5` | Photo Card: taller card with a wider white strip and a bigger photo, headline/captions lower; style lookup safe on pages without reel_style() |
+| 2026-12-19 | `78bb2f8` | stories shared / Instagram pause |
+| 2026-12-19 | `a8cbac6` | stories shared / Instagram pause |
+| 2026-12-19 | `eebdcc9` | powercut: notices written |
+| 2026-12-19 | `78ed4a3` | autofix: corrected held news |
+| 2026-12-19 | `5159c68` | stories shared / Instagram pause |
 | 2026-12-19 | `0b8247e` | Reels: 6th design Photo Card (PC) - picture in a tilted white card on red, no text over the picture, yellow headline, text shadow |
 | 2026-12-19 | `dd55f87` | stories shared / Instagram pause |
 | 2026-12-19 | `645c012` | stories shared / Instagram pause |
@@ -95,10 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-19 | `d2134e1` | stories shared / Instagram pause |
 | 2026-12-19 | `5b68aff` | Reels: remove the page footer picture strip - the top-right logo is the only page mark |
 | 2026-12-19 | `4e70c97` | powercut: notices written |
-| 2026-12-19 | `9f898f8` | stories shared / Instagram pause |
-| 2026-12-19 | `1ecf98c` | stories shared / Instagram pause |
-| 2026-12-19 | `e60c7f2` | Reels FULL/FULLG: a long headline stays in its box, captions wait for it, kept in the safe area |
-| 2026-12-19 | `ad48b42` | stories shared / Instagram pause |
-| 2026-12-19 | `10998be` | facebook RN-1358 |
-| 2026-12-19 | `ff053e7` | posted RN-1358 |
 <!-- recent-changes:end -->
