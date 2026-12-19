@@ -71,6 +71,13 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `b1f72bb` | Reels: one thing on screen at a time, design by news type, TV-news sounds and music on every reel |
+| 2026-12-19 | `2f52d60` | stories shared / Instagram pause |
+| 2026-12-19 | `1b5155d` | stories shared / Instagram pause |
+| 2026-12-19 | `71363e2` | stories shared / Instagram pause |
+| 2026-12-19 | `d50ccc8` | stories shared / Instagram pause |
+| 2026-12-19 | `edbfb0f` | stories shared / Instagram pause |
+| 2026-12-19 | `5ba3ddd` | stories shared / Instagram pause |
 | 2026-12-19 | `869b512` | Very long text: a long category keeps its first whole words, A's long headline zooms before the captions, a long Photo Card fact gets a smaller font |
 | 2026-12-19 | `7e43f81` | stories shared / Instagram pause |
 | 2026-12-19 | `248f190` | stories shared / Instagram pause |
@@ -94,11 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-19 | `2180c00` | Design audit: Tamil vowel signs no longer count as a cut line (strip text kept its size); a zoomed long headline keeps its margins |
 | 2026-12-19 | `c31708c` | Design audit: Instagram safe margins, no cut lines, label by kind of news, short place line, headline effects, Studio design live, designs A-G with on/off |
 | 2026-12-19 | `ac6d6f2` | stories shared / Instagram pause |
-| 2026-12-19 | `fc2fa90` | autofix: corrected held news |
-| 2026-12-19 | `ff2b078` | stories shared / Instagram pause |
-| 2026-12-19 | `9df3400` | stories shared / Instagram pause |
-| 2026-12-19 | `56de4c6` | stories shared / Instagram pause |
-| 2026-12-19 | `debdcc2` | powercut: notices written |
-| 2026-12-19 | `e4d7a59` | stories shared / Instagram pause |
-| 2026-12-19 | `7f16fbd` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
