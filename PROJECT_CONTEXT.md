@@ -71,6 +71,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `0b8247e` | Reels: 6th design Photo Card (PC) - picture in a tilted white card on red, no text over the picture, yellow headline, text shadow |
+| 2026-12-19 | `dd55f87` | stories shared / Instagram pause |
+| 2026-12-19 | `645c012` | stories shared / Instagram pause |
+| 2026-12-19 | `97f62b3` | stories shared / Instagram pause |
+| 2026-12-19 | `c97abe4` | powercut: notices written |
 | 2026-12-19 | `3d11180` | Reels: put the page name back on the top left (owner: only the 360 in the name was the question) |
 | 2026-12-19 | `3befb5b` | stories shared / Instagram pause |
 | 2026-12-19 | `99c6c36` | stories shared / Instagram pause |
@@ -96,9 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-19 | `ad48b42` | stories shared / Instagram pause |
 | 2026-12-19 | `10998be` | facebook RN-1358 |
 | 2026-12-19 | `ff053e7` | posted RN-1358 |
-| 2026-12-19 | `298d96e` | Reels D/E: thick frame flush with the edge, red page name, gap under the band, long hooks fit; designs take turns within a run |
-| 2026-12-19 | `8e902c4` | stories shared / Instagram pause |
-| 2026-12-19 | `b7f3af8` | powercut: notices written |
-| 2026-12-19 | `1dff546` | facebook RN-1357 |
-| 2026-12-19 | `a48e396` | posted RN-1357 |
 <!-- recent-changes:end -->
