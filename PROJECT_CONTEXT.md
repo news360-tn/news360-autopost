@@ -71,6 +71,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `869b512` | Very long text: a long category keeps its first whole words, A's long headline zooms before the captions, a long Photo Card fact gets a smaller font |
+| 2026-12-19 | `7e43f81` | stories shared / Instagram pause |
+| 2026-12-19 | `248f190` | stories shared / Instagram pause |
+| 2026-12-19 | `086d118` | stories shared / Instagram pause |
+| 2026-12-19 | `a3e66aa` | stories shared / Instagram pause |
 | 2026-12-19 | `9e57ac3` | Power-cut design H: red edges, clear picture in the middle (owner's choice #6) |
 | 2026-12-19 | `d5ed1a9` | stories shared / Instagram pause |
 | 2026-12-19 | `5cf6f58` | Power-cut design H on: natural picture, red badge, yellow headline, white time box, red ticker of the areas |
@@ -96,9 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-19 | `debdcc2` | powercut: notices written |
 | 2026-12-19 | `e4d7a59` | stories shared / Instagram pause |
 | 2026-12-19 | `7f16fbd` | stories shared / Instagram pause |
-| 2026-12-19 | `385f002` | stories shared / Instagram pause |
-| 2026-12-19 | `6147b67` | stories shared / Instagram pause |
-| 2026-12-19 | `a8eee80` | Photo Card: more room under the card, strip line fits in 3 lines (no ...) |
-| 2026-12-19 | `e3451a2` | stories shared / Instagram pause |
-| 2026-12-19 | `666653a` | powercut: notices written |
 <!-- recent-changes:end -->
