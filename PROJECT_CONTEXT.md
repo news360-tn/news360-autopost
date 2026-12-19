@@ -71,6 +71,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `cc80a6f` | Photo Card review: a long headline stays under the card (no !important top), takes 2 lines instead of a tiny zoom |
+| 2026-12-19 | `f2aae1a` | stories shared / Instagram pause |
+| 2026-12-19 | `35dcdc0` | stories shared / Instagram pause |
 | 2026-12-19 | `553c2c5` | Photo Card: taller card with a wider white strip and a bigger photo, headline/captions lower; style lookup safe on pages without reel_style() |
 | 2026-12-19 | `78bb2f8` | stories shared / Instagram pause |
 | 2026-12-19 | `a8cbac6` | stories shared / Instagram pause |
@@ -98,7 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-19 | `7e77aad` | stories shared / Instagram pause |
 | 2026-12-19 | `62318b6` | Reels: the place of the news leads the top left; the page name stays in the top-right logo only |
 | 2026-12-19 | `3ec5f5e` | autofix: corrected held news |
-| 2026-12-19 | `d2134e1` | stories shared / Instagram pause |
-| 2026-12-19 | `5b68aff` | Reels: remove the page footer picture strip - the top-right logo is the only page mark |
-| 2026-12-19 | `4e70c97` | powercut: notices written |
 <!-- recent-changes:end -->
