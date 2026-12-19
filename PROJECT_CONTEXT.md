@@ -71,6 +71,16 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `3c65314` | Reel music: never the same track for every news; power cut keeps its approved sound |
+| 2026-12-19 | `b372f1c` | posted report sent |
+| 2026-12-19 | `d4fe7fe` | stories shared / Instagram pause |
+| 2026-12-19 | `270320e` | stories shared / Instagram pause |
+| 2026-12-19 | `44c4f11` | powercut: notices written |
+| 2026-12-19 | `08c8e43` | stories shared / Instagram pause |
+| 2026-12-19 | `ce7f573` | stories shared / Instagram pause |
+| 2026-12-19 | `de64ed6` | stories shared / Instagram pause |
+| 2026-12-19 | `d23fceb` | stories shared / Instagram pause |
+| 2026-12-19 | `bc6eb50` | stories shared / Instagram pause |
 | 2026-12-19 | `b1f72bb` | Reels: one thing on screen at a time, design by news type, TV-news sounds and music on every reel |
 | 2026-12-19 | `2f52d60` | stories shared / Instagram pause |
 | 2026-12-19 | `1b5155d` | stories shared / Instagram pause |
@@ -91,14 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-19 | `95fa121` | stories shared / Instagram pause |
 | 2026-12-19 | `315441f` | stories shared / Instagram pause |
 | 2026-12-19 | `81db9ea` | stories shared / Instagram pause |
-| 2026-12-19 | `1a04cd2` | stories shared / Instagram pause |
-| 2026-12-19 | `e023226` | stories shared / Instagram pause |
-| 2026-12-19 | `57fe13b` | stories shared / Instagram pause |
-| 2026-12-19 | `98c0b89` | Captions: one very long word shrinks the line instead of running under the like/share icons |
-| 2026-12-19 | `8d3c5be` | stories shared / Instagram pause |
-| 2026-12-19 | `3a5c916` | Designs: on/off switch list A-G and Studio in rotation (Namakkal config) |
-| 2026-12-19 | `d1d8bcf` | stories shared / Instagram pause |
-| 2026-12-19 | `2180c00` | Design audit: Tamil vowel signs no longer count as a cut line (strip text kept its size); a zoomed long headline keeps its margins |
-| 2026-12-19 | `c31708c` | Design audit: Instagram safe margins, no cut lines, label by kind of news, short place line, headline effects, Studio design live, designs A-G with on/off |
-| 2026-12-19 | `ac6d6f2` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
