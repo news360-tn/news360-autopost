@@ -45,6 +45,7 @@ out.kinds = items.map(i => i.kind);
 out.sections = items.filter(i => i.kind === 'PageBreak').map(i => [i.title, i.goTo]);
 out.typeChoices = items.find(i => i.title === ctx.RQ.type).choices;
 out.pageChoices = items.find(i => i.title === ctx.RQ.page).choices;
+out.promoQs = Object.keys(ctx.Q).map(k => ctx.Q[k]);
 const submit = a => ctx.onPromoSubmit({response: {getItemResponses: () => Object.keys(a).map(t => ({
   getItem: () => ({getTitle: () => t, getType: () => 'TEXT'}), getResponse: () => a[t]}))}});
 const P = ctx.RQ.page, E = ctx.RQ.contact, T = ctx.RQ.type, Q = ctx.Q;
@@ -71,10 +72,13 @@ class RequestForm(unittest.TestCase):
         cls.o = json.loads(p.stdout)
 
     def test_only_page_email_type_required(self):
-        self.assertEqual(3, len(self.o["required"]))
-        self.assertTrue(any("Email or phone" in t for t in self.o["required"]))
-        self.assertTrue(any("Which page" in t for t in self.o["required"]))
-        self.assertTrue(any("request" in t for t in self.o["required"]))
+        # owner 16-17 Dec (one question per screen): the first three questions - page, email or phone, request type - are required
+        # for everyone; later questions are required only inside their own branch, and no promotion question is required
+        req = self.o["required"]
+        self.assertTrue(any("Which page" in t for t in req[:3]))
+        self.assertTrue(any("Email or phone" in t for t in req[:3]))
+        self.assertTrue(any("request" in t for t in req[:3]))
+        self.assertFalse(any(t in req for t in self.o["promoQs"]))
 
     def test_no_file_upload_and_all_pages(self):
         self.assertNotIn("FileUpload", self.o["kinds"])
@@ -83,14 +87,19 @@ class RequestForm(unittest.TestCase):
 
     def test_each_type_goes_to_its_section_and_ends(self):
         secs = self.o["sections"]
-        self.assertEqual(5, len(secs))
-        self.assertEqual([None, "SUBMIT", "SUBMIT", "SUBMIT", "SUBMIT"], [g for _, g in secs])
-        self.assertEqual([t for t, _ in secs], [c["pg"] for c in self.o["typeChoices"]])
+        starts = [c["pg"] for c in self.o["typeChoices"]]      # each type goes to the first screen of its branch
+        self.assertEqual(5, len(starts))
+        firsts = {}
+        for t, g in secs:
+            firsts.setdefault(t, g)
+        self.assertTrue(all(t in firsts for t in starts))
+        self.assertEqual([None, "SUBMIT", "SUBMIT", "SUBMIT", "SUBMIT"], [firsts[t] for t in starts])      # a branch ends where the next starts
 
     def test_every_request_emails_the_owner_with_reply_to(self):
-        m = self.o["mails"]
+        m = [x for x in self.o["mails"] if x["to"] == "owner@example.com"]
         self.assertEqual(5, len(m))
-        self.assertTrue(all(x["to"] == "owner@example.com" for x in m))
+        thanks = [x["to"] for x in self.o["mails"] if x["to"] != "owner@example.com"]
+        self.assertEqual(["a@b.in", "g@h.in"], thanks)      # owner 16 Dec: a short thank-you only to people who gave an e-mail
         self.assertEqual("a@b.in", m[0]["o"]["replyTo"])
         self.assertIn("ஈரோடு 360", m[0]["s"])
         self.assertIn("9876543210", m[0]["b"])
@@ -109,7 +118,7 @@ class RequestForm(unittest.TestCase):
         self.assertIn("Logo link: https://drive.google.com/x", rows[0][9])
         self.assertEqual("incomplete", rows[1][11])      # never sampled
         self.assertEqual(["erode", "sample_needed"], [rows[2][2], rows[2][11]])      # the old promotion-only form still works
-        self.assertIn("sample reel", self.o["mails"][2]["b"])
+        self.assertIn("sample reel", [x for x in self.o["mails"] if x["to"] == "owner@example.com"][2]["b"])
 
     def test_sponsor_contact_never_in_promos_sheet(self):
         flat = json.dumps(self.o["rows"], ensure_ascii=False)
