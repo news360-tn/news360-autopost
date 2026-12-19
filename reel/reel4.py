@@ -143,6 +143,70 @@ body{--h1max:200;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
 #end{background:rgba(11,61,56,.82)}#end .fol{background:#FF7A00}
 #mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
 """      # owner 18 Dec: only the live design A; the unused designs (B, C, P, colour looks, news themes) were removed
+# owner 19 Dec: the 4th live design D - white header and footer bands, picture in the middle, red outline with yellow corners
+STYLES["D"] = """
+body{--h1max:150;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+#shade{background:none}
+#stage::before{content:"";position:absolute;left:0;right:0;top:0;height:392px;z-index:6;background:#fff;border-bottom:12px solid #D7191F;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#stage::after{content:"";position:absolute;left:0;right:0;top:1322px;bottom:0;z-index:6;background:#fff;border-top:12px solid #D7191F;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+#hdr .nm{font:800 54px/1.05 'BT','NST';color:#0A0A0A;text-shadow:none}
+#hdr .sub{color:#0A0A0A;text-shadow:none}#hdr .src{color:#0A0A0A;background:#FFD233}
+#pin{top:318px;background:none;color:#0A0A0A;border-radius:0;border:0;padding:0;box-shadow:none;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
+#mini{top:412px;left:48px;right:48px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#D7191F;color:#fff;border-left:12px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
+#hook{top:1342px;left:30px;right:30px}
+#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#D7191F;color:#fff;font:800 38px/1.2 'BT','NST';padding:10px 26px 2px 18px}
+#hook .h1{display:block;font:800 60px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#0A0A0A;background:none;padding:10px 18px 0}
+#hook .h2{display:inline-block;margin:6px 0 0 18px;border-radius:0;background:#FFD233;color:#0A0A0A;font:800 48px/1.2 'BT','NST';padding:10px 26px 2px;box-shadow:none;border-left:10px solid #D7191F}
+.card{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}.card .ico{background:#D7191F;color:#fff}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
+#cap{left:48px;right:48px;top:1370px;height:262px}
+.ph{text-align:left;-webkit-text-stroke:0;text-shadow:none;font:800 62px/1.3 'BT','NST';color:#0A0A0A;background:none;padding:0;box-shadow:none}
+.ph span.on{color:#fff;background:#D7191F;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#sum{top:580px}#sum{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}#sum .st{background:#D7191F;color:#fff;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}#sum .row .l{color:#0A0A0A}
+#end{background:#D7191F;z-index:44}#end .fol{background:#FFD233;color:#0A0A0A;border-radius:0}#end .e2{background:#fff;color:#D7191F}#end .e3{color:#FFD233}
+#end .e4,#end .e5{background:#fff;color:#0A0A0A}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body::after{content:"";position:fixed;inset:12px;z-index:45;border:12px solid #D7191F;pointer-events:none}
+body::before{content:"";position:fixed;inset:4px;z-index:46;pointer-events:none;background:
+  linear-gradient(#FFD233,#FFD233) left top/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) left top/24px 150px no-repeat,
+  linear-gradient(#FFD233,#FFD233) right top/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) right top/24px 150px no-repeat,
+  linear-gradient(#FFD233,#FFD233) left bottom/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) left bottom/24px 150px no-repeat,
+  linear-gradient(#FFD233,#FFD233) right bottom/150px 24px no-repeat,linear-gradient(#FFD233,#FFD233) right bottom/24px 150px no-repeat}
+#foot{bottom:52px !important}
+.pic{top:374px;height:978px}      /* owner 19 Dec: the picture sits in the window between the bands (30 px under each band for the camera moves) */
+"""
+# owner 19 Dec: the 5th live design E - the same layout with red bands, yellow outline, white corners
+STYLES["E"] = """
+body{--h1max:150;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
+#shade{background:none}
+#stage::before{content:"";position:absolute;left:0;right:0;top:0;height:392px;z-index:6;background:linear-gradient(180deg,#E3151B,#C8101A);border-bottom:12px solid #FFD233;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#stage::after{content:"";position:absolute;left:0;right:0;top:1322px;bottom:0;z-index:6;background:linear-gradient(180deg,#C8101A,#E3151B);border-top:12px solid #FFD233;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+#hdr .nm{font:800 54px/1.05 'BT','NST';color:#fff;text-shadow:none}
+#hdr .sub{color:#fff;text-shadow:none}#hdr .sub .tag{background:#fff;color:#D7191F}#hdr .src{color:#0A0A0A;background:#FFD233}
+#pin{top:318px;background:none;color:#0A0A0A;border-radius:0;border:0;padding:0;box-shadow:none;font:800 40px/1.2 'BT','NST';color:#fff}#pin .ic{color:#FFD233}
+#mini{top:412px;left:48px;right:48px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#fff;color:#0A0A0A;border-left:12px solid #D7191F;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
+#hook{top:1342px;left:30px;right:30px}
+#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#FFD233;color:#0A0A0A;font:800 38px/1.2 'BT','NST';padding:10px 26px 2px 18px}
+#hook .h1{display:block;font:800 60px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#fff;background:none;padding:10px 18px 0}
+#hook .h2{display:inline-block;margin:6px 0 0 18px;border-radius:0;background:#fff;color:#0A0A0A;font:800 48px/1.2 'BT','NST';padding:10px 26px 2px;box-shadow:none;border-left:10px solid #FFD233}
+.card{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}.card .ico{background:#D7191F;color:#fff}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
+#cap{left:48px;right:48px;top:1370px;height:262px}
+.ph{text-align:left;-webkit-text-stroke:0;text-shadow:none;font:800 62px/1.3 'BT','NST';color:#fff;background:none;padding:0;box-shadow:none}
+.ph span.on{color:#0A0A0A;background:#FFD233;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#sum{top:580px}#sum{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}#sum .st{background:#D7191F;color:#fff;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}#sum .row .l{color:#0A0A0A}
+#end{background:#D7191F;z-index:44}#end .fol{background:#FFD233;color:#0A0A0A;border-radius:0}#end .e2{background:#fff;color:#D7191F}#end .e3{color:#FFD233}
+#end .e4,#end .e5{background:#fff;color:#0A0A0A}
+#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body::after{content:"";position:fixed;inset:12px;z-index:45;border:12px solid #FFD233;pointer-events:none}
+body::before{content:"";position:fixed;inset:4px;z-index:46;pointer-events:none;background:
+  linear-gradient(#fff,#fff) left top/150px 24px no-repeat,linear-gradient(#fff,#fff) left top/24px 150px no-repeat,
+  linear-gradient(#fff,#fff) right top/150px 24px no-repeat,linear-gradient(#fff,#fff) right top/24px 150px no-repeat,
+  linear-gradient(#fff,#fff) left bottom/150px 24px no-repeat,linear-gradient(#fff,#fff) left bottom/24px 150px no-repeat,
+  linear-gradient(#fff,#fff) right bottom/150px 24px no-repeat,linear-gradient(#fff,#fff) right bottom/24px 150px no-repeat}
+#foot{bottom:52px !important}
+.pic{top:374px;height:978px}      /* owner 19 Dec: the picture sits in the window between the bands (30 px under each band for the camera moves) */
+"""
+# owner 19 Dec: in D and E the headline and the captions share the footer band - captions wait until the headline is gone
+HOOK_CLEAN = {"D", "E"}
 
 ACCENT = {"மின் தடை": "#E3151B", "மழை": "#1E88E5", "வானிலை": "#1E88E5", "வெள்ள": "#1E88E5", "விபத்து": "#E3151B", "குற்ற": "#B91C1C",
           "கோவில்": "#C2410C", "திருவிழா": "#C2410C", "வேலை": "#059669", "கல்வி": "#2563EB", "தாக்குதல்": "#DC2626"}
@@ -746,6 +810,8 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
                        "hook_end": hook_end, "end_t": end_t, "total": total, "n": len(spec["images"]),
                        "sum_a": (sents[-2]["a"] if len(sents) > 5 else sents[-1]["a"]) if len(sents) > 3 else end_t, "rows": len(rows) if summary else 0})
     style = (os.environ.get("REEL_STYLE") or spec.get("style") or "A").upper()
+    if style in HOOK_CLEAN:      # owner 19 Dec: D/E - captions must not sit on top of the headline in the footer
+        data = data[:-1] + ', "clean_hook": true}'
     tag = ai_tag_on(spec)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{STYLES.get(style, "")}{AI_TAG_CSS if tag else ""}</style></head><body style="--acc:{acc}">
 <div id="stage">{imgs}</div><div id="shade"></div><div id="flash"></div>
@@ -804,7 +870,7 @@ window.renderAt=function(t){{
     if(t>=D.sum_a)document.querySelectorAll('.card').forEach(c=>c.style.opacity=0);}}
   // captions
   D.caps.forEach((g,gi)=>{{
-    const ge=document.getElementById('g'+gi), on=(t>=g.a&&t<g.b)&&t<D.end_t;
+    const ge=document.getElementById('g'+gi), on=(t>=g.a&&t<g.b)&&t<D.end_t&&(!D.clean_hook||t>=D.hook_end-0.05);
     ge.style.opacity=on?cl((t-g.a)/0.08):0;
     if(on){{const u=ease(cl((t-g.a)/0.2)); ge.style.transform='translateY('+(22*(1-u))+'px)';
       g.w.forEach((w,k)=>{{const sp=document.getElementById('w'+gi+'_'+k),act=(t>=w[0]&&t<w[1]);sp.className=act?'on':'';
