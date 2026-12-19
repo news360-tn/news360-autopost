@@ -71,6 +71,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `e60c7f2` | Reels FULL/FULLG: a long headline stays in its box, captions wait for it, kept in the safe area |
+| 2026-12-19 | `ad48b42` | stories shared / Instagram pause |
+| 2026-12-19 | `10998be` | facebook RN-1358 |
+| 2026-12-19 | `ff053e7` | posted RN-1358 |
 | 2026-12-19 | `298d96e` | Reels D/E: thick frame flush with the edge, red page name, gap under the band, long hooks fit; designs take turns within a run |
 | 2026-12-19 | `8e902c4` | stories shared / Instagram pause |
 | 2026-12-19 | `b7f3af8` | powercut: notices written |
@@ -97,8 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-19 | `6279fc3` | stories shared / Instagram pause |
 | 2026-12-19 | `e62db65` | stories shared / Instagram pause |
 | 2026-12-19 | `15b1df6` | stories shared / Instagram pause |
-| 2026-12-19 | `05b7516` | stories shared / Instagram pause |
-| 2026-12-19 | `f1db16f` | powercut: notices written |
-| 2026-12-19 | `7a425ae` | stories shared / Instagram pause |
-| 2026-12-19 | `289779e` | comments: normal comments recorded (not e-mailed) |
 <!-- recent-changes:end -->
