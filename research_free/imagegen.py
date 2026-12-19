@@ -1,14 +1,14 @@
 """Free AI image generation through the NVIDIA NIM API (build.nvidia.com) - realistic 9:16 news photos.
 generate(prompt, seed) -> PNG/JPEG bytes, or raises. Tries the models in order (best first); a model that answers 401/403/404
 (not in the free plan) is skipped for the rest of the run, 402/429 (credits / rate limit) switches to the next model."""
-import base64, json, os, re, sys, time, requests
+import base64, json, os, re, sys, threading, time, requests
 
 GEN = "https://ai.api.nvidia.com/v1/genai/"
 # (model path, request body builder). FLUX only accepts sizes that are multiples of 64 inside 768..1344 -> 768x1344 is 9:16.
 MODELS = [      # owner 17 Nov: no 'seed' - NVIDIA answers 422 'Extra inputs are not permitted' since mid-Nov
          # 29 Oct: schnell first (dev timed out at 100 s); SDXL-lightning / SD3-medium answered 404 and were removed
-    ("black-forest-labs/flux.1-schnell", lambda p, s: {"prompt": p, "width": 768, "height": 1344, "steps": 4}),
-    ("black-forest-labs/flux.1-dev", lambda p, s: {"prompt": p, "mode": "base", "cfg_scale": 3.5, "width": 768, "height": 1344, "steps": 28}),
+    ("black-forest-labs/flux.1-schnell", lambda p, s: {"prompt": p, **_wh(768, 1344), "steps": 4}),
+    ("black-forest-labs/flux.1-dev", lambda p, s: {"prompt": p, "mode": "base", "cfg_scale": 3.5, **_wh(768, 1344), "steps": 28}),
 ]
 DEAD = set()
 USED = {}
@@ -39,7 +39,7 @@ FAL_SCENE_MODEL = os.environ.get("FAL_SCENE_MODEL") or "fal-ai/flux/schnell"
 
 def _fal(prompt, seed, key, model=None):
     model = model or FAL_MODEL
-    body = {"prompt": prompt, "image_size": {"width": FAL_W, "height": FAL_H}, "num_images": 1, "seed": seed,
+    body = {"prompt": prompt, "image_size": _wh(FAL_W, FAL_H, fal=True), "num_images": 1, "seed": seed,
             "enable_safety_checker": True}
     if "schnell" in model:
         body["num_inference_steps"] = 4
@@ -139,9 +139,65 @@ def to_story_size(data):
     return out.getvalue()
 
 
-def generate(prompt, seed=0, key=None, cheap=False):
+
+# ---- owner 19 Dec: the picture is made in the shape of the design that shows it. "tall" = the reel (9:16), "window" = designs D / E
+# (the window between the header and footer bands, 1080x918). The caller passes shape= for each news (research_free/design_plan.py).
+_TL = threading.local()      # the shape of the picture being made, per thread (Namakkal makes pictures in parallel)
+WIN_W, WIN_H = 1080, 918
+
+
+def _wh(w, h, fal=False):
+    """the width / height asked from a service: the 9:16 size, or for the window shape a wide size the service takes
+    (FLUX: multiples of 64 inside 768..1344; FAL: under 1 megapixel, billed as 1)"""
+    if getattr(_TL, "shape", "tall") == "window":
+        return {"width": 1056, "height": 896} if fal else {"width": 1152, "height": 960}
+    return {"width": w, "height": h}
+
+
+def window_prompt(prompt):
+    """the same news photo asked as a wide picture - the whole subject inside the frame (nothing cut at the top or bottom)"""
+    p = re.sub(r"tall vertical portrait \(9:16[^)]*\)", "wide horizontal photo (6:5)", prompt)
+    p = re.sub(r"tall vertical 9:16 composition", "wide horizontal 6:5 composition", p)
+    p = re.sub(r"tall vertical|9:16", "wide horizontal 6:5", p)
+    return p.rstrip(". ") + ". Wide horizontal frame: the whole main subject inside the picture with a little space above and below."
+
+
+def to_window_size(data):
+    """a picture for the D / E window: cut to 1080:918 around the centre (a square answer loses only a thin strip), 1440x1224, the same
+    colour polish as to_story_size"""
+    from io import BytesIO
+    from PIL import Image, ImageEnhance, ImageOps
+    im = Image.open(BytesIO(data)).convert("RGB")
+    w, h = im.size
+    r = WIN_W / WIN_H
+    if w / h > r:
+        nw = round(h * r)
+        im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else:
+        nh = round(w / r)
+        im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    im = im.resize((1440, 1224), Image.LANCZOS)
+    try:
+        im = ImageOps.autocontrast(im, cutoff=0.6)
+        im = ImageEnhance.Color(im).enhance(1.18)
+        im = ImageEnhance.Contrast(im).enhance(1.07)
+        im = ImageEnhance.Sharpness(im).enhance(1.25)
+    except Exception:
+        pass
+    out = BytesIO()
+    im.save(out, "JPEG", quality=95, subsampling=0)
+    return out.getvalue()
+
+
+def generate(prompt, seed=0, key=None, cheap=False, shape=None):
     """cheap=True: a scene after the cover - FLUX schnell first, FLUX dev only when schnell fails"""
-    return to_story_size(_generate(prompt, seed, key, cheap))
+    sh = _TL.shape = shape or "tall"      # owner 19 Dec: D / E get a wide picture made for their window
+    try:
+        if sh == "window":
+            return to_window_size(_generate(window_prompt(prompt), seed, key, cheap))
+        return to_story_size(_generate(prompt, seed, key, cheap))
+    finally:
+        _TL.shape = "tall"
 
 
 
@@ -150,7 +206,7 @@ def generate(prompt, seed=0, key=None, cheap=False):
 # Request shapes from the official API docs (Together images/generations, Pollinations gen API).
 def _together(prompt, seed, key):
     body = {"model": os.environ.get("TOGETHER_IMAGE_MODEL", "black-forest-labs/FLUX.1-schnell-Free"), "prompt": prompt[:1800],
-            "width": 768, "height": 1344, "steps": 4, "n": 1, "seed": seed, "response_format": "base64"}
+            **_wh(768, 1344), "steps": 4, "n": 1, "seed": seed, "response_format": "base64"}
     r = requests.post("https://api.together.ai/v1/images/generations", json=body, timeout=60, headers={"Authorization": "Bearer " + key})
     if r.status_code == 400 and "height" in r.text.lower():      # a size the free model does not take: the 9:16 size it does
         body.update(width=576, height=1024)
@@ -170,7 +226,7 @@ def _together(prompt, seed, key):
 def _pollinations(prompt, seed, key):
     import urllib.parse
     r = requests.get("https://gen.pollinations.ai/image/" + urllib.parse.quote(prompt[:1500]), timeout=90,
-                     params={"width": 768, "height": 1344, "seed": seed, "model": os.environ.get("POLLINATIONS_MODEL", "flux"), "nologo": "true"},
+                     params={**_wh(768, 1344), "seed": seed, "model": os.environ.get("POLLINATIONS_MODEL", "flux"), "nologo": "true"},
                      headers={"Authorization": "Bearer " + key})
     if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image/"):
         raise RuntimeError(f"pollinations {r.status_code}: {r.text[:200] if not r.headers.get('content-type','').startswith('image/') else ''}")
