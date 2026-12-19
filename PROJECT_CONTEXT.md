@@ -71,6 +71,23 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `61d7f78` | Reels: design rotation finds the power-cut test when the renderer runs alone (every reel had stayed A) |
+| 2026-12-19 | `cfadc9b` | goldrate posted |
+| 2026-12-19 | `b8504cd` | stories shared / Instagram pause |
+| 2026-12-19 | `fd62c53` | powercut: notices written |
+| 2026-12-19 | `b9f6fa4` | facebook RN-1368 |
+| 2026-12-19 | `9f12d19` | posted RN-1368 |
+| 2026-12-19 | `a679d25` | stories shared / Instagram pause |
+| 2026-12-19 | `88146b9` | autofix: corrected held news |
+| 2026-12-19 | `c0130d6` | stories shared / Instagram pause |
+| 2026-12-19 | `0ca2a55` | facebook RN-1365 |
+| 2026-12-19 | `ed03f48` | posted RN-1365 |
+| 2026-12-19 | `0671db7` | stories shared / Instagram pause |
+| 2026-12-19 | `c6bff51` | powercut: notices written |
+| 2026-12-19 | `bcf02a0` | stories shared / Instagram pause |
+| 2026-12-19 | `7818875` | facebook RN-1362 |
+| 2026-12-19 | `7fd05d9` | posted RN-1362 |
+| 2026-12-19 | `9a8dbef` | stories shared / Instagram pause |
 | 2026-12-19 | `5da50dd` | Posting: watchdog file fetched with retries (GitHub SSL timeouts made runs red); direct upload waits 6/24/72 h after refusals in a row (Trichy ProcessingFailedError every 6 h); tests follow the banner switch and the new request form |
 | 2026-12-19 | `ab38763` | stories shared / Instagram pause |
 | 2026-12-19 | `73d875b` | facebook RN-1363 |
@@ -84,21 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-19 | `c1bb891` | stories shared / Instagram pause |
 | 2026-12-19 | `6de5a63` | stories shared / Instagram pause |
 | 2026-12-19 | `066f206` | facebook RN-1359 |
-| 2026-12-19 | `584d0ea` | posted RN-1359 |
-| 2026-12-19 | `e68e99f` | stories shared / Instagram pause |
-| 2026-12-19 | `7f8e8d5` | stories shared / Instagram pause |
-| 2026-12-19 | `775cfc0` | stories shared / Instagram pause |
-| 2026-12-19 | `5778c11` | facebook RN-1360 |
-| 2026-12-19 | `a3da956` | posted RN-1360 |
-| 2026-12-19 | `7e0547d` | powercut: notices written |
-| 2026-12-19 | `7861a25` | stories shared / Instagram pause |
-| 2026-12-19 | `4bb2f1c` | autofix: corrected held news |
-| 2026-12-19 | `0735bdc` | autofix: corrected held news |
-| 2026-12-19 | `5c1d607` | stories shared / Instagram pause |
-| 2026-12-19 | `cd89426` | powercut: notices written |
-| 2026-12-19 | `7fc6ec3` | facebook RN-1361 |
-| 2026-12-19 | `cb36817` | posted RN-1361 |
-| 2026-12-19 | `077b291` | stories shared / Instagram pause |
-| 2026-12-19 | `1d23a92` | stories shared / Instagram pause |
-| 2026-12-19 | `aa203b2` | facebook RN-1356 |
 <!-- recent-changes:end -->
