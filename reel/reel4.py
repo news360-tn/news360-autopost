@@ -1151,6 +1151,11 @@ def hook_fx(spec):
     fx = os.environ.get("HOOK_FX", "").lower()
     if fx in HOOK_FX:
         return fx
+    try:      # owner 20 Dec: "Power cut keep same" - the headline of a power cut always comes in the same way (the approved demo)
+        if is_cut_news(spec) and "whoosh" in HOOK_FX:
+            return "whoosh"
+    except Exception:
+        pass
     try:
         sn = globals().get("story_number")
         num = sn(spec) if sn else None
