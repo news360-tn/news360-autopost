@@ -71,6 +71,26 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `a8eee80` | Photo Card: more room under the card, strip line fits in 3 lines (no ...) |
+| 2026-12-19 | `e3451a2` | stories shared / Instagram pause |
+| 2026-12-19 | `666653a` | powercut: notices written |
+| 2026-12-19 | `d4dd872` | powercut: notices written |
+| 2026-12-19 | `ad438a4` | stories shared / Instagram pause |
+| 2026-12-19 | `eba873b` | autofix: corrected held news |
+| 2026-12-19 | `253e5e2` | stories shared / Instagram pause |
+| 2026-12-19 | `d2db4ef` | stories shared / Instagram pause |
+| 2026-12-19 | `1a71a55` | stories shared / Instagram pause |
+| 2026-12-19 | `10a2b1e` | stories shared / Instagram pause |
+| 2026-12-19 | `6ab6400` | stories shared / Instagram pause |
+| 2026-12-19 | `c4a29ec` | powercut: daily report |
+| 2026-12-19 | `a4c0a50` | powercut: notices written |
+| 2026-12-19 | `842c8f8` | stories shared / Instagram pause |
+| 2026-12-19 | `e4ff876` | stories shared / Instagram pause |
+| 2026-12-19 | `1076dbd` | autofix: corrected held news |
+| 2026-12-19 | `ec7d5a0` | stories shared / Instagram pause |
+| 2026-12-19 | `5f7b618` | stories shared / Instagram pause |
+| 2026-12-19 | `bdd44de` | stories shared / Instagram pause |
+| 2026-12-19 | `9e61cc0` | stories shared / Instagram pause |
 | 2026-12-19 | `ec5b9f7` | tests check: install playwright so the reel design tests can import the renderer |
 | 2026-12-19 | `50b03bb` | stories shared / Instagram pause |
 | 2026-12-19 | `6e2645e` | powercut: notices written |
@@ -81,24 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-19 | `553c2c5` | Photo Card: taller card with a wider white strip and a bigger photo, headline/captions lower; style lookup safe on pages without reel_style() |
 | 2026-12-19 | `78bb2f8` | stories shared / Instagram pause |
 | 2026-12-19 | `a8cbac6` | stories shared / Instagram pause |
-| 2026-12-19 | `eebdcc9` | powercut: notices written |
-| 2026-12-19 | `78ed4a3` | autofix: corrected held news |
-| 2026-12-19 | `5159c68` | stories shared / Instagram pause |
-| 2026-12-19 | `0b8247e` | Reels: 6th design Photo Card (PC) - picture in a tilted white card on red, no text over the picture, yellow headline, text shadow |
-| 2026-12-19 | `dd55f87` | stories shared / Instagram pause |
-| 2026-12-19 | `645c012` | stories shared / Instagram pause |
-| 2026-12-19 | `97f62b3` | stories shared / Instagram pause |
-| 2026-12-19 | `c97abe4` | powercut: notices written |
-| 2026-12-19 | `3d11180` | Reels: put the page name back on the top left (owner: only the 360 in the name was the question) |
-| 2026-12-19 | `3befb5b` | stories shared / Instagram pause |
-| 2026-12-19 | `99c6c36` | stories shared / Instagram pause |
-| 2026-12-19 | `2a2f854` | autofix: corrected held news |
-| 2026-12-19 | `89bf2ed` | stories shared / Instagram pause |
-| 2026-12-19 | `f3d35bc` | stories shared / Instagram pause |
-| 2026-12-19 | `eb1c3d0` | stories shared / Instagram pause |
-| 2026-12-19 | `03c5a94` | stories shared / Instagram pause |
-| 2026-12-19 | `8855a31` | powercut: notices written |
-| 2026-12-19 | `f420eb1` | stories shared / Instagram pause |
-| 2026-12-19 | `1641982` | stories shared / Instagram pause |
-| 2026-12-19 | `25f4772` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
