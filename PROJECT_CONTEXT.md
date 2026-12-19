@@ -71,6 +71,17 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-19 | `c31708c` | Design audit: Instagram safe margins, no cut lines, label by kind of news, short place line, headline effects, Studio design live, designs A-G with on/off |
+| 2026-12-19 | `ac6d6f2` | stories shared / Instagram pause |
+| 2026-12-19 | `fc2fa90` | autofix: corrected held news |
+| 2026-12-19 | `ff2b078` | stories shared / Instagram pause |
+| 2026-12-19 | `9df3400` | stories shared / Instagram pause |
+| 2026-12-19 | `56de4c6` | stories shared / Instagram pause |
+| 2026-12-19 | `debdcc2` | powercut: notices written |
+| 2026-12-19 | `e4d7a59` | stories shared / Instagram pause |
+| 2026-12-19 | `7f16fbd` | stories shared / Instagram pause |
+| 2026-12-19 | `385f002` | stories shared / Instagram pause |
+| 2026-12-19 | `6147b67` | stories shared / Instagram pause |
 | 2026-12-19 | `a8eee80` | Photo Card: more room under the card, strip line fits in 3 lines (no ...) |
 | 2026-12-19 | `e3451a2` | stories shared / Instagram pause |
 | 2026-12-19 | `666653a` | powercut: notices written |
@@ -90,15 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-19 | `ec7d5a0` | stories shared / Instagram pause |
 | 2026-12-19 | `5f7b618` | stories shared / Instagram pause |
 | 2026-12-19 | `bdd44de` | stories shared / Instagram pause |
-| 2026-12-19 | `9e61cc0` | stories shared / Instagram pause |
-| 2026-12-19 | `ec5b9f7` | tests check: install playwright so the reel design tests can import the renderer |
-| 2026-12-19 | `50b03bb` | stories shared / Instagram pause |
-| 2026-12-19 | `6e2645e` | powercut: notices written |
-| 2026-12-19 | `e45c0db` | stories shared / Instagram pause |
-| 2026-12-19 | `cc80a6f` | Photo Card review: a long headline stays under the card (no !important top), takes 2 lines instead of a tiny zoom |
-| 2026-12-19 | `f2aae1a` | stories shared / Instagram pause |
-| 2026-12-19 | `35dcdc0` | stories shared / Instagram pause |
-| 2026-12-19 | `553c2c5` | Photo Card: taller card with a wider white strip and a bigger photo, headline/captions lower; style lookup safe on pages without reel_style() |
-| 2026-12-19 | `78bb2f8` | stories shared / Instagram pause |
-| 2026-12-19 | `a8cbac6` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
