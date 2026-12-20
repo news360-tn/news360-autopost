@@ -1,6 +1,6 @@
 writing [N]: பெண்ணிடம் 10 பவுன் தாலிக்கொடி பறிப்பு: ஒருவா் கைது
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -20,26 +20,25 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message"
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 writing [N]: புதர்களை அகற்றலாமே!
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22441 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22441 tokens, model takes 4096 - not sent
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-skip groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b: prompt ~21649 tokens, model takes 7000 - not sent
+::error title=Claude backup cannot write::anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. - the news is kept for the next round; no more Claude calls in this run
+claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-free models unavailable: no free model answered: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` i
-::error title=Claude backup cannot write::anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. - the news is kept for the next round; no more Claude calls in this run
-claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
-claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’
 writing [R]: கூடுதல் மருத்துவ பணியாளர்கள் தேவை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 writing [N]: சேதமடைந்த ‘செல்பி பாயிண்ட்’
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~21789 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~21789 tokens, model takes 4096 - not sent
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: None
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 free models unavailable: no free model answered: None
@@ -57,13 +56,13 @@ candidates waiting: 1 Rasipuram, 4 Namakkal; time left 29 min
 try (N) manual=False: பெண்ணிடம் 10 பவுன் தாலிக்கொடி பறிப்பு: ஒருவா் கைது
 try (N) manual=False: பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’
 try (N) manual=False: புதர்களை அகற்றலாமே!
-NOT filed (N) புதர்களை அகற்றலாமே!: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
-try (N) manual=False: சேதமடைந்த ‘செல்பி பாயிண்ட்’
 NOT filed (N) பெண்ணிடம் 10 பவுன் தாலிக்கொடி பறிப்பு: ஒருவா் கைது: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
+try (N) manual=False: சேதமடைந்த ‘செல்பி பாயிண்ட்’
+NOT filed (N) புதர்களை அகற்றலாமே!: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Reques
 try (R) manual=False: கூடுதல் மருத்துவ பணியாளர்கள் தேவை
-NOT filed (N) பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’: all free models failed: no free model answered: groq allam-2-7b: prompt ~21789 tokens, model takes 4096 
-NOT filed (N) சேதமடைந்த ‘செல்பி பாயிண்ட்’: all free models failed: no free model answered: None
+NOT filed (N) பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’: all free models failed: no free model answered: None
 NOT filed (R) கூடுதல் மருத்துவ பணியாளர்கள் தேவை: all free models failed: no free model answered: None
+NOT filed (N) சேதமடைந்த ‘செல்பி பாயிண்ட்’: all free models failed: no free model answered: None
 candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 4}, done={'R': 0, 'N': 0}, time left 29 min
 carousel for 0 of 0 stories, the rest reel only
 filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
