@@ -367,21 +367,21 @@ class FullDetail(unittest.TestCase):
 
     def test_short_reel_of_long_article_is_rewritten(self):
         self.assertTrue(self.length_problems(40, 300))      # owner 12 Dec: 55-75 words (35-45 s); fewer is rewritten
-        self.assertFalse(self.length_problems(70, 300))      # owner 12 Dec: a long article is told in 55-75 words, the caption keeps the rest
+        self.assertFalse(self.length_problems(58, 300))      # owner 12 Dec: a long article is told in 55-75 words, the caption keeps the rest
         self.assertTrue(self.length_problems(135, 300))      # owner 12 Dec: 55 s and longer is watched least - rewritten shorter
 
     def test_short_article_keeps_a_short_reel(self):
-        self.assertFalse(self.length_problems(70, 80))
+        self.assertFalse(self.length_problems(58, 80))
 
     def test_never_more_words_than_60_seconds(self):
         self.assertTrue(self.length_problems(175, 400))      # owner 31 Oct: never more words than 90 seconds
 
     def test_examples_are_full_detail(self):
         for e in json.loads((ROOT / "research_free" / "examples.json").read_text(encoding="utf-8")):
-            self.assertGreaterEqual(len(e["output"]["reel_script"].split()), 80)
+            self.assertGreaterEqual(len(e["output"]["reel_script"].split()), 60)      # owner 20 Dec: 40-45 s (60-66 words)
 
     def test_reel_max_seconds(self):
-        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text())["reel_max_seconds"], 88)      # owner 29 Oct
+        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text())["reel_max_seconds"], 46)      # owner 29 Oct
         self.assertIn("fit_max(work, len(texts), lead, gap, max_seconds(spec))", (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8"))      # a power cut keeps 88 s
 
 class Proofread(unittest.TestCase):
@@ -676,7 +676,7 @@ class ReviewFixes2Nov(unittest.TestCase):
         self.assertIn("Tell the KEY facts of the article once each", rules)
         self.assertNotIn("ராஜா\", \"14 வயதான கவுசிக்", rules)
         run_py = (ROOT / "research_free" / "run.py").read_text(encoding="utf-8")
-        self.assertIn("66-103 words: the voice is 40-60 seconds", run_py)
+        self.assertIn("60-66 words: the voice is 40-45 seconds", run_py)
         self.assertNotIn("the reel is at most 60 seconds", run_py)
 
     def test_event_cache_is_thread_safe_and_followers_tracked(self):
@@ -1608,7 +1608,7 @@ class ReachPlan29Oct(unittest.TestCase):
 
     def test_switches(self):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
-        self.assertEqual(88, c["reel_max_seconds"])      # owner 31 Oct: 90 s (88 = under the 90 s check)
+        self.assertEqual(46, c["reel_max_seconds"])      # owner 31 Oct: 90 s (88 = under the 90 s check)
         self.assertTrue(c["location_tags"])
         self.assertTrue(c["locations"].get("default") and c["locations"].get("rasipuram"))
         self.assertIn("no brand names", collect.IMG_TEMPLATE)
