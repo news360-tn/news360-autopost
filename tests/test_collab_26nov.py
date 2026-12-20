@@ -24,12 +24,13 @@ class CollabTest(unittest.TestCase):
     def test_news_about_or_near_rasipuram_invites_the_rasipuram_page(self):
         with mock.patch.object(post, "CONFIG", CFG):
             for ta, en, loc in (("ராசிபுரத்தில் சாலை விபத்து", "", ""), ("வெண்ணந்தூர் அருகே தீ விபத்து", "", ""), ("", "Fire near Namagiripettai", ""),
-                                ("மின்தடை", "", "Rasipuram"), ("ஆத்தூர் அருகே லாரி கவிழ்ந்து விபத்து", "", "")):
+                                ("மின்தடை", "", "Rasipuram")):
                 self.assertTrue(post.near_rasipuram(self.row(ta, en, loc)), (ta, en, loc))
 
     def test_other_news_does_not(self):
         with mock.patch.object(post, "CONFIG", CFG):
-            for ta, en, loc in (("சேலத்தில் மழை", "", "Salem"), ("நாமக்கல் முட்டை விலை உயர்வு", "", "Namakkal"), ("", "", "")):
+            for ta, en, loc in (("சேலத்தில் மழை", "", "Salem"), ("நாமக்கல் முட்டை விலை உயர்வு", "", "Namakkal"), ("", "", ""),
+                                ("ஆத்தூர் அருகே லாரி கவிழ்ந்து விபத்து", "", "")):      # owner 20 Dec: Attur is Salem's, not Rasipuram's
                 self.assertFalse(post.near_rasipuram(self.row(ta, en, loc)), (ta, en, loc))
 
     def test_an_empty_word_list_switches_it_off(self):

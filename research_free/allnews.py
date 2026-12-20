@@ -31,7 +31,10 @@ QUERIES = ["நாமக்கல்", "ராசிபுரம்", "திர
            # owner 2 Nov: Rasipuram taluk villages - their news often does not name Rasipuram (1 Rasipuram candidate vs 76 per round)
            "பிள்ளாநல்லூர்", "ஆர்.புதுப்பட்டி", "அத்தனூர்", "சீராப்பள்ளி", "ஆண்டகளூர்", "சிங்களாந்தபுரம்", "குருசாமிபாளையம்",
            "முள்ளுக்குறிச்சி", "மெட்டாலா", "ஆயில்பட்டி", "பட்டணம் ராசிபுரம்", "கபிலர்மலை", "ஜேடர்பாளையம்", "வேலகவுண்டம்பட்டி", "எலச்சிபாளையம்",
-           "Namakkal", "Rasipuram", "Tiruchengode", "Kumarapalayam", "Pallipalayam", "Paramathi Velur", "Kolli Hills"]
+           "Namakkal", "Rasipuram", "Tiruchengode", "Kumarapalayam", "Pallipalayam", "Paramathi Velur", "Kolli Hills",
+           # owner 20 Dec: Rasipuram 360 must cover Rasipuram town and its municipality (நகராட்சி) / town panchayat news
+           "ராசிபுரம் நகராட்சி", "ராசிபுரம் நகர்மன்ற", "இராசிபுரம் நகராட்சி", "ராசிபுரம் செய்திகள்", "Rasipuram municipality",
+           "நாமகிரிப்பேட்டை பேரூராட்சி", "வெண்ணந்தூர் பேரூராட்சி", "பிள்ளாநல்லூர் பேரூராட்சி", "பட்டணம் பேரூராட்சி", "அத்தனூர் பேரூராட்சி"]
 # every outlet is also searched on its own (so a channel like News7 Tamil or NDTV Tamil is never missed)
 SITES = {"நியூஸ்7 தமிழ்": "news7tamil.live", "என்டிடிவி தமிழ்": "ndtv.com/tamil", "மாலைமலர்": "maalaimalar.com", "தினத்தந்தி": "dailythanthi.com",
          "தினமணி": "dinamani.com", "இந்து தமிழ்": "hindutamil.in", "தினகரன்": "dinakaran.com", "புதிய தலைமுறை": "puthiyathalaimurai.com",

@@ -20,7 +20,7 @@ daily        insights.yml       Instagram insights -> learned topic weights (wri
 
 | Area | Rule |
 |---|---|
-| News scope | Only Namakkal-district news, published today or yesterday. Rasipuram-area news -> Rasipuram 360 (Namakkal 360 invited as collab); district-wide news -> Namakkal 360 (Rasipuram 360 collab) |
+| News scope | Only Namakkal-district news, published today or yesterday. Namakkal 360 posts every news. owner 20 Dec: Rasipuram 360 is invited as collaborator ONLY on Rasipuram-area news (Rasipuram town, its municipality and its taluk villages; never district-wide news or Salem towns), at most 20 a day (config rasipuram_daily_max), counted apart from Namakkal 360's own 20; the collection also searches Rasipuram municipality / town panchayat news |
 | Never miss news | Everything eligible is queued and written; duplicates and other-district news are skipped; nothing eligible is dropped |
 | Posting time | owner 12 Dec (config prime_time): a written news posts as soon as it is ready 05:45-24:00 IST; 00:00-05:45 it waits for 05:45 - also a news that has waited long (owner 14 Dec). Only a power cut posts at any hour. News rounds 6 a day (00:15, 04:15, 08:15, 12:15, 16:15, 20:15 IST); power-cut check every 30 minutes 05:15-22:15 |
 | Errors and blocks | owner 27 Nov: after an error 5 tries 10 minutes apart, then 1 try 1 hour later, then Hold - never retried at once; a temporary block waits the time the platform states, else 2 hours (owner 28 Nov: a Facebook block with no stated time waits 24 hours - retrying every 2 hours kept five pages blocked). No manual work for the owner (config.json owner_emails false) |

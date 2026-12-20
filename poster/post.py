@@ -283,12 +283,49 @@ def near_rasipuram(row):
     if not words:
         return False
     t = " ".join(str(row.get(k) or "") for k in ("headline_ta", "headline_en", "location")).lower()
-    return any(w in t for w in words)
+    if not any(w in t for w in words):
+        return False
+    head = str(row.get("headline_ta") or "")
+    # owner 20 Dec ("Namakkal district already posted that news - not for Rasipuram"): a district-wide headline that only lists
+    # Rasipuram beside other towns of the district is Namakkal 360's news, not Rasipuram 360's
+    return not (OTHER_TOWNS.search(head) or "நாமக்கல் மாவட்ட" in head)
+
+
+OTHER_TOWNS = re.compile(r"திருச்செங்கோ|குமாரபாளைய|குமாரப்பாளைய|பள்ளிபாளைய|பள்ளிப்பாளைய|பரமத்தி|ப\.\s?வேலூ|மோகனூ|சேந்தமங்கல|கொல்லிமலை|"
+                         r"எருமப்பட்டி|எலச்சிபாளைய|வேலகவுண்டம்பட்டி|ஜேடர்பாளைய|கபிலர்மலை")
+
+
+def rasipuram_today(now=None):
+    """owner 20 Dec: Rasipuram-area news that went out TODAY (IST day) with Rasipuram 360 invited (poster/posted records "collab")"""
+    now = now or datetime.now(timezone.utc)
+    start = now.astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    n = 0
+    if POSTED_DIR.exists():
+        for f in POSTED_DIR.glob("*.json"):
+            if f.name[:15] < start or re.search(r"rasipalan|gold|-CAR-", f.name, re.I):
+                continue
+            try:
+                n += json.loads(f.read_text(encoding="utf-8")).get("collab") == "rasipuram"
+            except Exception:
+                continue
+    return n
+
+
+def rasipuram_max():
+    """owner 20 Dec ("Rasipuram area news post only, that also max 20 news per day"): config rasipuram_daily_max"""
+    try:
+        return int(CONFIG.get("rasipuram_daily_max", 20))
+    except (TypeError, ValueError):
+        return 20
 
 
 def collab_page(row, page):
-    """owner 23 Nov: a Rasipuram-area news invites Rasipuram 360. owner 26 Nov: also news near Rasipuram (near_rasipuram)"""
-    return "rasipuram" if page == "namakkal" and (is_rasipuram_news(row) or near_rasipuram(row)) else ""
+    """owner 23 Nov: a Rasipuram-area news invites Rasipuram 360. owner 26 Nov: also news near Rasipuram (near_rasipuram).
+    owner 20 Dec: ONLY Rasipuram-area news (collab_near_words = Rasipuram town and its taluk villages, no Salem towns), at most
+    rasipuram_daily_max (20) a day; a district news of Namakkal 360 never goes to Rasipuram 360"""
+    if page != "namakkal" or not (is_rasipuram_news(row) or near_rasipuram(row)):
+        return ""
+    return "rasipuram" if rasipuram_today() < rasipuram_max() else ""
 
 
 def backend_format(row):
@@ -887,7 +924,10 @@ def evening_hold(row, page, n=None, now=None):
 def cap_wait(row, page):
     """owner 12 Dec: '' = may post; else why it waits. 20 normal news a day (DAILY_CAP), then up to DAILY_MAX (25) only must-go news, after
     that only a power cut (never missed). owner 13 Dec: before 17:00 a normal news also waits once 14 are out (evening_hold)."""
-    n = news_today(page)
+    rn = rasipuram_today() if page == "namakkal" else 0
+    if rn < rasipuram_max() and collab_page(row, page) == "rasipuram":      # owner 20 Dec: Rasipuram-area news has its own 20 a day
+        return ""
+    n = news_today(page) - rn      # Namakkal 360's own 20 district news a day: the Rasipuram-area news are counted on their own
     ev = evening_hold(row, page, n)
     if ev:
         return ev
@@ -2480,6 +2520,8 @@ def record_posted(sid, row, link, kind="reel", media_id="", caption=""):
         rec = {"page": PAGE, "story": sid, "kind": kind, "headline": str((row or {}).get("headline_ta") or "")[:200], "link": link or "",
                "at": now.isoformat(timespec="seconds")}
         rec["media_id"] = str(media_id or "")      # owner 25 Nov: YouTube finds the source comment of this post by it
+        if COLLAB and not re.search(r"CAR-|rasipalan|gold", str(sid), re.I):
+            rec["collab"] = COLLAB      # owner 20 Dec: Rasipuram 360's 20 news a day are counted from these (rasipuram_today)
         if combined_mode():      # owner 25 Nov: one e-mail with the Instagram, Facebook and YouTube links (poster/combined_email.py)
             rec.update(combined=True, caption=str(caption or "")[:2200])
         (POSTED_DIR / f"{now:%Y%m%d-%H%M%S}-{PAGE}-{sid}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
