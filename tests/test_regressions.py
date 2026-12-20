@@ -381,7 +381,7 @@ class FullDetail(unittest.TestCase):
             self.assertGreaterEqual(len(e["output"]["reel_script"].split()), 60)      # owner 20 Dec: 40-45 s (60-66 words)
 
     def test_reel_max_seconds(self):
-        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text())["reel_max_seconds"], 46)      # owner 29 Oct
+        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text())["reel_max_seconds"], 45)      # owner 29 Oct
         self.assertIn("fit_max(work, len(texts), lead, gap, max_seconds(spec))", (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8"))      # a power cut keeps 88 s
 
 class Proofread(unittest.TestCase):
@@ -1608,7 +1608,7 @@ class ReachPlan29Oct(unittest.TestCase):
 
     def test_switches(self):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
-        self.assertEqual(46, c["reel_max_seconds"])      # owner 31 Oct: 90 s (88 = under the 90 s check)
+        self.assertEqual(45, c["reel_max_seconds"])      # owner 31 Oct: 90 s (88 = under the 90 s check)
         self.assertTrue(c["location_tags"])
         self.assertTrue(c["locations"].get("default") and c["locations"].get("rasipuram"))
         self.assertIn("no brand names", collect.IMG_TEMPLATE)

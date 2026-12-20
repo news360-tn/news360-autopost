@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "poster"))
 class FullNewsLength(unittest.TestCase):
     def test_reel_up_to_90_seconds_and_160_words(self):
         c = json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))
-        self.assertEqual(46, c["reel_max_seconds"])
+        self.assertEqual(45, c["reel_max_seconds"])
         self.assertEqual(66, c["reach"]["script_max_words"])
         rules = (ROOT / "research_free" / "rules.md").read_text(encoding="utf-8")
         self.assertIn("60-66 words", rules)
