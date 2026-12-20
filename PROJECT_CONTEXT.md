@@ -71,34 +71,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-19 | `3c65314` | Reel music: never the same track for every news; power cut keeps its approved sound |
-| 2026-12-19 | `b372f1c` | posted report sent |
-| 2026-12-19 | `d4fe7fe` | stories shared / Instagram pause |
-| 2026-12-19 | `270320e` | stories shared / Instagram pause |
-| 2026-12-19 | `44c4f11` | powercut: notices written |
-| 2026-12-19 | `08c8e43` | stories shared / Instagram pause |
-| 2026-12-19 | `ce7f573` | stories shared / Instagram pause |
-| 2026-12-19 | `de64ed6` | stories shared / Instagram pause |
-| 2026-12-19 | `d23fceb` | stories shared / Instagram pause |
-| 2026-12-19 | `bc6eb50` | stories shared / Instagram pause |
-| 2026-12-19 | `b1f72bb` | Reels: one thing on screen at a time, design by news type, TV-news sounds and music on every reel |
-| 2026-12-19 | `2f52d60` | stories shared / Instagram pause |
-| 2026-12-19 | `1b5155d` | stories shared / Instagram pause |
-| 2026-12-19 | `71363e2` | stories shared / Instagram pause |
-| 2026-12-19 | `d50ccc8` | stories shared / Instagram pause |
-| 2026-12-19 | `edbfb0f` | stories shared / Instagram pause |
-| 2026-12-19 | `5ba3ddd` | stories shared / Instagram pause |
-| 2026-12-19 | `869b512` | Very long text: a long category keeps its first whole words, A's long headline zooms before the captions, a long Photo Card fact gets a smaller font |
-| 2026-12-19 | `7e43f81` | stories shared / Instagram pause |
-| 2026-12-19 | `248f190` | stories shared / Instagram pause |
-| 2026-12-19 | `086d118` | stories shared / Instagram pause |
-| 2026-12-19 | `a3e66aa` | stories shared / Instagram pause |
-| 2026-12-19 | `9e57ac3` | Power-cut design H: red edges, clear picture in the middle (owner's choice #6) |
-| 2026-12-19 | `d5ed1a9` | stories shared / Instagram pause |
-| 2026-12-19 | `5cf6f58` | Power-cut design H on: natural picture, red badge, yellow headline, white time box, red ticker of the areas |
-| 2026-12-19 | `c1b0d22` | Reels: TV news ticker with this news's own details (A, B, C); power-cut design H ready but off until the owner checks it |
-| 2026-12-19 | `b07c43f` | autofix: corrected held news |
-| 2026-12-19 | `95fa121` | stories shared / Instagram pause |
-| 2026-12-19 | `315441f` | stories shared / Instagram pause |
-| 2026-12-19 | `81db9ea` | stories shared / Instagram pause |
+| 2026-12-20 | `afd530b` | Sound: find ffmpeg on PATH, else imageio-ffmpeg's copy; the GitHub test job installs imageio-ffmpeg |
+| 2026-12-20 | `72664ae` | stories shared / Instagram pause |
+| 2026-12-20 | `49f65dc` | autofix: corrected held news |
+| 2026-12-20 | `b4d8c06` | facebook RN-1386 |
+| 2026-12-20 | `62729fb` | posted RN-1386 |
+| 2026-12-20 | `a267db4` | stories shared / Instagram pause |
+| 2026-12-20 | `760970a` | powercut: notices written |
+| 2026-12-20 | `1f8e74e` | stories shared / Instagram pause |
+| 2026-12-20 | `21b90a8` | facebook RN-1383 |
+| 2026-12-20 | `da13d35` | posted RN-1383 |
+| 2026-12-20 | `cb9e596` | stories shared / Instagram pause |
+| 2026-12-20 | `edfc156` | stories shared / Instagram pause |
+| 2026-12-20 | `b36dc67` | facebook RN-1384 |
+| 2026-12-20 | `7dfc3d6` | posted RN-1384 |
+| 2026-12-20 | `92d3abc` | powercut: notices written |
+| 2026-12-20 | `8676eff` | stories shared / Instagram pause |
+| 2026-12-20 | `415700d` | autofix: corrected held news |
+| 2026-12-20 | `d9ce102` | powercut: notices written |
+| 2026-12-20 | `3ffc233` | stories shared / Instagram pause |
+| 2026-12-20 | `ebe33b4` | facebook RN-1381 |
+| 2026-12-20 | `8f6db31` | posted RN-1381 |
+| 2026-12-20 | `5b8a58f` | stories shared / Instagram pause |
+| 2026-12-20 | `66b65f4` | stories shared / Instagram pause |
+| 2026-12-20 | `6e44527` | facebook RN-1382 |
+| 2026-12-20 | `b5761f7` | posted RN-1382 |
+| 2026-12-20 | `1b9e10e` | stories shared / Instagram pause |
+| 2026-12-20 | `00b85d0` | autofix: corrected held news |
+| 2026-12-20 | `ce2422b` | stories shared / Instagram pause |
+| 2026-12-20 | `c086e83` | powercut: notices written |
+| 2026-12-20 | `0d89fad` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
