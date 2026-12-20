@@ -71,6 +71,13 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `bc762ee` | Rasipuram 360 posts every Rasipuram-area news itself (its own post, at most 20 a day); no collaboration for news; Namakkal 360 posts as before |
+| 2026-12-20 | `5f838b8` | stories shared / Instagram pause |
+| 2026-12-20 | `133859a` | powercut: notices written |
+| 2026-12-20 | `30bbb5a` | stories shared / Instagram pause |
+| 2026-12-20 | `fb8a51b` | autofix: corrected held news |
+| 2026-12-20 | `9dbf2d6` | facebook RN-1389 |
+| 2026-12-20 | `fba9e4b` | posted RN-1389 |
 | 2026-12-20 | `b460595` | A Rasipuram news Rasipuram 360 could not post alone goes back to Namakkal 360 (no retries or Hold there); Rasipuram 360 posts alone again the next day |
 | 2026-12-20 | `cef40f9` | stories shared / Instagram pause |
 | 2026-12-20 | `b15e109` | stories shared / Instagram pause |
@@ -94,11 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-20 | `31ea644` | Rasipuram 360 only on Rasipuram-area news (no Salem towns, no district-wide news), at most 20 a day counted apart from Namakkal 360's 20; Rasipuram municipality searches |
 | 2026-12-20 | `a903991` | stories shared / Instagram pause |
 | 2026-12-20 | `48f1ae2` | stories shared / Instagram pause |
-| 2026-12-20 | `1ba7a92` | Power-cut reel at most 90 s (88 s) with every area name: notices split by substation at 130 words, a long written story read up to 1.45x faster; nothing dropped |
-| 2026-12-20 | `5f16357` | stories shared / Instagram pause |
-| 2026-12-20 | `881a5ff` | stories shared / Instagram pause |
-| 2026-12-20 | `5cc2c01` | autofix: corrected held news |
-| 2026-12-20 | `22974f9` | stories shared / Instagram pause |
-| 2026-12-20 | `757e037` | stories shared / Instagram pause |
-| 2026-12-20 | `d17ce3e` | powercut: notices written |
 <!-- recent-changes:end -->
