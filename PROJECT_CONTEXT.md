@@ -71,6 +71,23 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `41f5538` | Rasipuram 360 alone posts the Rasipuram-area news Namakkal 360 cannot post today (its day's news full), at most 5 a day; Namakkal 360 posts and counts as before, Rasipuram 360 collaborates |
+| 2026-12-20 | `1208422` | stories shared / Instagram pause |
+| 2026-12-20 | `2de50ce` | stories shared / Instagram pause |
+| 2026-12-20 | `4b6789d` | stories shared / Instagram pause |
+| 2026-12-20 | `86c08b1` | stories shared / Instagram pause |
+| 2026-12-20 | `1cf7164` | powercut: notices written |
+| 2026-12-20 | `97e11d8` | powercut: notices written |
+| 2026-12-20 | `e51ff0a` | stories shared / Instagram pause |
+| 2026-12-20 | `ba7fc53` | autofix: corrected held news |
+| 2026-12-20 | `7b68458` | autofix: corrected held news |
+| 2026-12-20 | `f582c1e` | stories shared / Instagram pause |
+| 2026-12-20 | `eaf3102` | stories shared / Instagram pause |
+| 2026-12-20 | `6440563` | stories shared / Instagram pause |
+| 2026-12-20 | `cb52569` | stories shared / Instagram pause |
+| 2026-12-20 | `3d74148` | stories shared / Instagram pause |
+| 2026-12-20 | `dfe2275` | stories shared / Instagram pause |
+| 2026-12-20 | `c15f6f2` | powercut: notices written |
 | 2026-12-20 | `31ea644` | Rasipuram 360 only on Rasipuram-area news (no Salem towns, no district-wide news), at most 20 a day counted apart from Namakkal 360's 20; Rasipuram municipality searches |
 | 2026-12-20 | `a903991` | stories shared / Instagram pause |
 | 2026-12-20 | `48f1ae2` | stories shared / Instagram pause |
@@ -84,21 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-20 | `1e53db4` | stories shared / Instagram pause |
 | 2026-12-20 | `0b7b0eb` | stories shared / Instagram pause |
 | 2026-12-20 | `7087f10` | stories shared / Instagram pause |
-| 2026-12-20 | `560c99b` | stories shared / Instagram pause |
-| 2026-12-20 | `45f8a42` | stories shared / Instagram pause |
-| 2026-12-20 | `1a1edd6` | stories shared / Instagram pause |
-| 2026-12-20 | `f40d22c` | powercut: notices written |
-| 2026-12-20 | `cab9aed` | stories shared / Instagram pause |
-| 2026-12-20 | `063d580` | autofix: corrected held news |
-| 2026-12-20 | `11b5017` | stories shared / Instagram pause |
-| 2026-12-20 | `43f7551` | stories shared / Instagram pause |
-| 2026-12-20 | `122751d` | stories shared / Instagram pause |
-| 2026-12-20 | `a25b5a5` | stories shared / Instagram pause |
-| 2026-12-20 | `89b8260` | stories shared / Instagram pause |
-| 2026-12-20 | `f5b6ad5` | stories shared / Instagram pause |
-| 2026-12-20 | `79e6e18` | powercut: notices written |
-| 2026-12-20 | `c62b6f8` | stories shared / Instagram pause |
-| 2026-12-20 | `2a98938` | stories shared / Instagram pause |
-| 2026-12-20 | `ce8b906` | stories shared / Instagram pause |
-| 2026-12-20 | `532c506` | autofix: corrected held news |
 <!-- recent-changes:end -->
