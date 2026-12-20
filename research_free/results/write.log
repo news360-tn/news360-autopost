@@ -1,7 +1,6 @@
-writing [N]: செவிலியர் பணியிடங்களில் 
-4,724 போ் பரிந்துரையின்றி நியமனம்:
+writing [R]: நகைக்கடை ஓனரை மிரட்டி சொகுசு கார் ரூ.21 லட்சம் ரொக்கம் பறித்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -21,87 +20,62 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message"
 dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-writing [R]: நகைக்கடை ஓனரை மிரட்டி சொகுசு கார் ரூ.21 லட்சம் ரொக்கம் பறித்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: None
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~23192 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23192 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்செங்கோடு ('முதியோருக்கான இலவச மருத்துவ காப்பீட்டுத் திட்டத்தின் கீழ் 70')
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 (the first headline on screen) must name the place 'ராசிபுரம்', e.g. 'ராசிபுரம்: ...' or 'ராசிபுரம்-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 31 ('கரூர் மாவட்டம், குளித்தலையை சேர்ந்தவர் வடிவேல் மகன் சதீஷ்கும'); 26 ('இந்நிலையில், கிருஷ்ணகிரியை சேர்ந்த தனியார் நிறுவனம் மூலம், ந'); 17 ('பின், 17ம் தேதி, 'செகண்ட் ஹேண்ட்' கார் ஒன்றை வாங்கி, அதில் ம')
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~4856 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~4856 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  reel_script says the Rs 3.74 crore aid was given by the 'மாவட்ட வழங்கல், கூட்டுறவு...' departments, which is consistent; however the reel_script and slides say the 4,724 nurse appointments were made 'எவ்வித பரிந்துரையுமின்றி மாவட்ட ஆட்சியர்கள் மூலம்' (through district collectors) — the article states this, so no issue there; but slides_spec line 'மாவட்ட முன்னோடி வங்கியும் பங்கேற்றது' is fine. Main problem: reel_script states the 4,724 nurse appointments without the article's time context 'கடந்த மாதம்' (last month), which is a missing time detail.
-  reel_script says 'சுமார் ரூ.3.74 கோடி' — the article says exactly ரூ.3.74 கோடி; 'சுமார்' (approximately) is an unsupported qualifier added to the amount.
-  reel_script says the 4,724 nurse posts were filled by the minister 'அமைச்சர் கே.ஜி.அருண்ராஜ் தெரிவித்தார்' — the article attributes this to the minister, consistent; however the reel_script and caption omit that the appointments were specifically 'காலியான' (vacant) posts; minor omission only.
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: reel_script says the Rs 3.74 crore aid was given by the 'மாவட்ட வழங்கல், கூட்டுறவு...' departments, which is consistent; however the reel_script and slides say the 4,724 nurse appointments were made 'எவ்வித பரிந்துரையுமின்றி மாவட்ட ஆட்சியர்கள் மூலம்' (through district collectors) — the article states this, so no issue there; but slides_spec line 'மாவட்ட முன்னோடி வங்கியும் பங்கேற்றது' is fine. Main problem: reel_script states the 4,724 nurse appointments without the article's time context 'கடந்த மாதம்' (last month), which is a missing time detail.
-  fact-check: reel_script says 'சுமார் ரூ.3.74 கோடி' — the article says exactly ரூ.3.74 கோடி; 'சுமார்' (approximately) is an unsupported qualifier added to the amount.
-  fact-check: reel_script says the 4,724 nurse posts were filled by the minister 'அமைச்சர் கே.ஜி.அருண்ராஜ் தெரிவித்தார்' — the article attributes this to the minister, consistent; however the reel_script and caption omit that the appointments were specifically 'காலியான' (vacant) posts; minor omission only.
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 31 ('கரூர் மாவட்டம், குளித்தலையை சேர்ந்தவர் வடிவேல் மகன் சதீஷ்கும'); 26 ('இந்நிலையில், கிருஷ்ணகிரியை சேர்ந்த தனியார் நிறுவனம் மூலம், ந')
 ok anthropic/claude-haiku-5-5
 claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  hl1 is 54 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 150 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script has 160 words; need 66-103 (the key facts once each, in about 40-60 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 19 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
   caption misses facts of the article (put every one in 📰 முழு விவரம்): 31 ('கரூர் மாவட்டம், குளித்தலையை சேர்ந்தவர் வடிவேல் மகன் சதீஷ்கும')
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): திருச்செங்கோடு ('முதியோருக்கான இலவச மருத்துவ காப்பீட்டுத் திட்டத்தின் கீழ் 70')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The reel_script says the suspects were arrested with no mention that the arrests happened in Kerala, where they were caught after hiding at a hotel; the article's key fact about the arrest location is missing (reel_script omits Kerala).
+  The reel_script says the robbers were 'இருவர்' boarding the car at Keeranur check post and omits that the owner was lured by unknown callers about gold for sale; the article's cause (phone-call lure via a private firm's gold offer) is missing from reel_script.
+  The caption states the arrests happened on 'டிசம்பர் 19' (December 19), a date not stated in the article, which only says 'நேற்று' (yesterday) relative to publication.
+  The caption says the arrests were made in Kerala 'கேரளாவில் கைது செய்து', while the article says they were arrested after being located in Kerala; this wording is acceptable, but the caption also states the robbery/gold lure detail as 'நகை உள்ளது' from 'தெரிந்த மூதாட்டி' which matches the article; no issue there.
+  The caption says the sale was 'கடந்த 16ஆம் தேதி' (16th), and the car was bought on '17ஆம் தேதி' - the article says 'கடந்த, 16ல்' and '17ம் தேதி' for the car purchase, which matches, but the caption omits month, and the arrest date 'டிசம்பர் 19' is not supported by the article.
+claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The reel_script says the suspects were arrested with no mention that the arrests happened in Kerala, where they were caught after hiding at a hotel; the article's key fact about the arrest location is missing (reel_script omits Kerala).
+  fact-check: The reel_script says the robbers were 'இருவர்' boarding the car at Keeranur check post and omits that the owner was lured by unknown callers about gold for sale; the article's cause (phone-call lure via a private firm's gold offer) is missing from reel_script.
+  fact-check: The caption states the arrests happened on 'டிசம்பர் 19' (December 19), a date not stated in the article, which only says 'நேற்று' (yesterday) relative to publication.
+  fact-check: The caption says the arrests were made in Kerala 'கேரளாவில் கைது செய்து', while the article says they were arrested after being located in Kerala; this wording is acceptable, but the caption also states the robbery/gold lure detail as 'நகை உள்ளது' from 'தெரிந்த மூதாட்டி' which matches the article; no issue there.
+  fact-check: The caption says the sale was 'கடந்த 16ஆம் தேதி' (16th), and the car was bought on '17ஆம் தேதி' - the article says 'கடந்த, 16ல்' and '17ம் தேதி' for the car purchase, which matches, but the caption omits month, and the arrest date 'டிசம்பர் 19' is not supported by the article.
+hl1 shortened at a natural break: 'ராசிபுரம் அருகே கார், ரூ.21 லட்சம் பறிப்பு' -> 'ராசிபுரம் அருகே ரூ.21 லட்சம் பறிப்பு'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
+
+viral: caption - ராசிபுரம் அருகே நகைக்கடை ஓனரை மிரட்டி ரூ.21 லட்சம், கார் பறிப்பு: 3 பேர் கைது
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3453 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3453 tokens, model takes 4096 - not sent
-viral: caption - குமாரபாளையத்தில் நலத்திட்ட விழா: 1,211 பயனாளிகளுக்கு ரூ.3.74 கோடி உதவி
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3608 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  reel_script leaves out the headline's key number(s) 3 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: None
-viral: caption - ராசிபுரம் அருகே நகைக்கடை உரிமையாளரிடம் ரூ.21 லட்சம் பறிப்பு: 3 பேர் கைது
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-ok anthropic/claude-haiku-5-5
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-carousel news: one wide picture made for 'Kumarapalayam welfare event: Rs 3.74 cro'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261220-0838","first":"RN-1388"}
-posting job started at once
-write_stories.yml started
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 7 news waiting in the queue (written in priority order)
-candidate filter: already filed=4, collected=3
-to write: 1 Rasipuram + 2 other district candidates (max 200 + 200 stories)
-daily maximum 30: 17 written today - this round writes at most 1 + 12
-candidates waiting: 1 Rasipuram, 2 Namakkal; time left 29 min
+write round: 1 news waiting in the queue (written in priority order)
+candidate filter: collected=1
+to write: 1 Rasipuram + 0 other district candidates (max 200 + 200 stories)
+daily maximum 30: 18 written today - this round writes at most 1 + 11
+candidates waiting: 1 Rasipuram, 0 Namakkal; time left 29 min
 try (R) manual=False: நகைக்கடை ஓனரை மிரட்டி சொகுசு கார் ரூ.21 லட்சம் ரொக்கம் பறித்
-try (N) manual=False: காய்கறி விதை, பழச்செடி மானியத்தில் வினியோகம்
-try (N) manual=False: செவிலியர் பணியிடங்களில் 
-4,724 போ் பரிந்துரையின்றி நியமனம்:
-skip (N) similar to a filed story: காய்கறி விதை, பழச்செடி மானியத்தில் வினியோகம்
-carousel news (low-interest): wide picture for 'Kumarapalayam welfare event: Rs 3.74 cro'
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})
-posting job started at once
 NOT filed (R) நகைக்கடை ஓனரை மிரட்டி சொகுசு கார் ரூ.21 லட்சம் ரொக: duplicate after write
-candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 2}, done={'R': 0, 'N': 1}, time left 28 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 0}, done={'R': 0, 'N': 0}, time left 28 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
 queue: 1 news waiting to be written
-write_stories.yml started
-All News sheet: {"ok":true,"added":0,"updated":2} 
-stories: 1
+All News sheet: {"ok":true,"added":0,"updated":1} 
+stories: 0
