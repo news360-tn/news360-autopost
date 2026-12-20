@@ -2,271 +2,57 @@
  "log": [
   "earlier stories still waiting for images: []",
   "instagram check: 100 recent posts read from both pages",
-  "write round: 10 news waiting in the queue (written in priority order)",
-  "candidate filter: collected=8, already filed=2",
-  "to write: 4 Rasipuram + 4 other district candidates (max 200 + 200 stories)",
-  "daily maximum 30: 0 written today - this round writes at most 4 + 26",
-  "candidates waiting: 4 Rasipuram, 4 Namakkal; time left 29 min",
-  "try (R) manual=False: புதிய தார்சாலை அமைக்கப்படுமா?",
-  "try (R) manual=False: விண்ணுக்கு சென்ற சிறிய ரக ராக்கெட்; மாணவர்களை பாராட்டிய அமைச",
-  "try (N) manual=False: அரசு பஸ் செல்லும் நேரத்தில் தனியார் பஸ் செல்வதாக எழுந்த புகா",
-  "skip (R) similar to a filed story: விண்ணுக்கு சென்ற சிறிய ரக ராக்கெட்; மாணவர்களை பாரா",
-  "try (R) manual=False: வேகத்தடைகள் வேண்டும்",
-  "auto images: 1 of 1 stories ({'fal-ai/flux/dev': 1, 'fal-ai/flux/schnell': 1})",
-  "posting job started at once",
+  "write round: 4 news waiting in the queue (written in priority order)",
+  "candidate filter: collected=4",
+  "to write: 1 Rasipuram + 3 other district candidates (max 200 + 200 stories)",
+  "daily maximum 30: 3 written today - this round writes at most 1 + 26",
+  "candidates waiting: 1 Rasipuram, 3 Namakkal; time left 29 min",
   "try (N) manual=False: பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’",
-  "auto images: 1 of 1 stories ({'fal-ai/flux/dev': 3, 'fal-ai/flux/schnell': 2})",
-  "carousel news (low-interest): wide picture for 'Minister Vijayalakshmi inspects bus timi'",
-  "auto images: 1 of 1 stories ({'fal-ai/flux/dev': 3, 'fal-ai/flux/schnell': 3})",
   "try (N) manual=False: புதர்களை அகற்றலாமே!",
   "try (N) manual=False: சேதமடைந்த ‘செல்பி பாயிண்ட்’",
-  "NOT filed (N) பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Reques",
+  "NOT filed (N) சேதமடைந்த ‘செல்பி பாயிண்ட்’: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t",
   "try (R) manual=False: கூடுதல் மருத்துவ பணியாளர்கள் தேவை",
-  "NOT filed (N) சேதமடைந்த ‘செல்பி பாயிண்ட்’: all free models failed: no free model answered: None",
+  "NOT filed (R) கூடுதல் மருத்துவ பணியாளர்கள் தேவை: all free models failed: no free model answered: None",
+  "NOT filed (N) பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’: all free models failed: no free model answered: groq allam-2-7b: prompt ~21907 tokens, model takes 4096 ",
   "NOT filed (N) புதர்களை அகற்றலாமே!: all free models failed: no free model answered: None",
-  "NOT filed (R) கூடுதல் மருத்துவ பணியாளர்கள் தேவை: all free models failed: no free model answered: groq allam-2-7b: prompt ~21644 tokens, model takes 4096 ",
-  "candidate loop ended: left R=0 N=0, tried={'R': 4, 'N': 4}, done={'R': 2, 'N': 1}, time left 25 min",
-  "carousel for 0 of 3 stories, the rest reel only",
-  "filed: 2 Rasipuram + 1 Namakkal (targets 200 + 200)",
+  "candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 3}, done={'R': 0, 'N': 0}, time left 29 min",
+  "carousel for 0 of 0 stories, the rest reel only",
+  "filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)",
   "queue: 4 news waiting to be written",
-  "write_stories.yml started",
-  "All News sheet: {\"ok\":true,\"added\":7,\"updated\":0}"
+  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":4}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (24s)",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3.6-flash (23s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "ok gemini/gemini-3.6-flash (30s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "ok gemini/gemini-3-flash-preview (8s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (17s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "ok gemini/gemini-3-flash-preview (6s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
   "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
   "dead for this round: gemini/gemini-3-flash-preview",
-  "ok groq/openai/gpt-oss-120b (2s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
-  "poor answer - skipped for 30 min: gemini/gemini-3-flash-preview",
   "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `or",
   "too large for groq/openai/gpt-oss-120b - skipped for 30 min",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22450 tokens, model takes 4096 - not sent",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_gener",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_genera",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
-  "ok groq/openai/gpt-oss-20b (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
   "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
+  "ok gemini/gemini-3-flash-preview (9s)",
+  "ok gemini/gemini-3-flash-preview (9s)",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21644 tokens, model takes 4096 - not sent"
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~21907 tokens, model takes 4096 - not sent",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b"
  ],
- "stories": [
-  {
-   "tamil_headline": "மல்லசமுத்திரம் அருகே 50-க்கும் மேற்பட்டோர் காயம்: வேகத்தடைகள் அமைக்க பொதுமக்கள் கோரிக்கை",
-   "english_headline": "Over 50 injured in accidents on Mallasamudram-Tiruchengode road: residents demand speed breakers and warning boards",
-   "category": "Roads & Transport",
-   "location": "Mallasamudram, Tiruchengode taluk, Namakkal district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Rasipuram 360 (collab: Namakkal 360)",
-   "slides_spec": {
-    "v": 3,
-    "cat": "சாலை பாதுகாப்பு",
-    "loc": "மல்லசமுத்திரம்",
-    "hl1": "மல்லசமுத்திரத்தில் 50 பேர் காயம்",
-    "hl2": "வேகத்தடை அமைக்க கோரிக்கை",
-    "slides": [
-     {
-      "title": "விபத்து பகுதி",
-      "lines": [
-       "மல்லசமுத்திரம் பஸ் ஸ்டாண்ட் - திருச்செங்கோடு சாலை",
-       "தனியார் பெட்ரோல் பங்க் அருகே இறக்கமான பிரிவு சாலை",
-       "அதிவேக வாகனங்களால் தொடர் விபத்துகள்"
-      ]
-     },
-     {
-      "title": "50 பேர் காயம்",
-      "lines": [
-       "இந்தச் சாலையில் அடிக்கடி விபத்துகள் நடப்பதாகத் தகவல்",
-       "இதுவரை <b>50-க்கும் மேற்பட்டோர்</b> விபத்தில் காயம்",
-       "வாகன ஓட்டிகள், பொதுமக்கள் அச்சம்"
-      ]
-     },
-     {
-      "title": "என்ன கோரிக்கை?",
-      "lines": [
-       "நெடுஞ்சாலைத்துறையினர் சாலையை ஆய்வு செய்ய வேண்டும்",
-       "<b>எச்சரிக்கை பலகைகள்</b> அமைக்க கோரிக்கை",
-       "<b>வேகத்தடைகள்</b> அமைத்து விபத்துகளைத் தடுக்க வேண்டும்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "மல்லசமுத்திரம் அருகே திருச்செங்கோடு பிரதான சாலையில் 50-க்கும் மேற்பட்டோர் விபத்தில் காயமடைந்துள்ளனர். மல்லசமுத்திரம் பேருந்து நிலையம் அருகே தனியார் பெட்ரோல் பங்க் பிரிவு சாலை இறக்கமாக உள்ளது. இந்த வழியாக அதிவேகமாக செல்லும் வாகனங்களால் அடிக்கடி விபத்துகள் ஏற்படுகின்றன. இதுவரை 50-க்கும் மேற்பட்டோர் விபத்தில் சிக்கி காயமடைந்து உள்ளனர். நெடுஞ்சாலைத்துறையினர் இந்தச் சாலையை ஆய்வு செய்ய வேண்டும் என பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர். அங்கு எச்சரிக்கை பலகைகள், வேகத்தடைகள் அமைத்து விபத்துகளைத் தடுக்க நடவடிக்கை எடுக்க வேண்டும். மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "⚠️ மல்லசமுத்திரம் திருச்செங்கோடு சாலையில் 50-க்கும் மேற்பட்டோர் காயம்: வேகத்தடைகள் அமைக்க கோரிக்கை\n📍 இடம்: மல்லசமுத்திரம், நாமக்கல் மாவட்டம்\n\n📰 முழு விவரம்:\nமல்லசமுத்திரம் பஸ் நிலையத்தில் இருந்து திருச்செங்கோடு செல்லும் பிரதான சாலையில் தனியார் பெட்ரோல் பங்க் அருகே உள்ள பிரிவு சாலை இறக்கமாக உள்ளது.\nஇந்த வழியாக அதிவேகமாக செல்லும் வாகனங்களால் அடிக்கடி அப்பகுதியில் விபத்துகள் ஏற்படுகின்றன. இதுவரை 50-க்கும் மேற்பட்டோர் விபத்தில் சிக்கி காயமடைந்து உள்ளனர்.\nஎனவே நெடுஞ்சாலைத்துறையினர் இந்த சாலையை ஆய்வு செய்து எச்சரிக்கை பலகைகள், வேகத்தடைகள் அமைத்து விபத்துகளை தடுக்க நடவடிக்கை எடுக்க வேண்டும் என அப்பகுதி பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர்.\n\n📢 கோரிக்கை: நெடுஞ்சாலைத்துறையினர் ஆய்வு செய்து எச்சரிக்கை பலகை, வேகத்தடைகள் அமைக்க வேண்டும்\nMallasamudram accident zone Tiruchengode road speed breaker demand | Namakkal news\n📍 Mallasamudram, Namakkal | 20 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Rasipuram360 #Rasipuram #Namakkal #RasipuramNews #ராசிபுரம்",
-   "prompts": "A green TNSTC bus and several motorcycles navigate a steep downhill junction on the Mallasamudram-Tiruchengode main road. The scene is set on a narrow tar road that clearly slopes downward, with a private petrol bunk canopy visible in the background. Three local men wearing shirts and veshtis stand on the dusty red-brown roadside, watching the traffic from behind. Coconut trees and a few concrete houses line the distant horizon. The time is mid-morning with bright, clear sunlight casting sharp shadows on the asphalt. The camera captures a wide eye-level shot using a 35mm lens to show the dangerous incline of the road. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on the intersection where a side road joins the main Mallasamudram-Tiruchengode road on a steep slope. The worn tar surface shows no speed breakers or warning markings, highlighting the residents' concerns. In the background, the edge of a private petrol bunk's paved area is visible next to the dry, red-brown soil of the road shoulder. A single motorcycle wheel is partially visible at the edge of the frame, entering the junction. The lighting is the harsh, direct sun of midday, emphasizing the uneven texture of the road. The camera is positioned at a low angle to accentuate the slope of the junction, 35mm. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://pukaarpetti.dailythanthi.com/road/news-69506",
-   "published": "2026-12-20T21:26:31+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.6-flash, 1 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "R",
-   "_score": 4.041,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261220/3260a42b5eea8755.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261220/1da953e2aaa1cc52.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "வெண்ணந்தூர் அருகே காணாம்பாளையம் - ஓ.சவுதாபுரம் மோசமான சாலை: புதிய தார்ச்சாலை அமைக்க பொதுமக்கள் கோரிக்கை",
-   "english_headline": "Damaged road between Kanampalayam and O. Sowthapuram near Vennandur: Residents demand new tar road",
-   "category": "Civic Issues",
-   "location": "Kanampalayam, Vennandur taluk, Namakkal district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Rasipuram 360 (collab: Namakkal 360)",
-   "slides_spec": {
-    "v": 3,
-    "cat": "சாலைப் பிரச்சனை",
-    "loc": "காணாம்பாளையம், வெண்ணந்தூர்",
-    "hl1": "வெண்ணந்தூரில் குண்டும் குழியுமான சாலை",
-    "hl2": "தார்ச்சாலை அமைக்க கோரிக்கை",
-    "slides": [
-     {
-      "title": "மோசமான சாலை",
-      "lines": [
-       "வெண்ணந்தூர் அருகே காணாம்பாளையம் - ஓ.சவுதாபுரம் சாலை",
-       "குண்டும் குழியுமாக மிகவும் மோசமான நிலையில் உள்ளது"
-      ]
-     },
-     {
-      "title": "வாகனங்கள் அவதி",
-      "lines": [
-       "பள்ளி, கல்லூரி பேருந்துகள் செல்ல பெரும் சிரமம்",
-       "இருசக்கர வாகனங்கள் கீழே விழுந்து விபத்து அபாயம்"
-      ]
-     },
-     {
-      "title": "உடனே நடவடிக்கை",
-      "lines": [
-       "செம்மாண்டப்பட்டி ஊராட்சி நிர்வாகத்திற்கு கோரிக்கை",
-       "உடனடியாக புதிய <b>தார்ச்சாலை</b> அமைக்க வலியுறுத்தல்"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "வெண்ணந்தூர் அருகே காணாம்பாளையம் சாலை குண்டும் குழியுமாக சேதமடைந்துள்ளது. செம்மாண்டப்பட்டி ஊராட்சிக்கு உட்பட்ட காணாம்பாளையம் குடித்தெருவில் இருந்து ஓ.சவுதாபுரம் செல்லும் பாதையில் இந்த பிரச்சனை உள்ளது. சாலையில் பெரிய குழிகள் உள்ளதால் வாகனங்கள் சென்று வர மிகவும் சிரமமாக உள்ளது. பள்ளி, கல்லூரி பேருந்துகள் மற்றும் இருசக்கர வாகன ஓட்டிகள் பெரும் அவதிக்குள்ளாகின்றனர். இருசக்கர வாகனங்கள் கீழே விழுந்து விபத்தில் சிக்கும் அபாயமும் நிலவுகிறது. எனவே ஊராட்சி நிர்வாகம் உடனடியாக புதிய தார்சாலை அமைக்க நடவடிக்கை எடுக்க வேண்டும். மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🛣️ வெண்ணந்தூர் அருகே காணாம்பாளையம் - ஓ.சவுதாபுரம் சாலை சீரமைக்க கோரிக்கை\n📌 செம்மாண்டப்பட்டி ஊராட்சியில் குண்டும் குழியுமாக உள்ள சாலையால் வாகன ஓட்டிகள் அவதி.\n📍 இடம்: காணாம்பாளையம், வெண்ணந்தூர், நாமக்கல் மாவட்டம்\nℹ️ மக்கள் கோரிக்கை: சேதமடைந்த சாலையை சீரமைத்து புதிய தார்ச்சாலை அமைக்க வேண்டும்\n\n📰 முழு விவரம்:\nவெண்ணந்தூர் அடுத்த செம்மாண்டப்பட்டி ஊராட்சிக்கு உட்பட்ட காணாம்பாளையம் குடித்தெருவில் இருந்து ஓ.சவுதாபுரம் செல்லும் சாலை குண்டும் குழியுமாக மிகவும் மோசமான நிலையில் உள்ளது. இந்தச் சாலையில் பள்ளி, கல்லூரி பேருந்துகள் உட்பட அனைத்து வாகனங்களும் சென்று வர கடுமையான சிரமம் ஏற்பட்டுள்ளது. மேலும், இருசக்கர வாகனங்களில் செல்பவர்கள் கீழே விழுந்து விபத்துக்குள்ளாகும் அபாய நிலையும் நிலவுகிறது. இதனால் ஊராட்சி நிர்வாகம் உடனடியாக நடவடிக்கை எடுத்து புதிய தார்ச்சாலை அமைக்க வேண்டும் என அப்பகுதி பொதுமக்கள் கோரிக்கை விடுத்துள்ளனர்.\n\nKanampalayam Sowthapuram damaged road issue near Vennandur | Namakkal news\n📍 காணாம்பாளையம், நாமக்கல் மாவட்டம் | 21 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Rasipuram360 #Vennandur #RasipuramNews #Rasipuram #ராசிபுரம்",
-   "prompts": "Damaged single-lane rural asphalt road full of potholes and eroded patches near Kanampalayam village in Vennandur area, Namakkal district, overcast daylight, green agricultural fields on both sides. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up detail shot of deep potholes and loose gravel on the broken tar road surface between Kanampalayam and O. Sowthapuram in Namakkal district. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://pukaarpetti.dailythanthi.com/road/news-69500",
-   "published": "2026-12-20T21:22:56+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.6-flash, 1 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "R",
-   "_score": 6.398000000000001,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261220/fa3a88267e6de837.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261220/22c81790b617a2ec.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "பள்ளிப்பாளையத்தில் அரசு பஸ் நேரத்தில் தனியார் பஸ்: அமைச்சர் விஜயலட்சுமி நேரில் ஆய்வு",
-   "english_headline": "Minister Vijayalakshmi inspects bus timing complaints in Pallipalayam after public report private buses operating during govt bus schedules",
-   "category": "Roads & Transport",
-   "location": "Pallipalayam town, Namakkal district",
-   "importance": "Medium",
-   "scope": "local",
-   "post_to": "Namakkal 360",
-   "slides_spec": {
-    "v": 3,
-    "cat": "பஸ் நேரம் ஆய்வு",
-    "loc": "பள்ளிப்பாளையம்",
-    "hl1": "பள்ளிப்பாளையத்தில் பஸ் நேரம் ஆய்வு",
-    "hl2": "அமைச்சர் விஜயலட்சுமி ஆய்வு",
-    "slides": [
-     {
-      "title": "என்ன புகார்?",
-      "lines": [
-       "ஈரோடு GH - SPB காலனி வழித்தடம்",
-       "அரசு பஸ் நேரத்தில் தனியார் பஸ் இயக்கம்",
-       "மகளிர் இலவச பயணம் பாதிக்கப்படுவதாக புகார்"
-      ]
-     },
-     {
-      "title": "அமைச்சர் ஆய்வு",
-      "lines": [
-       "பள்ளிப்பாளையம் காவிரியில் அமைச்சர் விஜயலட்சுமி ஆய்வு",
-       "ஒரே நேரத்தில் வந்த இரு பஸ்களின் டிரைவர்களிடம் விசாரணை",
-       "பஸ் எண் விபரங்களை குறித்துக்கொண்டார்"
-      ]
-     },
-     {
-      "title": "என்ன உத்தரவு?",
-      "lines": [
-       "அரசு பஸ் நேரத்தில் தனியார் பஸ் ஏன் என கேள்வி",
-       "இனிமேல் உரிய நேரத்திற்கு பஸ் இயங்க உத்தரவு",
-       "பயணிகளின் சிரமத்தை தவிர்க்க நடவடிக்கை"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "பள்ளிப்பாளையத்தில் அரசு பஸ் நேரத்தில் தனியார் பஸ் இயங்கியதாக எழுந்த புகாரில் அமைச்சர் விஜயலட்சுமி ஆய்வு செய்தார். ஈரோடு அரசு மருத்துவமனையில் இருந்து பள்ளிப்பாளையம் வழியாக எஸ்.பி.பி. காலனி வரை பஸ்கள் இயங்குகின்றன. அரசு பஸ் வராததால் மகளிர் இலவச பயணம் பாதிக்கப்படுவதாக மக்கள் தெரிவித்தனர். இதனால் டிசம்பர் 18ஆம் தேதி இரவு அமைச்சர் விஜயலட்சுமி நேரில் ஆய்வு செய்தார். இரு பஸ்களின் ஓட்டுநர்களிடமும் நேரம் குறித்து கேட்டறிந்து எச்சரித்தார். இனி பஸ்களை உரிய நேரத்திற்கு இயக்க உத்தரவிட்டார். மாணவர்களின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள். மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🚌 பள்ளிப்பாளையத்தில் அரசு பஸ் நேரத்தில் தனியார் பஸ்: அமைச்சர் விஜயலட்சுமி நேரில் ஆய்வு\n📌 மகளிர் இலவச பயணம் பாதிக்கப்படுவதாக எழுந்த புகாரையடுத்து அமைச்சர் அதிரடி ஆய்வு.\n📍 இடம்: பள்ளிப்பாளையம், நாமக்கல் மாவட்டம்\n🗓️ நாள்: 18 டிசம்பர் 2026\n👮 நடவடிக்கை: பஸ் ஓட்டுநர்களிடம் அமைச்சர் நேரடி விசாரணை\n📢 மாணவர்களின் பெற்றோருக்கு இந்த தகவலை அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nநாமக்கல் மாவட்டம் பள்ளிப்பாளையம் அருகே காவிரி பகுதிக்கு வந்த பால்வளத்துறை அமைச்சர் விஜயலட்சுமியிடம் பொதுமக்கள் புகார் அளித்தனர். ஈரோடு அரசு மருத்துவமனையில் இருந்து பள்ளிப்பாளையம் ஆர்.எஸ். வழியாக எஸ்.பி.பி. காலனி செல்லும் வழித்தடத்தில் அரசு பஸ் சரியான நேரத்திற்கு வருவதில்லை என்றும், அந்த நேரத்தில் தனியார் பஸ் இயக்கப்படுவதால் மகளிர் இலவச பயணம் பாதிக்கப்படுவதாகவும் புகாரில் தெரிவித்தனர்.\n\nஇதையடுத்து டிசம்பர் 18ஆம் தேதி இரவு சம்பந்தப்பட்ட இடத்திற்கு நேரில் சென்ற அமைச்சர் விஜயலட்சுமி ஆய்வு நடத்தினார். அப்போது ஒரே நேரத்தில் வந்த அரசு மற்றும் தனியார் பஸ்களின் ஓட்டுநர்களிடம் பஸ் இயங்கும் நேரம் குறித்து கேட்டறிந்தார். அரசு பஸ் எண் விபரங்களை குறித்துக்கொண்ட அமைச்சர், இனிமேல் பஸ்களை உரிய நேரத்திற்கு முறையாக இயக்க வேண்டும் என்று உத்தரவிட்டார்.\nPallipalayam govt bus timing issue minister Vijayalakshmi inspection | Namakkal news\n📍 Pallipalayam, Namakkal | 20 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Namakkal360 #Namakkal #Pallipalayam #NamakkalNews #நாமக்கல்",
-   "prompts": "Minister Vijayalakshmi inspecting bus timing complaints at a bus stop on a narrow tar road in Pallipalayam town. The red‑tiled houses and a few neem trees line the road. From behind, the minister in a dark suit observes the private bus and the government bus parked side by side, the private bus ahead. The camera is eye‑level, 35mm, capturing the bus stop platform and the two buses in natural daylight, weather unknown. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-news/minister-reviews-complaint-that-private-bus-was-plying-while-government-bus-was-plying/4408841",
-   "published": "2026-12-20T21:00:05+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash) - NOT CLEAN, held from posting - problems: sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences; numbers not found in the article: 18",
-   "note": "carousel news - free-model draft gemini/gemini-3.6-flash, 1 attempt(s), 2 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 4.089,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261220/2da63b92d9181b7e.jpg#ai"
-   ]
-  }
- ]
+ "stories": []
 }
