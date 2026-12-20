@@ -71,6 +71,16 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `dee8136` | Reels: 'build' headline way in on every other news (key word lands in 0.5 s, headline 3-4 s), stamp sound; music heard all through (two gappy calm tracks out, quiet starts trimmed) |
+| 2026-12-20 | `e4cfc0a` | stories shared / Instagram pause |
+| 2026-12-20 | `804a04f` | stories shared / Instagram pause |
+| 2026-12-20 | `ba024d7` | stories shared / Instagram pause |
+| 2026-12-20 | `a93b757` | stories shared / Instagram pause |
+| 2026-12-20 | `ac7779b` | stories shared / Instagram pause |
+| 2026-12-20 | `27e63fb` | powercut: notices written |
+| 2026-12-20 | `a369a17` | stories shared / Instagram pause |
+| 2026-12-20 | `064e853` | facebook RN-1387 |
+| 2026-12-20 | `3c50302` | posted RN-1387 |
 | 2026-12-20 | `d9d4e49` | Reels: never the same design twice in a row |
 | 2026-12-20 | `5b84962` | stories shared / Instagram pause |
 | 2026-12-20 | `afd530b` | Sound: find ffmpeg on PATH, else imageio-ffmpeg's copy; the GitHub test job installs imageio-ffmpeg |
@@ -91,14 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-20 | `8676eff` | stories shared / Instagram pause |
 | 2026-12-20 | `415700d` | autofix: corrected held news |
 | 2026-12-20 | `d9ce102` | powercut: notices written |
-| 2026-12-20 | `3ffc233` | stories shared / Instagram pause |
-| 2026-12-20 | `ebe33b4` | facebook RN-1381 |
-| 2026-12-20 | `8f6db31` | posted RN-1381 |
-| 2026-12-20 | `5b8a58f` | stories shared / Instagram pause |
-| 2026-12-20 | `66b65f4` | stories shared / Instagram pause |
-| 2026-12-20 | `6e44527` | facebook RN-1382 |
-| 2026-12-20 | `b5761f7` | posted RN-1382 |
-| 2026-12-20 | `1b9e10e` | stories shared / Instagram pause |
-| 2026-12-20 | `00b85d0` | autofix: corrected held news |
-| 2026-12-20 | `ce2422b` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
