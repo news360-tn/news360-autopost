@@ -262,9 +262,9 @@
   "post_stories_note": "owner 23 Nov: reels only - no Instagram or Facebook stories (the owner posts important ones by hand)",
   "ig_retry_wait_min": 10,
   "power_cut": {
-    "note": "owner 20 Dec (Power cut must mention all area name - that only, not the duration): a power-cut reel reads EVERY area name however long it runs - no word limit for the writer, no sentence is ever dropped for length; max_seconds 178 (under the 3 min Instagram reel) = the voice is never sped up below it; script_max_words = where a notice is split into one reel per group of substations (cutsplit.pack_subs). Facebook takes reels up to 90 s only - a longer power cut may be refused there (Instagram and YouTube take it). {} = normal limits",
-    "max_seconds": 178,
-    "script_max_words": 230
+    "note": "owner 20 Dec (Power cut must mention all area name; then: powercut news max 90): a power-cut reel reads EVERY area name and runs at most max_seconds 88 (Facebook takes 90 s) - no word limit for the writer and no sentence is ever dropped for length: a notice longer than script_max_words is split into one reel per group of substations (cutsplit.pack_subs), and a long AI-written story is read faster (reel4.fit_max, at most 1.45x) to fit 88 s. {} = normal limits",
+    "max_seconds": 88,
+    "script_max_words": 130
   },
   "posting": {
     "spacing_min": 5,
