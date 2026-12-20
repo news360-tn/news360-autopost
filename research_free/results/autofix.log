@@ -1,4 +1,4 @@
-07:18:56 3 held news to fix: ['RN-1377', 'RN-1380', 'RN-1385']
+07:49:34 2 held news to fix: ['RN-1377', 'RN-1380']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -23,64 +23,41 @@ too large for groq/qwen/qwen3.8-27b - skipped for 30 min
 skip groq/allam-2-7b: groq allam-2-7b: prompt ~22703 tokens, model takes 4096 - not sent
 free models unavailable: no free model answered: groq allam-2-7b: prompt ~22703 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
   event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~4065 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~4065 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 1 problems
-  The draft states the meeting was held on 19 December (டிசம்பர் 19ஆம் தேதி), but the article gives no such date; it only says the meeting was held 'yesterday' (நேற்று), so the date is an invented detail in the reel_script and caption.
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: The draft states the meeting was held on 19 December (டிசம்பர் 19ஆம் தேதி), but the article gives no such date; it only says the meeting was held 'yesterday' (நேற்று), so the date is an invented detail in the reel_script and caption.
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  The draft gives the meeting date as டிசம்பர் 19 (19 December), but the article only says the meeting was held 'நேற்று' (yesterday) and gives no date; the date is invented.
+  The reel_script says the meeting was held 'கோடை கால குடிநீர் பிரச்னையை சமாளிக்க' and the caption says it was about 'கோடைகால குடிநீர் வினியோகம்' (summer water supply), which matches the article; however the claim that the 'ஆழ்துளை கிணறுகள் அமைக்கும் பணிகள் விரைவுபடுத்தப்படும்' (drilling of borewells will be expedited) is consistent with the article, so no issue there.
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: The draft gives the meeting date as டிசம்பர் 19 (19 December), but the article only says the meeting was held 'நேற்று' (yesterday) and gives no date; the date is invented.
+  fact-check: The reel_script says the meeting was held 'கோடை கால குடிநீர் பிரச்னையை சமாளிக்க' and the caption says it was about 'கோடைகால குடிநீர் வினியோகம்' (summer water supply), which matches the article; however the claim that the 'ஆழ்துளை கிணறுகள் அமைக்கும் பணிகள் விரைவுபடுத்தப்படும்' (drilling of borewells will be expedited) is consistent with the article, so no issue there.
 ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  missing key: reel_script
+  missing key: caption
+  missing key: scenes
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 1 problems
-  The draft gives the meeting date as December 19 (டிசம்பர் 19ஆம் தேதி in reel_script and டிசம்பர் 19 in the caption), but the article only says the meeting was held 'நேற்று' (yesterday) and gives no date.
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: The draft gives the meeting date as December 19 (டிசம்பர் 19ஆம் தேதி in reel_script and டிசம்பர் 19 in the caption), but the article only says the meeting was held 'நேற்று' (yesterday) and gives no date.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3274 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3274 tokens, model takes 4096 - not sent
 viral: voice send line, caption - பொத்தனூர் டவுன் பஞ்சாயத்தில் கோடைகால குடிநீர் வினியோகம் குறித்து ஆய்வு கூட்டம்
-07:19:36 RN-1377 NOT fixed (try 1 of 2 ): still held: held: fact-check problems - fact-check: The draft gives the meeting date as December 19 (டிசம்பர் 19ஆம் தேதி in reel_script and டிசம்பர் 19 in the caption), but the article only says the m
+07:50:07 RN-1377 NOT fixed (try 2 of 2 ): still held: held: fact-check problems - fact-check: The draft gives the meeting date as டிசம்பர் 19 (19 December), but the article only says the meeting was held 'நேற்று' (yesterday) and gives no date
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2769 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2769 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 3 problems
-  The caption's 'Palm seed planting at Kilappalayam | Namakkal news' English line is an extra English line not in the defined footer; the Tamil caption otherwise matches the article
-  The reel_script says 'மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்' - this is the allowed fixed closing, so not a problem
-  The slides_spec slide 3 line 'எலச்சிபாளையம் ஊராட்சி ஒன்றியத்தில் பயிற்சி' is a generic restatement, not a new claim, and is consistent with the article
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  fact-check: The caption's 'Palm seed planting at Kilappalayam | Namakkal news' English line is an extra English line not in the defined footer; the Tamil caption otherwise matches the article
-  fact-check: The reel_script says 'மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்' - this is the allowed fixed closing, so not a problem
-  fact-check: The slides_spec slide 3 line 'எலச்சிபாளையம் ஊராட்சி ஒன்றியத்தில் பயிற்சி' is a generic restatement, not a new claim, and is consistent with the article
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2693 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2693 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 1 problems
-  The caption states the planting took place on 'டிசம்பர் 19' (December 19), a date that does not appear in the article, which only says 'நேற்று' (yesterday).
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: The caption states the planting took place on 'டிசம்பர் 19' (December 19), a date that does not appear in the article, which only says 'நேற்று' (yesterday).
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  slide 2 line 2 is cut off mid-phrase ('ங்கேஷ்வரன், நிசாந்த்') - write a complete short phrase
+  known issue card_cut_mid_phrase: card cut off mid-phrase ('ாலலிங்கேஷ்வரன், நிசாந்த்') - rewrite so it does not happen again
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
@@ -88,33 +65,21 @@ skip groq/allam-2-7b: groq allam-2-7b: prompt ~2705 tokens, model takes 4096 - n
 free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2705 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 factcheck by anthropic/claude-haiku-5-5: 1 problems
-  Caption states the planting happened on December 19, but the article only says 'நேற்று' (yesterday) with no calendar date given, so the date is an invented detail.
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: Caption states the planting happened on December 19, but the article only says 'நேற்று' (yesterday) with no calendar date given, so the date is an invented detail.
+  Caption states the event date as டிசம்பர் 19, which does not appear in the article (the article only says 'நேற்று' / yesterday).
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: Caption states the event date as டிசம்பர் 19, which does not appear in the article (the article only says 'நேற்று' / yesterday).
+ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2758 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2758 tokens, model takes 4096 - not sent
-viral: voice send line, caption - கிளாப்பாளையத்தில் 300 பனை விதைகள் நடவு: வேளாண் மாணவர்கள் ஈடுபாடு
-07:20:02 RN-1380 NOT fixed (try 1 of 2 ): still held: held: fact-check problems - fact-check: Caption states the planting happened on December 19, but the article only says 'நேற்று' (yesterday) with no calendar date given, so the date is an i
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2653 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2653 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  The caption states the event date as 'டிசம்பர் 19' (December 19) and repeats it in the 🗓️ 'நாள்' line, but the article only says 'நேற்று' (yesterday) with no date given, so the date is invented/unsupported.
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: The caption states the event date as 'டிசம்பர் 19' (December 19) and repeats it in the 🗓️ 'நாள்' line, but the article only says 'நேற்று' (yesterday) with no date given, so the date is invented/unsupported.
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: None
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
-too large for groq/allam-2-7b - skipped for 30 min
-proofread skipped: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_request_error","param":"messages","code":"context_length_exceeded"}}
-
-viral: caption - நாமக்கல்லில் தமிழ் ஆட்சிமொழி சட்ட வார விழிப்புணர்வு பேரணி
-07:20:23 RN-1385 FIXED - posts with the corrected text: நாமக்கல்லில் தமிழ் ஆட்சிமொழி சட்ட வார விழிப்புணர்வு பேரணி
+proofread skipped: no free model answered: None
+viral: voice send line, caption - கிளாப்பாளையத்தில் 300 பனை விதைகள் நடவு: வேளாண் மாணவர்களும் மக்களும் இணைந்தனர்
+07:50:32 RN-1380 NOT fixed (try 2 of 2 ): still held: held: fact-check problems - fact-check: The caption states the event date as 'டிசம்பர் 19' (December 19) and repeats it in the 🗓️ 'நாள்' line, but the article only says 'நேற்று' (yesterday
