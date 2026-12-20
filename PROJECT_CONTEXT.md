@@ -71,6 +71,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `d9d4e49` | Reels: never the same design twice in a row |
+| 2026-12-20 | `5b84962` | stories shared / Instagram pause |
 | 2026-12-20 | `afd530b` | Sound: find ffmpeg on PATH, else imageio-ffmpeg's copy; the GitHub test job installs imageio-ffmpeg |
 | 2026-12-20 | `72664ae` | stories shared / Instagram pause |
 | 2026-12-20 | `49f65dc` | autofix: corrected held news |
@@ -99,6 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-20 | `1b9e10e` | stories shared / Instagram pause |
 | 2026-12-20 | `00b85d0` | autofix: corrected held news |
 | 2026-12-20 | `ce2422b` | stories shared / Instagram pause |
-| 2026-12-20 | `c086e83` | powercut: notices written |
-| 2026-12-20 | `0d89fad` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
