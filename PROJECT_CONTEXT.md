@@ -71,6 +71,23 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `3a39294` | stories shared / Instagram pause |
+| 2026-12-20 | `a18598a` | Reels 40-45 s (script 60-66 words, at most 46 s; older long scripts cut, the caption keeps every fact; power cut unchanged), TV-style 3-6 word headline rule, 4 more upbeat info tracks |
+| 2026-12-20 | `dacf719` | autofix: corrected held news |
+| 2026-12-20 | `65c0a7d` | stories shared / Instagram pause |
+| 2026-12-20 | `8d786d9` | stories shared / Instagram pause |
+| 2026-12-20 | `acd2e3d` | powercut: notices written |
+| 2026-12-20 | `c6760a5` | stories shared / Instagram pause |
+| 2026-12-20 | `d8bd329` | goldrate posted |
+| 2026-12-20 | `8db29c7` | stories shared / Instagram pause |
+| 2026-12-20 | `66784c2` | stories shared / Instagram pause |
+| 2026-12-20 | `dd086f2` | stories shared / Instagram pause |
+| 2026-12-20 | `6d843ee` | stories shared / Instagram pause |
+| 2026-12-20 | `862f7f7` | stories shared / Instagram pause |
+| 2026-12-20 | `ca8c183` | powercut: notices written |
+| 2026-12-20 | `c7d14a1` | stories shared / Instagram pause |
+| 2026-12-20 | `33113a6` | autofix: corrected held news |
+| 2026-12-20 | `43f43ab` | stories shared / Instagram pause |
 | 2026-12-20 | `dee8136` | Reels: 'build' headline way in on every other news (key word lands in 0.5 s, headline 3-4 s), stamp sound; music heard all through (two gappy calm tracks out, quiet starts trimmed) |
 | 2026-12-20 | `e4cfc0a` | stories shared / Instagram pause |
 | 2026-12-20 | `804a04f` | stories shared / Instagram pause |
@@ -84,21 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-20 | `d9d4e49` | Reels: never the same design twice in a row |
 | 2026-12-20 | `5b84962` | stories shared / Instagram pause |
 | 2026-12-20 | `afd530b` | Sound: find ffmpeg on PATH, else imageio-ffmpeg's copy; the GitHub test job installs imageio-ffmpeg |
-| 2026-12-20 | `72664ae` | stories shared / Instagram pause |
-| 2026-12-20 | `49f65dc` | autofix: corrected held news |
-| 2026-12-20 | `b4d8c06` | facebook RN-1386 |
-| 2026-12-20 | `62729fb` | posted RN-1386 |
-| 2026-12-20 | `a267db4` | stories shared / Instagram pause |
-| 2026-12-20 | `760970a` | powercut: notices written |
-| 2026-12-20 | `1f8e74e` | stories shared / Instagram pause |
-| 2026-12-20 | `21b90a8` | facebook RN-1383 |
-| 2026-12-20 | `da13d35` | posted RN-1383 |
-| 2026-12-20 | `cb9e596` | stories shared / Instagram pause |
-| 2026-12-20 | `edfc156` | stories shared / Instagram pause |
-| 2026-12-20 | `b36dc67` | facebook RN-1384 |
-| 2026-12-20 | `7dfc3d6` | posted RN-1384 |
-| 2026-12-20 | `92d3abc` | powercut: notices written |
-| 2026-12-20 | `8676eff` | stories shared / Instagram pause |
-| 2026-12-20 | `415700d` | autofix: corrected held news |
-| 2026-12-20 | `d9ce102` | powercut: notices written |
 <!-- recent-changes:end -->
