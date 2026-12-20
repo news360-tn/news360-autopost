@@ -1,38 +1,37 @@
 writing [N]: பெண்ணிடம் 10 பவுன் தாலிக்கொடி பறிப்பு: ஒருவா் கைது
-writing [R]: ராசிபுரம் அருகே நகை வியாபாரியிடம் ரூ. 22 லட்சம் கொள்ளை: மூவா
+writing [R]: ‘நாமக்கல் 30’ வரலாற்றுப் பயணம்: ராசிபுரத்தில் அமைச்சா் தொடங்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-writing [N]: பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-ok gemini/gemini-3.6-flash (19s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3.6-flash (45s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 210 ('மேலும், நாமக்கல்லில் பழைய நகைகளை வாங்கி விற்கும் தனியாா் நிற')
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+writing [N]: பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3-flash-preview (8s)
+attempt 1 gemini/gemini-3-flash-preview: 1 problems
+  reel_script has 89 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -42,22 +41,23 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message"
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22987 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22987 tokens, model takes 4096 - not sent
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ::error title=Claude backup cannot write::anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. - the news is kept for the next round; no more Claude calls in this run
 claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - ராசிபுரம் அருகே நகை வியாபாரியிடம் ரூ. 22 லட்சம் கொள்ளை: 3 பேர் கைது, ரூ. 13 லட்ச
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok groq/openai/gpt-oss-20b (1s)
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3422 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3422 tokens, model takes 4096 - not sent
+viral: caption - ராசிபுரத்தில் 'நாமக்கல் 30' வரலாற்றுப் பயணம்: அமைச்சர் தொடங்கி வைத்தார்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3194 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3500 tokens, model takes 4096 - not sent
+image brief failed, using the writer's scenes: no free model answered: groq allam-2-7b: prompt ~3500 tokens, model takes 4096 - not sent
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+image brief failed, using the writer's scenes: no free model answered: None
 imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
 imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
 imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
@@ -68,21 +68,7 @@ imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone"
 
 imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
 
-ok gemini/gemini-3.5-flash (47s)
-attempt 1 gemini/gemini-3.5-flash: 2 problems
-  reel_script must tell how the story ENDED, as the article's last lines say ('பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  numbers not found in the article: 18
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
 imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
 
@@ -93,18 +79,14 @@ imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone"
 imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
 
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Three arrested near Rasipuram for robbin'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261221-0332","first":"RN-1393"}
+images made: 2 for 'Minister Lokesh Tamilselvan launches 'Na'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261221-0334","first":"RN-1394"}
 posting job started at once
-writing [R]: ‘நாமக்கல் 30’ வரலாற்றுப் பயணம்: ராசிபுரத்தில் அமைச்சா் தொடங்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: None
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: புதர்களை அகற்றலாமே!
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: None
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~21649 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~21649 tokens, model takes 4096 - not sent
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: சேதமடைந்த ‘செல்பி பாயிண்ட்’
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
@@ -112,7 +94,15 @@ groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-2
 skip groq/allam-2-7b: groq allam-2-7b: prompt ~21617 tokens, model takes 4096 - not sent
 free models unavailable: no free model answered: groq allam-2-7b: prompt ~21617 tokens, model takes 4096 - not sent
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [R]: கூடுதல் மருத்துவ பணியாளர்கள் தேவை
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
+free models unavailable: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read t
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 skip groq/allam-2-7b: groq allam-2-7b: prompt ~21644 tokens, model takes 4096 - not sent
@@ -121,32 +111,28 @@ Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this 
 write_stories.yml started
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 10 news waiting in the queue (written in priority order)
-candidate filter: collected=8, already filed=2
-to write: 4 Rasipuram + 4 other district candidates (max 200 + 200 stories)
-daily maximum 30: 3 written today - this round writes at most 4 + 23
-candidates waiting: 4 Rasipuram, 4 Namakkal; time left 29 min
-try (R) manual=False: ராசிபுரம் அருகே நகை வியாபாரியிடம் ரூ. 22 லட்சம் கொள்ளை: மூவா
+write round: 6 news waiting in the queue (written in priority order)
+candidate filter: collected=6
+to write: 2 Rasipuram + 4 other district candidates (max 200 + 200 stories)
+daily maximum 30: 4 written today - this round writes at most 2 + 24
+candidates waiting: 2 Rasipuram, 4 Namakkal; time left 29 min
 try (N) manual=False: பெண்ணிடம் 10 பவுன் தாலிக்கொடி பறிப்பு: ஒருவா் கைது
 try (N) manual=False: பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’
+try (R) manual=False: ‘நாமக்கல் 30’ வரலாற்றுப் பயணம்: ராசிபுரத்தில் அமைச்சா் தொடங்
 auto images: 1 of 1 stories ({'fal-ai/flux/dev': 1, 'fal-ai/flux/schnell': 1})
 posting job started at once
-try (R) manual=False: விண்ணுக்கு சென்ற சிறிய ரக ராக்கெட்; மாணவர்களை பாராட்டிய அமைச
-NOT filed (N) பெண்ணிடம் 10 பவுன் தாலிக்கொடி பறிப்பு: ஒருவா் கைது: all free models failed: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.
-NOT filed (N) பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Reques
-try (R) manual=False: ‘நாமக்கல் 30’ வரலாற்றுப் பயணம்: ராசிபுரத்தில் அமைச்சா் தொடங்
 try (N) manual=False: புதர்களை அகற்றலாமே!
-NOT filed (R) ‘நாமக்கல் 30’ வரலாற்றுப் பயணம்: ராசிபுரத்தில் அமைச: all free models failed: no free model answered: None
+NOT filed (N) புதர்களை அகற்றலாமே!: all free models failed: no free model answered: groq allam-2-7b: prompt ~21649 tokens, model takes 4096 
 try (N) manual=False: சேதமடைந்த ‘செல்பி பாயிண்ட்’
-NOT filed (N) புதர்களை அகற்றலாமே!: all free models failed: no free model answered: None
-try (R) manual=False: கூடுதல் மருத்துவ பணியாளர்கள் தேவை
 NOT filed (N) சேதமடைந்த ‘செல்பி பாயிண்ட்’: all free models failed: no free model answered: groq allam-2-7b: prompt ~21617 tokens, model takes 4096 
-skip (R) similar to a filed story: விண்ணுக்கு சென்ற சிறிய ரக ராக்கெட்; மாணவர்களை பாரா
+try (R) manual=False: கூடுதல் மருத்துவ பணியாளர்கள் தேவை
+NOT filed (N) பெண்ணிடம் 10 பவுன் தாலிக்கொடி பறிப்பு: ஒருவா் கைது: all free models failed: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.
+NOT filed (N) பிரியாணி பார்சலில் கிடந்த கண்ணாடி துண்டால் ‘ஷாக்’: all free models failed: no free model answered: HTTPSConnectionPool(host='generativelanguage.googleapis.
 NOT filed (R) கூடுதல் மருத்துவ பணியாளர்கள் தேவை: all free models failed: no free model answered: groq allam-2-7b: prompt ~21644 tokens, model takes 4096 
-candidate loop ended: left R=0 N=0, tried={'R': 4, 'N': 4}, done={'R': 1, 'N': 0}, time left 27 min
+candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 4}, done={'R': 1, 'N': 0}, time left 28 min
 carousel for 0 of 1 stories, the rest reel only
 filed: 1 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 6 news waiting to be written
+queue: 5 news waiting to be written
 write_stories.yml started
-All News sheet: {"ok":true,"added":0,"updated":7} 
+All News sheet: {"ok":true,"added":0,"updated":6} 
 stories: 1
