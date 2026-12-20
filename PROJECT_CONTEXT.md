@@ -71,6 +71,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `b460595` | A Rasipuram news Rasipuram 360 could not post alone goes back to Namakkal 360 (no retries or Hold there); Rasipuram 360 posts alone again the next day |
+| 2026-12-20 | `cef40f9` | stories shared / Instagram pause |
+| 2026-12-20 | `b15e109` | stories shared / Instagram pause |
 | 2026-12-20 | `41f5538` | Rasipuram 360 alone posts the Rasipuram-area news Namakkal 360 cannot post today (its day's news full), at most 5 a day; Namakkal 360 posts and counts as before, Rasipuram 360 collaborates |
 | 2026-12-20 | `1208422` | stories shared / Instagram pause |
 | 2026-12-20 | `2de50ce` | stories shared / Instagram pause |
@@ -98,7 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-20 | `22974f9` | stories shared / Instagram pause |
 | 2026-12-20 | `757e037` | stories shared / Instagram pause |
 | 2026-12-20 | `d17ce3e` | powercut: notices written |
-| 2026-12-20 | `1e53db4` | stories shared / Instagram pause |
-| 2026-12-20 | `0b7b0eb` | stories shared / Instagram pause |
-| 2026-12-20 | `7087f10` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
