@@ -71,6 +71,15 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-20 | `68ac0e6` | Power cut: every area of the notice, always - a written story that leaves out an area (voice or caption, also in the autofix rewrite) is replaced by the notice's own draft; the 40-45 s cut never touches a power cut |
+| 2026-12-20 | `3e17caf` | stories shared / Instagram pause |
+| 2026-12-20 | `4532d97` | stories shared / Instagram pause |
+| 2026-12-20 | `a440ccc` | powercut: notices written |
+| 2026-12-20 | `c377add` | stories shared / Instagram pause |
+| 2026-12-20 | `1da9412` | stories shared / Instagram pause |
+| 2026-12-20 | `4fa83c5` | autofix: corrected held news |
+| 2026-12-20 | `f2cd48f` | stories shared / Instagram pause |
+| 2026-12-20 | `d197803` | stories shared / Instagram pause |
 | 2026-12-20 | `3a39294` | stories shared / Instagram pause |
 | 2026-12-20 | `a18598a` | Reels 40-45 s (script 60-66 words, at most 46 s; older long scripts cut, the caption keeps every fact; power cut unchanged), TV-style 3-6 word headline rule, 4 more upbeat info tracks |
 | 2026-12-20 | `dacf719` | autofix: corrected held news |
@@ -92,13 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-20 | `e4cfc0a` | stories shared / Instagram pause |
 | 2026-12-20 | `804a04f` | stories shared / Instagram pause |
 | 2026-12-20 | `ba024d7` | stories shared / Instagram pause |
-| 2026-12-20 | `a93b757` | stories shared / Instagram pause |
-| 2026-12-20 | `ac7779b` | stories shared / Instagram pause |
-| 2026-12-20 | `27e63fb` | powercut: notices written |
-| 2026-12-20 | `a369a17` | stories shared / Instagram pause |
-| 2026-12-20 | `064e853` | facebook RN-1387 |
-| 2026-12-20 | `3c50302` | posted RN-1387 |
-| 2026-12-20 | `d9d4e49` | Reels: never the same design twice in a row |
-| 2026-12-20 | `5b84962` | stories shared / Instagram pause |
-| 2026-12-20 | `afd530b` | Sound: find ffmpeg on PATH, else imageio-ffmpeg's copy; the GitHub test job installs imageio-ffmpeg |
 <!-- recent-changes:end -->
