@@ -302,6 +302,37 @@ def rasipuram_solo_max():
         return 5
 
 
+def _solo_off_file():
+    return CACHE / "_rasipuram_solo_off.json"
+
+
+def rasipuram_solo_off(now=None):
+    """'' = Rasipuram 360 may post alone; else why not (it failed to publish TODAY - IST day; tried again the next day)"""
+    try:
+        d = json.loads(_solo_off_file().read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+    day = (now or datetime.now(timezone.utc)).astimezone(IST).strftime("%Y-%m-%d")
+    return str(d.get("why") or "failed") if d.get("day") == day else ""
+
+
+def rasipuram_solo_failed(row, e):
+    """owner 20 Dec: a Rasipuram news that Rasipuram 360 could not post alone is never lost - Rasipuram 360's own posting stops for the
+    day and the news goes back to Namakkal 360 (with Rasipuram 360 as collaborator) instead of retries and Hold. True = handled."""
+    if PAGE != "rasipuram" or LABEL["rasipuram"] in str(row.get("reel_link") or "") or row.get("rasipuram_link"):
+        return False
+    try:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        _solo_off_file().write_text(json.dumps({"day": datetime.now(timezone.utc).astimezone(IST).strftime("%Y-%m-%d"),
+                                                "story": row.get("story_id"), "why": str(e)[:300]}, ensure_ascii=False), encoding="utf-8")
+    except Exception as x:
+        log("Rasipuram 360 stop not saved:", str(x)[:120])
+    LIMIT["rasipuram"] = True      # this run too
+    log(f"Rasipuram 360 could not post {row.get('story_id')} alone ({str(e)[:200]}) - it goes back to Namakkal 360; "
+        "Rasipuram 360 posts alone again tomorrow")
+    return True
+
+
 def rasipuram_solo(row, now=None):
     """owner 20 Dec ("Namakkal posts and Rasipuram collaborates; the few Rasipuram news Namakkal did not post - only those on the
     Rasipuram page alone, at most 5 a day, only when they are new"): True = this news goes on Rasipuram 360 alone"""
@@ -313,6 +344,8 @@ def rasipuram_solo(row, now=None):
     try:
         if not is_rasipuram_area(row) or not namakkal_full(row, now) or rasipuram_solo_today(now) >= rasipuram_solo_max():
             return False
+        if rasipuram_solo_off(now):
+            return False      # Rasipuram 360 failed to post today: its news waits for Namakkal 360 again
         return limit_reached("rasipuram") is False      # Rasipuram 360 can publish (not paused, not at its limit)
     except Exception:
         return False
@@ -2873,6 +2906,8 @@ def report_failure(row, kind, e):
     """owner 27 Nov: a news that could not be posted is tried again 10 minutes later, 5 times, then once more 1 hour later; only after
     that last try it goes on Hold (the sheet puts a story on Hold at its 3rd error report)"""
     sid = row.get("story_id")
+    if rasipuram_solo_failed(row, e):      # owner 20 Dec: back to Namakkal 360, not retried on Rasipuram 360
+        return
     key = f"{sid}:{kind}"
     st = _tries_load()
     v = st.get(key) or {"n": 0}

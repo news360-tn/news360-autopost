@@ -96,6 +96,22 @@ class RasipuramOnly20Dec(unittest.TestCase):
         with mock.patch.object(post, "limit_reached", return_value=True):
             self.assertEqual(["namakkal"], post.pages_of(RASI))
 
+    def test_a_failed_rasipuram_post_goes_back_to_namakkal(self):
+        self._namakkal_full()
+        with mock.patch.object(post, "CACHE", self.dir), mock.patch.object(post, "PAGE", "rasipuram"), \
+                mock.patch.object(post, "LIMIT", {}), mock.patch.object(post, "bridge_post") as bp, \
+                mock.patch.object(post, "_tries_save") as ts:
+            post.report_failure(dict(RASI, row=5), "reel", "Invalid OAuth access token")
+            bp.assert_not_called()      # no Hold, no error report
+            ts.assert_not_called()      # no retry count on Rasipuram 360
+            self.assertTrue(post.rasipuram_solo_off())
+            self.assertTrue(post.LIMIT["rasipuram"])
+            with mock.patch.object(post, "limit_reached", return_value=False):
+                self.assertEqual(["namakkal"], post.pages_of(RASI))      # back to Namakkal 360 (with the collaboration)
+        tomorrow = datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() + 86400, timezone.utc)
+        with mock.patch.object(post, "CACHE", self.dir):
+            self.assertEqual("", post.rasipuram_solo_off(tomorrow))
+
     def test_namakkal_cap_unchanged(self):
         self._namakkal_full()
         with mock.patch.object(post, "evening_hold", return_value=""):
