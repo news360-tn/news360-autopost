@@ -271,9 +271,51 @@ def is_rasipuram_news(row):
 
 
 def pages_of(row):
-    """owner 23 Nov: EVERY Namakkal-district news is posted by Namakkal 360 (its logo, follow line and account) - Rasipuram 360 never
-    posts on its own; a Rasipuram-area news invites Rasipuram 360 as collaborator (collab_page)"""
-    return ["namakkal"]
+    """owner 23 Nov: EVERY Namakkal-district news is posted by Namakkal 360 (its logo, follow line and account); a Rasipuram-area news
+    invites Rasipuram 360 as collaborator (collab_page). owner 20 Dec: a Rasipuram-area news that Namakkal 360 does NOT post (its day's
+    news are full) goes out on Rasipuram 360 alone - at most rasipuram_solo_max (5) a day (rasipuram_solo)"""
+    return ["rasipuram"] if rasipuram_solo(row) else ["namakkal"]
+
+
+def is_rasipuram_area(row):
+    """owner 20 Dec: Rasipuram town / municipality / its taluk villages (the writer's post_to or the headline) - not district-wide news"""
+    return is_rasipuram_news(row) or near_rasipuram(row)
+
+
+def namakkal_full(row, now=None):
+    """Namakkal 360 has posted all the news it posts today (the daily cap, not the evening reserve) - this news would wait for tomorrow"""
+    if is_power_cut(row):
+        return False      # a power cut always goes out on Namakkal 360
+    n = news_today("namakkal", now)
+    return n >= DAY_MAX or (n >= SOFT_CAP and not must_go(row))
+
+
+def rasipuram_solo_today(now=None):
+    """news posted TODAY (IST) on Rasipuram 360 itself (its own posts, not the Namakkal 360 collaborations)"""
+    return news_today("rasipuram", now)
+
+
+def rasipuram_solo_max():
+    try:
+        return int(CONFIG.get("rasipuram_solo_max", 5))
+    except (TypeError, ValueError):
+        return 5
+
+
+def rasipuram_solo(row, now=None):
+    """owner 20 Dec ("Namakkal posts and Rasipuram collaborates; the few Rasipuram news Namakkal did not post - only those on the
+    Rasipuram page alone, at most 5 a day, only when they are new"): True = this news goes on Rasipuram 360 alone"""
+    rl = str(row.get("reel_link") or "")
+    if LABEL["rasipuram"] in rl or row.get("rasipuram_link"):
+        return True      # already went out there: it stays Rasipuram's
+    if LABEL["namakkal"] in rl or row.get("namakkal_link") or rasipuram_solo_max() <= 0:
+        return False
+    try:
+        if not is_rasipuram_area(row) or not namakkal_full(row, now) or rasipuram_solo_today(now) >= rasipuram_solo_max():
+            return False
+        return limit_reached("rasipuram") is False      # Rasipuram 360 can publish (not paused, not at its limit)
+    except Exception:
+        return False
 
 
 def near_rasipuram(row):
@@ -924,10 +966,7 @@ def evening_hold(row, page, n=None, now=None):
 def cap_wait(row, page):
     """owner 12 Dec: '' = may post; else why it waits. 20 normal news a day (DAILY_CAP), then up to DAILY_MAX (25) only must-go news, after
     that only a power cut (never missed). owner 13 Dec: before 17:00 a normal news also waits once 14 are out (evening_hold)."""
-    rn = rasipuram_today() if page == "namakkal" else 0
-    if rn < rasipuram_max() and collab_page(row, page) == "rasipuram":      # owner 20 Dec: Rasipuram-area news has its own 20 a day
-        return ""
-    n = news_today(page) - rn      # Namakkal 360's own 20 district news a day: the Rasipuram-area news are counted on their own
+    n = news_today(page)
     ev = evening_hold(row, page, n)
     if ev:
         return ev
@@ -947,7 +986,7 @@ def carousel_type(row):
         return ""
     try:
         if (is_urgent(row) or is_priority_news(row) or is_power_cut(row) or is_must_topic(row) or is_manual(row) or owner_ticked(row)
-                or backend_format(row) or is_ready_reel(row) or any(collab_page(row, p) for p in pages_of(row))):
+                or backend_format(row) or is_ready_reel(row) or is_rasipuram_area(row) or any(collab_page(row, p) for p in pages_of(row))):
             return ""      # a news that invites a collaborator page (Rasipuram 360) keeps its own reel: the carousel has no collaborator
         import lowinterest
         keys = []

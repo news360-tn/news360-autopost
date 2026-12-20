@@ -1,7 +1,8 @@
 """owner 20 Dec: "Rasipuram page Rasipuram news only collaboration ... Namakkal district already posted that news - not for Rasipuram
 ... Rasipuram area news post only, that also max 20 news per day". Rasipuram 360 is invited ONLY on Rasipuram-area news (Rasipuram
 town, its municipality, its taluk villages - no Salem towns, no district-wide news), at most 20 a day, counted apart from Namakkal 360's
-own 20; the collection searches Rasipuram municipality / town panchayat news."""
+own 20; the collection searches Rasipuram municipality / town panchayat news. Later the same day: Namakkal 360 posts as before
+(Rasipuram 360 collaborates); a Rasipuram news Namakkal 360 does not post goes on Rasipuram 360 alone, at most 5 a day."""
 import json
 import sys
 import tempfile
@@ -63,18 +64,48 @@ class RasipuramOnly20Dec(unittest.TestCase):
         self.assertEqual(20, post.rasipuram_today())
         self.assertEqual("", post.collab_page(RASI, "namakkal"))      # the 21st goes out on Namakkal 360 only
 
-    def test_counted_apart_from_namakkal(self):
-        self._posted(20, "")      # Namakkal 360's own 20 are out
-        with mock.patch.object(post, "evening_hold", return_value=""):
-            self.assertEqual("", post.cap_wait(RASI, "namakkal"))      # Rasipuram news still goes
-            self.assertIn("already has 20 news", post.cap_wait(NAM, "namakkal"))
-        self.tmp2 = None
+    def _namakkal_full(self):
+        self._posted(20, "")      # Namakkal 360's 20 news of the day are out
 
-    def test_rasipuram_news_do_not_fill_namakkal(self):
-        self._posted(12, "rasipuram")
-        self._posted(5, "")
+    def test_namakkal_posts_rasipuram_news_while_it_has_room(self):
+        self._posted(10, "")
+        self.assertEqual(["namakkal"], post.pages_of(RASI))
+        self.assertEqual("rasipuram", post.collab_page(RASI, "namakkal"))      # one post, Rasipuram 360 collaborates
+
+    def test_missed_rasipuram_news_goes_on_rasipuram_alone(self):
+        self._namakkal_full()
+        with mock.patch.object(post, "limit_reached", return_value=False):
+            self.assertEqual(["rasipuram"], post.pages_of(RASI))
+            self.assertEqual("", post.collab_page(RASI, "rasipuram"))
+            self.assertEqual(["namakkal"], post.pages_of(NAM))      # a district news never goes to Rasipuram 360
+            self.assertEqual(["namakkal"], post.pages_of(dict(RASI, category="மின் தடை")))      # a power cut stays on Namakkal 360
+            self.assertEqual(["namakkal"], post.pages_of(dict(RASI, reel_link="நாமக்கல் 360: https://x")))      # already on Namakkal
+
+    def test_five_a_day_on_rasipuram(self):
+        self._namakkal_full()
+        now = datetime.now(timezone.utc)
+        for i in range(5):
+            (self.dir / f"{now:%Y%m%d-%H%M%S}{i:02d}-rasipuram-RN-7{i}.json").write_text("{}", encoding="utf-8")
+        with mock.patch.object(post, "limit_reached", return_value=False):
+            self.assertEqual(5, post.rasipuram_solo_today())
+            self.assertEqual(["namakkal"], post.pages_of(RASI))      # the 6th waits for Namakkal 360
+            self.assertEqual(["rasipuram"], post.pages_of(dict(RASI, reel_link="இராசிபுரம் 360: https://x")))      # one already there stays
+
+    def test_rasipuram_paused_falls_back(self):
+        self._namakkal_full()
+        with mock.patch.object(post, "limit_reached", return_value=True):
+            self.assertEqual(["namakkal"], post.pages_of(RASI))
+
+    def test_namakkal_cap_unchanged(self):
+        self._namakkal_full()
         with mock.patch.object(post, "evening_hold", return_value=""):
-            self.assertEqual("", post.cap_wait(NAM, "namakkal"))
+            self.assertIn("already has 20 news", post.cap_wait(NAM, "namakkal"))
+            self.assertIn("already has 20 news", post.cap_wait(RASI, "namakkal"))      # Namakkal 360 counts it as before
+        self.assertEqual(5, post.CONFIG["rasipuram_solo_max"])
+
+    def test_never_in_the_carousel(self):
+        src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
+        self.assertIn("is_ready_reel(row) or is_rasipuram_area(row) or", src)
 
     def test_record_keeps_the_collaborator(self):
         src = (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
