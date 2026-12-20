@@ -42,14 +42,14 @@ class CollabTest(unittest.TestCase):
         other = self.row("சேலத்தில் மழை")
         with mock.patch.object(post, "CONFIG", CFG):
             if post.PAGE == "namakkal":
-                self.assertEqual(post.collab_page(r, "namakkal"), "rasipuram")
+                self.assertEqual(post.collab_page(r, "namakkal"), "")      # owner 20 Dec: no collaboration for news - Rasipuram 360 posts its own
                 self.assertEqual(post.collab_page(other, "namakkal"), "")
             else:
                 self.assertEqual(post.PAGE, "salem")
-                self.assertEqual(post.collab_page(r, "salem"), "rasipuram")
+                self.assertEqual(post.collab_page(r, "salem"), "")      # owner 20 Dec: no collaboration for news
                 self.assertEqual(post.collab_page(other, "salem"), "")
                 with mock.patch.object(post, "COLLAB", "rasipuram"):
-                    self.assertEqual(post.collab_user(), "rasipuram360.official")      # the account invited
+                    self.assertEqual(post.collab_user(), "")      # owner 20 Dec: no account is invited on news
         with mock.patch.object(post, "CONFIG", dict(CFG, collab_username="")):
             if post.PAGE == "salem":
                 self.assertEqual(post.collab_page(r, "salem"), "")      # no collaborator account set: off

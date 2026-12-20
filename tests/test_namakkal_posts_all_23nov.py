@@ -13,11 +13,13 @@ import post      # noqa: E402
 
 class NamakkalPostsAll(unittest.TestCase):
     def test_every_news_is_namakkals(self):
-        for pt in ("Rasipuram 360 (collab: Namakkal 360)", "Namakkal 360 (collab: Rasipuram 360)", "Namakkal 360", "", "Rasipuram 360 + Namakkal 360"):
+        for pt in ("Namakkal 360 (collab: Rasipuram 360)", "Namakkal 360", ""):
             self.assertEqual(post.pages_of({"post_to": pt}), ["namakkal"], pt)
+        for pt in ("Rasipuram 360 (collab: Namakkal 360)", "Rasipuram 360 + Namakkal 360"):      # owner 20 Dec: Rasipuram 360 posts it too
+            self.assertEqual(post.pages_of({"post_to": pt}), ["namakkal", "rasipuram"], pt)
 
     def test_only_rasipuram_news_invites_rasipuram(self):
-        self.assertEqual(post.collab_page({"post_to": "Rasipuram 360 (collab: Namakkal 360)"}, "namakkal"), "rasipuram")
+        self.assertEqual(post.collab_page({"post_to": "Rasipuram 360 (collab: Namakkal 360)"}, "namakkal"), "")      # owner 20 Dec: no collaboration for news
         self.assertEqual(post.collab_page({"post_to": "Namakkal 360 (collab: Rasipuram 360)"}, "namakkal"), "")
         self.assertEqual(post.collab_page({"post_to": "Namakkal 360"}, "namakkal"), "")
 

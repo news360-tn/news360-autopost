@@ -271,10 +271,14 @@ def is_rasipuram_news(row):
 
 
 def pages_of(row):
-    """owner 23 Nov: EVERY Namakkal-district news is posted by Namakkal 360 (its logo, follow line and account); a Rasipuram-area news
-    invites Rasipuram 360 as collaborator (collab_page). owner 20 Dec: a Rasipuram-area news that Namakkal 360 does NOT post (its day's
-    news are full) goes out on Rasipuram 360 alone - at most rasipuram_solo_max (5) a day (rasipuram_solo)"""
-    return ["rasipuram"] if rasipuram_solo(row) else ["namakkal"]
+    """owner 23 Nov: EVERY Namakkal-district news is posted by Namakkal 360 (its logo, follow line and account). owner 20 Dec (Rasipuram 360
+    has its own followers): a Rasipuram-area news is ALSO posted on Rasipuram 360 directly - its own post, logo and follow line, no
+    collaboration (rasipuram_direct); Namakkal 360 posts as before"""
+    if not rasipuram_direct(row):
+        return ["namakkal"]
+    # the Sheet (apps_script targets_) calls a row Posted once the FIRST page of post_to has it: that page goes LAST, so the other one
+    # is not dropped from the queue ("Rasipuram 360 (collab: ...)" rows: Namakkal 360 first; "Namakkal 360 ..." rows: Rasipuram 360 first)
+    return ["namakkal", "rasipuram"] if is_rasipuram_news(row) else ["rasipuram", "namakkal"]
 
 
 def is_rasipuram_area(row):
@@ -282,24 +286,12 @@ def is_rasipuram_area(row):
     return is_rasipuram_news(row) or near_rasipuram(row)
 
 
-def namakkal_full(row, now=None):
-    """Namakkal 360 has posted all the news it posts today (the daily cap, not the evening reserve) - this news would wait for tomorrow"""
-    if is_power_cut(row):
-        return False      # a power cut always goes out on Namakkal 360
-    n = news_today("namakkal", now)
-    return n >= DAY_MAX or (n >= SOFT_CAP and not must_go(row))
-
-
-def rasipuram_solo_today(now=None):
-    """news posted TODAY (IST) on Rasipuram 360 itself (its own posts, not the Namakkal 360 collaborations)"""
-    return news_today("rasipuram", now)
-
-
-def rasipuram_solo_max():
+def rasipuram_daily_max():
+    """owner 20 Dec: at most config rasipuram_daily_max (20) news a day on Rasipuram 360"""
     try:
-        return int(CONFIG.get("rasipuram_solo_max", 5))
+        return int(CONFIG.get("rasipuram_daily_max", 20))
     except (TypeError, ValueError):
-        return 5
+        return 20
 
 
 def _solo_off_file():
@@ -317,8 +309,8 @@ def rasipuram_solo_off(now=None):
 
 
 def rasipuram_solo_failed(row, e):
-    """owner 20 Dec: a Rasipuram news that Rasipuram 360 could not post alone is never lost - Rasipuram 360's own posting stops for the
-    day and the news goes back to Namakkal 360 (with Rasipuram 360 as collaborator) instead of retries and Hold. True = handled."""
+    """owner 20 Dec: when Rasipuram 360 cannot post a news, its own posting stops for the day (no retries, no Hold - Namakkal 360
+    posts the news as usual) and starts again the next day. True = handled."""
     if PAGE != "rasipuram" or LABEL["rasipuram"] in str(row.get("reel_link") or "") or row.get("rasipuram_link"):
         return False
     try:
@@ -328,25 +320,20 @@ def rasipuram_solo_failed(row, e):
     except Exception as x:
         log("Rasipuram 360 stop not saved:", str(x)[:120])
     LIMIT["rasipuram"] = True      # this run too
-    log(f"Rasipuram 360 could not post {row.get('story_id')} alone ({str(e)[:200]}) - it goes back to Namakkal 360; "
-        "Rasipuram 360 posts alone again tomorrow")
+    log(f"Rasipuram 360 could not post {row.get('story_id')} ({str(e)[:200]}) - Namakkal 360 posts it as usual; "
+        "Rasipuram 360 posts its news again tomorrow")
     return True
 
 
-def rasipuram_solo(row, now=None):
-    """owner 20 Dec ("Namakkal posts and Rasipuram collaborates; the few Rasipuram news Namakkal did not post - only those on the
-    Rasipuram page alone, at most 5 a day, only when they are new"): True = this news goes on Rasipuram 360 alone"""
+def rasipuram_direct(row, now=None):
+    """owner 20 Dec ("Rasipuram page only Rasipuram news, post directly; Namakkal district no collab for news"): True = this news is
+    also posted on Rasipuram 360 itself. Only Rasipuram-area news (never district-wide news); not when Rasipuram 360 failed to post
+    today (rasipuram_solo_off - the news then goes on Namakkal 360 only, never on Hold for Rasipuram)"""
     rl = str(row.get("reel_link") or "")
     if LABEL["rasipuram"] in rl or row.get("rasipuram_link"):
-        return True      # already went out there: it stays Rasipuram's
-    if LABEL["namakkal"] in rl or row.get("namakkal_link") or rasipuram_solo_max() <= 0:
-        return False
+        return True      # already went out there
     try:
-        if not is_rasipuram_area(row) or not namakkal_full(row, now) or rasipuram_solo_today(now) >= rasipuram_solo_max():
-            return False
-        if rasipuram_solo_off(now):
-            return False      # Rasipuram 360 failed to post today: its news waits for Namakkal 360 again
-        return limit_reached("rasipuram") is False      # Rasipuram 360 can publish (not paused, not at its limit)
+        return rasipuram_daily_max() > 0 and is_rasipuram_area(row) and not rasipuram_solo_off(now)
     except Exception:
         return False
 
@@ -370,37 +357,11 @@ OTHER_TOWNS = re.compile(r"திருச்செங்கோ|குமார�
                          r"எருமப்பட்டி|எலச்சிபாளைய|வேலகவுண்டம்பட்டி|ஜேடர்பாளைய|கபிலர்மலை")
 
 
-def rasipuram_today(now=None):
-    """owner 20 Dec: Rasipuram-area news that went out TODAY (IST day) with Rasipuram 360 invited (poster/posted records "collab")"""
-    now = now or datetime.now(timezone.utc)
-    start = now.astimezone(IST).replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    n = 0
-    if POSTED_DIR.exists():
-        for f in POSTED_DIR.glob("*.json"):
-            if f.name[:15] < start or re.search(r"rasipalan|gold|-CAR-", f.name, re.I):
-                continue
-            try:
-                n += json.loads(f.read_text(encoding="utf-8")).get("collab") == "rasipuram"
-            except Exception:
-                continue
-    return n
-
-
-def rasipuram_max():
-    """owner 20 Dec ("Rasipuram area news post only, that also max 20 news per day"): config rasipuram_daily_max"""
-    try:
-        return int(CONFIG.get("rasipuram_daily_max", 20))
-    except (TypeError, ValueError):
-        return 20
-
-
 def collab_page(row, page):
-    """owner 23 Nov: a Rasipuram-area news invites Rasipuram 360. owner 26 Nov: also news near Rasipuram (near_rasipuram).
-    owner 20 Dec: ONLY Rasipuram-area news (collab_near_words = Rasipuram town and its taluk villages, no Salem towns), at most
-    rasipuram_daily_max (20) a day; a district news of Namakkal 360 never goes to Rasipuram 360"""
-    if page != "namakkal" or not (is_rasipuram_news(row) or near_rasipuram(row)):
-        return ""
-    return "rasipuram" if rasipuram_today() < rasipuram_max() else ""
+    """owner 23 Nov - 20 Dec: Rasipuram 360 was invited as collaborator on Rasipuram-area news. owner 20 Dec (Rasipuram 360 has its own
+    followers): no collaboration for news any more - Rasipuram 360 posts its news itself (pages_of / rasipuram_direct). The daily
+    rasipalan and gold rate keep their group collaboration (poster/collab.py)"""
+    return ""
 
 
 def backend_format(row):
@@ -1000,6 +961,8 @@ def cap_wait(row, page):
     """owner 12 Dec: '' = may post; else why it waits. 20 normal news a day (DAILY_CAP), then up to DAILY_MAX (25) only must-go news, after
     that only a power cut (never missed). owner 13 Dec: before 17:00 a normal news also waits once 14 are out (evening_hold)."""
     n = news_today(page)
+    if page == "rasipuram" and n >= rasipuram_daily_max() and not is_power_cut(row):
+        return f"rasipuram already has {n} news today (at most {rasipuram_daily_max()} - config rasipuram_daily_max)"
     ev = evening_hold(row, page, n)
     if ev:
         return ev
@@ -2577,7 +2540,7 @@ def record_posted(sid, row, link, kind="reel", media_id="", caption=""):
     try:      # owner 11 Dec: the same run's next story sees this post in the Instagram duplicate check (10 Dec Coimbatore RN-1101 and
               # RN-1103 - one Irugur / Sulur power cut - went out 52 s apart: the run's list of recent posts was read before either)
         ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
-        for pg in pages_of(row):
+        for pg in [PAGE]:      # owner 20 Dec: only the page that posted it (the same news may still go on the other page itself)
             if pg in IG_RECENT:
                 IG_RECENT[pg].insert(0, (ts, caption or row.get("caption") or row.get("headline_ta") or ""))
     except Exception:
@@ -3491,7 +3454,7 @@ def manual_email(row, sid, media, caption):
 
 def run_story(row):
     """every page named in post_to gets its own carousel + reel (own logo and follow line), one page after the other"""
-    done = []
+    done, here = [], set()      # here: pages this story was posted on in this run (owner 20 Dec: Namakkal 360 and Rasipuram 360 each post it)
     for pg in pages_of(row):
         if page_done(row, pg):
             continue
@@ -3500,7 +3463,8 @@ def run_story(row):
         except Exception:
             owner_reel = False
         # owner-made reels (e-mailed) are posted without the duplicate check (owner decision, 24 Oct); own earlier half-post is not a duplicate
-        dup = "" if (owner_reel or row.get(pg + "_link") or row.get("reel_link")) else (ig_duplicate(row, pg) or ig_duplicate(row, "rasipuram" if pg == "namakkal" else "namakkal"))
+        other = "rasipuram" if pg == "namakkal" else "namakkal"
+        dup = "" if (owner_reel or row.get(pg + "_link") or row.get("reel_link")) else (ig_duplicate(row, pg) or ("" if other in here else ig_duplicate(row, other)))
         if dup:
             log("SKIP instagram duplicate:", row.get("story_id"), pg, "already posted", dup)
             continue
@@ -3513,7 +3477,10 @@ def run_story(row):
         if why_cap:
             log("CAP:", why_cap, "-", row.get("story_id"), "waits")
             continue
-        done += run_story_page(row, pg) or []
+        res = run_story_page(row, pg) or []
+        if res:
+            here.add(pg)
+        done += res
     return done
 
 
