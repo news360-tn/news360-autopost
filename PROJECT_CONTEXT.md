@@ -71,6 +71,13 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-21 | `37665f1` | Power cuts: never depend on an AI writer - code writer fallback (cut_code.py), merged notices opened, failed post retried every 10 min |
+| 2026-12-21 | `2efc580` | stories shared / Instagram pause |
+| 2026-12-21 | `aa0550d` | stories shared / Instagram pause |
+| 2026-12-21 | `f95d6f2` | stories shared / Instagram pause |
+| 2026-12-21 | `f4c4724` | autofix: corrected held news |
+| 2026-12-21 | `402fa32` | stories shared / Instagram pause |
+| 2026-12-21 | `fa393b8` | powercut: notices written |
 | 2026-12-21 | `cbd5512` | Reels: only designs A, B, C, D, E stay; Photo Card (PC) and Studio (ST) removed from code, config, rotation and tests |
 | 2026-12-21 | `af77f40` | stories shared / Instagram pause |
 | 2026-12-21 | `a334ed3` | stories shared / Instagram pause |
@@ -94,11 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-21 | `73a9484` | autofix: corrected held news |
 | 2026-12-21 | `e36ee96` | stories shared / Instagram pause |
 | 2026-12-21 | `e44ca9f` | stories shared / Instagram pause |
-| 2026-12-21 | `980e936` | powercut: notices written |
-| 2026-12-21 | `e15e669` | stories shared / Instagram pause |
-| 2026-12-21 | `d68b0ac` | stories shared / Instagram pause |
-| 2026-12-21 | `815f13a` | stories shared / Instagram pause |
-| 2026-12-21 | `93c986a` | stories shared / Instagram pause |
-| 2026-12-21 | `529919f` | stories shared / Instagram pause |
-| 2026-12-21 | `cd1b307` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
