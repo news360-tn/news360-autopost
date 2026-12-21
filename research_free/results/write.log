@@ -2,111 +2,86 @@ held power cuts that never posted do not count as filed: ['RN-1268', 'RN-1351']
 writing [N]: செங்குந்தர் கலை கல்லூரியில் 30, 31வது பட்டமளிப்பு விழா
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 10 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 10 min
-ok gemini/gemini-3-flash-preview (12s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.6-flash (19s)
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (14s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+poor answer - skipped for 30 min: gemini/gemini-3.5-flash
 fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 poor answer - skipped for 30 min: gemini/gemini-3-flash-preview
-ok groq/openai/gpt-oss-120b (1s)
-factcheck by groq/openai/gpt-oss-120b: 2 problems
-  Draft claims the graduation ceremony was held on December 21, but the article does not mention any date
-  Caption also states the event date as December 21, which is not in the article
-attempt 2 gemini/gemini-3-flash-preview: 2 problems
-  fact-check: Draft claims the graduation ceremony was held on December 21, but the article does not mention any date
-  fact-check: Caption also states the event date as December 21, which is not in the article
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22214 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22214 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3314 tokens, model takes 4096 - not sent
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3314 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 2 problems
-  The reel_script and caption say the minister gave the degree certificates to the students, which matches the article, but the reel_script omits the fact that the minister also spoke, which is an important part of the event (minor), and the caption adds an English footer line 'Tiruchengode college convocation 738 students | Namakkal news' which is not an allowed footer element
-  The reel_script uses the phrase 'அமைச்சர் அறிவுறுத்தினார்' for 'மேலும் உயர்கல்வி கற்க வேண்டும்' while the article says the minister advised this; no error here, but the slides_spec line 'மேலும் உயர்கல்வி கற்க வேண்டும் என அறிவுறுத்தினார்' is grammatically incomplete as a standalone slide line, and the caption's 'பட்டம் பெற்றதோடு' sentence is ungrammatical in the context of a direct quote
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  fact-check: The reel_script and caption say the minister gave the degree certificates to the students, which matches the article, but the reel_script omits the fact that the minister also spoke, which is an important part of the event (minor), and the caption adds an English footer line 'Tiruchengode college convocation 738 students | Namakkal news' which is not an allowed footer element
-  fact-check: The reel_script uses the phrase 'அமைச்சர் அறிவுறுத்தினார்' for 'மேலும் உயர்கல்வி கற்க வேண்டும்' while the article says the minister advised this; no error here, but the slides_spec line 'மேலும் உயர்கல்வி கற்க வேண்டும் என அறிவுறுத்தினார்' is grammatically incomplete as a standalone slide line, and the caption's 'பட்டம் பெற்றதோடு' sentence is ungrammatical in the context of a direct quote
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-ok anthropic/claude-haiku-5-5
+ok groq/openai/gpt-oss-120b (2s)
+factcheck by groq/openai/gpt-oss-120b: 3 problems
+  Reel script adds that secretary Palathandapani "spoke" (பேசினார்) which is not stated in the article
+  Caption includes a specific event date "21 டிசம்பர் 2026" that is not mentioned in the article
+  Tamil sentence "அறக்கட்டளை செயலாளர் பாலதண்டபாணி அனைவரையும் வரவேற்றுப் பேசினார்" is grammatically awkward/unclear
+attempt 1 gemini/gemini-3.6-flash: 3 problems
+  fact-check: Reel script adds that secretary Palathandapani "spoke" (பேசினார்) which is not stated in the article
+  fact-check: Caption includes a specific event date "21 டிசம்பர் 2026" that is not mentioned in the article
+  fact-check: Tamil sentence "அறக்கட்டளை செயலாளர் பாலதண்டபாணி அனைவரையும் வரவேற்றுப் பேசினார்" is grammatically awkward/unclear
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 2 problems
-  The reel_script and slides omit the article's point that the minister urged students to use friendships well (the 'நட்பு' advice), which the caption includes
-  The caption's Tamil and English hashtag-like footer is excluded from checking, but the reel_script's 'ஒழுக்கத்துடன் பணி செய்தால் முன்னேற்றம் காணலாம்' is correct; no other factual errors found
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  fact-check: The reel_script and slides omit the article's point that the minister urged students to use friendships well (the 'நட்பு' advice), which the caption includes
-  fact-check: The caption's Tamil and English hashtag-like footer is excluded from checking, but the reel_script's 'ஒழுக்கத்துடன் பணி செய்தால் முன்னேற்றம் காணலாம்' is correct; no other factual errors found
-hl1 shortened at a natural break: 'திருச்செங்கோடு கல்லூரியில் பட்டமளிப்பு விழா' -> 'திருச்செங்கோடு பட்டமளிப்பு விழா'
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 76 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has numbers without their meaning (30); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 72 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script has numbers without their meaning (30); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3078 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3078 tokens, model takes 4096 - not sent
-viral: voice send line, caption - திருச்செங்கோடு செங்குந்தர் கல்லூரியில் 738 மாணவர்களுக்கு பட்டச் சான்று
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2976 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2976 tokens, model takes 4096 - not sent
+viral: voice send line, caption - திருச்செங்கோடு செங்குந்தர் கல்லூரியில் 30, 31வது பட்டமளிப்பு விழா
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail groq/allam-2-7b: groq allam-2-7b 413: {"error":{"message":"Request too large for model `allam-2-7b` in organization `org_01m5enxj94ehaa58
 too large for groq/allam-2-7b - skipped for 30 min
 ok anthropic/claude-haiku-5-5
+imagegen (wide): cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+imagegen (wide): pollinations 402
+imagegen (wide): black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen (wide): black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
+Cloudflare R2 refused (R2 daily safety limit reached for news360 (299 MB, 43 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+carousel news: one wide picture made for 'Tiruchengode Senguntar college holds 30t'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261221-1643","first":"RN-1414"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 17 news waiting in the queue (written in priority order)
-candidate filter: already filed=10, collected=7
-to write: 1 Rasipuram + 6 other district candidates (max 200 + 200 stories)
+write round: 14 news waiting in the queue (written in priority order)
+candidate filter: already filed=10, collected=4
+to write: 1 Rasipuram + 3 other district candidates (max 200 + 200 stories)
 daily maximum 30: 24 written today - this round writes at most 1 + 5
-candidates waiting: 1 Rasipuram, 6 Namakkal; time left 29 min
+candidates waiting: 1 Rasipuram, 3 Namakkal; time left 29 min
 try (R) manual=False: தரிசனம் முடிந்து திரும்பிய ஐயப்ப பக்தர்கள் விபத்தில் சிக்கிய
 try (N) manual=False: அரங்கநாதர் கோவிலில் சொர்க்கவாசல் திறப்பு பாதுகாப்பு பணியில் 
 try (N) manual=False: #BREAKING தொடர்ந்து உயரும் முட்டை விலை
-skip (N) today's price is already filed: #BREAKING தொடர்ந்து உயரும் முட்டை விலை
+skip (N) aggregator link: https://m.dailyhunt.in/news/india/tamil/top+tamil+news-epaper-toptamil/breaking+
 try (N) manual=False: செங்குந்தர் கலை கல்லூரியில் 30, 31வது பட்டமளிப்பு விழா
-skip (N) same event as RN-1362: அரங்கநாதர் கோவிலில் சொர்க்கவாசல் திறப்பு பாதுகாப்ப
-try (N) manual=False: பா.ஜ.,வினர் பஜனை பாடி ஆஞ்சநேயர் கோவிலில் தர்ணா
 skip (R) similar to a filed story: தரிசனம் முடிந்து திரும்பிய ஐயப்ப பக்தர்கள் விபத்தி
-try (N) manual=False: மானிய விலையில் விதைகள் உதவி இயக்குனர் அழைப்பு
-skip (N) same event as RN-1371: மானிய விலையில் விதைகள் உதவி இயக்குனர் அழைப்பு
-try (N) manual=False: அரசு பஸ் செல்லும் நேரத்தில் தனியார் பஸ் செல்வதாக எழுந்த புகா
-skip (N) similar to a filed story: பா.ஜ.,வினர் பஜனை பாடி ஆஞ்சநேயர் கோவிலில் தர்ணா
-skip (N) similar to a filed story: அரசு பஸ் செல்லும் நேரத்தில் தனியார் பஸ் செல்வதாக எ
-NOT filed (N) செங்குந்தர் கலை கல்லூரியில் 30, 31வது பட்டமளிப்பு : duplicate after write
-candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 6}, done={'R': 0, 'N': 0}, time left 26 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 1 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
-stories: 0
+skip (N) same event as RN-1362: அரங்கநாதர் கோவிலில் சொர்க்கவாசல் திறப்பு பாதுகாப்ப
+carousel news (low-interest): wide picture for 'Tiruchengode Senguntar college holds 30t'
+auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 1})
+posting job started at once
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 3}, done={'R': 0, 'N': 1}, time left 25 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":1,"updated":1} 
+stories: 1
