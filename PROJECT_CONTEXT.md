@@ -71,6 +71,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-21 | `e7c5023` | Topic mix: mix weight only orders a round (not the extra-news test), carousel skips political news, tests updated for dropped politics |
+| 2026-12-21 | `2a88222` | powercut: notices written |
 | 2026-12-21 | `3bd8e4f` | Power-cut verify: a duplicate refusal repeated 3+ times no longer turns every run red |
 | 2026-12-21 | `9ac1ef6` | stories shared / Instagram pause |
 | 2026-12-21 | `100a517` | autofix: corrected held news |
@@ -99,6 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-21 | `cbd5512` | Reels: only designs A, B, C, D, E stay; Photo Card (PC) and Studio (ST) removed from code, config, rotation and tests |
 | 2026-12-21 | `af77f40` | stories shared / Instagram pause |
 | 2026-12-21 | `a334ed3` | stories shared / Instagram pause |
-| 2026-12-21 | `e20c6ba` | stories shared / Instagram pause |
-| 2026-12-21 | `dfaeb33` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
