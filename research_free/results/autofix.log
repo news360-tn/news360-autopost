@@ -1,1 +1,10 @@
-08:06:40 0 held news to fix: []
+08:53:40 bridge get 'queue' failed (try 1): HTTPSConnectionPool(host='script.google.com', port=443): Read timed out. (read timeout=120)
+Traceback (most recent call last):
+  File "/home/runner/work/news360-autopost/news360-autopost/research_free/autofix.py", line 255, in <module>
+    main(power_cut_only=sys.argv[1:2] == ["powercut"])
+  File "/home/runner/work/news360-autopost/news360-autopost/research_free/autofix.py", line 203, in main
+    rows = post.bridge_get("queue")["rows"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/news360-autopost/news360-autopost/poster/post.py", line 82, in bridge_get
+    raise RuntimeError(f"bridge {action}: {data.get('error')}")
+RuntimeError: bridge queue: Exception: Service Spreadsheets timed out while accessing document with id 10lKyQo4rPkSyGP6kj3zvVBpm17r5fXzTa6vwdnu3y00.
