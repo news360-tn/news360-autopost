@@ -287,11 +287,11 @@ def is_rasipuram_area(row):
 
 
 def rasipuram_daily_max():
-    """owner 20 Dec: at most config rasipuram_daily_max (20) news a day on Rasipuram 360"""
+    """owner 20 Dec: at most config rasipuram_daily_max (10; owner 21 Dec - the busiest December day had 8) news a day on Rasipuram 360"""
     try:
-        return int(CONFIG.get("rasipuram_daily_max", 20))
+        return int(CONFIG.get("rasipuram_daily_max", 10))
     except (TypeError, ValueError):
-        return 20
+        return 10
 
 
 def _solo_off_file():
@@ -2556,7 +2556,7 @@ def record_posted(sid, row, link, kind="reel", media_id="", caption=""):
                "at": now.isoformat(timespec="seconds")}
         rec["media_id"] = str(media_id or "")      # owner 25 Nov: YouTube finds the source comment of this post by it
         if COLLAB and not re.search(r"CAR-|rasipalan|gold", str(sid), re.I):
-            rec["collab"] = COLLAB      # owner 20 Dec: Rasipuram 360's 20 news a day are counted from these (rasipuram_today)
+            rec["collab"] = COLLAB      # owner 20 Dec: Rasipuram 360's 10 news a day are counted from these (rasipuram_today)
         if combined_mode():      # owner 25 Nov: one e-mail with the Instagram, Facebook and YouTube links (poster/combined_email.py)
             rec.update(combined=True, caption=str(caption or "")[:2200])
         (POSTED_DIR / f"{now:%Y%m%d-%H%M%S}-{PAGE}-{sid}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
