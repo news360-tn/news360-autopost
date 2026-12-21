@@ -71,34 +71,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-21 | `3ba7efe` | Rasipuram 360: at most 10 news a day (was 20; December's busiest day had 8); power cut still outside the cap |
-| 2026-12-21 | `1e19417` | stories shared / Instagram pause |
-| 2026-12-21 | `b364f1e` | stories shared / Instagram pause |
-| 2026-12-21 | `50ead7e` | stories shared / Instagram pause |
-| 2026-12-21 | `44c651b` | stories shared / Instagram pause |
-| 2026-12-21 | `d3e6b87` | powercut: notices written |
-| 2026-12-21 | `937726b` | stories shared / Instagram pause |
-| 2026-12-21 | `8f89565` | stories shared / Instagram pause |
-| 2026-12-21 | `b534b7b` | facebook RN-1406 |
-| 2026-12-21 | `75414d3` | posted RN-1406 |
-| 2026-12-21 | `26a8adb` | comments: normal comments recorded (not e-mailed) |
-| 2026-12-21 | `b636f96` | stories shared / Instagram pause |
-| 2026-12-21 | `16e31c2` | autofix: corrected held news |
-| 2026-12-21 | `9f4bf2f` | powercut: notices written |
-| 2026-12-21 | `dd9f5ab` | stories shared / Instagram pause |
-| 2026-12-21 | `f3a41fa` | facebook RN-1404 |
-| 2026-12-21 | `af0cb03` | posted RN-1404 |
-| 2026-12-21 | `ff784aa` | stories shared / Instagram pause |
-| 2026-12-21 | `1fbca15` | facebook RN-1408 |
-| 2026-12-21 | `9beac0e` | posted RN-1408 |
-| 2026-12-21 | `2ee3d1f` | autofix: corrected held news |
-| 2026-12-21 | `0f27438` | stories shared / Instagram pause |
-| 2026-12-21 | `d8771d2` | posted RN-1408 |
-| 2026-12-21 | `aedc42c` | stories shared / Instagram pause |
-| 2026-12-21 | `330200e` | powercut: notices written |
-| 2026-12-21 | `f8c74e1` | facebook RN-1409 |
-| 2026-12-21 | `7320a8c` | posted RN-1409 |
-| 2026-12-21 | `c51ddb2` | posted RN-1408 |
-| 2026-12-21 | `7adfa86` | stories shared / Instagram pause |
-| 2026-12-21 | `5488d2a` | facebook RN-1402 |
+| 2026-12-21 | `cbd5512` | Reels: only designs A, B, C, D, E stay; Photo Card (PC) and Studio (ST) removed from code, config, rotation and tests |
+| 2026-12-21 | `af77f40` | stories shared / Instagram pause |
+| 2026-12-21 | `a334ed3` | stories shared / Instagram pause |
+| 2026-12-21 | `e20c6ba` | stories shared / Instagram pause |
+| 2026-12-21 | `dfaeb33` | stories shared / Instagram pause |
+| 2026-12-21 | `36752c0` | stories shared / Instagram pause |
+| 2026-12-21 | `754e6e7` | stories shared / Instagram pause |
+| 2026-12-21 | `2eeee24` | powercut: notices written |
+| 2026-12-21 | `05227dd` | stories shared / Instagram pause |
+| 2026-12-21 | `eb5ae74` | autofix: corrected held news |
+| 2026-12-21 | `0f961ae` | stories shared / Instagram pause |
+| 2026-12-21 | `028c235` | stories shared / Instagram pause |
+| 2026-12-21 | `b4adda6` | stories shared / Instagram pause |
+| 2026-12-21 | `de5d152` | stories shared / Instagram pause |
+| 2026-12-21 | `2fe78df` | powercut: notices written |
+| 2026-12-21 | `c3a5d00` | stories shared / Instagram pause |
+| 2026-12-21 | `1a9a959` | stories shared / Instagram pause |
+| 2026-12-21 | `84e9de3` | stories shared / Instagram pause |
+| 2026-12-21 | `b6dfe03` | stories shared / Instagram pause |
+| 2026-12-21 | `c59a8b9` | autofix: corrected held news |
+| 2026-12-21 | `73a9484` | autofix: corrected held news |
+| 2026-12-21 | `e36ee96` | stories shared / Instagram pause |
+| 2026-12-21 | `e44ca9f` | stories shared / Instagram pause |
+| 2026-12-21 | `980e936` | powercut: notices written |
+| 2026-12-21 | `e15e669` | stories shared / Instagram pause |
+| 2026-12-21 | `d68b0ac` | stories shared / Instagram pause |
+| 2026-12-21 | `815f13a` | stories shared / Instagram pause |
+| 2026-12-21 | `93c986a` | stories shared / Instagram pause |
+| 2026-12-21 | `529919f` | stories shared / Instagram pause |
+| 2026-12-21 | `cd1b307` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
