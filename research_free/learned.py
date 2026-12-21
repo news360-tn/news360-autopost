@@ -27,6 +27,32 @@ FIRST = {
 PRIOR = {"power_cut": 1.0, "jobs": 1.0}
 
 
+def _tm():
+    """research_free/topicmix.py (owner 21 Dec: politics dropped, the topic mix) - None when it cannot be imported"""
+    try:
+        import sys as _sys
+        if str(HERE) not in _sys.path:
+            _sys.path.insert(0, str(HERE))
+        import topicmix
+        return topicmix
+    except Exception:
+        return None
+
+
+def _mix_on():
+    m = _tm()
+    return bool(m and m.on())
+
+
+def mix_adj(t):
+    """owner 21 Dec: added to a topic's weight - crime / accident / civic / weather up, the weak topics down (config topic_mix.weight_adj)"""
+    m = _tm()
+    try:
+        return m.weight_adj(t) if m else 0.0
+    except Exception:
+        return 0.0
+
+
 def topic(text):
     t = text or ""
     low = t.lower()
@@ -34,8 +60,15 @@ def topic(text):
         if any(w.lower() in low for w in words):
             return k
     best, n = "other", 0
+    m_ = _tm()
+    if m_ and m_.on() and m_.is_politics(t):      # owner 21 Dec: politics is judged by research_free/topicmix.py (a real crime / accident / civic story is not politics)
+        return "politics"
     for k, words in TOPICS.items():
+        if k == "politics" and m_ and m_.on():
+            continue
         c = sum(1 for w in words if w in t)
+        if m_ and m_.on():      # owner 21 Dec: words the lists above miss (topicmix.EXTRA)
+            c += sum(1 for w in m_.EXTRA.get(k, ()) if w in t)
         if c > n:
             best, n = k, c
     return best
@@ -61,7 +94,7 @@ def boost(text):
     """score adjustment for a candidate headline from its topic's measured performance (weights are already clamped by insights.py)"""
     t = topic(text)
     w = (load().get("topic_weight") or {}).get(t)
-    return max(TOPIC_FLOOR, float(w) if w is not None else PRIOR.get(t, 0.0))      # owner 12 Dec: no topic below 0
+    return max(TOPIC_FLOOR, float(w) if w is not None else PRIOR.get(t, 0.0)) + mix_adj(t)      # owner 12 Dec: no topic below 0
 
 
 def hints():
@@ -287,6 +320,8 @@ def must_topics(data=None):
     c = _cfg()
     got |= set(c.get("must_topics_add") or [])
     got -= set(c.get("must_topics_remove") or [])
+    if _mix_on():      # owner 21 Dec: a dropped topic is never a must topic
+        got -= set(_tm().cfg().get("drop") or [])
     return got | {"power_cut"}
 
 

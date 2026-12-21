@@ -5,7 +5,7 @@ from pathlib import Path
 import requests
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import llm, run, allnews
+import llm, run, allnews, topicmix
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 BRIDGE_URL, BRIDGE_KEY = os.environ.get("BRIDGE_URL", ""), os.environ.get("BRIDGE_KEY", "")
@@ -996,6 +996,7 @@ def pending_ids(max_hours=2):
         return []
     out, now = [], datetime.datetime.now(IST)
     TODAY[0] = 0
+    TODAY_TOPICS.clear()
     mon = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
     for r in rows:
         m = re.search(r"(\d{1,2}) (\w{3}) (\d{4}), (\d{1,2}):(\d{2})", str(r.get("researched", "")))
@@ -1003,7 +1004,8 @@ def pending_ids(max_hours=2):
             continue
         t = datetime.datetime(int(m.group(3)), mon.index(m.group(2).lower()) + 1, int(m.group(1)), int(m.group(4)), int(m.group(5)), tzinfo=IST)
         if t.date() == now.date() and not str(r.get("post_status", "")).lower().startswith("skipped") and not _published_before(r, now):
-            TODAY[0] += 1          # stories written today (each one is one reel per page it goes to)
+            TODAY[0] += 1
+            TODAY_TOPICS.append(str(r.get("headline_ta") or ""))          # stories written today (each one is one reel per page it goes to)
         if str(r.get("post_status", "")).strip() != "Awaiting images":
             continue
         if (now - t).total_seconds() <= max_hours * 3600:
@@ -1013,6 +1015,7 @@ def pending_ids(max_hours=2):
 
 REOFFER = []
 TODAY = [0]
+TODAY_TOPICS = []      # owner 21 Dec (topic mix): the Tamil headlines of the news written today
 
 
 def _published_before(row, now):
@@ -1137,6 +1140,8 @@ DEATH_WORDS = re.compile(r"உயிரிழ|பலி|சாவு|மரண�
 def never_written(title, text=""):
     """'' or why this article is never written (shop offer, suicide, another district's news) - owner 1 Nov"""
     t = title or ""
+    if topicmix.dropped(t, (text or "")[:220]):      # owner 21 Dec: political news is dropped (research_free/topicmix.py)
+        return "politics - dropped"
     if SHOP.search(t) and OFFER.search(t) or re.search(r"(?:சேலை|புடவை|சட்டை|வேட்டி)\s*(?:ஒன்று|ஒரு)?\s*ரூ\.?\s*\d+\s*க்கு", t):
         return "shop offer / advertisement - not news"
     if (SUICIDE.search(t) or SUICIDE.search((text or "")[:200])) and not (ATTEMPT_PROTEST.search(t) and not DEATH_WORDS.search(t)):
@@ -1428,6 +1433,9 @@ def main():
         if n["status"] == "collected" and (allnews.other_district(n["title"]) or (n["area"] == "N" and allnews.outside_district(n["title"], n.get("via", "")))):
             n["status"] = "not Namakkal district news (state-wide / other district)"
             continue
+        if n["status"] == "collected" and not n.get("manual") and topicmix.dropped(n["title"]):      # owner 21 Dec: political news is dropped before anything is opened
+            n["status"] = "not written: politics (dropped)"
+            continue
         if n["status"] == "collected" and fresh(n["published"]):
             queues[n["area"]].append(n)
         elif n["status"] == "collected" and any(w in (n.get("source") or "") for w in ("தினமணி", "தினமலர்")) and rechecks < 60:
@@ -1603,6 +1611,22 @@ def main():
 
     for a_ in ("R", "N"):      # owner 26 Oct: ONE priority order (highest first) across both pages; links given by hand first
         queues[a_].sort(key=lambda q: (not q.get("manual"), not q.get("verified"), -q.get("score", 0)))
+    try:      # owner 21 Dec (topic mix, research_free/topicmix.py): the write order follows the day's mix (crime / accident / civic / weather first, weak topics a minimum)
+        import learned as _lt
+        from collections import Counter as _C
+        _done = _C(_lt.topic(h) for h in TODAY_TOPICS)
+        def _pub(q):
+            try:
+                return datetime.datetime.fromisoformat(str(q.get("published")).replace("Z", "+00:00"))
+            except Exception:
+                return None
+        for a_ in ("R", "N"):
+            man_ = [q for q in queues[a_] if q.get("manual")]
+            rest_ = [q for q in queues[a_] if not q.get("manual")]
+            rest_, _w = topicmix.arrange(rest_, max(1, target[a_] - len(man_)), _done, lambda q: _lt.topic(q.get("title") or ""), _pub)
+            queues[a_] = man_ + rest_
+    except Exception as e:
+        log.append(f"topic mix not applied: {str(e)[:100]}")
 
     def next_item():
         """the highest-priority waiting news of either page; the same event already filed this round is never written again"""
