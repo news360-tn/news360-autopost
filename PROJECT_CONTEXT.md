@@ -71,6 +71,7 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-21 | `4c23ede` | Topic mix: drop politics completely, boost crime / accident / civic / weather, keep a minimum for the weak topics |
 | 2026-12-21 | `23e15f7` | autofix: rewrite() finds the hold itself (main keeps calling rewrite(row, now)) |
 | 2026-12-21 | `fbf98fb` | Lost-news fixes: free writer chain survives a timeout / one bad answer / all-paused (no more 'no free model answered: None'); autofix also rewrites location, english_in_voice and guilt-word holds |
 | 2026-12-21 | `833ab6a` | stories shared / Instagram pause |
@@ -100,5 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-21 | `754e6e7` | stories shared / Instagram pause |
 | 2026-12-21 | `2eeee24` | powercut: notices written |
 | 2026-12-21 | `05227dd` | stories shared / Instagram pause |
-| 2026-12-21 | `eb5ae74` | autofix: corrected held news |
 <!-- recent-changes:end -->
