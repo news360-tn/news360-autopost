@@ -94,7 +94,7 @@ def boost(text):
     """score adjustment for a candidate headline from its topic's measured performance (weights are already clamped by insights.py)"""
     t = topic(text)
     w = (load().get("topic_weight") or {}).get(t)
-    return max(TOPIC_FLOOR, float(w) if w is not None else PRIOR.get(t, 0.0)) + mix_adj(t)      # owner 12 Dec: no topic below 0
+    return max(TOPIC_FLOOR, float(w) if w is not None else PRIOR.get(t, 0.0))      # owner 12 Dec: no topic below 0
 
 
 def hints():
