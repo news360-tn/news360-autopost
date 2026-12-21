@@ -71,34 +71,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-20 | `bc762ee` | Rasipuram 360 posts every Rasipuram-area news itself (its own post, at most 20 a day); no collaboration for news; Namakkal 360 posts as before |
-| 2026-12-20 | `5f838b8` | stories shared / Instagram pause |
-| 2026-12-20 | `133859a` | powercut: notices written |
-| 2026-12-20 | `30bbb5a` | stories shared / Instagram pause |
-| 2026-12-20 | `fb8a51b` | autofix: corrected held news |
-| 2026-12-20 | `9dbf2d6` | facebook RN-1389 |
-| 2026-12-20 | `fba9e4b` | posted RN-1389 |
-| 2026-12-20 | `b460595` | A Rasipuram news Rasipuram 360 could not post alone goes back to Namakkal 360 (no retries or Hold there); Rasipuram 360 posts alone again the next day |
-| 2026-12-20 | `cef40f9` | stories shared / Instagram pause |
-| 2026-12-20 | `b15e109` | stories shared / Instagram pause |
-| 2026-12-20 | `41f5538` | Rasipuram 360 alone posts the Rasipuram-area news Namakkal 360 cannot post today (its day's news full), at most 5 a day; Namakkal 360 posts and counts as before, Rasipuram 360 collaborates |
-| 2026-12-20 | `1208422` | stories shared / Instagram pause |
-| 2026-12-20 | `2de50ce` | stories shared / Instagram pause |
-| 2026-12-20 | `4b6789d` | stories shared / Instagram pause |
-| 2026-12-20 | `86c08b1` | stories shared / Instagram pause |
-| 2026-12-20 | `1cf7164` | powercut: notices written |
-| 2026-12-20 | `97e11d8` | powercut: notices written |
-| 2026-12-20 | `e51ff0a` | stories shared / Instagram pause |
-| 2026-12-20 | `ba7fc53` | autofix: corrected held news |
-| 2026-12-20 | `7b68458` | autofix: corrected held news |
-| 2026-12-20 | `f582c1e` | stories shared / Instagram pause |
-| 2026-12-20 | `eaf3102` | stories shared / Instagram pause |
-| 2026-12-20 | `6440563` | stories shared / Instagram pause |
-| 2026-12-20 | `cb52569` | stories shared / Instagram pause |
-| 2026-12-20 | `3d74148` | stories shared / Instagram pause |
-| 2026-12-20 | `dfe2275` | stories shared / Instagram pause |
-| 2026-12-20 | `c15f6f2` | powercut: notices written |
-| 2026-12-20 | `31ea644` | Rasipuram 360 only on Rasipuram-area news (no Salem towns, no district-wide news), at most 20 a day counted apart from Namakkal 360's 20; Rasipuram municipality searches |
-| 2026-12-20 | `a903991` | stories shared / Instagram pause |
-| 2026-12-20 | `48f1ae2` | stories shared / Instagram pause |
+| 2026-12-21 | `82dad5a` | Power cut template: keep the notice's whole 'பகுதிகள்:' list (Erode RN-903 kept 2 of 30) and name the substation in voice and caption |
+| 2026-12-21 | `cd2adca` | stories shared / Instagram pause |
+| 2026-12-21 | `bc82516` | stories shared / Instagram pause |
+| 2026-12-21 | `b45f1f8` | powercut: notices written |
+| 2026-12-21 | `1508a98` | stories shared / Instagram pause |
+| 2026-12-21 | `f63436f` | autofix: corrected held news |
+| 2026-12-21 | `eea788f` | stories shared / Instagram pause |
+| 2026-12-21 | `942cd0c` | stories shared / Instagram pause |
+| 2026-12-21 | `061a5e3` | stories shared / Instagram pause |
+| 2026-12-21 | `6290657` | stories shared / Instagram pause |
+| 2026-12-21 | `4d8e589` | powercut: notices written |
+| 2026-12-21 | `7242731` | stories shared / Instagram pause |
+| 2026-12-21 | `6484161` | stories shared / Instagram pause |
+| 2026-12-21 | `e770a22` | stories shared / Instagram pause |
+| 2026-12-21 | `f1b3ed5` | stories shared / Instagram pause |
+| 2026-12-21 | `2ebcc54` | autofix: corrected held news |
+| 2026-12-21 | `e1d2b87` | stories shared / Instagram pause |
+| 2026-12-21 | `db3f564` | stories shared / Instagram pause |
+| 2026-12-21 | `d7cecaf` | powercut: notices written |
+| 2026-12-21 | `327740c` | stories shared / Instagram pause |
+| 2026-12-21 | `fe33882` | stories shared / Instagram pause |
+| 2026-12-21 | `edd1061` | stories shared / Instagram pause |
+| 2026-12-21 | `5f13580` | stories shared / Instagram pause |
+| 2026-12-21 | `aab272d` | powercut: notices written |
+| 2026-12-21 | `ede3d6a` | facebook RN-1394 |
+| 2026-12-21 | `7d80310` | posted RN-1394 |
+| 2026-12-21 | `b5703f9` | stories shared / Instagram pause |
+| 2026-12-21 | `c09c500` | autofix: corrected held news |
+| 2026-12-21 | `dbdf5fa` | posted RN-1394 |
+| 2026-12-21 | `e338da7` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
