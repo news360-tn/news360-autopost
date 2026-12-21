@@ -71,34 +71,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-21 | `cd07e49` | Power cut duplicate guard: a held story that never posted does not count as filed (RN-1335 blocked Coimbatore's 21 Dec cut all of 20 Dec); 'EB' is spoken as இ.பி. |
-| 2026-12-21 | `a75afd5` | stories shared / Instagram pause |
-| 2026-12-21 | `82adf83` | posted RN-1403 |
-| 2026-12-21 | `b8078d0` | posted RN-1408 |
-| 2026-12-21 | `b83fb44` | Power cut voice (owner 21 Dec 09:00): '<district> <main area> பகுதியில் <day> மின்தடை.', then the time, reason, substations and areas; '🕘 <time>: a, b' lists are read (RN-1374 kept the writer's voice); a main area is always picked |
-| 2026-12-21 | `d6ae3cc` | stories shared / Instagram pause |
-| 2026-12-21 | `24aaca7` | facebook RN-1397 |
-| 2026-12-21 | `69e8335` | posted RN-1397 |
-| 2026-12-21 | `a447a01` | stories shared / Instagram pause |
-| 2026-12-21 | `182dad3` | powercut: notices written |
-| 2026-12-21 | `a8a75cd` | autofix: corrected held news |
-| 2026-12-21 | `c8ef496` | facebook RN-1396 |
-| 2026-12-21 | `f43ed1e` | posted RN-1396 |
-| 2026-12-21 | `c9f3594` | stories shared / Instagram pause |
-| 2026-12-21 | `fd8abab` | stories shared / Instagram pause |
-| 2026-12-21 | `3b1f3ce` | Power cut voice (owner 21 Dec): '<main area> பகுதியில் நாளை, டிசம்பர் N அன்று, <time> மின்தடை.', reason, then substation by substation every area; no bracket part spoken; '🔋 <substation>:' lines read; a notice with several times shows none in the headline |
-| 2026-12-21 | `69bf1a0` | stories shared / Instagram pause |
-| 2026-12-21 | `b1c0de5` | stories shared / Instagram pause |
-| 2026-12-21 | `516fcf5` | stories shared / Instagram pause |
-| 2026-12-21 | `9386ab0` | Reel place card: never above the place row (power-cut reels have no fact cards, the card sat on the logo/date header) |
-| 2026-12-21 | `82dad5a` | Power cut template: keep the notice's whole 'பகுதிகள்:' list (Erode RN-903 kept 2 of 30) and name the substation in voice and caption |
-| 2026-12-21 | `cd2adca` | stories shared / Instagram pause |
-| 2026-12-21 | `bc82516` | stories shared / Instagram pause |
-| 2026-12-21 | `b45f1f8` | powercut: notices written |
-| 2026-12-21 | `1508a98` | stories shared / Instagram pause |
-| 2026-12-21 | `f63436f` | autofix: corrected held news |
-| 2026-12-21 | `eea788f` | stories shared / Instagram pause |
-| 2026-12-21 | `942cd0c` | stories shared / Instagram pause |
-| 2026-12-21 | `061a5e3` | stories shared / Instagram pause |
-| 2026-12-21 | `6290657` | stories shared / Instagram pause |
+| 2026-12-21 | `3ba7efe` | Rasipuram 360: at most 10 news a day (was 20; December's busiest day had 8); power cut still outside the cap |
+| 2026-12-21 | `1e19417` | stories shared / Instagram pause |
+| 2026-12-21 | `b364f1e` | stories shared / Instagram pause |
+| 2026-12-21 | `50ead7e` | stories shared / Instagram pause |
+| 2026-12-21 | `44c651b` | stories shared / Instagram pause |
+| 2026-12-21 | `d3e6b87` | powercut: notices written |
+| 2026-12-21 | `937726b` | stories shared / Instagram pause |
+| 2026-12-21 | `8f89565` | stories shared / Instagram pause |
+| 2026-12-21 | `b534b7b` | facebook RN-1406 |
+| 2026-12-21 | `75414d3` | posted RN-1406 |
+| 2026-12-21 | `26a8adb` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-21 | `b636f96` | stories shared / Instagram pause |
+| 2026-12-21 | `16e31c2` | autofix: corrected held news |
+| 2026-12-21 | `9f4bf2f` | powercut: notices written |
+| 2026-12-21 | `dd9f5ab` | stories shared / Instagram pause |
+| 2026-12-21 | `f3a41fa` | facebook RN-1404 |
+| 2026-12-21 | `af0cb03` | posted RN-1404 |
+| 2026-12-21 | `ff784aa` | stories shared / Instagram pause |
+| 2026-12-21 | `1fbca15` | facebook RN-1408 |
+| 2026-12-21 | `9beac0e` | posted RN-1408 |
+| 2026-12-21 | `2ee3d1f` | autofix: corrected held news |
+| 2026-12-21 | `0f27438` | stories shared / Instagram pause |
+| 2026-12-21 | `d8771d2` | posted RN-1408 |
+| 2026-12-21 | `aedc42c` | stories shared / Instagram pause |
+| 2026-12-21 | `330200e` | powercut: notices written |
+| 2026-12-21 | `f8c74e1` | facebook RN-1409 |
+| 2026-12-21 | `7320a8c` | posted RN-1409 |
+| 2026-12-21 | `c51ddb2` | posted RN-1408 |
+| 2026-12-21 | `7adfa86` | stories shared / Instagram pause |
+| 2026-12-21 | `5488d2a` | facebook RN-1402 |
 <!-- recent-changes:end -->
