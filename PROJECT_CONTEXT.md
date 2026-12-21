@@ -71,6 +71,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-21 | `aec0a9c` | Posting plan: 24 hours a day, 3/4/3/1/3/4/3 normal news per IST block (21 a day), power cuts outside the count |
+| 2026-12-21 | `8386be7` | stories shared / Instagram pause |
 | 2026-12-21 | `a983c4e` | powercut: daily report |
 | 2026-12-21 | `a1b1818` | tests: the area check may follow the code-writer rescue |
 | 2026-12-21 | `9bdb618` | powercut: notices written |
@@ -99,6 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-21 | `0f961ae` | stories shared / Instagram pause |
 | 2026-12-21 | `028c235` | stories shared / Instagram pause |
 | 2026-12-21 | `b4adda6` | stories shared / Instagram pause |
-| 2026-12-21 | `de5d152` | stories shared / Instagram pause |
-| 2026-12-21 | `2fe78df` | powercut: notices written |
 <!-- recent-changes:end -->
