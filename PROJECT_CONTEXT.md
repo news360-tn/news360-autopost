@@ -71,6 +71,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-22 | `d7ca9fc` | Power-cut hook: keep the district HQ city when its areas belong to the cut (two towns at most) |
+| 2026-12-22 | `827be4e` | stories shared / Instagram pause |
+| 2026-12-22 | `d584051` | stories shared / Instagram pause |
 | 2026-12-22 | `3e97333` | Power-cut hook: another district's town is never matched by its short alias |
 | 2026-12-22 | `24fcaf3` | stories shared / Instagram pause |
 | 2026-12-22 | `b71cb27` | stories shared / Instagram pause |
@@ -98,7 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-22 | `98fcabc` | stories shared / Instagram pause |
 | 2026-12-22 | `3b981ca` | autofix: corrected held news |
 | 2026-12-22 | `b40bfd3` | facebook RN-1428 |
-| 2026-12-22 | `cda540e` | posted RN-1428 |
-| 2026-12-22 | `0bc08a8` | stories shared / Instagram pause |
-| 2026-12-22 | `f2c6846` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
