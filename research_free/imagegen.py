@@ -139,66 +139,14 @@ def to_story_size(data):
     return out.getvalue()
 
 
-
-# ---- owner 19 Dec: the picture is made in the shape of the design that shows it. "tall" = the reel (9:16), "window" = designs D / E
-# (the window between the header and footer bands, 1080x918). The caller passes shape= for each news (research_free/design_plan.py).
-_TL = threading.local()      # the shape of the picture being made, per thread (Namakkal makes pictures in parallel)
-WIN_W, WIN_H = 1080, 918
-
-
 def _wh(w, h, fal=False):
-    """the width / height asked from a service: the 9:16 size, or for the window shape a wide size the service takes
-    (FLUX: multiples of 64 inside 768..1344; FAL: under 1 megapixel, billed as 1)"""
-    if getattr(_TL, "shape", "tall") == "window":
-        return {"width": 1056, "height": 896} if fal else {"width": 1152, "height": 960}
+    """the width / height asked from a service"""
     return {"width": w, "height": h}
 
 
-def window_prompt(prompt):
-    """the same news photo asked as a wide picture - the whole subject inside the frame (nothing cut at the top or bottom)"""
-    p = re.sub(r"tall vertical portrait \(9:16[^)]*\)", "wide horizontal photo (6:5)", prompt)
-    p = re.sub(r"tall vertical 9:16 composition", "wide horizontal 6:5 composition", p)
-    p = re.sub(r"tall vertical|9:16", "wide horizontal 6:5", p)
-    return p.rstrip(". ") + ". Wide horizontal frame: the whole main subject inside the picture with a little space above and below."
-
-
-def to_window_size(data):
-    """a picture for the D / E window: cut to 1080:918 around the centre (a square answer loses only a thin strip), 1440x1224, the same
-    colour polish as to_story_size"""
-    from io import BytesIO
-    from PIL import Image, ImageEnhance, ImageOps
-    im = Image.open(BytesIO(data)).convert("RGB")
-    w, h = im.size
-    r = WIN_W / WIN_H
-    if w / h > r:
-        nw = round(h * r)
-        im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
-    else:
-        nh = round(w / r)
-        im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
-    im = im.resize((1440, 1224), Image.LANCZOS)
-    try:
-        im = ImageOps.autocontrast(im, cutoff=0.6)
-        im = ImageEnhance.Color(im).enhance(1.18)
-        im = ImageEnhance.Contrast(im).enhance(1.07)
-        im = ImageEnhance.Sharpness(im).enhance(1.25)
-    except Exception:
-        pass
-    out = BytesIO()
-    im.save(out, "JPEG", quality=95, subsampling=0)
-    return out.getvalue()
-
-
-def generate(prompt, seed=0, key=None, cheap=False, shape=None):
+def generate(prompt, seed=0, key=None, cheap=False):
     """cheap=True: a scene after the cover - FLUX schnell first, FLUX dev only when schnell fails"""
-    sh = _TL.shape = shape or "tall"      # owner 19 Dec: D / E get a wide picture made for their window
-    try:
-        if sh == "window":
-            return to_window_size(_generate(window_prompt(prompt), seed, key, cheap))
-        return to_story_size(_generate(prompt, seed, key, cheap))
-    finally:
-        _TL.shape = "tall"
-
+    return to_story_size(_generate(prompt, seed, key, cheap))
 
 
 # ---- owner 30 Oct: more FREE picture services, tried after Cloudflare and before NVIDIA / paid FAL.

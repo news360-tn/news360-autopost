@@ -4657,11 +4657,6 @@ def auto_images():
         sid = r["story_id"]
         try:
             urls = []
-            try:      # owner 19 Dec: the picture is made in the shape of the design that will show it (D / E: a wide window)
-                import design_plan
-                _pic_shape = design_plan.shape_for(r)
-            except Exception:
-                _pic_shape = "tall"
             for k, pr in enumerate(prompts, 1):
                 if kept["urls"].get(str(k)):      # owner 14 Dec: uploaded in an earlier run (its setImages failed) - the same link again
                     urls.append(kept["urls"][str(k)])
@@ -4681,7 +4676,7 @@ def auto_images():
                             raise _ImageCap()
                         made_total += 1      # owner 14 Dec: every generate() call counts against the cap (was: pictures, up to 3 calls each)
                         try:
-                            cand = imagegen.generate(pr[:1800], seed=k + 7 + attempt * 13, cheap=k > 1, shape=_pic_shape)      # cover: dev; scenes 2-3: schnell
+                            cand = imagegen.generate(pr[:1800], seed=k + 7 + attempt * 13, cheap=k > 1)      # cover: dev; scenes 2-3: schnell
                         except Exception as e:
                             last_err = e
                             log("image attempt", attempt + 1, "failed:", str(e)[:140])

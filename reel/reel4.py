@@ -23,6 +23,7 @@ import reel3 as V3
 import clock360      # owner 20 Nov: the 360 clock branding layer over every news reel (never fails the reel)
 import live360      # owner 28 Nov: design A + improvements - pictures take turns, BREAKING tag, place card (never fails the reel)
 # owner 19 Dec: the round news reader (the reader360 module) is taken off every reel; reels go on as before without him
+import newsdesign      # owner 22 Dec: the one design of every reel (look, label rules, small scripts, encode)
 import source360      # owner 14 Dec: the small "செய்தி: <paper>" line under the date (poster/config.json reel_source)
 from digits import to_digits
 
@@ -108,121 +109,6 @@ body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
 #mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}      /* owner 19 Dec audit: a 3-line one-line story ran into the fact cards */
 """
 
-STYLES = {"A": ""}
-# owner 18 Dec: the 2nd live design - red / yellow / black / white over the full picture (reels take turns: A, FULL, FULLG)
-STYLES["FULL"] = """
-body{--h1max:200;--h1min:48;--h2min:38;--hookbot:1630;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
-#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.82) 100%)}
-#hdr .nm{font:800 52px/1.05 'BT','NST'}
-#pin{background:#FFD233;color:#0A0A0A;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
-#hook{top:1080px;right:170px}
-#hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.9);color:#fff}
-#hook .h2{background:#FFD233;color:#0A0A0A;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 8px 26px}
-#mini{top:424px;background:#D7191F;border-left:10px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
-.card{border-radius:20px;background:#fff}.card .ico{background:#D7191F}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
-#cap{top:1420px;height:200px}
-.ph{-webkit-text-stroke:0;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.6);font:800 58px/1.3 'BT','NST';color:#fff}
-.ph span.on{color:#FFD233}
-#sum{background:#fff}#sum .st{background:#D7191F;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}
-#end{background:rgba(5,5,5,.82)}#end .fol{background:#D7191F}#end .pl,#end .e3{color:#FFD233}
-#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
-"""
-# owner 18 Dec: the 3rd live design - the green / orange colours over the full picture
-STYLES["FULLG"] = """
-body{--h1max:200;--h1min:48;--h2min:38;--hookbot:1630;--acc:#FF7A00 !important;--yellow:#FFB020;--navy:#0B3D38}
-#shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.15) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 52%,rgba(11,61,56,.55) 68%,rgba(8,48,44,.85) 100%)}
-#hdr .nm{font:800 52px/1.05 'BT','NST'}
-#pin{background:#FF7A00;color:#fff;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#fff}
-#hook{top:1080px;right:170px}
-#hook .h1{font:800 78px/1.2 'BT','NST';-webkit-text-stroke:0;text-shadow:0 4px 14px rgba(0,0,0,.9);color:#fff}
-#hook .h2{background:#FF7A00;color:#fff;font:800 60px/1.2 'BT','NST';border-radius:0;clip-path:polygon(0 0,100% 0,96% 100%,0 100%);padding:10px 50px 8px 26px}
-#mini{top:400px;background:#0F766E;border-left:10px solid #FF7A00;padding:12px 26px 4px 22px;border-radius:0 18px 18px 0;text-shadow:none;font:800 44px/1.3 'BT','NST'}
-.card{border-radius:20px}.card .ico{background:linear-gradient(180deg,#FF7A00,#E85D00)}.card .lb{color:#0F766E;font-family:'BT','NST'}.card .vl{color:#0B3D38}
-#cap{top:1420px;height:200px}
-.ph{-webkit-text-stroke:0;text-shadow:0 3px 12px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.6);color:#fff;font:800 58px/1.3 'BT','NST'}
-.ph span.on{color:#FFB020}
-#sum .st{background:#0F766E;font-family:'BT','NST'}#sum .row .ic{color:#FF7A00}
-#end{background:rgba(11,61,56,.82)}#end .fol{background:#FF7A00}
-#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#sum{top:580px}
-"""      # owner 18 Dec: only the live design A; the unused designs (B, C, P, colour looks, news themes) were removed
-# owner 19 Dec: the 4th live design D - white header and footer bands, picture in the middle, red outline with yellow corners
-STYLES["D"] = """
-body{--h1max:150;--h1min:40;--hookbot:1630;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
-#shade{background:none}
-#stage::before{content:"";position:absolute;left:0;right:0;top:0;height:382px;z-index:6;background:#fff;border-bottom:12px solid #D7191F;box-shadow:0 6px 0 #F2B705}
-#stage::after{content:"";position:absolute;left:0;right:0;top:1322px;bottom:0;z-index:6;background:#fff;border-top:12px solid #D7191F;box-shadow:0 -6px 0 #F2B705}
-#hdr .nm{font:800 54px/1.05 'BT','NST';color:#D7191F;text-shadow:none}
-#hdr .sub{color:#0A0A0A;text-shadow:none}#hdr .src{color:#0A0A0A;background:#FFD233}
-#pin{top:318px;background:none;color:#0A0A0A;border-radius:0;border:0;padding:0;box-shadow:none;font:800 40px/1.2 'BT','NST'}#pin .ic{color:#D7191F}
-#mini{top:412px;left:64px;right:64px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#D7191F;color:#fff;border-left:12px solid #FFD233;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
-#hook{top:1368px;left:64px;right:170px}
-#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#D7191F;color:#fff;font:800 34px/1.2 'BT','NST';padding:8px 24px 2px 16px}
-#hook .h1{display:block;font:800 60px/1.12 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#0A0A0A;background:none;padding:10px 18px 0}
-#hook .h2{display:inline-block;margin:6px 0 0 18px;border-radius:0;background:#FFD233;color:#0A0A0A;font:800 44px/1.2 'BT','NST';padding:10px 26px 2px;box-shadow:none;border-left:10px solid #D7191F}
-.card{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}.card .ico{background:#D7191F;color:#fff}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
-#cap{left:80px;right:170px;top:1392px;height:240px}
-.ph{text-align:left;-webkit-text-stroke:0;text-shadow:none;font:800 62px/1.3 'BT','NST';color:#0A0A0A;background:none;padding:0;box-shadow:none}
-.ph span.on{color:#fff;background:#D7191F;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-#sum{top:580px}#sum{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}#sum .st{background:#D7191F;color:#fff;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}#sum .row .l{color:#0A0A0A}
-#end{background:#D7191F;z-index:44}#end .fol{background:#FFD233;color:#0A0A0A;border-radius:0}#end .e2{background:#fff;color:#D7191F}#end .e3{color:#FFD233}
-#end .e4,#end .e5{background:#fff;color:#0A0A0A}
-#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-body::after{display:none}      /* owner 19 Dec audit: Instagram's full view cut the edge frame - no frame */
-body::before{display:none}
-#foot{bottom:52px !important}
-.pic{top:374px;height:978px}      /* owner 19 Dec: the picture sits in the window between the bands (30 px under each band for the camera moves) */
-"""
-# owner 19 Dec: the 5th live design E - the same layout with red bands, yellow outline, white corners
-STYLES["E"] = """
-body{--h1max:150;--h1min:40;--hookbot:1630;--acc:#D7191F !important;--yellow:#FFD233;--navy:#0A0A0A}
-#shade{background:none}
-#stage::before{content:"";position:absolute;left:0;right:0;top:0;height:382px;z-index:6;background:linear-gradient(180deg,#B3121A,#8E0C14);border-bottom:10px solid #F2B705;box-shadow:none}      /* softer red (owner 19 Dec: too bright) */
-#stage::after{content:"";position:absolute;left:0;right:0;top:1322px;bottom:0;z-index:6;background:linear-gradient(180deg,#8E0C14,#B3121A);border-top:10px solid #F2B705;box-shadow:none}
-#hdr .nm{font:800 54px/1.05 'BT','NST';color:#fff;text-shadow:none}
-#hdr .sub{color:#fff;text-shadow:none}#hdr .sub .tag{background:#fff;color:#D7191F}#hdr .src{color:#0A0A0A;background:#FFD233}
-#pin{top:318px;background:none;color:#0A0A0A;border-radius:0;border:0;padding:0;box-shadow:none;font:800 40px/1.2 'BT','NST';color:#fff}#pin .ic{color:#FFD233}
-#mini{top:412px;left:64px;right:64px;box-shadow:0 10px 26px rgba(0,0,0,.3);background:#fff;color:#0A0A0A;border-left:12px solid #D7191F;padding:12px 26px 4px 22px;border-radius:0;text-shadow:none;font:800 42px/1.3 'BT','NST'}
-#hook{top:1368px;left:64px;right:170px}
-#hook::before{content:"முக்கியச் செய்தி";display:inline-block;background:#FFD233;color:#0A0A0A;font:800 34px/1.2 'BT','NST';padding:8px 24px 2px 16px}
-#hook .h1{display:block;font:800 60px/1.12 'BT','NST';-webkit-text-stroke:0;text-shadow:none;color:#fff;background:none;padding:10px 18px 0}
-#hook .h2{display:inline-block;margin:6px 0 0 18px;border-radius:0;background:#fff;color:#0A0A0A;font:800 44px/1.2 'BT','NST';padding:10px 26px 2px;box-shadow:none;border-left:10px solid #FFD233}
-.card{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}.card .ico{background:#D7191F;color:#fff}.card .lb{color:#D7191F;font-family:'BT','NST'}.card .vl{color:#0A0A0A}
-#cap{left:80px;right:170px;top:1392px;height:240px}
-.ph{text-align:left;-webkit-text-stroke:0;text-shadow:none;font:800 62px/1.3 'BT','NST';color:#fff;background:none;padding:0;box-shadow:none}
-.ph span.on{color:#0A0A0A;background:#FFD233;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-#sum{top:580px}#sum{border-radius:0;background:#fff;border-bottom:6px solid #D7191F;box-shadow:0 12px 30px rgba(0,0,0,.25)}#sum .st{background:#D7191F;color:#fff;font-family:'BT','NST'}#sum .row .ic{color:#D7191F}#sum .row .v{color:#0A0A0A}#sum .row .l{color:#0A0A0A}
-#end{background:#D7191F;z-index:44}#end .fol{background:#FFD233;color:#0A0A0A;border-radius:0}#end .e2{background:#fff;color:#D7191F}#end .e3{color:#FFD233}
-#end .e4,#end .e5{background:#fff;color:#0A0A0A}
-#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-body::after{display:none}      /* owner 19 Dec audit: Instagram's full view cut the edge frame - no frame */
-body::before{display:none}
-#foot{bottom:52px !important}
-.pic{top:374px;height:978px}      /* owner 19 Dec: the picture sits in the window between the bands (30 px under each band for the camera moves) */
-"""
-ST_IMPORTANT = ("விபத்து", "குற்ற", "மின்தடை", "மின் தடை", "எச்சரிக்கை", "வானிலை", "காவல்", "உயிரிழ", "கொலை", "திருட்டு", "தீ ")
-
-
-def st_label(spec):
-    """owner 19 Dec: the tab says what kind of news it is - முக்கியச் செய்தி only for urgent news, else the category (விளையாட்டு செய்தி ...)"""
-    cat = str((spec or {}).get("cat") or "").strip()
-    if not cat or any(k in cat for k in ST_IMPORTANT):
-        return "முக்கியச் செய்தி"
-    if cat.endswith(("செய்தி", "விவகாரம்", "அறிவிப்பு")):
-        return cat
-    return (cat[:-2] if cat.endswith("ம்") else cat) + " செய்தி"
-
-
-# owner 19 Dec: in D and E the headline and the captions share the footer band - captions wait until the headline is gone
-HOOK_CLEAN = {"A", "D", "E", "FULL", "FULLG"}      # owner 19 Dec night: one thing on screen at a time - A too;      # owner 19 Dec review: a long FULL / FULLG headline ran into the captions
-
-ACCENT = {"மின் தடை": "#E3151B", "மின்தடை": "#E3151B", "மழை": "#1E88E5", "வானிலை": "#1E88E5", "வெள்ள": "#1E88E5", "புயல்": "#1E88E5",
-          "விபத்து": "#E3151B", "உயிரிழ": "#E3151B", "தீ ": "#E3151B", "குற்ற": "#B91C1C", "கொலை": "#B91C1C", "திருட்டு": "#B91C1C",
-          "கைது": "#B91C1C", "காவல்": "#B91C1C", "தாக்குதல்": "#DC2626",
-          "கோவில்": "#C2410C", "கோயில்": "#C2410C", "திருவிழா": "#C2410C", "கும்பாபிஷேக": "#C2410C", "ஆன்மிக": "#C2410C",
-          "வேலை": "#059669", "திட்ட": "#0D9488", "உதவித்தொகை": "#0D9488", "முகாம்": "#0D9488", "கல்வி": "#2563EB", "பள்ளி": "#2563EB",
-          "தேர்வு": "#2563EB", "மருத்துவ": "#0891B2", "சுகாதார": "#0891B2", "விளையாட்டு": "#7C3AED", "விவசாய": "#16A34A",
-          "குடிநீர்": "#1D4ED8", "சாலை": "#1D4ED8", "மாநகராட்சி": "#1D4ED8", "நகராட்சி": "#1D4ED8", "ஊராட்சி": "#1D4ED8", "அரசு": "#1D4ED8",
-          "குறைதீர்": "#1D4ED8", "போக்குவரத்து": "#1D4ED8", "விலை": "#B45309", "தங்க": "#B45309"}      # owner 22 Dec phase 2: colour by category
 
 # what a fact is about -> icon + label (the label tells the viewer which of the 5W the card answers)
 KINDS = [
@@ -238,200 +124,12 @@ KINDS = [
 ]
 
 
-# owner 19 Dec night: the design suits the news (mood from newsmusic.mood_for - the same mood the music takes):
-#   death / condolence  -> calm, sober designs (white window D, soft FULLG) - never the loud red ones
-#   crime / accident    -> urgent red designs (FULL, E, A)
-#   camp / jobs / scheme-> clear "information" designs (D, FULLG, A)
-#   the rest            -> every design takes turns; a power cut keeps its own design H (A + the power-cut look)
-# poster/config.json "design_fit" {mood: [letters]} overrides a list; "design_fit": false turns the matching off
-DESIGN_FIT = {"gentle": ["D", "FULLG"], "serious": ["FULL", "E", "A"], "info": ["D", "FULLG", "A"]}
-
-
-def design_mood(spec):
-    """the mood of the news (alert / gentle / serious / info / calm) from its category, one-line story and headline; "" when unknown"""
-    try:
-        import newsmusic
-        return newsmusic.mood_for(" ".join(str(x) for x in [(spec or {}).get("cat"), (spec or {}).get("mini"), *((spec or {}).get("hook") or [])] if x))
-    except Exception:
-        return ""
-
-
-def fit_pool(pool, spec, cfg):
-    """the designs of the pool that suit this news (the whole pool when none of them does, or the matching is off)"""
-    fit = cfg.get("design_fit", True)
-    if fit is False:
-        return pool
-    table = dict(DESIGN_FIT)
-    if isinstance(fit, dict):
-        table.update({k: v for k, v in fit.items() if isinstance(v, list)})
-    mood = design_mood(spec)
-    want = table.get(mood)
-    if not want:
-        return pool
-    got = [x for x in pool if x in want]
-    if got:
-        print(f"design fit: {mood} news -> {'/'.join(got)}")
-    return got or pool
-
-
-WINDOW_DESIGNS = ("D", "E")      # owner 19 Dec: PC shows the middle of the picture in a wide card
-_KEEP = set()      # specs whose design A must stay (power cut, no power-cut test)
-
-
-def pic_shape(paths):
-    """owner 19 Dec: "window" for a wide picture (made for D / E), "tall" for a 9:16 one, "" for a square or unknown one"""
-    try:
-        from PIL import Image
-        with Image.open(str(list(paths)[0])) as im:
-            w, h = im.size
-    except Exception:
-        return ""
-    r = w / h
-    return "window" if r >= 1.08 else ("tall" if r <= 0.8 else "")
-
-
 def story_number(spec):
     """the news number at the end of the story id (RN-583 -> 583), or None - the design of a reel follows it, so the reels made in
     one run take turns even before any of them is posted"""
     import re as _re
     m = _re.search(r"(\d+)\s*$", str((spec or {}).get("story") or ""))
     return int(m.group(1)) if m else None
-
-
-def design_order(cfg):
-    """owner 19 Dec: poster/config.json "reel_designs" - each design's letter, name and "on"; the rotation takes the ones that are on
-    (in that order). Without it, the old "reel_rotation" list."""
-    ds = cfg.get("reel_designs")
-    if isinstance(ds, dict) and ds:
-        on = [k for k, v in ds.items() if k in STYLES and (not isinstance(v, dict) or v.get("on", True) is not False)]
-        if on:
-            return on
-    return [x for x in (cfg.get("reel_rotation") or []) if x in STYLES]
-
-
-DESIGN_DIR = Path(__file__).resolve().parent.parent / "poster" / "posted" / "design"      # owner 20 Dec: one empty file per reel
-_DESIGN_HOME = DESIGN_DIR
-
-
-def _nid(spec):
-    import re as _re
-    return _re.sub(r"[^A-Za-z0-9-]", "", str((spec or {}).get("story") or ""))[:24]
-
-
-def last_design(spec):
-    """owner 20 Dec: the design of the latest reel of another news (from poster/posted/design), "" when none"""
-    if os.environ.get("PYTEST_CURRENT_TEST") and DESIGN_DIR == _DESIGN_HOME:
-        return ""      # the tests' design turns must not depend on the reels the posting jobs saved
-    try:
-        me = _nid(spec)
-        for n in sorted((f.name for f in DESIGN_DIR.glob("*--*.txt")), reverse=True):
-            head, d = n[:-4].rsplit("--", 1)
-            if not me or not head.endswith("-" + me):
-                return d
-    except Exception:
-        pass
-    return ""
-
-
-def keep_design(spec, d):
-    """owner 20 Dec: note this reel's design (once per news) so the next reel can take another"""
-    if os.environ.get("PYTEST_CURRENT_TEST"):
-        return
-    try:
-        me = _nid(spec)
-        if not me or any(DESIGN_DIR.glob(f"*-{me}--*.txt")):
-            return
-        import time as _t
-        DESIGN_DIR.mkdir(parents=True, exist_ok=True)
-        (DESIGN_DIR / f"{_t.strftime('%Y%m%d-%H%M%S', _t.gmtime())}-{me}--{d}.txt").write_text("", encoding="utf-8")
-    except Exception:
-        pass
-
-
-def rotation_style(spec, page_key):
-    """owner 19 Dec: the loop's design (_loop_style), and the picture decides between the two kinds - a wide picture (made for the
-    window of D / E, or a wide real photo) always gets D or E, a tall 9:16 picture never does (its top and bottom would be cut);
-    a power cut stays A"""
-    st = _loop_style(spec, page_key)
-    try:
-        if id(spec) in _KEEP:
-            return st
-        shape = pic_shape(spec.get("images") or [])
-        cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text())
-        order = design_order(cfg)
-        num = story_number(spec)
-        if num is not None and len(order) >= 2:      # owner 19 Dec: reels made together in one run all got the same design (FULL, FULL, FULL)
-            pool = ([x for x in order if x in WINDOW_DESIGNS] if shape == "window" else
-                    [x for x in order if x not in WINDOW_DESIGNS] if shape == "tall" else order) or order
-            pool = fit_pool(pool, spec, cfg)
-            x = pool[num % len(pool)]
-            prev = last_design(spec)
-            if x == prev and len(pool) > 1:      # owner 20 Dec: ST, ST came twice in a row - never the same design twice in a row
-                x = pool[(num + 1) % len(pool)]
-            keep_design(spec, x)
-            print(f"design rotation: {x} (news {num}, picture {shape or 'square'})")
-            return x
-        if not shape:
-            return st
-        want = (lambda x: x in WINDOW_DESIGNS) if shape == "window" else (lambda x: x not in WINDOW_DESIGNS)
-        if want(st) or not any(want(x) for x in order):
-            return st
-        i = order.index(st) if st in order else -1
-        for k in range(1, len(order) + 1):
-            x = order[(i + k) % len(order)]
-            if want(x):
-                print(f"design rotation: {st} -> {x} (the picture is {shape})")
-                return x
-    except Exception as e:
-        print("design shape check skipped:", str(e)[:100])
-    return st
-
-
-def _loop_style(spec, page_key):
-    """owner 18 Dec: reels alternate the designs in poster/config.json "reel_rotation" (A, FULL, FULLG) - never the same design twice in
-    a row on a page (the last posted reel's design is read from poster/posted); a power cut always keeps the live design A"""
-    try:
-        cfg = json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text())
-        order = design_order(cfg)
-        if len(order) < 2:
-            return "A"
-        import importlib
-        for d in (Path(__file__).resolve().parent.parent / "poster", Path(__file__).resolve().parent.parent / "research_free"):
-            if str(d) not in sys.path:      # owner 19 Dec: the renderer runs alone - poster/freshness.py was not found, every reel fell back to A
-                sys.path.append(str(d))
-        pc = None
-        for name in ("freshness", "powercut_compat"):      # Namakkal / Rasipuram: the power-cut test of their power-cut lane
-            try:
-                m = importlib.import_module(name)
-            except ImportError:
-                continue
-            if hasattr(m, "is_power_cut"):
-                pc = m
-                break
-        if pc is None:
-            print("design rotation: no power-cut test found - live design A")
-            _KEEP.add(id(spec))
-            return "A"
-        if pc.is_power_cut(spec.get("cat"), spec.get("mini"), *(spec.get("hook") or [])):
-            _KEEP.add(id(spec))
-            return "A"
-        last, n = "", 0
-        posted = Path(__file__).resolve().parent.parent / "poster" / "posted"
-        for f in sorted(posted.glob("*.json"), reverse=True):
-            try:
-                r = json.loads(f.read_text(encoding="utf-8"))
-            except Exception:
-                continue
-            if r.get("page") == page_key and r.get("kind") == "reel":
-                n += 1
-                if not last and (r.get("variant") or {}).get("design"):
-                    last = r["variant"]["design"]
-        if last in order:
-            return order[(order.index(last) + 1) % len(order)]
-        return order[(n + 1) % len(order)]      # no design kept with the posts: the count of this page's posted reels takes turns
-    except Exception as e:
-        print("design rotation skipped:", str(e)[:100])
-        return "A"
 
 
 SEND_NEWS = re.compile(r"மின்\s*தடை|மின்தடை|விபத்து|உயிரிழ|கொலை|திருட்டு|கைது|மோசடி|எச்சரிக்கை|மழை|வானிலை|வெள்ள|புயல்|குடிநீர்|போக்குவரத்து|மாற்றம்|தீ\s")
@@ -442,15 +140,8 @@ def end_ask(spec):
     accident, crime, weather, water, traffic) asks for a Send to the town's friends; the rest keeps Save + Share"""
     text = " ".join(str(x or "") for x in [(spec or {}).get("cat"), (spec or {}).get("mini"), *((spec or {}).get("hook") or [])])
     if SEND_NEWS.search(text + " "):
-        return "📤 உங்கள் ஊர் நண்பர்களுக்கு Send பண்ணுங்க"
+        return newsdesign.glue("📤 உங்கள் ஊர் நண்பர்களுக்கு Send பண்ணுங்க")
     return "📌 Save • தேவைப்படுவோருக்கு Share"
-
-
-def accent_for(cat):
-    for k, v in ACCENT.items():
-        if k in (cat or ""):
-            return v
-    return "#E3151B"
 
 
 def card_for(fact):
@@ -978,6 +669,9 @@ AI_TAG_CSS = ("#ailbl{position:absolute;right:64px;top:352px;z-index:31;display:
               "border-radius:999px;background:rgba(7,20,51,.58);border:1.5px solid rgba(255,255,255,.5);color:#fff;"
               "font:700 21px/1 'CT','NST',sans-serif;letter-spacing:.4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}"
               "#ailbl svg{flex:none;margin-top:-2px}#pin{max-width:790px}#pin span{max-width:710px}")
+NEWS_CSS = (R.ff("CT", "catamaran", [700, 800, 900]) + R.ff("NST", "noto-sans-tamil", [600, 700, 800])
+            + newsdesign.font_css(R.NM) + newsdesign.CSS)      # owner 22 Dec: the one news design (a power cut keeps CSS above)
+
 AI_TAG_HTML = ('<div id="ailbl"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#FFD233" d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/>'
                '<path fill="#FFD233" d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>AI Illustration</span></div>')
 
@@ -995,9 +689,6 @@ def ai_tag_on(spec):
 
 def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
     logo = f"file://{R.KIT.resolve() / page['logo']}"
-    foot_key = "rasipuram" if "rasipuram" in page["logo"].lower() else "namakkal"
-    foot = f"file://{(Path(__file__).resolve().parent / 'assets' / ('footer_' + foot_key + '.png')).as_posix()}"
-    acc = accent_for(spec.get("cat", ""))
     imgs = "".join(f'<img class="pic" id="p{i}" src="file://{Path(p).resolve()}">' for i, p in enumerate(spec["images"]))
     cards = ""
     for i, s in enumerate(sents):
@@ -1005,7 +696,7 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
         s["has_card"] = bool(c)
         if c:
             cards += (f'<div class="card" id="c{i}"><div class="ico">{R.icon(c["icon"])}</div>'
-                      f'<div class="tx"><div class="lb">{E(c["label"])}</div><div class="vl">{E(to_digits(c["text"]))}</div></div></div>')
+                      f'<div class="tx"><div class="lb">{E(c["label"])}</div><div class="vl">{E(newsdesign.glue(to_digits(c["text"])))}</div></div></div>')
     # one row per kind of fact (the longest text wins), the most useful kinds first
     best = {}
     for c in [{"icon": "location-dot", "label": "இடம்", "text": spec.get("location", "")}] + [card_for(s.get("card") or s.get("fact")) for s in sents] + list(spec.get("summary") or []):
@@ -1019,7 +710,7 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
     keys = sorted(best, key=lambda k: (k not in must, ORDER.index(k) if k in ORDER else 99))[:3]      # owner 22 Dec phase 2: 3 rows (was 6)
     rows = [best[k] for k in sorted(keys, key=lambda k: ORDER.index(k) if k in ORDER else 99)]
     summary = "" if len(rows) < 3 else ('<div id="sum"><div class="st">' + R.icon('circle-info') + '<span>முழு விவரம்</span></div>' + "".join(
-        f'<div class="row" id="r{i}">{R.icon(c["icon"])}<div class="l">{E(c["label"])}</div><div class="v">{E(to_digits(c["text"]))}</div></div>' for i, c in enumerate(rows)) + '</div>')
+        f'<div class="row" id="r{i}">{R.icon(c["icon"])}<div class="l">{E(c["label"])}</div><div class="v">{E(newsdesign.glue(to_digits(c["text"])))}</div></div>' for i, c in enumerate(rows)) + '</div>')
     cap_html = ""
     for gi, g in enumerate(caps):
         spans = "".join(f'<span id="w{gi}_{k}">{E(w[0])}</span>' for k, w in enumerate(g["words"]))
@@ -1028,16 +719,16 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
     mini = spec.get("mini") or " ".join(x for x in hook if x)
     data = json.dumps({"shots": shots, "sents": [{"a": s["a"], "b": s["b"], "card": s["has_card"]} for s in sents],
                        "caps": [{"a": g["a"], "b": g["b"], "w": [[x[1], x[2]] for x in g["words"]]} for g in caps],
-                       "hook_end": hook_end, "end_t": end_t, "total": total, "n": len(spec["images"]),
+                       "hook_end": hook_end, "clean_hook": True, "end_t": end_t, "total": total, "n": len(spec["images"]),
                        "sum_a": (sents[-2]["a"] if len(sents) > 5 else sents[-1]["a"]) if len(sents) > 3 else end_t, "rows": len(rows) if summary else 0})
-    style = (os.environ.get("REEL_STYLE") or spec.get("style") or "A").upper()
-    if style in HOOK_CLEAN:      # owner 19 Dec: D/E - captions must not sit on top of the headline in the footer
-        data = data[:-1] + ', "clean_hook": true}'
+    cut_ = is_cut_news(spec)      # owner 22 Dec: a power cut keeps its own look; every other news is the one news design
+    calm_ = not cut_ and newsdesign.is_calm(spec)
+    label_ = spec.get('cat', '') if cut_ else (newsdesign.chip_label(spec) if live360.serious(spec) else '')      # else the chip above the headline says it
     tag = ai_tag_on(spec)
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{STYLES.get(style, "")}{AI_TAG_CSS if tag else ""}</style></head><body style="--acc:{acc}">
-<div id="stage">{imgs}</div><div id="shade"></div><div id="flash"></div>
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS if cut_ else NEWS_CSS}{(AI_TAG_CSS if cut_ else newsdesign.AI_CSS) if tag else ""}{newsdesign.CALM_CSS if calm_ else ""}</style></head><body {'style="--acc:#E3151B"' if cut_ else ('class="calm"' if calm_ else '')}>
+<div id="stage">{imgs}</div>{'<div id="shade"></div>' if cut_ else ''}<div id="flash"></div>
 <img id="plogo" src="{logo}">{AI_TAG_HTML if tag else ""}
-<div id="hdr"><div><div class="l1"><div class="nm">{page['name']}</div><span class="tag">{E(spec.get('cat', ''))}</span></div>
+<div id="hdr"><div><div class="l1"><div class="nm">{page['name']}</div>{('<span class="tag">' + E(label_) + '</span>') if label_ else ''}</div>
 <div class="sub"><span class="dt">{head_icon('calendar-days')}{E(spec['date'])}</span>{('<span class="src">' + head_icon('newspaper') + E(source360.line(spec)) + '</span>') if source360.line(spec) else ''}</div></div></div>
 <div id="pin">{R.icon('location-dot')}<span>{E(spec.get('location', ''))}</span></div>
 <div id="hook"><div class="h1">{E(hook[0])}</div><div class="h2">{E(hook[1])}</div>{('<div class="h3w"><span class="h3">' + E(hook[2]) + '</span></div>') if len(hook) > 2 and hook[2] else ''}</div>
@@ -1112,31 +803,14 @@ window.fitAll=function(){{
 </script></body></html>"""
 
 
-
 _build_html_page = build_html
 HOOK_FX = ("slam", "whoosh", "type", "flash", "rise", "build")
-HOOK_FX_JS = """<script>(function(){const old=window.renderAt,FX='__FX__',h1=document.querySelector('#hook .h1'),fl=document.getElementById('flash');if(!old||!h1||FX==='rise')return;
-const sub=[document.querySelector('#hook .h2'),document.querySelector('#hook .h3w')].filter(Boolean);let gs=null,ws=null,kw=-1;
-const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3),bk=x=>1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
-function split(){if(gs)return;const tx=h1.textContent;const seg=(window.Intl&&Intl.Segmenter)?[...new Intl.Segmenter('ta',{granularity:'grapheme'}).segment(tx)].map(x=>x.segment):[...tx];
- h1.textContent='';gs=seg.map(c=>{const e=document.createElement('span');e.textContent=c;h1.appendChild(e);return e});}
-window.renderAt=function(t){old(t);try{
- if(FX==='build'){if(!ws){const tx=h1.textContent;h1.textContent='';ws=[];tx.split(/(\\s+)/).forEach(q=>{if(!q)return;if(/^\\s+$/.test(q)){h1.appendChild(document.createTextNode(q));return}
-   const e=document.createElement('span');e.textContent=q;e.style.display='inline-block';h1.appendChild(e);ws.push(e)});kw=ws.findIndex(e=>/[0-9௦-௯]/.test(e.textContent));if(kw<0)kw=ws.length-1;}
-  const T=i=>i<2?-0.12:0.05+(i-2)*0.08,tk=Math.max(0.35,T(ws.length-1)+0.25),t2=tk+0.25;
-  ws.forEach((e,i)=>{const u=cl((t-T(i))/0.22);e.style.opacity=u>0?1:0;e.style.transformOrigin='0% 60%';e.style.transform='scale('+(i<2?1.06-0.06*eo(cl((t+0.12)/0.3)):1.4-0.4*bk(u)).toFixed(3)+')'});
-  const k=ws[kw];if(k&&t>=tk){k.style.color='#FFD233';k.style.transform='scale('+(1+0.14*Math.sin(Math.PI*cl((t-tk)/0.35))).toFixed(3)+')'}else if(k)k.style.color='';
-  sub.forEach((e,j)=>{const v=cl((t-t2-j*0.2)/0.3);e.style.opacity=v;e.style.transform='translateY('+(50*(1-bk(v))).toFixed(1)+'px)'});
-  const he=(typeof D!=='undefined'&&D.hook_end)||3,g=cl((t-t2-0.3)/Math.max(0.5,he-t2-0.3));h1.style.transformOrigin='0% 50%';h1.style.transform='scale('+(1+0.035*g).toFixed(4)+')';return}
- if(t>1.2)return;
- if(FX==='slam'){const u=cl(t/0.28);h1.style.transformOrigin='0% 50%';h1.style.transform='scale('+(1.45-0.45*bk(u)).toFixed(3)+')';h1.style.opacity=cl(t/0.08);
-  sub.forEach(e=>{const v=cl((t-0.22)/0.25);e.style.transform='translateX('+(-120*(1-eo(v))).toFixed(1)+'px)';e.style.opacity=v});}
- else if(FX==='whoosh'){const u=eo(cl(t/0.35));h1.style.transform='translateX('+(260*(1-u)).toFixed(1)+'px)';h1.style.filter='blur('+(14*(1-u)).toFixed(1)+'px)';h1.style.opacity=u;
-  sub.forEach(e=>{const v=eo(cl((t-0.2)/0.35));e.style.transform='translateX('+(-260*(1-v)).toFixed(1)+'px)';e.style.filter='blur('+(10*(1-v)).toFixed(1)+'px)';e.style.opacity=v});}
- else if(FX==='type'){split();const k=Math.ceil(gs.length*cl((t-0.02)/0.6));gs.forEach((e,i)=>{e.style.visibility=i<k?'visible':'hidden'});
-  sub.forEach(e=>{const v=cl((t-0.62)/0.15);e.style.opacity=v;e.style.transform='translateY('+(16*(1-v)).toFixed(1)+'px)'});}
- else if(FX==='flash'){if(fl&&t<0.3)fl.style.opacity=(0.85*(1-cl(t/0.25))).toFixed(2);const u=cl(t/0.2);h1.style.opacity=u;h1.style.transform='scale('+(1.08-0.08*eo(u)).toFixed(3)+')';
-  sub.forEach(e=>{e.style.opacity=cl((t-0.12)/0.2)});}
+HOOK_FX_JS = """<script>(function(){const old=window.renderAt,h1=document.querySelector('#hook .h1');if(!old||!h1)return;
+const sub=[document.querySelector('#hook .h2'),document.querySelector('#hook .h3w')].filter(Boolean);
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
+window.renderAt=function(t){old(t);try{if(t>1.2)return;
+ const u=eo(cl(t/0.35));h1.style.transform='translateX('+(260*(1-u)).toFixed(1)+'px)';h1.style.filter='blur('+(14*(1-u)).toFixed(1)+'px)';h1.style.opacity=u;
+ sub.forEach(e=>{const v=eo(cl((t-0.2)/0.35));e.style.transform='translateX('+(-260*(1-v)).toFixed(1)+'px)';e.style.filter='blur('+(10*(1-v)).toFixed(1)+'px)';e.style.opacity=v});
 }catch(e){}};})();</script>"""
 
 
@@ -1164,10 +838,10 @@ def hook_fx(spec):
 
 MINI_FIT_JS = """<script>(function(){const old=window.renderAt,m=document.getElementById('mini');if(!m||!old)return;let base=0;
 window.renderAt=function(t){old(t);try{if(m.dataset.fz!==m.innerHTML){m.style.removeProperty('font-size');if(!base)base=parseFloat(getComputedStyle(m).fontSize)||44;let f=base;
- m.style.removeProperty('-webkit-line-clamp');while(f>30&&m.scrollHeight>m.clientHeight+f*0.6){f-=2;m.style.setProperty('font-size',f+'px','important')}
- if(m.scrollHeight>m.clientHeight+f*0.6){m.style.setProperty('-webkit-line-clamp','3','important');f=Math.min(base,38);m.style.setProperty('font-size',f+'px','important');while(f>28&&m.scrollHeight>m.clientHeight+f*0.6){f-=2;m.style.setProperty('font-size',f+'px','important')}}
+ m.style.removeProperty('-webkit-line-clamp');while(f>40&&m.scrollHeight>m.clientHeight+f*0.6){f-=2;m.style.setProperty('font-size',f+'px','important')}
+ if(m.scrollHeight>m.clientHeight+f*0.6){m.style.setProperty('-webkit-line-clamp','3','important');f=Math.min(base,44);m.style.setProperty('font-size',f+'px','important');while(f>40&&m.scrollHeight>m.clientHeight+f*0.6){f-=2;m.style.setProperty('font-size',f+'px','important')}}
  const hl=[...document.querySelectorAll('#hook .h1,#hook .h2')].map(x=>x.textContent.trim()).filter(Boolean);
- for(const c of [hl.join(': '),hl[0]||'']){if(!(m.scrollHeight>m.clientHeight+f*0.6)||!c)break;m.textContent=c;f=Math.min(base,40);m.style.setProperty('font-size',f+'px','important');while(f>28&&m.scrollHeight>m.clientHeight+f*0.6){f-=2;m.style.setProperty('font-size',f+'px','important')}}m.dataset.fz=m.innerHTML}}catch(e){}};})();</script>"""
+ for(const c of [hl.join(': '),hl[0]||'']){if(!(m.scrollHeight>m.clientHeight+f*0.6)||!c)break;m.textContent=c;f=Math.min(base,44);m.style.setProperty('font-size',f+'px','important');while(f>40&&m.scrollHeight>m.clientHeight+f*0.6){f-=2;m.style.setProperty('font-size',f+'px','important')}}m.dataset.fz=m.innerHTML}}catch(e){}};})();</script>"""
 
 
 def short_place(loc, most=34):
@@ -1181,23 +855,6 @@ def short_place(loc, most=34):
     return ", ".join(parts)
 
 
-# ---- owner 19 Dec night: a TV-style news ticker under A / FULL / FULLG with this news's OWN details only (never another news),
-#      and the power-cut design H (letter H in config "reel_designs" "PCUT"): on A, hazard stripes, a black-and-yellow badge, a ticker of the areas
-NEWS_TK_DESIGNS = ("A", "FULL", "FULLG")
-NEWS_TK_CSS = """
-#nwtk{position:absolute;left:64px;right:64px;top:1584px;height:60px;z-index:28;display:flex;align-items:center;overflow:hidden;border-radius:10px;background:linear-gradient(90deg,#8E0C14,#C8161E);border-top:4px solid #FFD233;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0}
-#nwtk .lb{position:relative;z-index:2;flex:none;height:100%;display:flex;align-items:center;background:linear-gradient(180deg,#FFE066,#FFC400);color:#B10F1A;font:900 27px/1 'BT','NST';padding:4px 20px 0 18px;box-shadow:6px 0 12px rgba(0,0,0,.35);white-space:nowrap}
-#nwtk .tx{position:relative;z-index:1;white-space:nowrap;color:#fff;font:800 30px/56px 'BT','NST';padding-left:24px}
-#nwtk .tx b{color:#FFD233;padding:0 20px;font-weight:900}
-#nwtk.pc{background:linear-gradient(90deg,#9E0E18,#D7191F);border-radius:0;border-top:8px solid #FFD233;border-image:repeating-linear-gradient(-45deg,#FFD233 0 16px,#D7191F 16px 32px) 8}
-#nwtk.pc .lb{background:linear-gradient(180deg,#FFE066,#FFC400);color:#D7191F}
-"""
-NEWS_TK_JS = """<script>(function(){const old=window.renderAt;const L=__LIST__;if(!L.length)return;
-const tk=document.createElement('div');tk.id='nwtk';if(__PC__)tk.className='pc';tk.innerHTML='<div class="lb">__LABEL__</div><div class="tx"></div>';document.body.appendChild(tk);
-const tx=tk.querySelector('.tx');const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');const one=L.map(E).join('<b>•</b>')+'<b>•</b>';tx.innerHTML=one+one+one+one;
-window.renderAt=function(t){old(t);try{const hide=document.getElementById('adbox')||document.getElementById('hb');
- tk.style.opacity=(hide||t>=D.end_t||t<D.hook_end-0.05)?0:Math.min(1,(t-D.hook_end+0.05)/0.3);
- const w=tx.scrollWidth/4||1;tx.style.transform='translateX('+(-((t*__SPEED__)%w)).toFixed(1)+'px)';}catch(e){}};})();</script>"""
 PCUT_CSS = """
 #shade{background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 45%,rgba(150,10,18,.55) 80%,rgba(120,6,14,.85) 100%),linear-gradient(180deg,rgba(20,10,10,.5) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(20,10,10,.6) 100%) !important}      /* owner 19 Dec night: chose #6 - the picture clear in the middle, red edges */
 #hook::before{content:"⚡ மின் தடை அறிவிப்பு";display:table;margin-bottom:22px;background:linear-gradient(90deg,#B5121B,#D7191F);color:#fff;font:900 42px/1 'BT','NST';padding:18px 28px 10px 22px;border-left:20px solid #FFD233;border-radius:0 14px 14px 0;box-shadow:0 0 calc(var(--pg,0.5)*34px) rgba(255,200,0,.75),0 10px 26px rgba(80,0,0,.5)}
@@ -1214,18 +871,6 @@ def _cfg_all():
         return json.loads((Path(__file__).resolve().parent.parent / "poster" / "config.json").read_text(encoding="utf-8"))
     except Exception:
         return {}
-
-
-def news_ticker_on(cfg=None):
-    """config.json "news_ticker": false switches the ticker off on this page"""
-    v = (cfg if cfg is not None else _cfg_all()).get("news_ticker", True)
-    return v is not False and not (isinstance(v, dict) and v.get("on") is False)
-
-
-def power_design_on(cfg=None):
-    """the power-cut design H: config.json "reel_designs" "PCUT" "on" (on when the entry is missing)"""
-    d = ((cfg if cfg is not None else _cfg_all()).get("reel_designs") or {}).get("PCUT")
-    return not (isinstance(d, dict) and d.get("on") is False)
 
 
 def is_cut_news(spec):
@@ -1255,34 +900,6 @@ def own_details(spec, sents):
         if t and t not in out:
             out.append(t)
     return out
-
-
-def cut_areas(spec, sents):
-    """the power-cut ticker: the voice's own area lists (sentences with 2+ commas), else the substations box"""
-    out = []
-    for x in sents or []:
-        t = re.sub(r"\s+", " ", str((x or {}).get("say") or "")).strip().rstrip(".")
-        if t.count(",") >= 2 and t not in out:
-            out.append(t)
-    if not out:
-        b = cut_box(spec, sents)
-        if b:
-            out = [b]
-    return out
-
-
-def short_cat(cat, most=28):
-    """owner 19 Dec night: a long category ("மாநகராட்சி குடிநீர் விநியோகம் மற்றும் உள்கட்டமைப்பு") keeps its first whole words (the header
-    and the labels stay on one line) - never a cut word, never "..." """
-    words = str(cat or "").split()
-    out = []
-    for w in words:
-        if out and len(" ".join(out + [w])) > most:
-            break
-        out.append(w)
-    while len(out) > 1 and out[-1].strip(",") in ("மற்றும்", "and", "&"):
-        out.pop()
-    return " ".join(out).strip(" ,")
 
 
 END_CTA = "📢 உங்கள் ஊரா? ஷேர் பண்ணுங்க"      # owner 21 Dec: the end card of a power cut asks to share (research_free/cutshare.py CTA_CARD)
@@ -1342,53 +959,42 @@ def cut_hook(spec, sents):
 
 
 def build_html(spec, *a, **k):
-    """owner 19 Dec: the Photo Card design (PC) adds its card drop and card-strip script to the finished page"""
+    """owner 22 Dec: the finished page. News: the one design - both headline bars from frame 1, the chip above them (BREAKING NEWS or the
+    kind of news), the ticker, one idea per frame. A power cut keeps its own look: the paged area panel on every area"""
     try:
         if spec.get("location"):
             spec = dict(spec, location=short_place(spec["location"]))
-        if spec.get("cat") and len(str(spec["cat"])) > 28:
-            spec = dict(spec, cat=short_cat(spec["cat"]))
     except Exception:
         pass
     html_ = _build_html_page(spec, *a, **k)
-    try:      # owner 21 Dec: the end card of a power cut asks to share (a news keeps its Save line)
-        if END_CTA_OLD in html_ and is_cut_news(spec):
-            html_ = html_.replace(END_CTA_OLD, END_CTA)
-    except Exception:
-        pass
-    try:      # owner 19 Dec: Namakkal / Coimbatore have no reel_style() - the style is REEL_STYLE, then the story's own
-        rs = globals().get("reel_style")
-        st = rs(spec) if rs else (os.environ.get("REEL_STYLE") or (spec or {}).get("style") or "A").upper()
-    except Exception:
-        st = "A"
-    if st == "A" and html_.count("</style>") >= 1:      # owner 19 Dec night audit: a 3-line headline zooms down before it reaches the captions (1190)
-        html_ = html_.replace("</style>", "body{--hookbot:1170}</style>", 1)
-    if html_.count("</body>") == 1:      # owner 19 Dec: the headline's way in takes turns
-        html_ = html_.replace("</body>", HOOK_FX_JS.replace("__FX__", hook_fx(spec)) + "</body>", 1)
-    if st in ("D", "E") and html_.count("</style>") >= 1:      # owner 19 Dec: the label says the kind of news, not always முக்கியச் செய்தி
-        html_ = html_.replace("</style>", '#hook::before{content:"' + re.sub(r'["\\<>]', "", st_label(spec)) + '"}</style>', 1)
-    if html_.count("</body>") == 1:      # owner 19 Dec audit: a long one-line story got a smaller font, never a cut line
-        html_ = html_.replace("</body>", MINI_FIT_JS + "</body>", 1)
-    try:      # owner 19 Dec night: the TV ticker (other news; on a power cut its areas) and the power-cut design H
-        cfg_ = _cfg_all()
-        cut_ = st == "A" and power_design_on(cfg_) and is_cut_news(spec)
-        if cut_ and html_.count("</style>") >= 1 and html_.count("</body>") == 1:
-            html_ = html_.replace("</style>", PCUT_CSS + "</style>", 1).replace("</body>", PCUT_JS + "</body>", 1)
-        groups_ = (spec or {}).get("_cut_groups") or []
-        if cut_ and groups_ and html_.count("</body>") == 1:      # owner 22 Dec: every area on screen, paged - instead of the ticker
-            html_ = html_.replace("</style>", CUT_PANEL_CSS + "#mini{display:none !important}</style>", 1)
-            html_ = html_.replace("</body>", CUT_PANEL_JS.replace("__PAGES__", json.dumps(cut_pages(groups_), ensure_ascii=False)) + "</body>", 1)
-        elif st in NEWS_TK_DESIGNS and news_ticker_on(cfg_) and html_.count("</body>") == 1:
-            sents_ = a[1] if len(a) > 1 else (spec.get("sentences") or [])
-            items = (cut_areas(spec, sents_) or own_details(spec, sents_)) if cut_ else own_details(spec, sents_)
+    if html_.count("</body>") != 1:
+        return html_
+    if is_cut_news(spec):
+        html_ = html_.replace(END_CTA_OLD, END_CTA)      # owner 21 Dec: the end card of a power cut asks to share
+        css = "body{--hookbot:1170}" + PCUT_CSS
+        scripts = HOOK_FX_JS + MINI_FIT_JS + PCUT_JS
+        try:
+            groups_ = (spec or {}).get("_cut_groups") or []
+            if groups_:      # owner 22 Dec: every area on screen, paged
+                css += CUT_PANEL_CSS + "#mini{display:none !important}"
+                scripts += CUT_PANEL_JS.replace("__PAGES__", json.dumps(cut_pages(groups_), ensure_ascii=False))
+        except Exception as e:
+            print("power-cut area panel skipped:", str(e)[:120])
+    else:
+        css, scripts = "", MINI_FIT_JS
+        try:
+            spec_ = dict(spec, sentences=a[1] if len(a) > 1 else (spec.get("sentences") or []))
+            breaking = live360.serious(spec_)
+            chip = "BREAKING NEWS" if breaking else newsdesign.chip_label(spec_)
+            html_ = html_.replace('<div id="mini">', newsdesign.chip_html(chip, breaking) + '<div id="mini">', 1)
+            scripts += newsdesign.HOOK_JS + newsdesign.CHIP_JS
+            items = own_details(spec, spec_["sentences"])
             if items:
-                lab = "மின் தடை பகுதிகள்" if cut_ else "செய்தி சுருக்கம்"
-                html_ = html_.replace("</style>", NEWS_TK_CSS + "#mini{display:none !important}" + ("#cap{top:1350px !important;height:200px !important}body{--hookbot:1560 !important}" if st in ("FULL", "FULLG") else "") + "</style>", 1)
-                html_ = html_.replace("</body>", NEWS_TK_JS.replace("__LIST__", json.dumps(items, ensure_ascii=False)).replace("__PC__", "true" if cut_ else "false")
-                                      .replace("__LABEL__", E(lab)).replace("__SPEED__", "115" if cut_ else "125") + "</body>", 1)
-    except Exception as e:
-        print("news ticker skipped:", str(e)[:120])
-    return html_
+                scripts += newsdesign.TICKER_JS.replace("__LIST__", json.dumps(items, ensure_ascii=False))
+        except Exception as e:
+            print("news layers skipped:", str(e)[:120])
+        scripts += newsdesign.ONE_IDEA_JS + newsdesign.FIT_JS
+    return html_.replace("</style>", css + "</style>", 1).replace("</body>", scripts + "</body>", 1)
 
 
 def cut_box(spec, sents):
@@ -1696,8 +1302,6 @@ def main(spec_path, out_mp4, page_key="namakkal"):
     if page_key == "rasipuram":
         V3.OUTRO_EN = "Follow Rasipuram Three Sixty for more local news."
     spec = json.loads(Path(spec_path).read_text())
-    if not os.environ.get("REEL_STYLE") and not spec.get("style"):      # owner 18 Dec: A, FULL, FULLG take turns
-        spec["style"] = rotation_style(spec, page_key)
     work = Path(out_mp4).with_suffix("")
     work = work.parent / (work.name + "_work"); work.mkdir(parents=True, exist_ok=True)
     sents, outro = spec["sentences"], spec["outro"]
@@ -1722,6 +1326,11 @@ def main(spec_path, out_mp4, page_key="namakkal"):
             spec["hook"] = (spec["hook"] + ["", ""])[:2] + [box_]
     except Exception as e:
         print("power-cut box skipped:", str(e)[:100])
+    try:      # owner 22 Dec: on news the event is the big red line, not the place
+        if not is_cut_news(spec):
+            spec["hook"] = [newsdesign.glue(h) for h in newsdesign.lead_with_event(spec["hook"])]
+    except Exception as e:
+        print("headline order kept as written:", str(e)[:100])
     cut_now, cut_budget = False, 0
     try:      # owner 22 Dec: a power cut - every area kept for the screen panel, the voice trimmed to the 45 s budget
         cut_now = is_cut_news(spec)
@@ -1894,7 +1503,7 @@ def _main_rest(spec, sents, texts, starts, ends, total, end_t, work, out_mp4, na
         wt = V3.word_times(to_digits(s["say"]), starts[i], ends[i])
         if abbr_on():
             wt = names.latin_abbr_words(wt)      # subtitles only - the voice track is already made from s["say"]
-        for g in phrases(wt):
+        for g in newsdesign.merge_short(phrases(wt)):
             caps.append({"a": g[0][1], "b": g[-1][2], "words": g})
     snaps = [w[1] for g in caps for w in g["words"]]
     shots = V3.plan_shots(len(spec["images"]), end_t, snaps)
@@ -1955,18 +1564,19 @@ def _main_rest(spec, sents, texts, starts, ends, total, end_t, work, out_mp4, na
             print("banner not added (the reel is made without it):", str(e)[:150])
     nframes = int(math.ceil(total * FPS))
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
-                            "-i", str(work / "mix.wav"), "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                            "-i", str(work / "mix.wav"), *newsdesign.ENCODE_ARGS,
                             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out_mp4)], stdin=subprocess.PIPE)
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": W, "height": H})
         pg.goto(page.resolve().as_uri())
         pg.wait_for_function("document.fonts.status==='loaded'")
-        pg.evaluate("document.fonts.ready")
+        n_ = pg.evaluate(newsdesign.FONT_LOAD_JS)
+        print(f"reel font: Anek Tamil ({n_} faces)" if n_ else "WARNING: reel font: Anek Tamil not loaded")
         pg.evaluate("fitAll()")
         for f in range(nframes):
             pg.evaluate(f"renderAt({f / FPS})")
-            enc.stdin.write(pg.screenshot(type="jpeg", quality=95))
+            enc.stdin.write(pg.screenshot(type="jpeg", quality=newsdesign.JPEG_QUALITY))
             if f % 150 == 0:
                 print(f"frame {f}/{nframes}", flush=True)
         pg.evaluate("renderAt(0.9)")
