@@ -71,6 +71,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-22 | `0430571` | Power-cut hook names the known town |
+| 2026-12-22 | `2f4713c` | stories shared / Instagram pause |
+| 2026-12-22 | `eab549b` | stories shared / Instagram pause |
+| 2026-12-22 | `2e62bd5` | stories shared / Instagram pause |
+| 2026-12-22 | `3f9c96a` | stories shared / Instagram pause |
 | 2026-12-22 | `bf07edf` | Restore daily news volume per page; cap Facebook and YouTube at 10 a day |
 | 2026-12-22 | `b47f22f` | stories shared / Instagram pause |
 | 2026-12-22 | `b77df8b` | stories shared / Instagram pause |
@@ -96,9 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-22 | `c7f24f9` | stories shared / Instagram pause |
 | 2026-12-22 | `232b456` | stories shared / Instagram pause |
 | 2026-12-22 | `f238118` | stories shared / Instagram pause |
-| 2026-12-22 | `37d2299` | Caption search line: + town, district and topic keywords; kept when the story has English names (owner 22 Dec) |
-| 2026-12-22 | `1765d8a` | stories shared / Instagram pause |
-| 2026-12-22 | `9d0a10c` | powercut: notices written |
-| 2026-12-22 | `7342078` | facebook RN-1429 |
-| 2026-12-22 | `f55d46b` | posted RN-1429 |
 <!-- recent-changes:end -->
