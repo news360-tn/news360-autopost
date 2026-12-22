@@ -1,4 +1,84 @@
 held power cuts that never posted do not count as filed: ['RN-1351']
+writing [R]: நாமகிரிப்பேட்டை அருகே பயங்கரம் வீட்டில் தனியாக வசித்த மூதாட்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok gemini/gemini-3.6-flash (32s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  event place wrong (இடம் தவறு) in 📍 இடம்: 'உடையார்பாளையம்' is where the people in the news live / were going ('அருகே உடையார்பாளையம் பகுதியை சேர்ந்த'); the article says it happened at நாமகிரிப்பேட்டை / நாமக்கல் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'உடையார்பாளையம்' only as 'X-ஐச் சேர்ந்த' in the story
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('அருகே உள்ள பிலிப்பாகுட்டை பகுதியில் சரோஜா வசித்து வருகிறார்.')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~23387 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23387 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  reel_script has 106 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('அருகே உள்ள பிலிப்பாகுட்டை பகுதியில் சரோஜா வசித்து வருகிறார்.')
+  known issue guilt_word_before_verdict: cards calls a person guilty before any court verdict ('குற்றவாளிகளைப்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 6 problems
+  The reel_script says the murder happened 'முந்தைய நாள் இரவு' and the caption says 'டிசம்பர் 21 இரவு'; the article says 'நேற்று முன்தினம் இரவு' relative to the discovery day but gives no explicit date, so the date 'டிசம்பர் 22' for the discovery and 'டிசம்பர் 21' for the murder are invented.
+  The reel_script and slides say the body was found on 'டிசம்பர் 22 காலை', but the article gives no calendar date for the discovery, only 'நேற்று காலை'.
+  The reel_script says the neighbours informed 'உறவினருக்குத் தகவல்' (a relative), which is vague but acceptable; however the reel_script omits that the victim's niece Saroja was the one informed and that she found the body, which is an important fact of the article.
+  The reel_script states the victim was 'கழிவறையில் சடலமாகக் கிடந்தார்' on the slide, but the article only says she was found in the toilet in a pool of blood, which matches; no issue there.
+  The reel_script and slides say the victim was 'கொலை செய்யப்பட்டார்' and that a stone was not mentioned, while the caption says the victim was struck with a stone ('கல்லால் தாக்கி'), which is in the article; no issue there.
+  The caption says 'லட்சுமி (75 வயது)' and the reel_script says '75 வயது மூதாட்டி', consistent with the article.
+claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
+  fact-check: The reel_script says the murder happened 'முந்தைய நாள் இரவு' and the caption says 'டிசம்பர் 21 இரவு'; the article says 'நேற்று முன்தினம் இரவு' relative to the discovery day but gives no explicit date, so the date 'டிசம்பர் 22' for the discovery and 'டிசம்பர் 21' for the murder are invented.
+  fact-check: The reel_script and slides say the body was found on 'டிசம்பர் 22 காலை', but the article gives no calendar date for the discovery, only 'நேற்று காலை'.
+  fact-check: The reel_script says the neighbours informed 'உறவினருக்குத் தகவல்' (a relative), which is vague but acceptable; however the reel_script omits that the victim's niece Saroja was the one informed and that she found the body, which is an important fact of the article.
+  fact-check: The reel_script states the victim was 'கழிவறையில் சடலமாகக் கிடந்தார்' on the slide, but the article only says she was found in the toilet in a pool of blood, which matches; no issue there.
+  fact-check: The reel_script and slides say the victim was 'கொலை செய்யப்பட்டார்' and that a stone was not mentioned, while the caption says the victim was struck with a stone ('கல்லால் தாக்கி'), which is in the article; no issue there.
+  fact-check: The caption says 'லட்சுமி (75 வயது)' and the reel_script says '75 வயது மூதாட்டி', consistent with the article.
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 102 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('அருகே உள்ள பிலிப்பாகுட்டை பகுதியில் சரோஜா வசித்து வருகிறார்.')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
+
+viral: caption - நாமகிரிப்பேட்டை அருகே தனியாக வசித்த 75 வயது மூதாட்டி கொலை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2656 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2718 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+Cloudflare R2 refused (R2 daily safety limit reached for news360 (299 MB, 48 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for '75-year-old woman living alone found mur'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0440","first":"RN-1437"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
 write round: 3 news waiting in the queue (written in priority order)
@@ -6,12 +86,14 @@ candidate filter: collected=2, already filed=1
 to write: 2 Rasipuram + 0 other district candidates (max 200 + 200 stories)
 daily maximum 30: 1 written today - this round writes at most 2 + 27
 candidates waiting: 2 Rasipuram, 0 Namakkal; time left 29 min
+try (R) manual=False: நாமகிரிப்பேட்டை அருகே பயங்கரம் வீட்டில் தனியாக வசித்த மூதாட்
 try (R) manual=False: மூதாட்டியை கொலை செய்து நகை, ரூ.1 லட்சம் கொள்ளை
-try (R) manual=False: கந்தசாமி கோவிலில் கிருத்திகை வழிபாடு
 skip (R) similar to a filed story: மூதாட்டியை கொலை செய்து நகை, ரூ.1 லட்சம் கொள்ளை
-skip (R) similar to a filed story: சிவன் கோவில்களில் பிரதோஷ வழிபாடு
-candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+posting job started at once
+candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 0}, done={'R': 1, 'N': 0}, time left 28 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 1 Rasipuram + 0 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":1,"updated":0} 
+stories: 1
