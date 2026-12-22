@@ -2,34 +2,23 @@
  "log": [
   "earlier stories still waiting for images: []",
   "instagram check: 100 recent posts read from both pages",
-  "write round: 9 news waiting in the queue (written in priority order)",
-  "candidate filter: collected=6, already filed=3",
-  "to write: 1 Rasipuram + 5 other district candidates (max 200 + 200 stories)",
-  "daily maximum 30: 17 written today - this round writes at most 1 + 12",
-  "candidates waiting: 1 Rasipuram, 5 Namakkal; time left 29 min",
-  "try (N) manual=False: தொழிற்சாலைகளுடன் இணைந்து கல்லூரி மாணவா்களுக்கு\nவேலைவாய்ப்பு:",
-  "try (N) manual=False: பட்டா கத்தியை காட்டி மிரட்டிய வடமாநில வாலிபர்களுக்கு அடி",
-  "try (N) manual=False: மளிகை பொருட்கள் தொகுப்பு விற்பனை - Dinakaran",
-  "skip (N) similar to a filed story: மளிகை பொருட்கள் தொகுப்பு விற்பனை - Dinakaran",
-  "try (N) manual=False: வடமாநில இளைஞரை பிடிக்க தனிப்படை",
-  "skip (N) same event as RN-1417: பட்டா கத்தியை காட்டி மிரட்டிய வடமாநில வாலிபர்களுக்",
-  "try (R) manual=False: கந்தசாமி கோவிலில் கிருத்திகை வழிபாடு",
-  "skip (N) same event as RN-1396: வடமாநில இளைஞரை பிடிக்க தனிப்படை",
+  "write round: 1 news waiting in the queue (written in priority order)",
+  "candidate filter: collected=1",
+  "to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)",
+  "daily maximum 30: 18 written today - this round writes at most 0 + 12",
+  "candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min",
   "try (N) manual=False: மளிகை தொகுப்பு விற்பனை அமைச்சர் துவக்கி வைப்பு",
-  "skip (R) similar to a filed story: சிவன் கோவில்களில் பிரதோஷ வழிபாடு",
-  "auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1, 'fal-ai/flux/schnell': 1})",
-  "posting job started at once",
   "NOT filed (N) மளிகை தொகுப்பு விற்பனை அமைச்சர் துவக்கி வைப்பு: duplicate after write",
-  "candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 5}, done={'R': 0, 'N': 1}, time left 27 min",
-  "carousel for 0 of 1 stories, the rest reel only",
-  "filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)",
+  "candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 0}, time left 28 min",
+  "carousel for 0 of 0 stories, the rest reel only",
+  "filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)",
   "queue: 1 news waiting to be written",
-  "write_stories.yml started",
-  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":2}"
+  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":1}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
   "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.6-flash",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
@@ -40,96 +29,21 @@
   "dead for this round: groq/openai/gpt-oss-120b",
   "fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5",
   "too large for groq/qwen/qwen3.8-27b - skipped for 30 min",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~24402 tokens, model takes 4096 - not sent",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~22500 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3304 tokens, model takes 4096 - not sent",
+  "ok anthropic/claude-haiku-5-5",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
+  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~2949 tokens, model takes 4096 - not sent",
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_",
-  "too large for groq/openai/gpt-oss-20b - skipped for 30 min",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3262 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~4261 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "skip groq/allam-2-7b: groq allam-2-7b: prompt ~3168 tokens, model takes 4096 - not sent",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
-  "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b",
-  "fail groq/allam-2-7b: groq allam-2-7b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo",
-  "ok anthropic/claude-haiku-5-5",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash",
+  "fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_genera",
   "ok anthropic/claude-haiku-5-5"
  ],
- "stories": [
-  {
-   "tamil_headline": "நாமக்கல்லில் கல்லூரி மாணவிகளுக்கு தொழிற்சாலை வேலைவாய்ப்பு திட்டம்",
-   "english_headline": "Namakkal: new scheme to link colleges with factories for student jobs, says Minister Ve. Viswanathan",
-   "category": "Education",
-   "location": "Namakkal town, Namakkal district",
-   "importance": "Medium",
-   "scope": "district",
-   "post_to": "Namakkal 360 (collab: Rasipuram 360)",
-   "slides_spec": {
-    "v": 3,
-    "cat": "கல்வி வேலைவாய்ப்பு",
-    "loc": "நாமக்கல்",
-    "hl1": "மாணவர்களுக்கு தொழிற்சாலை வேலைவாய்ப்பு",
-    "hl2": "ஒவ்வொரு கல்லூரிக்கும் 5",
-    "slides": [
-     {
-      "title": "புதிய திட்டம்",
-      "lines": [
-       "தொழிற்சாலைகளில் கல்லூரி மாணவர்களுக்கு வேலைவாய்ப்பு திட்டம்",
-       "உயர்கல்வித் துறை அமைச்சர் பெ.விஸ்வநாதன் தகவல்",
-       "நாமக்கல் கவிஞர் ராமலிங்கம் அரசு மகளிர் கல்லூரியில்"
-      ]
-     },
-     {
-      "title": "என்ன திட்டம்?",
-      "lines": [
-       "ஒவ்வொரு கல்லூரியும் குறைந்தபட்சம் <b>5 தொழிற்சாலைகளுடன்</b>",
-       "தொழிற்பயிற்சி, உள்ளகப் பயிற்சி, வேலைவாய்ப்பு வழங்கப்படும்",
-       "தமிழக அரசு இதற்கான புதிய திட்டத்தைச் செயல்படுத்தும்"
-      ]
-     },
-     {
-      "title": "நாமக்கல்லுக்கு",
-      "lines": [
-       "நாமக்கல்லில் பல்கலைக்கழகம், பொறியியல் கல்லூரி அமைக்க",
-       "முதல்வர் கவனத்துக்கு கொண்டு செல்லப்படும் என அமைச்சர் கூறினார",
-       "101 மாணவிகளுக்கு பரிசு, பாராட்டுச் சான்றிதழ் வழங்கப்பட்டது"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "நாமக்கல்லில் கல்லூரி மாணவிகளுக்கு தொழிற்சாலைகளில் வேலைவாய்ப்பு வழங்கும் திட்டம் செயல்படுத்தப்பட உள்ளது. உயர்கல்வித் துறை அமைச்சர் பெ.விஸ்வநாதன் இதைத் தெரிவித்தார். நாமக்கல் கவிஞர் ராமலிங்கம் அரசு மகளிர் கல்லூரியில் ஐம்பெரும் விழா திங்கள்கிழமை நடைபெற்றது. ஒவ்வொரு கல்லூரியும் குறைந்தபட்சம் 5 தொழிற்சாலைகளுடன் புரிந்துணர்வு ஒப்பந்தம் மேற்கொள்ள வேண்டும் என முதல்வரிடம் வலியுறுத்தியுள்ளதாக அமைச்சர் கூறினார். இதன்மூலம் மாணவர்களுக்கு தொழிற்பயிற்சி, உள்ளகப் பயிற்சி, வேலைவாய்ப்பு கிடைக்கும். உயர்கல்வித் துறைக்கு ரூ.8,393 கோடி நிதி ஒதுக்கப்பட்டுள்ளது. ஏழு லட்சம் கல்லூரி மாணவர்களுக்கு மடிக்கணினிகள் வழங்கப்பட உள்ளன. நாமக்கல்லில் பல்கலைக்கழகம், பொறியியல் கல்லூரி அமைக்க கோரிக்கை வைக்கப்பட்டுள்ளது. மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🎓 நாமக்கல்லில் கல்லூரி மாணவர்களுக்கு தொழிற்சாலை வேலைவாய்ப்புத் திட்டம்\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n📢 வேலை தேடிக்கொண்டிருக்கும் உங்கள் உறவினர்களுக்கு இதை உடனே அனுப்புங்கள்.\n\n📰 முழு விவரம்:\nதொழிற்சாலைகளில் கல்லூரி மாணவர்களுக்கு வேலைவாய்ப்பு வழங்கும் திட்டம் செயல்படுத்தப்பட உள்ளதாக உயர்கல்வித் துறை அமைச்சர் பெ.விஸ்வநாதன் தெரிவித்தார்.\nநாமக்கல் கவிஞர் ராமலிங்கம் அரசு மகளிர் கல்லூரி அரங்கில் ஐம்பெரும் விழா திங்கள்கிழமை நடைபெற்றது. மாவட்ட ஆட்சியர் எல்.மதுபாலன் உள்ளிட்டோர் முன்னிலை வகித்தனர்.\nஒவ்வொரு கல்லூரியும் குறைந்தபட்சம் 5 தொழிற்சாலைகளுடன் புரிந்துணர்வு ஒப்பந்தம் மேற்கொண்டு, மாணவர்களுக்கு தொழிற்பயிற்சி, உள்ளகப் பயிற்சி, வேலைவாய்ப்பு வழங்க வேண்டும் என முதல்வரிடம் வலியுறுத்தியுள்ளதாக அமைச்சர் தெரிவித்தார்.\nஉயர்கல்வித் துறைக்கு ரூ.8,393 கோடி நிதியை முதல்வர் ஒதுக்கியுள்ளார். ஏழு லட்சம் கல்லூரி மாணவர்களுக்கு மடிக்கணினிகள் வழங்கப்பட உள்ளன. ரூ.3,200 கோடி மதிப்பீட்டில் ஒரு லட்சம் படுக்கை வசதிகளுடன் கல்லூரி விடுதிகள் அமைக்கப்பட உள்ளன.\nசென்னை ஐஐடியுடன் இணைந்து 5 லட்சம் இளைஞர்களுக்கு செயற்கை நுண்ணறிவுப் பயிற்சி திட்டமிடப்பட்டுள்ளது. 12 லட்சம் மாணவர்களுக்கு மாதம் ரூ.20 ஆயிரம் உதவித்தொகையுடன் உள்ளகப் பயிற்சி வழங்கப்படுகிறது.\nஜப்பானிய, ஜெர்மன் மொழிகளைக் கற்றுக்கொடுக்க ரூ.5 கோடி ஒதுக்கப்பட்டுள்ளது.\nநாமக்கல்லில் பல்கலைக்கழகம், பொறியியல் கல்லூரி அமைக்க வேண்டும் என்ற கோரிக்கை குறித்து முதல்வர் கவனத்திற்கு கொண்டு செல்லப்படும் என அமைச்சர் கூறினார்.\nவிழாவில் போட்டிகளில் வெற்றி பெற்ற 101 மாணவிகளுக்கு பரிசு, பாராட்டுச் சான்றிதழ்கள் வழங்கப்பட்டன.\n\nNamakkal college student job scheme with factories | Namakkal news\n📍 நாமக்கல் கவிஞர் ராமலிங்கம் அரசு மகளிர் கல்லூரி, நாமக்கல் | 22 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Namakkal360 #Namakkal #Namakkal #NamakkalNews #நாமக்கல்",
-   "prompts": "Inside the auditorium of the Namakkal Kavignar Ramalingam Government Women's College in Namakkal town, a daytime five-in-one function is underway on a raised stage at the front of a large hall. Higher Education Minister Ve. Viswanathan stands on the stage beside the District Collector L. Madhubalan, presenting an award certificate to a young woman student who is receiving it with both hands. Behind them on the stage are other officials and a row of seated guests in formal dress. The hall is filled with rows of plastic chairs occupied by college students in sarees and college uniform, seen from behind, along with professors and government officials. A banner-free stage backdrop, ceiling fans and tube lights illuminate the room. Camera: wide-angle view from the back of the hall at about chest height, 35 mm, eye-level, showing the stage, the minister, the Collector, the award moment and the seated students clearly. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nClose-up on a table at the front of the stage where neatly stacked award certificates in folders, a bouquet and a small prize item rest beside a microphone stand and a glass of water. A student's hand reaches toward the certificate and a neat bundle of folders, showing the scheme's focus on rewarding achievement. The background is the blurred stage with draped fabric and a few seated officials out of focus. Indoor tube lighting from above gives a clean, warm light; the tabletop surface is light wood or laminate. No faces are visible, only hands and objects. Camera: close-up at about 45 degrees from above the table, 35 mm, shallow depth of field so the background is soft. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamani.com/all-editions/edition-dharmapuri/namakkal/2026/Dec/21/job-opportunities-for-college-students-in-tie-up-with-industries-minister-p-viswanathan",
-   "published": "2026-12-22T01:48:46+05:30",
-   "verification": "DRAFT (anthropic/claude-haiku-5-5) - NOT CLEAN, held from posting - problems: reel_script has 73 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block); hl1 (the first headline on screen) must name the place 'நாமக்கல்', e.g. 'நாமக்கல்: ...' or 'நாமக்கல்-இல் ...' - viewers share news of their own area; caption misses facts of the article (put every one in 📰 முழு விவரம்): சேந்தமங்கலம் ('மாவட்ட ஆட்சியா் எல்.மதுபாலன், சட்டப்பேரவை உறுப்பினா்கள் சி.எ'); 21 ('மாணவிகளின் நாட்டிய கலைநிகழ்ச்சிகளும் நடைபெற்றன..இந்த விழாவில')",
-   "note": "free-model draft anthropic/claude-haiku-5-5, 11 attempt(s), 3 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "N",
-   "_score": 9.313,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261222/c460eb1deb7b4caa.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261222/92a3d2d8af76d226.jpg#ai"
-   ]
-  }
- ]
+ "stories": []
 }
