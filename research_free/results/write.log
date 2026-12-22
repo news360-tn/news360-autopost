@@ -1,92 +1,18 @@
 held power cuts that never posted do not count as filed: ['RN-1351']
-writing [R]: BREAKING | தனியாக இருந்த மூதாட்டியை அடித்தே கொன்று நகை, பணம்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  reel_script has 42 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue meta_article: cards talks about the article instead of the news ('தகவல் வெளியிடப்படவில்லை') - rewrite so it does not happen again
-  known issue guilt_word_before_verdict: cards calls a person guilty before any court verdict ('குற்றவாளிகள்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('குற்றவாளிகள்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  numbers not found in the article: 100, 75
-  not grounded: only 49% of the words come from the article (e.g. வயது, கொல்லப்பட்டார், நகையும், ரூபாய், பணமும்); use the article's own words and facts
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2748 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2748 tokens, model takes 4096 - not sent
-viral: caption - ராசிபுரம் அருகே தனியாக இருந்த மூதாட்டி அடித்துக் கொலை: நகை, பணம் கொள்ளை
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
-imagegen: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=100)
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for news360 (299 MB, 48 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-images made: 2 for 'Elderly woman beaten to death near Rasip'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261222-2017","first":"RN-1435"}
-posting job started at once
-write_stories.yml started
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 7 news waiting in the queue (written in priority order)
-candidate filter: collected=4, already filed=3
-to write: 1 Rasipuram + 3 other district candidates (max 200 + 200 stories)
-daily maximum 30: 19 written today - this round writes at most 1 + 10
-candidates waiting: 1 Rasipuram, 3 Namakkal; time left 29 min
-try (R) manual=False: BREAKING | தனியாக இருந்த மூதாட்டியை அடித்தே கொன்று நகை, பணம்
+write round: 2 news waiting in the queue (written in priority order)
+candidate filter: collected=2
+to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
+daily maximum 30: 20 written today - this round writes at most 0 + 10
+candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
 try (N) manual=False: அறம் வெல்லும் ! ராம்நாத் கோயங்கா விருதை வென்ற மதன் !
-try (N) manual=False: முட்டை விலை மேலும் 5 காசுகள் உயர்வு: 11 நாட்களில் 95 காசுகள்
-skip (N) aggregator link: https://m.dailyhunt.in/news/india/tamil/top+tamil+news-epaper-toptamil/muttai+vi
 try (N) manual=False: அரசியல் முத்திரைக்கு அப்பாற்பட்ட ஐ.பி.எஸ். அதிகாரி !
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1, 'fal-ai/flux/schnell': 1})
-posting job started at once
 skip (N) could not open: அறம் வெல்லும் ! ராம்நாத் கோயங்கா விருதை வென்ற மதன் [https://angusam.com/madhan-wins-ramnath-goenka-award-kidney-] HTTPSConnectionPool(host='angusam.com', port=443): Max retries exceeded with url
 skip (N) could not open: அரசியல் முத்திரைக்கு அப்பாற்பட்ட ஐ.பி.எஸ். அதிகாரி [https://angusam.com/beyond-political-labels-ips-officer/] HTTPSConnectionPool(host='angusam.com', port=443): Max retries exceeded with url
-candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 3}, done={'R': 1, 'N': 0}, time left 25 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 1 Rasipuram + 0 Namakkal (targets 200 + 200)
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 0}, time left 27 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
 queue: 2 news waiting to be written
-write_stories.yml started
-All News sheet: {"ok":true,"added":4,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":0,"updated":2} 
+stories: 0
