@@ -1,66 +1,68 @@
-02:01:39 1 held news to fix: ['RN-1436']
+05:03:05 1 held news to fix: ['RN-1436']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
+ok gemini/gemini-3.5-flash (48s)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (15s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3-flash-preview (43s)
-factcheck by gemini/gemini-3-flash-preview: 2 problems
-  The date 'December 21' is not mentioned in the article; the article only says 'yesterday'.
-  The name of the person who cheated and then returned the land (Palanisamy) is missing from the reel_script.
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  fact-check: The date 'December 21' is not mentioned in the article; the article only says 'yesterday'.
-  fact-check: The name of the person who cheated and then returned the land (Palanisamy) is missing from the reel_script.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
+ok groq/openai/gpt-oss-120b (1s)
+factcheck by groq/openai/gpt-oss-120b: 2 problems
+  Reel script states the beneficiary thanked the chairman on "December 21" which is not mentioned in the article (article only says "yesterday")
+  Caption includes a specific date "21 டிசம்பர் 2026" which is not present in the article
+attempt 1 gemini/gemini-3.5-flash: 2 problems
+  fact-check: Reel script states the beneficiary thanked the chairman on "December 21" which is not mentioned in the article (article only says "yesterday")
+  fact-check: Caption includes a specific date "21 டிசம்பர் 2026" which is not present in the article
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3396 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~3396 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 2 problems
+  Caption adds a specific date 'டிசம்பர் 21' (December 21) for when Rangasamy met the commission chairman; the article only says 'நேற்று' (yesterday) with no date given, so this date is invented.
+  Caption and reel describe Palanisamy as having obtained the land 'ஏமாற்றி' (by deceiving) — the article does say this, so this is fine; however the reel_script states Palanisamy gave back the land 'ரங்கசாமியிடமே திரும்பக் கிரயம் செய்து கொடுத்தார்' which matches the article, so no further issue.
 claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  reel_script has 73 words; need 57-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  fact-check: Caption adds a specific date 'டிசம்பர் 21' (December 21) for when Rangasamy met the commission chairman; the article only says 'நேற்று' (yesterday) with no date given, so this date is invented.
+  fact-check: Caption and reel describe Palanisamy as having obtained the land 'ஏமாற்றி' (by deceiving) — the article does say this, so this is fine; however the reel_script states Palanisamy gave back the land 'ரங்கசாமியிடமே திரும்பக் கிரயம் செய்து கொடுத்தார்' which matches the article, so no further issue.
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 50 words; need 57-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
   hl1 (the first headline on screen) must name the place 'ராமநாயக்கன்பட்டி', e.g. 'ராமநாயக்கன்பட்டி: ...' or 'ராமநாயக்கன்பட்டி-இல் ...' - viewers share news of their own area
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21583s, gemini/gemini-3
+free fact-check unavailable, using Claude: no free model answered: every model is paused (groq/openai/gpt-oss-120b 21574s, gemini/gemini-3.6-fl
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The reel_script, slides_spec and caption say the land was returned by Palanisamy 'as ordered by the commission' in one step, but the article says Palanisamy returned the land to Rangasamy by sale deed and mutation at the commission's order; this is a minor wording issue but acceptable, so no problem here
-  The reel_script says 'மாவட்ட ஆதிதிராவிடர் நல அலுவலர் விசாரணை நடத்தி அறிக்கை சமர்ப்பித்தார்' (the district officer conducted the inquiry and submitted a report), but the article only says the officer was ordered to conduct an inquiry and submit a report; the completed submission is not stated
-  The slides_spec line 'பழனிசாமி ஏமாற்றிப் பெற்ற நிலம் இது' and the reel_script's 'பழனிசாமி ஏமாற்றிப் பெற்றிருந்தார்' attribute the deception to Palanisamy, while the article says he obtained the land by deception as reported by the complainant; the article presents this as Rangasamy's complaint, so the draft states an allegation as established fact
-  The caption says Palanisamy 'ஏமாற்றிக் கிரயம் பெற்றுள்ளதாக ரங்கசாமி புகார் அளித்தார்' (as Rangasamy complained), which is accurate, but the reel_script and slides state it as a proven fact without this attribution
-claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The reel_script, slides_spec and caption say the land was returned by Palanisamy 'as ordered by the commission' in one step, but the article says Palanisamy returned the land to Rangasamy by sale deed and mutation at the commission's order; this is a minor wording issue but acceptable, so no problem here
-  fact-check: The reel_script says 'மாவட்ட ஆதிதிராவிடர் நல அலுவலர் விசாரணை நடத்தி அறிக்கை சமர்ப்பித்தார்' (the district officer conducted the inquiry and submitted a report), but the article only says the officer was ordered to conduct an inquiry and submit a report; the completed submission is not stated
-  fact-check: The slides_spec line 'பழனிசாமி ஏமாற்றிப் பெற்ற நிலம் இது' and the reel_script's 'பழனிசாமி ஏமாற்றிப் பெற்றிருந்தார்' attribute the deception to Palanisamy, while the article says he obtained the land by deception as reported by the complainant; the article presents this as Rangasamy's complaint, so the draft states an allegation as established fact
-  fact-check: The caption says Palanisamy 'ஏமாற்றிக் கிரயம் பெற்றுள்ளதாக ரங்கசாமி புகார் அளித்தார்' (as Rangasamy complained), which is accurate, but the reel_script and slides state it as a proven fact without this attribution
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  reel_script has 55 words; need 57-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  hl1 (the first headline on screen) must name the place 'ராமநாயக்கன்பட்டி', e.g. 'ராமநாயக்கன்பட்டி: ...' or 'ராமநாயக்கன்பட்டி-இல் ...' - viewers share news of their own area
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  The reel_script, slides_spec and caption state the meeting with the commission chairman was on December 21 (டிசம்பர் 21), but the article only says 'நேற்று' (yesterday) with no date given; the date is invented.
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: The reel_script, slides_spec and caption state the meeting with the commission chairman was on December 21 (டிசம்பர் 21), but the article only says 'நேற்று' (yesterday) with no date given; the date is invented.
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2714 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2714 tokens, model takes 4096 - not sent
-viral: caption - நாமக்கல்: ராமநாயக்கன்பட்டியில் பட்டியலினத்தவர் நிலம் மீட்பு
-02:03:09 RN-1436 NOT fixed (try 1 of 2 ): still held: held: voice script too short (55 words, needs 57+ for 40-45 s) - rewritten with every key fact
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2909 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2909 tokens, model takes 4096 - not sent
+viral: voice send line, caption - ராமநாயக்கன்பட்டியில் பட்டியலினத்தவரின் பட்டா நிலம் மீட்பு
+05:04:30 RN-1436 NOT fixed (try 2 of 2 ): still held: held: fact-check problems - fact-check: The reel_script, slides_spec and caption state the meeting with the commission chairman was on December 21 (டிசம்பர் 21), but the article only says 
