@@ -71,34 +71,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-22 | `0430571` | Power-cut hook names the known town |
-| 2026-12-22 | `2f4713c` | stories shared / Instagram pause |
-| 2026-12-22 | `eab549b` | stories shared / Instagram pause |
-| 2026-12-22 | `2e62bd5` | stories shared / Instagram pause |
-| 2026-12-22 | `3f9c96a` | stories shared / Instagram pause |
-| 2026-12-22 | `bf07edf` | Restore daily news volume per page; cap Facebook and YouTube at 10 a day |
-| 2026-12-22 | `b47f22f` | stories shared / Instagram pause |
-| 2026-12-22 | `b77df8b` | stories shared / Instagram pause |
-| 2026-12-22 | `898cf52` | powercut: notices written |
-| 2026-12-22 | `6bb98de` | stories shared / Instagram pause |
-| 2026-12-22 | `d43ceb8` | stories shared / Instagram pause |
-| 2026-12-22 | `5f0dec8` | autofix: corrected held news |
-| 2026-12-22 | `6fa1217` | stories shared / Instagram pause |
-| 2026-12-22 | `2347937` | stories shared / Instagram pause |
-| 2026-12-22 | `f26384d` | powercut: notices written |
-| 2026-12-22 | `88d658f` | stories shared / Instagram pause |
-| 2026-12-22 | `1776ddd` | stories shared / Instagram pause |
-| 2026-12-22 | `9a87ed6` | stories shared / Instagram pause |
-| 2026-12-22 | `a04fd30` | stories shared / Instagram pause |
-| 2026-12-22 | `b03a7c3` | stories shared / Instagram pause |
-| 2026-12-22 | `7a84a4a` | stories shared / Instagram pause |
-| 2026-12-22 | `1d2c963` | stories shared / Instagram pause |
-| 2026-12-22 | `1fc9008` | powercut: notices written |
-| 2026-12-22 | `a4ae184` | stories shared / Instagram pause |
-| 2026-12-22 | `477886d` | Power cut night hold off (night posts get the most views); caption search line on line 2 (owner 22 Dec) |
-| 2026-12-22 | `fd40e50` | autofix: corrected held news |
-| 2026-12-22 | `8527807` | stories shared / Instagram pause |
-| 2026-12-22 | `c7f24f9` | stories shared / Instagram pause |
-| 2026-12-22 | `232b456` | stories shared / Instagram pause |
-| 2026-12-22 | `f238118` | stories shared / Instagram pause |
+| 2026-12-22 | `4dbbc0e` | Power-cut hook never swaps a named town for a smaller place (tiers, headline town first) |
+| 2026-12-22 | `47ffc86` | stories shared / Instagram pause |
+| 2026-12-22 | `9ca11a1` | stories shared / Instagram pause |
+| 2026-12-22 | `66fd959` | stories shared / Instagram pause |
+| 2026-12-22 | `6a1e38c` | stories shared / Instagram pause |
+| 2026-12-22 | `58a26b2` | stories shared / Instagram pause |
+| 2026-12-22 | `bed3b3e` | stories shared / Instagram pause |
+| 2026-12-22 | `1dacf0e` | autofix: corrected held news |
+| 2026-12-22 | `85fa955` | stories shared / Instagram pause |
+| 2026-12-22 | `30aed17` | stories shared / Instagram pause |
+| 2026-12-22 | `660cef5` | stories shared / Instagram pause |
+| 2026-12-22 | `707bdb8` | stories shared / Instagram pause |
+| 2026-12-22 | `16550a7` | stories shared / Instagram pause |
+| 2026-12-22 | `e3b3d1c` | stories shared / Instagram pause |
+| 2026-12-22 | `eaf86c3` | stories shared / Instagram pause |
+| 2026-12-22 | `63d8de2` | powercut: notices written |
+| 2026-12-22 | `6d2c731` | stories shared / Instagram pause |
+| 2026-12-22 | `98fcabc` | stories shared / Instagram pause |
+| 2026-12-22 | `3b981ca` | autofix: corrected held news |
+| 2026-12-22 | `b40bfd3` | facebook RN-1428 |
+| 2026-12-22 | `cda540e` | posted RN-1428 |
+| 2026-12-22 | `0bc08a8` | stories shared / Instagram pause |
+| 2026-12-22 | `f2c6846` | stories shared / Instagram pause |
+| 2026-12-22 | `74a0452` | stories shared / Instagram pause |
+| 2026-12-22 | `ae1e5a9` | powercut: notices written |
+| 2026-12-22 | `6cfa841` | stories shared / Instagram pause |
+| 2026-12-22 | `21eb990` | stories shared / Instagram pause |
+| 2026-12-22 | `8e80502` | stories shared / Instagram pause |
+| 2026-12-22 | `3ea102d` | facebook RN-1435 |
+| 2026-12-22 | `b2e1f4e` | posted RN-1435 |
 <!-- recent-changes:end -->
