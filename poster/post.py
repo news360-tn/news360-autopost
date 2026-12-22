@@ -233,7 +233,8 @@ def prime_wait(row, now=None):
 def cut_night_hold(now):
     """owner 22 Dec (power-cut insights: 74 of 256 power cuts went out between 00:00 and 05:00, when the page's viewers sleep, and got
     the fewest views): a power cut found in config power_cut.night_hold (default 00:00-05:45 IST) waits for its end, then goes first.
-    '' = post now; [] in the config = no hold (as before)."""
+    '' = post now; [] in the config = no hold (as before). Owner 22 Dec evening: OFF ([]) - the 7 pages' insights show power cuts posted
+    00-05 IST get the MOST views (median 2,966 before 13 Dec, 2,351 after) and 06-09 the fewest (1,957 / 1,236)."""
     w = (CONFIG.get("power_cut") or {}).get("night_hold", ["00:00", "05:45"])
     try:
         if not w or len(w) != 2:
@@ -1599,7 +1600,7 @@ def final_caption(row):
     line = search_line(row, body)      # owner 29 Oct: people search in English too; owner 22 Dec: + town, district, topic keywords
     if line:
         bl = body.split("\n")
-        k = next((i for i, l in enumerate(bl) if l.strip().startswith("📍")), len(bl))
+        k = min(1, len(bl))      # owner 22 Dec: line 2, right under the headline (Instagram search weighs the first lines; was above the 📍 line)
         bl[k:k] = [line]
         body = "\n".join(bl)
     body = re.sub(r"\n{3,}", "\n\n", body)
