@@ -382,7 +382,7 @@ class FullDetail(unittest.TestCase):
 
     def test_reel_max_seconds(self):
         self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text())["reel_max_seconds"], 45)      # owner 29 Oct
-        self.assertIn("fit_max(work, len(texts), lead, gap, max_seconds(spec))", (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8"))      # a power cut keeps 88 s
+        self.assertIn("fit_max(work, len(texts), lead, gap, limit_, 1.15 if cut_now else 1.2)", (ROOT / "reel" / "reel4.py").read_text(encoding="utf-8"))      # owner 22 Dec: 45 s for every reel
 
 class Proofread(unittest.TestCase):
     """28 Oct: the last Tamil proofread damaged posted reels (RN-158 'செல்லாமல் சென்றனர் செல்லாமல்', RN-155 நம்மக்கல்,
