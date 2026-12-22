@@ -1513,6 +1513,38 @@ def keywords_for(row, limit=170):
     return ", ".join(out)
 
 
+SEARCH_TOPIC = {"power_cut": "power cut", "accident": "accident", "crime": "crime news", "weather": "rain update", "jobs": "jobs",
+                "education": "school news", "temple": "temple", "sports_culture": "sports", "poultry_agri": "agriculture"}
+
+
+def search_line(row, body=""):
+    """owner 22 Dec (Instagram search matches the words of a caption, and people search in English: "srirangam news",
+    "trichy power cut"): English headline | <town> news | <district> news | <district> <topic>. Empty when switched off
+    (reach.english_search_line) or when the caption already has the page's search words"""
+    R = CONFIG.get("reach") or {}
+    suffix = str(R.get("search_suffix") or "news")
+    if not R.get("english_search_line") or suffix.lower() in (body or "").lower():
+        return ""
+    parts = []
+    en = re.sub(r"\s+", " ", str(row.get("headline_en") or "")).strip()
+    if en:
+        parts.append(en if len(en) <= 90 else en[:90].rsplit(" ", 1)[0].rstrip(" ,;:-"))      # never cut a word in the middle
+    dist = re.sub(r"\s*news$", "", suffix, flags=re.I).strip()
+    town = re.sub(r"\s+(?:town|village|city|taluk|area|district|block|municipality)$", "", str(row.get("location") or "").split(",")[0].strip(), flags=re.I).strip()
+    if re.fullmatch(r"[A-Za-z][A-Za-z .'-]{2,29}", town) and town.lower() not in ("unknown", dist.lower()):
+        parts.append(f"{town} news")
+    parts.append(suffix)
+    try:
+        sys.path.insert(0, str(ROOT / "research_free"))
+        import learned
+        tk = SEARCH_TOPIC.get(learned.topic(row.get("headline_ta") or ""), "")
+    except Exception:
+        tk = ""
+    if tk and dist:
+        parts.append(f"{dist} {tk}")
+    return " | ".join(parts)
+
+
 def final_caption(row):
     sys.path.insert(0, str(REEL))
     from digits import to_digits
@@ -1564,11 +1596,8 @@ def final_caption(row):
         except Exception as e:
             log("hashtag pattern skipped (the writer's tags are used):", e)
     body = "\n".join(re.sub(r"#[^\s#]+", "", l).rstrip() for l in cap.split("\n")).rstrip()
-    en = re.sub(r"\s+", " ", str(row.get("headline_en") or "")).strip()
-    if (CONFIG.get("reach") or {}).get("english_search_line") and en and not any(
-            len(re.findall(r"[A-Za-z]{3,}", l)) >= 2 and not re.search(r"\b(Follow|Share)\b", l) for l in body.split("\n")):
-        en = en if len(en) <= 90 else en[:90].rsplit(" ", 1)[0].rstrip(" ,;:-")      # never cut a word in the middle
-        line = en + " | " + (CONFIG.get("reach") or {}).get("search_suffix", "news")      # owner 29 Oct: people search in English too
+    line = search_line(row, body)      # owner 29 Oct: people search in English too; owner 22 Dec: + town, district, topic keywords
+    if line:
         bl = body.split("\n")
         k = next((i for i, l in enumerate(bl) if l.strip().startswith("📍")), len(bl))
         bl[k:k] = [line]
