@@ -45,7 +45,7 @@ class RasipuramOnly20Dec(unittest.TestCase):
         words = post.CONFIG["collab_near_words"]
         for w in ("ஆத்தூர்", "attur", "வாழப்பாடி", "தலைவாசல்", "பெத்தநாயக்கன்பாளையம்"):
             self.assertNotIn(w, words)
-        self.assertEqual(10, post.CONFIG["rasipuram_daily_max"])      # owner 21 Dec: 10 (was 20)
+        self.assertEqual(8, post.CONFIG["rasipuram_daily_max"])      # owner 22 Dec: 8 (was 10)
 
     def test_only_rasipuram_area(self):
         self.assertTrue(post.near_rasipuram(RASI))
@@ -66,12 +66,12 @@ class RasipuramOnly20Dec(unittest.TestCase):
         self.assertEqual(["namakkal"], post.pages_of(NAM))      # a district news never goes to Rasipuram 360
         self.assertEqual(["namakkal"], post.pages_of({"headline_ta": "நாமக்கல் மாவட்டத்தில் ராசிபுரம் உள்பட 5 இடங்களில் முகாம்"}))
 
-    def test_rasipuram_cap_ten(self):      # owner 21 Dec: 10 a day (December's busiest day had 8)
+    def test_rasipuram_cap_eight(self):      # owner 21 Dec: 10 a day (December's busiest day had 8)
         now = datetime.now(timezone.utc)
-        for i in range(10):
+        for i in range(8):
             (self.dir / f"{now:%Y%m%d-%H%M%S}{i:02d}-rasipuram-RN-7{i:02d}.json").write_text("{}", encoding="utf-8")
         with mock.patch.object(post, "evening_hold", return_value=""):
-            self.assertIn("at most 10", post.cap_wait(RASI, "rasipuram"))
+            self.assertIn("at most 8", post.cap_wait(RASI, "rasipuram"))
             self.assertEqual("", post.cap_wait(RASI, "namakkal"))      # Namakkal 360 counts only its own
 
     def test_a_failed_rasipuram_post_never_holds_the_news(self):

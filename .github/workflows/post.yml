@@ -73,7 +73,7 @@ env:
   PAUSED: ${{ vars.PAUSED }}
   DIRECT_UPLOAD: "auto"      # owner 21 Nov ("do not use Cloudinary"): reels and stories go to Instagram / Facebook as FILES once the page's Facebook token (FB_PAGE_ID_* / FB_TOKEN_*, with instagram_basic + instagram_content_publish) is set - until then the Cloudinary link as before. "0" switches it off.
   FB_GAP_MIN: "5"      # owner 23 Nov: Facebook like Instagram - the next news 5 minutes after the last (owner chose this knowing the Meta 368 risk; was 60)
-  DAILY_CAP: "21"      # owner 21 Dec: 21 normal news a day (poster/config.json time_shape: 3/4/3/1/3/4/3 per block) - was 20 (owner 12 Dec), then up to DAILY_MAX only a power cut or a news our insights rate viral
+  DAILY_CAP: "22"      # owner 22 Dec: 22 normal news a day (was 21, owner 21 Dec; poster/config.json time_shape block caps add up to the same number), then up to DAILY_MAX only a power cut or a news our insights rate viral
   DAILY_MAX: "25"      # owner 12 Dec: at most 25 news a day (after that only a power cut)
   FB_TOP_PER_DAY: "20"      # owner 3 Dec: 20 Facebook news a day; urgent news posts after the limit too
 
