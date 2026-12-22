@@ -490,7 +490,7 @@ def line_prosody(i, n, text, rate, pitch, shape=True):
     return safe_rate(f"{r}%"), f"{max(-20, min(20, hz)):+d}Hz"
 
 
-def edge_lines(work, texts, voice="ta-IN-ValluvarNeural", rate="+8%", pitch="+0Hz", shape=True):
+def edge_lines(work, texts, voice="ta-IN-ValluvarNeural", rate="+8%", pitch="+0Hz", shape=True, outro=True):
     """preview voice: edge-tts per line (numbers and abbreviations prepared exactly like the real voice); owner 22 Dec: each line its own
     rise / fall (line_prosody)"""
     import tts
@@ -501,7 +501,8 @@ def edge_lines(work, texts, voice="ta-IN-ValluvarNeural", rate="+8%", pitch="+0H
         say = tts.clean(names.spoken(t))
         for k in range(4):      # the free voice service fails now and then: try again
             mp3.unlink(missing_ok=True)      # owner 13 Dec: a failed try never leaves an old / half line to be used (a line heard twice)
-            r_, p_ = line_prosody(i, len(texts), t, rate, pitch, shape)
+            m_ = len(texts) - (1 if outro else 0)      # owner 22 Dec (review): the last line is the outro, made again by english_outro
+            r_, p_ = line_prosody(i, m_, t, rate, pitch, shape and i < m_)
             r = subprocess.run([sys.executable, "-m", "edge_tts", "--voice", voice, f"--rate={r_}", f"--pitch={p_}", "--text", say, "--write-media", str(mp3)], timeout=90)
             if r.returncode == 0 and mp3.exists() and mp3.stat().st_size > 1000:
                 break
@@ -542,8 +543,21 @@ def google_say(text, voice, lang, rate=None):
     raise RuntimeError(last)
 
 
-def google_lines(work, texts, voice="ta-IN-Chirp3-HD-Charon", rate=None):
-    """the news in Google's human-like voice, line by line; numbers and abbreviations prepared exactly like the other voices"""
+def google_line_rate(i, n, text, rate, shape=True):
+    """owner 22 Dec: Google's speakingRate for line i of n - the same shape as line_prosody (Chirp 3 HD has no pitch): the hook x1.04,
+    a long list (3+ commas) x0.96, the last line x0.95; between 0.8 and 1.3"""
+    try:
+        r = float(rate) if rate not in (None, "") else 1.0
+    except (TypeError, ValueError):
+        return rate
+    if shape and n >= 2:
+        r *= 1.04 if i == 0 else 0.95 if i == n - 1 else 0.96 if str(text).count(",") >= 3 else 1.0
+    return round(max(0.8, min(1.3, r)), 3)
+
+
+def google_lines(work, texts, voice="ta-IN-Chirp3-HD-Charon", rate=None, outro=True):
+    """the news in Google's human-like voice, line by line; numbers and abbreviations prepared exactly like the other voices; owner 22 Dec:
+    each line its own speed (google_line_rate)"""
     import tts
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "research_free"))
     import names
@@ -552,7 +566,8 @@ def google_lines(work, texts, voice="ta-IN-Chirp3-HD-Charon", rate=None):
         mp3, wav = work / f"line{i}.mp3", work / f"line{i}.wav"
         say = tts.clean(names.spoken(t))
         try:
-            mp3.write_bytes(google_say(say, voice, "ta-IN", rate))
+            m_ = len(texts) - (1 if outro else 0)      # the last line is the outro (english_outro makes it again)
+            mp3.write_bytes(google_say(say, voice, "ta-IN", google_line_rate(i, m_, t, rate, i < m_)))
         finally:
             sent += len(say)
             google_record(len(say))      # Google bills the characters it was sent, also when a later line fails
@@ -1376,6 +1391,7 @@ def max_seconds(spec=None):
 CUT_ITEM_SPLIT = re.compile(r"\s*,\s*|\s+மற்றும்\s+")
 CUT_TAIL = re.compile(r"\s*(?:ஆகிய|உள்ளிட்ட|போன்ற)?\s*(?:பல\s+)?(?:பகுதிகளிலும்|பகுதிகளில்|பகுதிகள்|இடங்களில்|இடங்கள்)(?=[\s.,]|$).*$")
 CUT_PRE = re.compile(r"^.*?துணை\s*மின்\s*நிலைய(?:ப்|த்)?\s*(?:பகுதியில்|பகுதிகளில்|பகுதிகள்)\s*[:,]?\s*")
+CUT_NOT_LIST = re.compile(r"\d\s*மணி|மணி\s*(?:முதல்|வரை|அளவில்|நேரம்)|(?<![஀-௿])(?:அன்று|தேதி)(?![஀-௿])|\dஆம்\s*தேதி|நிலையங்களில்")
 CUT_SUB = re.compile(r"^\s*([஀-௿. ]{2,40}?)\s*துணை\s*மின்\s*நிலையம்\s*[.:]?\s*$")
 
 
@@ -1383,7 +1399,7 @@ def _is_area_sentence(say):
     """a sentence that is (mostly) a list of areas: 2+ commas and no time / date line (the voice's 'a, b, c.' or the older
     'X துணை மின் நிலையப் பகுதியில் a, b, c உள்ளிட்ட பகுதிகளில் மின் தடை இருக்கும்.')"""
     s = str(say or "")
-    if s.count(",") < 2 or re.search(r"மணி|அன்று|தேதி|நிலையங்களில்", s):
+    if s.count(",") < 2 or CUT_NOT_LIST.search(s):      # owner 22 Dec (review): 'மணியகாரம்பாளையம்', 'தங்கமணி நகர்' are areas, not times
         return False
     return s.count(",") >= 4 or not re.search(r"மின்\s*தடை", ",".join(s.rstrip(".").split(",")[:-1] + [CUT_TAIL.sub("", s.rstrip(".").split(",")[-1])]))
 
@@ -1395,7 +1411,7 @@ def _area_items(say):
     parts[-1] = CUT_TAIL.sub("", parts[-1])      # only the LAST item carries the tail ('... அனைத்து பகுதிகள், காந்திபுரம்' keeps going)
     items = [x.strip(" .;:") for x in CUT_ITEM_SPLIT.split(",".join(parts))]
     if items:
-        items[0] = re.split(r"(?:வரை|முதல்|மணி|நாளை|இன்று|காரணமாக|மின்தடை)\s+", items[0])[-1].strip(" .;:")
+        items[0] = re.sub(r"^.*(?:\d\s*மணி(?:\s*(?:முதல்|வரை))?|(?<![஀-௿])(?:மணி\s*)?வரை(?![஀-௿])|(?<![஀-௿])(?:நாளை|இன்று|தேதி|காரணமாக|மின்தடை)(?![஀-௿])|\dஆம்\s*தேதி)\.?\s+", "", items[0]).strip(" .;:")      # owner 22 Dec (review): whole words only
     return [x for x in items if x and 3 <= len(re.sub(r"[\s.]", "", x)) and len(x) <= 48      # owner 22 Dec: a cut-off 'வி' is no area
             and not re.fullmatch(r"[\d\s./-]+", x)]
 
@@ -1458,6 +1474,8 @@ def trim_cut_voice(sents, budget_words):
         return sents
     area_w = sum(words(sents[i]["say"]) for i in idx)
     other_w = sum(words(x.get("say")) for i, x in enumerate(sents) if i not in idx)
+    if other_w + 4 * len(idx) > budget_words and len(idx) >= 3:      # owner 22 Dec (review): many substations cannot all be named in 45 s -
+        return collapse_cut_voice(sents, idx, budget_words)      # one line with the best-known areas and the count; the panel still shows every area
     room = max(4 * len(idx), budget_words - other_w)
     if area_w <= room:
         return sents
@@ -1486,6 +1504,29 @@ def trim_cut_voice(sents, budget_words):
     return out
 
 
+def collapse_cut_voice(sents, idx, budget_words=62):
+    """a notice with many substations: every substation-name line and area list is replaced by ONE line at the first of them -
+    'a, b, c உள்ளிட்ட N பகுதிகள்.' (the three best-known areas, fame_sort). Every other sentence stays."""
+    subs = {i for i, x in enumerate(sents) if CUT_SUB.match(str(x.get("say") or ""))}
+    areas = []
+    for i in idx:
+        for a in _area_items(sents[i]["say"]):
+            if a not in areas:
+                areas.append(a)
+    rest_w = sum(len(str(x.get("say") or "").split()) for i, x in enumerate(sents) if i not in subs and i not in idx)
+    most = max(3, min(12, budget_words - rest_w - 3))      # as many best-known areas as the 45 s budget allows (3 to 12)
+    lead = [a for a in fame_sort(areas) if len(a) <= 18][:most] or areas[:most]
+    line = ", ".join(lead) + (f" உள்ளிட்ட {len(areas)} பகுதிகள்." if len(areas) > len(lead) else ".")
+    first = min(set(idx) | subs)
+    out = []
+    for i, x in enumerate(sents):
+        if i == first:
+            out.append(dict(x, say=line, caption=line))
+        elif i not in subs and i not in idx:
+            out.append(dict(x))
+    return out
+
+
 CUT_PANEL_CSS = """
 #cutp{position:absolute;left:56px;right:150px;top:430px;z-index:27;opacity:0;background:rgba(12,6,8,.86);border-left:14px solid #FFD233;border-radius:0 22px 22px 0;
  box-shadow:0 18px 48px rgba(0,0,0,.55);padding:18px 26px 20px 26px;overflow:hidden}
@@ -1506,7 +1547,7 @@ const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const box=document.createElement('div');box.id='cutp';
 box.innerHTML=P.map((p,i)=>'<div class="pp" data-i="'+i+'"><div class="hd"><div class="tt">⚡ மின்தடை பகுதிகள்</div><div class="pg">'+(i+1)+' / '+P.length+'</div></div>'
  +(p.s?'<div class="sb">🏭 '+E(p.s)+' துணை மின் நிலையம்</div>':'')+'<div class="ls">'+p.a.map(a=>'<div class="it'+(a.length>18?' w':'')+'">'+E(a)+'</div>').join('')+'</div>'
- +'<div class="ft">'+(i===P.length-1?'📲 உங்கள் பகுதி மக்களுக்கு ஷேர் செய்யுங்கள்':'📌 முழு பட்டியல் கேப்ஷனிலும் உள்ளது')+'</div></div>').join('');
+ +'<div class="ft">'+(i===P.length-1?'📲 உங்கள் பகுதி மக்களுக்கு ஷேர் செய்யுங்கள்':'👀 எல்லா பகுதிகளும் வரும் - முழுதாகப் பாருங்கள்')+'</div></div>').join('');
 document.body.appendChild(box);
 const pp=[...box.querySelectorAll('.pp')];
 function fit(){pp.forEach(p=>{p.style.display='block';let fs=38;p.style.setProperty('--cfs',fs+'px');
@@ -1545,7 +1586,18 @@ def cut_pages(groups, total_s=38.0):
             used += slot(a)
         if cur:
             pages.append({"s": name, "a": cur})
+    if len(pages) > MAX_CUT_PAGES:      # owner 22 Dec (review): 25 substations made 25 pages of 1.5 s - small pages share one page
+        big = []
+        for pg in pages:
+            if big and sum(map(slot, big[-1]["a"] + pg["a"])) <= 16:
+                big[-1] = {"s": big[-1]["s"] if big[-1]["s"] == pg["s"] else "", "a": big[-1]["a"] + pg["a"]}
+            else:
+                big.append({"s": pg["s"], "a": list(pg["a"])})
+        pages = big
     return pages
+
+
+MAX_CUT_PAGES = 10
 
 
 def cut_lead_line(groups, most=3):
@@ -1700,7 +1752,8 @@ def _fit_hard(work, n, lead, gap, limit):
     total = voice_total(work, n, lead, gap)
     if total <= limit + 0.5:
         return
-    f = min(1.3, (total - 2.4) / max(1.0, limit - 2.4))
+    news = sum(V3.wav_dur(work / f"line{i}.wav") for i in range(n - 1))      # owner 22 Dec (review): only these lines are sped up -
+    f = min(1.3, news / max(1.0, news - (total - limit)))      # the pauses stay, so the speed-up comes from the spoken time alone (as fit_max)
     for i in range(n - 1):
         wav, tmp = work / f"line{i}.wav", work / f"line{i}_hard.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", f"atempo={f:.3f}", str(tmp)], check=True)
@@ -1709,6 +1762,25 @@ def _fit_hard(work, n, lead, gap, limit):
     print(f"reel was {total:.1f}s: read {f:.2f}x faster -> {total2:.1f}s")
     if total2 > limit + 1.0:      # the posting check (poster/post.py, 46 s) shortens the script and renders again
         print(f"reel still {total2:.1f}s, over the {limit:.0f}s limit - the posting check will shorten the script")
+
+
+HOOK_DIR = Path(__file__).resolve().parent.parent / "poster" / "posted" / "hook"      # owner 22 Dec: one empty file per reel
+
+
+def log_hook(spec, fx, breaking, sents):
+    """owner 22 Dec (the hook changes must be measured against the insights): one empty file per reel in poster/posted/hook -
+    <time>-<news>--<way in>-<n|x>-<brk|->.txt (n = sentence 1 has a number). Never fails the reel; not written in tests."""
+    if os.environ.get("PYTEST_CURRENT_TEST") or os.environ.get("REEL_NO_LOG"):
+        return
+    try:
+        import time as _t
+        first = str(((sents or [{}])[0] or {}).get("say") or "")
+        num = "n" if re.search(r"\d|ஒரு|இரண்டு|மூன்று|நான்கு|ஐந்து|லட்சம்|கோடி|ஆயிரம்", first) else "x"
+        nid = re.sub(r"[^A-Za-z0-9-]", "", str(spec.get("story") or ""))[:24] or "x"
+        HOOK_DIR.mkdir(parents=True, exist_ok=True)
+        (HOOK_DIR / f"{_t.strftime('%Y%m%d-%H%M%S', _t.gmtime())}-{nid}--{fx}-{num}-{'brk' if breaking else '-'}.txt").write_text("", encoding="utf-8")
+    except Exception:
+        pass
 
 
 def cut_voice(spec, vs):
@@ -1797,6 +1869,7 @@ def _main_rest(spec, sents, texts, starts, ends, total, end_t, work, out_mp4, na
             brk_ = bool(live360.on() and live360.serious(spec))
         except Exception:
             brk_ = False
+        log_hook(spec, fx_, brk_, sents)
 
         def _with_fx(work_, total_, _am=_am):
             newsfx.add(work_, total_, fx_, mood_, cut_, taps=taps_, dings=dings_, words=len(str((spec.get('hook') or [''])[0]).split()), breaking=brk_)
