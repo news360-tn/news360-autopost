@@ -475,20 +475,34 @@ def is_dup(art, d, recent):
     return False
 
 
+def pick_weights():
+    """(engine weight, keyword weight) - config pick_score {"engine_weight": 8, "keyword_weight": 0.5}; (1, 1) = the old sum"""
+    try:
+        c = json.loads((HERE.parent / "poster" / "config.json").read_text(encoding="utf-8")).get("pick_score") or {}
+        return float(c.get("engine_weight", 8)), float(c.get("keyword_weight", 0.5))
+    except Exception:
+        return 8.0, 0.5
+
+
 def score(n):
     """how likely readers are to open / share it: topic interest + how many outlets carry it + how fresh it is"""
-    s = interest({"title": n.get("title", ""), "text": n.get("snippet", "")})
+    kw = interest({"title": n.get("title", ""), "text": n.get("snippet", "")})
+    s = kw
     m = n.get("mentions", 1)
     s += 2 if m >= 3 else (1 if m == 2 else 0)
     try:
         import learned
-        s += learned.boost(n.get("title", ""))        # topics our own Instagram insights show people watch / save / share
         s += learned.mix_adj(learned.topic(n.get("title", "")))      # owner 21 Dec (topic mix): boost topics up, weak topics down
+        e = None
         try:      # owner 11 Dec (Kovai Minnal's engine): + topic / area / headline words Namakkal's viewers watched (learned.engine_score)
             e = learned.engine_score(n.get("title", ""))[0]
-            s += e if e is not None else 0.0
         except Exception:
             pass
+        if e is None:      # the engine not ready: the fixed keyword score + the topic's measured weight (as before)
+            s += learned.boost(n.get("title", ""))
+        else:      # owner 22 Dec (backtest on our 7 pages: 8 x engine + 0.5 x keyword ranks real views better than keyword-first):
+            ew, kw_w = pick_weights()      # the learned score leads, the keyword score only breaks ties
+            s += ew * e - (1 - kw_w) * kw
     except Exception:
         pass
     try:
