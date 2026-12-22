@@ -1,5 +1,6 @@
 """owner 22 Dec: ONE reel design for every page and every news (no rotation). Red #D7191F, yellow #FFD233, white; near-black only for
-text and outlines - never a box, fill or scrim. A power cut is NOT drawn here: it keeps its own look (reel4.py). Frame 1080x1920, Anek Tamil 800 at width 88 %.
+text and outlines - never a box, fill or scrim. A power cut adds CUT_CSS: the notice
+chip, a town-first headline and a yellow panel with every area (no red band, no tint on the photo). Frame 1080x1920, Anek Tamil 800 at width 88 %.
 
 reel4.py builds the page; this module holds the look (CSS), the small scripts laid on it and the on-screen text rules."""
 import html
@@ -135,6 +136,34 @@ AI_CSS = ("#ailbl{position:absolute;right:64px;top:346px;z-index:31;display:flex
           "border:3px solid #D7191F;border-radius:6px;font-size:30px;font-weight:700;line-height:1;white-space:nowrap;pointer-events:none}"
           "#ailbl svg{flex:none;margin-top:-4px}#ailbl path{fill:#D7191F}#pin{max-width:680px}#pin span{max-width:600px}")
 
+# a power cut: the same fonts and colours in the notice layout the owner kept - no band, no tint; everything is there from frame 1
+CUT_CSS = """
+body{--h1max:390;--h2max:200}
+body::before{display:none}
+#hdr .nm{-webkit-text-stroke:9px #0A0A0A;paint-order:stroke fill}
+#hdr .sub{-webkit-text-stroke:7px #0A0A0A;paint-order:stroke fill}
+#hdr .tag{background:#D7191F;color:#fff}
+#pin{background:#fff;border:3px solid #D7191F;border-radius:999px}
+#hook{left:64px;right:150px;top:580px;bottom:auto}
+#hook::before{content:"⚡ மின்தடை அறிவிப்பு";display:table;margin-bottom:22px;background:#D7191F;color:#fff;font-size:46px;font-weight:800;line-height:1.2;
+ padding:14px 28px 8px 22px;border-left:20px solid #FFD233;border-radius:0 14px 14px 0}
+#hook .h1{background:none;border:0;padding:0;color:#FFD233;font-size:100px;line-height:1.25;-webkit-text-stroke:14px #7A0A10;paint-order:stroke fill;text-shadow:0 8px 24px rgba(0,0,0,.45)}
+#hook .h2{margin-top:18px;background:#fff;color:#D7191F;font-size:60px;white-space:pre-line;padding:12px 26px 6px;border-left:14px solid #FFD233}
+#hook .h3w{margin-top:16px}
+#hook .h3{display:inline-block;max-width:100%;background:#FFD233;color:#0A0A0A;border:4px solid #D7191F;border-radius:12px;font-size:40px;font-weight:800;line-height:1.3;padding:10px 22px 4px;text-wrap:balance}
+#mini,.card,#lvmap{display:none !important}
+#cutp{position:absolute;left:48px;right:70px;top:440px;z-index:27;opacity:0;background:#FFD233;border-top:12px solid #D7191F;border-radius:0 0 18px 18px;padding:18px 28px 20px;overflow:hidden}
+#cutp .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+#cutp .tt{font-size:46px;font-weight:800;line-height:1.2;color:#fff;background:#D7191F;padding:10px 22px 4px;border-radius:10px}
+#cutp .pg{font-size:40px;font-weight:800;color:#D7191F;background:#fff;border-radius:999px;padding:6px 20px 2px;white-space:nowrap}
+#cutp .sb{display:inline-block;max-width:100%;font-size:36px;font-weight:800;line-height:1.3;color:#fff;background:#D7191F;border-radius:999px;padding:4px 22px 0;margin:0 0 10px;white-space:nowrap;overflow:hidden}
+#cutp .ls{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:10px}
+#cutp .it{background:#fff;color:#0A0A0A;border-radius:10px;font-size:var(--cfs,46px);font-weight:800;line-height:1.35;padding:6px 14px 0;white-space:nowrap;overflow:hidden}
+#cutp .it.w{grid-column:span 2;white-space:normal;text-wrap:balance}
+#cutp .ft{font-size:32px;font-weight:800;line-height:1.3;color:#D7191F;margin-top:12px;white-space:nowrap;overflow:hidden}
+#cutp .pp{display:none}
+"""
+
 # ------------------------------------------------------------------------------------------------ scripts
 # one way in: both headline bars are there from the first frame, then the key word turns yellow and the red bar grows a little
 HOOK_JS = """<script>(function(){const old=window.renderAt,h1=document.querySelector('#hook .h1');if(!old||!h1)return;
@@ -178,10 +207,12 @@ window.renderAt=function(t){old(t);try{const m=document.getElementById('mini');i
 FIT_JS = """<script>(function(){
 window.fitAll=function(){
  const all=(q,f)=>document.querySelectorAll(q).forEach(f);
+ const V=(n,d)=>parseFloat(getComputedStyle(document.body).getPropertyValue(n))||d;
  all('.ph',e=>fitEl(e,180,52));      /* two lines */
  all('.ph',e=>{let fs=parseFloat(getComputedStyle(e).fontSize),n=0;while(fs>40&&n++<40&&[...e.querySelectorAll('span')].some(s=>s.offsetLeft+s.offsetWidth>e.clientWidth+1)){fs-=2;e.style.fontSize=fs+'px';}});
  all('.card .vl',e=>fitEl(e,150,40));
- fitEl(document.querySelector('#hook .h1'),250,48); fitEl(document.querySelector('#hook .h2'),190,40);
+ fitEl(document.querySelector('#hook .h1'),V('--h1max',250),48); fitEl(document.querySelector('#hook .h2'),V('--h2max',190),40);
+ all('#hook .h3',e=>fitEl(e,150,34));
  fitEl(document.getElementById('mini'),170,40); all('#sum .v',e=>fitEl(e,130,38)); all('#sum .l',e=>fitEl(e,84,30));
  const e2=document.querySelector('#end .e2');if(e2){let f=56;while(e2.offsetWidth>900&&f>36){f-=2;e2.style.fontSize=f+'px';}}
  const p=document.querySelector('#pin span');if(p){const over=()=>p.scrollWidth>p.clientWidth+1;let parts=p.textContent.split(',').map(x=>x.trim()).filter(Boolean);
@@ -276,8 +307,12 @@ def _size(g):
 
 def merge_short(chunks):
     """no subtitle of one or two short words on its own: it joins its neighbour; when both together would be more than two lines,
-    the two are cut again near the middle"""
+    the two are cut again near the middle; a cut-off word ('..., வி.') at the end of a list is not shown"""
     out = [list(g) for g in chunks]
+    if out and len(out[-1]) > 1:
+        prev, last = str(out[-1][-2][0]), str(out[-1][-1][0])
+        if prev.endswith(",") and clusters(last.strip(".,")) <= 1 and not any(c.isdigit() for c in last):
+            out[-1] = out[-1][:-2] + [[prev[:-1] + ".", out[-1][-2][1], out[-1][-1][2]]]
     i = 0
     while len(out) > 1 and i < len(out):
         g = out[i]

@@ -33,81 +33,7 @@ def E(s):
 
 W, H, FPS = 1080, 1920, 30
 
-CSS = R.ff("CT", "catamaran", [700, 800, 900]) + R.ff("NST", "noto-sans-tamil", [600, 700, 800]) + R.ff("BT", "baloo-thambi-2", [800]) + """
-:root{--acc:#E3151B;--navy:#071433;--yellow:#FFD233}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
-body{font-family:'NST','CT',sans-serif;color:#fff;position:relative}
-.ic{width:1em;height:1em;display:block}
-#stage{position:absolute;inset:0;overflow:hidden}
-.pic{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;opacity:0;will-change:transform,filter}
-#shade{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,rgba(3,8,22,.80) 0%,rgba(3,8,22,.35) 18%,rgba(3,8,22,0) 34%,rgba(3,8,22,0) 50%,rgba(3,8,22,.30) 62%,rgba(3,8,22,.66) 78%,rgba(3,8,22,.88) 100%)}
-#flash{position:absolute;inset:0;z-index:7;background:#fff;opacity:0}
-/* top: story-style progress segments (one per sentence) */
-/* header */
-#hdr{position:absolute;left:64px;top:226px;z-index:30;display:flex;align-items:center;gap:22px}      /* owner 22 Dec phase 2: below Instagram's top bar (0-220 px) */
-#plogo{position:absolute;right:64px;top:228px;width:112px;height:112px;border-radius:50%;border:4px solid #fff;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-#foot{position:absolute;left:44px;bottom:28px;width:300px;height:auto;z-index:35;pointer-events:none;opacity:.92}
-#hdr .nm{font:800 50px/1.05 'BT','NST';text-shadow:0 3px 12px rgba(0,0,0,.7)}
-#hdr .l1{display:flex;align-items:center;gap:16px}#hdr .l1 .nm{flex:none}#hdr .l1 .tag{flex:none;margin-top:-4px}      /* name + category on one line */
-#hdr .sub{display:flex;align-items:center;gap:12px;margin-top:6px;font:700 30px 'NST','CT';color:#E8ECF5;text-shadow:0 2px 8px rgba(0,0,0,.8)}
-#hdr .tag{background:var(--acc);color:#fff;padding:4px 16px 0;border-radius:8px;font:800 28px 'NST','CT'}
-/* location pin (frame 1) */
-#pin{position:absolute;left:64px;top:334px;z-index:30;display:flex;align-items:center;gap:14px;max-width:860px;background:rgba(255,255,255,.96);color:var(--navy);
-  padding:12px 28px 8px 18px;border-radius:999px;font:800 40px/1.2 'NST','CT';box-shadow:0 10px 30px rgba(0,0,0,.45)}
-#pin .ic{font-size:40px;color:var(--acc);flex:none;margin-top:-4px}
-#pin span{display:block;white-space:nowrap;overflow:hidden;max-width:800px}
-/* hook (first seconds) */
-#hook{position:absolute;left:64px;right:170px;top:560px;z-index:22;text-align:left;opacity:0}
-#hook .h1{font:900 104px/1.1 'CT','NST';color:#fff;-webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.5)}
-#hook .h2{display:inline-block;margin-top:22px;font:900 84px/1.15 'CT','NST';color:var(--navy);background:var(--yellow);padding:10px 26px 0;border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.45)}
-/* owner 14 Dec: a power cut's small box of the substations under the time (on screen only) */
-#hook .h3w{margin-top:18px}
-#hook .h3{display:inline-block;max-width:100%;font:800 40px/1.3 'NST','CT';color:#fff;background:rgba(8,18,40,.86);padding:10px 22px 6px;border-radius:12px;border:3px solid var(--yellow);box-shadow:0 10px 28px rgba(0,0,0,.45)}
-/* persistent mini headline after the hook */
-#mini{position:absolute;left:64px;right:150px;top:424px;z-index:22;opacity:0;font:800 46px/1.28 'NST','CT';color:#fff;
-  border-left:10px solid var(--yellow);padding:4px 0 0 22px;text-shadow:0 3px 14px rgba(0,0,0,.85)}
-/* 5W fact cards */
-.card{position:absolute;left:64px;top:640px;width:800px;z-index:23;opacity:0;display:flex;align-items:stretch;background:#fff;border-radius:26px;
-  box-shadow:0 18px 50px rgba(0,0,0,.5);overflow:hidden}
-.card .ico{flex:none;width:150px;display:flex;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-size:72px}
-.card .tx{padding:22px 30px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.card .lb{font:800 30px 'NST','CT';color:var(--acc);letter-spacing:.5px}
-.card .vl{font:800 52px/1.25 'NST','CT';color:var(--navy)}
-/* captions: whole phrases, outlined, in the safe zone above Instagram's caption */
-#cap{position:absolute;left:80px;right:170px;top:1190px;height:330px;z-index:25}
-.ph{position:absolute;left:0;right:0;bottom:0;text-align:left;font:800 70px/1.3 'CT','NST';color:#fff;opacity:0;-webkit-text-stroke:12px #000;paint-order:stroke fill;text-shadow:0 6px 18px rgba(0,0,0,.6)}
-.ph span{display:inline-block;transform-origin:50% 70%;margin-right:.22em}
-.ph span.on{color:var(--yellow)}
-/* full-details summary (last news sentence): every key fact in one place - people pause on it or screenshot it */
-#sum{position:absolute;left:64px;right:64px;top:540px;z-index:24;opacity:0;background:rgba(255,255,255,.97);border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55)}
-#sum .st{background:var(--acc);color:#fff;font:900 46px 'CT','NST';padding:18px 34px 10px;display:flex;align-items:center;gap:16px}
-#sum .st .ic{font-size:42px;margin-top:-6px}
-#sum .row{display:flex;align-items:center;gap:22px;padding:14px 30px 8px;border-top:2px solid #E6E9F0;opacity:0}
-#sum .row .ic{flex:none;font-size:42px;color:var(--acc);margin-top:-6px}
-#sum .row .l{flex:none;width:200px;font:800 30px/1.2 'NST','CT';color:#6B7280;overflow:hidden}
-#sum .row .v{font:800 44px/1.3 'NST','CT';color:var(--navy)}
-/* end card */
-#end{position:absolute;inset:0;z-index:40;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;
-  padding:0 70px 260px;background:rgba(3,8,22,.62)}
-#end img{width:250px;height:250px;border-radius:50%;border:6px solid #fff;box-shadow:0 14px 50px rgba(0,0,0,.6)}
-#end .e1{font:900 76px/1.25 'CT','NST'}
-#end .e2{background:var(--red,#E3151B);font:900 56px 'CT','NST';padding:16px 46px 8px;border-radius:999px}
-#end .e4{font:800 44px 'NST','CT';color:#fff;background:rgba(0,0,0,.35);padding:12px 30px 6px;border-radius:16px}
-#end .e3{font:800 50px 'CT','NST';color:var(--yellow)}
-#end .e5{font:700 36px 'NST','CT';color:#fff;background:rgba(0,0,0,.45);padding:10px 26px 4px;border-radius:14px}      /* owner 11 Nov: news source */
-#hdr .src{font:800 28px 'NST','CT';color:#fff;background:rgba(255,255,255,.18);padding:4px 12px 0;border-radius:8px;white-space:nowrap;max-width:820px;overflow:hidden;text-overflow:ellipsis}
-#hdr .sub{flex-wrap:nowrap}
-#hdr .sub .dt,#hdr .src{display:inline-flex;align-items:center;gap:8px}      /* owner 20 Nov: 📅 date, then 📰 Source: paper on its own line */
-#hdr .src{margin-top:0;max-width:540px}
-#hdr .sub .ic,#hdr .src .ic{width:.9em;height:.9em;color:#FFD233;fill:#FFD233;flex:none;display:block}
-#end .send{display:flex;align-items:center;gap:24px;background:#fff;color:var(--navy);padding:22px 40px 16px;border-radius:28px;font:900 58px/1.2 'CT','NST';box-shadow:0 14px 40px rgba(0,0,0,.5)}
-#end .send .ic{font-size:64px;color:var(--acc);flex:none;margin-top:-6px}
-#end .fol{display:flex;align-items:center;gap:18px;background:var(--acc);font:900 52px 'CT','NST';padding:16px 44px 10px;border-radius:999px}
-#end .fol .ic{font-size:46px;margin-top:-6px}
-#end .pl{font:800 44px 'NST','CT';color:var(--yellow)}
-#mini{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}      /* owner 19 Dec audit: a 3-line one-line story ran into the fact cards */
-"""
+CSS = R.ff("CT", "catamaran", [700, 800, 900]) + R.ff("NST", "noto-sans-tamil", [600, 700, 800]) + newsdesign.font_css(R.NM) + newsdesign.CSS
 
 
 # what a fact is about -> icon + label (the label tells the viewer which of the 5W the card answers)
@@ -665,13 +591,7 @@ def head_icon(name):
         return ""
 
 
-AI_TAG_CSS = ("#ailbl{position:absolute;right:64px;top:352px;z-index:31;display:flex;align-items:center;gap:7px;padding:7px 15px 5px 11px;"      # owner 13 Dec 09:36: back to the original size and look
-              "border-radius:999px;background:rgba(7,20,51,.58);border:1.5px solid rgba(255,255,255,.5);color:#fff;"
-              "font:700 21px/1 'CT','NST',sans-serif;letter-spacing:.4px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}"
-              "#ailbl svg{flex:none;margin-top:-2px}#pin{max-width:790px}#pin span{max-width:710px}")
-NEWS_CSS = (R.ff("CT", "catamaran", [700, 800, 900]) + R.ff("NST", "noto-sans-tamil", [600, 700, 800])
-            + newsdesign.font_css(R.NM) + newsdesign.CSS)      # owner 22 Dec: the one news design (a power cut keeps CSS above)
-
+AI_TAG_CSS = newsdesign.AI_CSS
 AI_TAG_HTML = ('<div id="ailbl"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#FFD233" d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/>'
                '<path fill="#FFD233" d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z"/></svg><span>AI Illustration</span></div>')
 
@@ -721,12 +641,12 @@ def build_html(spec, shots, sents, caps, hook_end, end_t, total, page):
                        "caps": [{"a": g["a"], "b": g["b"], "w": [[x[1], x[2]] for x in g["words"]]} for g in caps],
                        "hook_end": hook_end, "clean_hook": True, "end_t": end_t, "total": total, "n": len(spec["images"]),
                        "sum_a": (sents[-2]["a"] if len(sents) > 5 else sents[-1]["a"]) if len(sents) > 3 else end_t, "rows": len(rows) if summary else 0})
-    cut_ = is_cut_news(spec)      # owner 22 Dec: a power cut keeps its own look; every other news is the one news design
+    cut_ = is_cut_news(spec)      # owner 22 Dec: a power cut is the same design with its own notice layout (newsdesign.CUT_CSS)
     calm_ = not cut_ and newsdesign.is_calm(spec)
-    label_ = spec.get('cat', '') if cut_ else (newsdesign.chip_label(spec) if live360.serious(spec) else '')      # else the chip above the headline says it
+    label_ = newsdesign.TOPIC_LABELS['power_cut'] if cut_ else (newsdesign.chip_label(spec) if live360.serious(spec) else '')      # else the chip above the headline says it
     tag = ai_tag_on(spec)
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS if cut_ else NEWS_CSS}{(AI_TAG_CSS if cut_ else newsdesign.AI_CSS) if tag else ""}{newsdesign.CALM_CSS if calm_ else ""}</style></head><body {'style="--acc:#E3151B"' if cut_ else ('class="calm"' if calm_ else '')}>
-<div id="stage">{imgs}</div>{'<div id="shade"></div>' if cut_ else ''}<div id="flash"></div>
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{AI_TAG_CSS if tag else ""}{newsdesign.CALM_CSS if calm_ else ""}</style></head><body class="{"cut" if cut_ else "calm" if calm_ else ""}">
+<div id="stage">{imgs}</div><div id="flash"></div>
 <img id="plogo" src="{logo}">{AI_TAG_HTML if tag else ""}
 <div id="hdr"><div><div class="l1"><div class="nm">{page['name']}</div>{('<span class="tag">' + E(label_) + '</span>') if label_ else ''}</div>
 <div class="sub"><span class="dt">{head_icon('calendar-days')}{E(spec['date'])}</span>{('<span class="src">' + head_icon('newspaper') + E(source360.line(spec)) + '</span>') if source360.line(spec) else ''}</div></div></div>
@@ -791,31 +711,15 @@ window.renderAt=function(t){{
   e.style.transform='scale('+(0.94+0.06*ease(cl((t-D.end_t)/0.4)))+')';
 }};
 function fitEl(el,maxH,min){{let fs=parseFloat(getComputedStyle(el).fontSize),n=0;while((el.scrollWidth>el.clientWidth+1||el.offsetHeight>maxH)&&fs>min&&n++<60){{fs-=2;el.style.fontSize=fs+'px';}}}}
-window.fitAll=function(){{
-  document.querySelectorAll('.ph').forEach(e=>fitEl(e,200,58));
-  document.querySelectorAll('.ph').forEach(e=>{{const cs=getComputedStyle(e),W=()=>e.clientWidth-parseFloat(cs.paddingRight)+1;let fs=parseFloat(cs.fontSize),n=0;while(fs>40&&n++<40&&[...e.querySelectorAll('span')].some(s=>s.offsetLeft+s.offsetWidth>W())){{fs-=2;e.style.fontSize=fs+'px';}}}});      /* owner 19 Dec: one very long word shrinks the line, never runs under the icons */
-  document.querySelectorAll('.card .vl').forEach(e=>fitEl(e,200,34));
-  const V=(n,d)=>parseFloat(getComputedStyle(document.body).getPropertyValue(n))||d;
-  fitEl(document.querySelector('#hook .h1'),V('--h1max',360),V('--h1min',56)); fitEl(document.querySelector('#hook .h2'),V('--h2max',210),V('--h2min',48)); if(document.querySelector('#hook .h3'))fitEl(document.querySelector('#hook .h3'),150,26);
-  fitEl(document.getElementById('mini'),124,30); document.querySelectorAll('#sum .v').forEach(e=>fitEl(e,104,26)); document.querySelectorAll('#sum .l').forEach(e=>fitEl(e,76,20)); fitEl(document.querySelector('#pin span'),70,28);
-  {{const HB=V('--hookbot',0),hk=document.getElementById('hook');if(HB&&hk){{hk.style.zoom='';hk.style.top='';hk.style.left='';hk.style.right='';const t0=parseFloat(getComputedStyle(hk).top),l0=parseFloat(getComputedStyle(hk).left),r0=parseFloat(getComputedStyle(hk).right),r=hk.getBoundingClientRect();if(r.bottom>HB){{const z=Math.max(0.6,(HB-r.top)/r.height);hk.style.zoom=z;hk.style.top=(t0/z)+'px';hk.style.left=(l0/z)+'px';hk.style.right=(r0/z)+'px';}}}}}}      /* owner 19 Dec: a long hook never leaves the safe area */
-}};
 </script></body></html>"""
 
 
 _build_html_page = build_html
 HOOK_FX = ("slam", "whoosh", "type", "flash", "rise", "build")
-HOOK_FX_JS = """<script>(function(){const old=window.renderAt,h1=document.querySelector('#hook .h1');if(!old||!h1)return;
-const sub=[document.querySelector('#hook .h2'),document.querySelector('#hook .h3w')].filter(Boolean);
-const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3);
-window.renderAt=function(t){old(t);try{if(t>1.2)return;
- const u=eo(cl(t/0.35));h1.style.transform='translateX('+(260*(1-u)).toFixed(1)+'px)';h1.style.filter='blur('+(14*(1-u)).toFixed(1)+'px)';h1.style.opacity=u;
- sub.forEach(e=>{const v=eo(cl((t-0.2)/0.35));e.style.transform='translateX('+(-260*(1-v)).toFixed(1)+'px)';e.style.filter='blur('+(10*(1-v)).toFixed(1)+'px)';e.style.opacity=v});
-}catch(e){}};})();</script>"""
 
 
 def hook_fx(spec):
-    """HOOK_FX env, else by the news number (a different turn from the design's, so the pairs change)"""
+    """the SOUND of the headline's way in (newsfx; every reel looks the same): HOOK_FX env, else by the news number (a different turn from the design's, so the pairs change)"""
     fx = os.environ.get("HOOK_FX", "").lower()
     if fx in HOOK_FX:
         return fx
@@ -853,17 +757,6 @@ def short_place(loc, most=34):
     if len(parts) == 2 and len(", ".join(parts)) > most + 8:
         parts = parts[:1]
     return ", ".join(parts)
-
-
-PCUT_CSS = """
-#shade{background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 45%,rgba(150,10,18,.55) 80%,rgba(120,6,14,.85) 100%),linear-gradient(180deg,rgba(20,10,10,.5) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(20,10,10,.6) 100%) !important}      /* owner 19 Dec night: chose #6 - the picture clear in the middle, red edges */
-#hook::before{content:"⚡ மின் தடை அறிவிப்பு";display:table;margin-bottom:22px;background:linear-gradient(90deg,#B5121B,#D7191F);color:#fff;font:900 42px/1 'BT','NST';padding:18px 28px 10px 22px;border-left:20px solid #FFD233;border-radius:0 14px 14px 0;box-shadow:0 0 calc(var(--pg,0.5)*34px) rgba(255,200,0,.75),0 10px 26px rgba(80,0,0,.5)}
-#hook .h1{color:#FFD233;-webkit-text-stroke:14px #7A0A10}
-#hook .h2{background:#fff;color:#D7191F;border-left:14px solid #FFD233}
-#lvmap{background:linear-gradient(135deg,#9E0E18,#D7191F) !important;border:3px solid #F2B705 !important}
-"""
-PCUT_JS = """<script>(function(){const old=window.renderAt;
-window.renderAt=function(t){old(t);try{document.body.style.setProperty('--pg',(0.55+0.45*Math.sin(t*4.2)).toFixed(3));}catch(e){}};})();</script>"""
 
 
 def _cfg_all():
@@ -959,8 +852,8 @@ def cut_hook(spec, sents):
 
 
 def build_html(spec, *a, **k):
-    """owner 22 Dec: the finished page. News: the one design - both headline bars from frame 1, the chip above them (BREAKING NEWS or the
-    kind of news), the ticker, one idea per frame. A power cut keeps its own look: the paged area panel on every area"""
+    """owner 22 Dec: the finished page of the one design. News: both headline bars from frame 1, the chip above them (BREAKING NEWS or the
+    kind of news), the ticker, one idea per frame. A power cut: the notice chip, town first, and every area in the paged yellow panel"""
     try:
         if spec.get("location"):
             spec = dict(spec, location=short_place(spec["location"]))
@@ -969,31 +862,29 @@ def build_html(spec, *a, **k):
     html_ = _build_html_page(spec, *a, **k)
     if html_.count("</body>") != 1:
         return html_
-    if is_cut_news(spec):
-        html_ = html_.replace(END_CTA_OLD, END_CTA)      # owner 21 Dec: the end card of a power cut asks to share
-        css = "body{--hookbot:1170}" + PCUT_CSS
-        scripts = HOOK_FX_JS + MINI_FIT_JS + PCUT_JS
-        try:
-            groups_ = (spec or {}).get("_cut_groups") or []
+    css, scripts = "", ""
+    try:
+        sents_ = a[1] if len(a) > 1 else (spec.get("sentences") or [])
+        if is_cut_news(spec):
+            html_ = html_.replace(END_CTA_OLD, END_CTA)      # owner 21 Dec: the end card of a power cut asks to share
+            css = newsdesign.CUT_CSS
+            html_ = re.sub(r'(<div class="h2">[^<]*?) • ', lambda m: m.group(1) + "\n", html_, count=1)      # time on one line, the count below
+            groups_ = spec.get("_cut_groups") or []
             if groups_:      # owner 22 Dec: every area on screen, paged
-                css += CUT_PANEL_CSS + "#mini{display:none !important}"
                 scripts += CUT_PANEL_JS.replace("__PAGES__", json.dumps(cut_pages(groups_), ensure_ascii=False))
-        except Exception as e:
-            print("power-cut area panel skipped:", str(e)[:120])
-    else:
-        css, scripts = "", MINI_FIT_JS
-        try:
-            spec_ = dict(spec, sentences=a[1] if len(a) > 1 else (spec.get("sentences") or []))
+        else:
+            spec_ = dict(spec, sentences=sents_)
             breaking = live360.serious(spec_)
             chip = "BREAKING NEWS" if breaking else newsdesign.chip_label(spec_)
             html_ = html_.replace('<div id="mini">', newsdesign.chip_html(chip, breaking) + '<div id="mini">', 1)
-            scripts += newsdesign.HOOK_JS + newsdesign.CHIP_JS
-            items = own_details(spec, spec_["sentences"])
+            scripts += MINI_FIT_JS + newsdesign.HOOK_JS + newsdesign.CHIP_JS
+            items = own_details(spec, sents_)
             if items:
                 scripts += newsdesign.TICKER_JS.replace("__LIST__", json.dumps(items, ensure_ascii=False))
-        except Exception as e:
-            print("news layers skipped:", str(e)[:120])
-        scripts += newsdesign.ONE_IDEA_JS + newsdesign.FIT_JS
+            scripts += newsdesign.ONE_IDEA_JS
+    except Exception as e:
+        print("news / power-cut layers skipped:", str(e)[:120])
+    scripts += newsdesign.FIT_JS
     return html_.replace("</style>", css + "</style>", 1).replace("</body>", scripts + "</body>", 1)
 
 
@@ -1188,21 +1079,6 @@ def collapse_cut_voice(sents, idx, budget_words=62):
     return out
 
 
-CUT_PANEL_CSS = """
-#cutp{position:absolute;left:56px;right:150px;top:430px;z-index:27;opacity:0;background:rgba(12,6,8,.86);border-left:14px solid #FFD233;border-radius:0 22px 22px 0;
- box-shadow:0 18px 48px rgba(0,0,0,.55);padding:18px 26px 20px 26px;overflow:hidden}
-#cutp .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
-#cutp .tt{font:900 40px/1.1 'BT','NST';color:#fff;background:#D7191F;padding:10px 18px 4px;border-radius:10px}
-#cutp .pg{font:800 30px/1 'NST','CT';color:#FFD233;white-space:nowrap}
-#cutp .sb{font:800 32px/1.25 'NST','CT';color:#FFD233;margin:6px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:clip}
-#cutp .ls{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;row-gap:4px}
-#cutp .it{font:800 var(--cfs,38px)/1.3 'NST','CT';color:#fff;white-space:nowrap;overflow:hidden}
-#cutp .it::before{content:"• ";color:#FFD233}
-#cutp .it.w{grid-column:span 2}
-#cutp .ft{font:800 28px/1.2 'NST','CT';color:#FFD233;margin-top:12px;white-space:nowrap;overflow:hidden}
-#cutp .pp{display:none}
-.card{visibility:hidden !important}
-"""
 CUT_PANEL_JS = """<script>(function(){const old=window.renderAt;const P=__PAGES__;if(!P.length)return;
 const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const box=document.createElement('div');box.id='cutp';
@@ -1211,8 +1087,8 @@ box.innerHTML=P.map((p,i)=>'<div class="pp" data-i="'+i+'"><div class="hd"><div 
  +'<div class="ft">'+(i===P.length-1?'📲 உங்கள் பகுதி மக்களுக்கு ஷேர் செய்யுங்கள்':'👀 எல்லா பகுதிகளும் வரும் - முழுதாகப் பாருங்கள்')+'</div></div>').join('');
 document.body.appendChild(box);
 const pp=[...box.querySelectorAll('.pp')];
-function fit(){pp.forEach(p=>{p.style.display='block';let fs=38;p.style.setProperty('--cfs',fs+'px');
- while(fs>26&&(box.scrollHeight>580||[...p.querySelectorAll('.it')].some(e=>e.scrollWidth>e.clientWidth+1))){fs-=2;p.style.setProperty('--cfs',fs+'px');}
+function fit(){pp.forEach(p=>{p.style.display='block';let fs=46;p.style.setProperty('--cfs',fs+'px');
+ while(fs>40&&(box.scrollHeight>720||[...p.querySelectorAll('.it')].some(e=>e.scrollWidth>e.clientWidth+1))){fs-=2;p.style.setProperty('--cfs',fs+'px');}
  p.style.display='none';});}
 let fitted=false;
 window.renderAt=function(t){old(t);try{const a=D.hook_end,b=D.end_t,on=t>=a&&t<b;
@@ -1224,12 +1100,15 @@ window.renderAt=function(t){old(t);try{const a=D.hook_end,b=D.end_t,on=t>=a&&t<b
 }catch(e){}};})();</script>"""
 
 
+CUT_PAGE_CAP = 10
+
+
 def cut_pages(groups, total_s=38.0):
     """the panel's pages: each substation's areas in pages of `cap` slots (a name over 15 letters takes a whole row = 2 slots;
     14 slots = 7 rows, 18 when the list is very long), never mixing two named substations"""
     slot = lambda a: 2 if len(a) > 18 else 1
     n = sum(slot(a) for _, aa in groups for a in aa)
-    cap = 12 if n / 12 * 2.6 <= total_s else 16
+    cap = CUT_PAGE_CAP      # owner 22 Dec: a page a viewer can read and screenshot
     merged = []
     for name, areas in groups:      # small lists without a substation name share a page
         if merged and not name and not merged[-1][0] and sum(map(slot, merged[-1][1] + areas)) <= cap:
@@ -1250,7 +1129,7 @@ def cut_pages(groups, total_s=38.0):
     if len(pages) > MAX_CUT_PAGES:      # owner 22 Dec (review): 25 substations made 25 pages of 1.5 s - small pages share one page
         big = []
         for pg in pages:
-            if big and sum(map(slot, big[-1]["a"] + pg["a"])) <= 16:
+            if big and sum(map(slot, big[-1]["a"] + pg["a"])) <= cap:
                 big[-1] = {"s": big[-1]["s"] if big[-1]["s"] == pg["s"] else "", "a": big[-1]["a"] + pg["a"]}
             else:
                 big.append({"s": pg["s"], "a": list(pg["a"])})
