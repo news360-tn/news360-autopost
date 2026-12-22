@@ -1,18 +1,83 @@
 held power cuts that never posted do not count as filed: ['RN-1351']
+writing [N]: எஸ்.சி., எஸ்.டி., ஆணைய உத்தரவால் பட்டியலினத்தவர் பட்டா நிலம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+ok gemini/gemini-3-flash-preview (12s)
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  reel_script must end with exactly: மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
+  caption needs 5 hashtags (Instagram max), has 6
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 82 words; need 57-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 42 words; need 57-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  slide 3 must have 2-3 lines
+  hl1 (the first headline on screen) must name the place 'ராமநாயக்கன்பட்டி', e.g. 'ராமநாயக்கன்பட்டி: ...' or 'ராமநாயக்கன்பட்டி-இல் ...' - viewers share news of their own area
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21574s, gemini/gemini-3.6-flash 21560s, gemini/gemini-3.5-flash 21560s, groq/openai/gpt-oss-120b 1774s, groq/qwen/qwen3.8-27b 1774s, groq/openai/gpt-oss-20b 1775s) - tried again in the next round
+viral: voice send line, caption - நாமக்கல் ராமநாயக்கன்பட்டியில் பட்டியலினத்தவரின் பட்டா நிலம் மீட்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m5enxj94ehaa5
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' fo
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m5enxj94ehaa5
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m5enxj94ehaa5
+switching away from groq/allam-2-7b for 3 min
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+Cloudflare R2 refused (R2 daily safety limit reached for news360 (299 MB, 48 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
+images made: 1 for 'Namakkal: Scheduled Caste man's land rec'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0041","first":"RN-1436"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 2 news waiting in the queue (written in priority order)
-candidate filter: collected=2
-to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
-daily maximum 30: 20 written today - this round writes at most 0 + 10
-candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
-try (N) manual=False: அறம் வெல்லும் ! ராம்நாத் கோயங்கா விருதை வென்ற மதன் !
-try (N) manual=False: அரசியல் முத்திரைக்கு அப்பாற்பட்ட ஐ.பி.எஸ். அதிகாரி !
-skip (N) could not open: அறம் வெல்லும் ! ராம்நாத் கோயங்கா விருதை வென்ற மதன் [https://angusam.com/madhan-wins-ramnath-goenka-award-kidney-] HTTPSConnectionPool(host='angusam.com', port=443): Max retries exceeded with url
-skip (N) could not open: அரசியல் முத்திரைக்கு அப்பாற்பட்ட ஐ.பி.எஸ். அதிகாரி [https://angusam.com/beyond-political-labels-ips-officer/] HTTPSConnectionPool(host='angusam.com', port=443): Max retries exceeded with url
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 0}, time left 27 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 2 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":2} 
-stories: 0
+write round: 4 news waiting in the queue (written in priority order)
+candidate filter: collected=3, already filed=1
+to write: 2 Rasipuram + 1 other district candidates (max 200 + 200 stories)
+daily maximum 30: 0 written today - this round writes at most 2 + 28
+candidates waiting: 2 Rasipuram, 1 Namakkal; time left 29 min
+try (R) manual=False: மூதாட்டியை கொலை செய்து நகை, ரூ.1 லட்சம் கொள்ளை
+try (N) manual=False: எஸ்.சி., எஸ்.டி., ஆணைய உத்தரவால் பட்டியலினத்தவர் பட்டா நிலம்
+try (R) manual=False: கந்தசாமி கோவிலில் கிருத்திகை வழிபாடு
+skip (R) similar to a filed story: மூதாட்டியை கொலை செய்து நகை, ரூ.1 லட்சம் கொள்ளை
+skip (R) similar to a filed story: சிவன் கோவில்களில் பிரதோஷ வழிபாடு
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 1})
+posting job started at once
+candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 1}, done={'R': 0, 'N': 1}, time left 28 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":1} 
+stories: 1
