@@ -142,7 +142,7 @@ REAL = {
 # the districts with too little real history in the repos (a notice each at most): one case written from the district's own towns
 SYNTH = {
     "ranipet": [([], ["சிப்காட்", "ராணிப்பேட்டை நகர்", "எடப்பாளையம்", "காவனூர்"], ["ராணிப்பேட்டை"]),
-                ([], ["அரக்கோணம் நகர்", "தக்கோலம்", "ஓச்சேரி", "நெமிலி", "பனப்பாக்கம்", "கீழ்வீராணம்"], ["அரக்கோணம்"])],
+                ([], ["அரக்கோணம் நகர்", "தக்கோலம்", "ஓச்சேரி", "நெமிலி", "பனப்பாக்கம்", "கீழ்வீராணம்"], ["அரக்கோணம்", "தக்கோலம்"])],
     "kallakurichi": [(["உளுந்தூர்பேட்டை"], ["உளுந்தூர்பேட்டை நகர்", "எலவனாசூர்கோட்டை", "திருநாவலூர்"], ["உளுந்தூர்பேட்டை"]),
                      ([], ["சங்கராபுரம் நகர்", "வடபொன்பரப்பி", "பூட்டை"], ["சங்கராபுரம்"])],
     "madurai": [(["மேலூர்"], ["மேலூர் நகர்", "கொட்டாம்பட்டி", "அரிட்டாபட்டி", "நாவினிப்பட்டி"], ["மேலூர்"])],
@@ -308,9 +308,11 @@ def test_apply_puts_the_town_in_headline_voice_caption_and_cover():
         sp = d["slides_spec"] if isinstance(d["slides_spec"], dict) else json.loads(d["slides_spec"])
         assert sp["hl1"].startswith(town) and len(sp["hl1"]) <= 64 and sp["hl1"] != district and not sp["hl1"].startswith(f"{district} மாவட்டத்தில்"), sp["hl1"]
         for a in areas:      # the body keeps EVERY area: the caption list and the voice
+            a = a.replace(" ஒரு பகுதி", "")      # the writer already drops this filler from the lists
             assert a in d["caption"] and (T.norm(a) in T.norm(d["reel_script"])), a
-        assert C.apply(d, now=NOW) == [] or d["tamil_headline"] == head      # runs again safely on its own result
-        assert d["tamil_headline"] == head
+        C.apply(d, now=NOW)      # runs again safely on its own result: the town stays first, the day and the time stay
+        assert d["tamil_headline"].startswith(town) and head.split(":")[0].split(" மின்தடை")[0] == d["tamil_headline"].split(":")[0].split(" மின்தடை")[0]
+        assert d["caption"].split("\n")[0] == f"⚡ {d['tamil_headline']}"
         n += 1
     assert n >= 2
 
@@ -332,3 +334,62 @@ def test_apply_a_village_only_story_names_district_plus_the_biggest_area():
     h1 = d["tamil_headline"].split(":")[0]
     assert h1 != f"{district} மாவட்டத்தில் நாளை (டிசம்பர் 23) மின்தடை" and "பகுதியில்" in h1, h1
     assert any(a in h1 for a in ("மஞ்சக்கல்பட்டி", "வேலம்மாவலசு", "அய்யங்காட்டூர்")) and any(a in first for a in ("மஞ்சக்கல்பட்டி", "வேலம்மாவலசு", "அய்யங்காட்டூர்"))
+
+
+def test_reel_hook_of_a_story_written_before_the_town_rule_gets_the_town(monkeypatch):
+    """reel/reel4.py town_hook: a queued power cut whose hook still opens with the bare district opens with the town (hook line 1 + the
+    first spoken sentence); the count of areas under it stays (cut_hook)"""
+    try:
+        import reel4
+    except Exception as e:      # the renderer needs its own packages
+        import unittest
+        raise unittest.SkipTest(f"reel4 not importable here: {e}")
+    monkeypatch.setattr(reel4, "is_cut_news", lambda spec: True)
+    key, district = _my_key(), C._district()
+    for subs, areas, expect in (REAL.get(key) or []) + SYNTH.get(key, []):      # the renderer sees the spoken areas only (no substation names)
+        areas = areas[:14]
+        r = T.resolve(key, areas, [])
+        if r.get("names") and r.get("kind") == "town":
+            break
+    subs = []
+    n = len(areas)
+    sents = [{"say": f"{district} மாவட்டத்தில் {n} பகுதிகளில் நாளை காலை 9 முதல் மாலை 5 மணி வரை மின்தடை.", "caption": ""},
+             {"say": "பராமரிப்பு பணி காரணமாக இந்த மின்தடை."}, {"say": ", ".join(areas) + "."}]
+    spec = {"hook": [f"{district} மாவட்டத்தில் நாளை (டிசம்பர் 23) மின்தடை", "காலை 9 – மாலை 5"]}
+    got = reel4.cut_hook(spec, sents)
+    town = T.resolve(key, areas, subs)["names"][0]
+    assert got[0].startswith(town.split(" ")[0]) and "மாவட்டத்தில்" not in got[0] and got[0] != district, got
+    assert got[1] == f"காலை 9 – மாலை 5 • {n} பகுதிகள்"
+    assert sents[0]["say"].startswith(town) and f"{n} பகுதிகளில் நாளை" in sents[0]["say"] and sents[0]["caption"] == sents[0]["say"]
+    again = reel4.cut_hook({"hook": list(got)}, sents)      # a hook that already names the town is left as it is
+    assert again[0] == got[0]
+    # a news that is no power cut, and a hook that is already town-led, are never touched
+    monkeypatch.setattr(reel4, "is_cut_news", lambda spec: False)
+    assert reel4.cut_hook({"hook": ["x மாவட்டத்தில் நாளை மின்தடை", "y"]}, sents)[0] == "x மாவட்டத்தில் நாளை மின்தடை"
+
+
+def test_power_cut_only_pages_lead_with_the_town_too():
+    """poster/pcpages.py (Madurai / Ranipet / Kallakurichi, run from the Trichy repository): title, cover line, voice and caption line 1"""
+    import unittest
+    if not (ROOT / "poster" / "pcpages.py").exists():
+        raise unittest.SkipTest("only the Trichy repository runs the power-cut-only pages")
+    import pcpages as P
+    cfg = json.loads((ROOT / "poster" / "pcpages.json").read_text(encoding="utf-8"))
+    day = datetime.date(2026, 12, 23)
+    block = {"day": day, "time": ("காலை 9 மணி முதல் மாலை 5 மணி வரை", "9 AM - 5 PM"), "reason": ""}
+    n = 0
+    for key in ("madurai", "ranipet", "kallakurichi"):
+        p = cfg["pages"][key]
+        for subs, areas, expect in (REAL.get(key) or []) + SYNTH[key]:
+            mine = [{"name": subs[0] if subs else "", "areas": list(areas), "office": ""}]
+            rows = P.stories(key, p, day, block, mine, {"url": "https://www.dinamalar.com/x", "source": "தினமலர்"}, datetime.date(2026, 12, 22))
+            r = rows[0]
+            town = expect[0].split(" ")[0]
+            assert r["headline_ta"].startswith(town) and f"{p['district_ta']} நாளை" not in r["headline_ta"], r["headline_ta"]
+            assert r["slides_spec"]["hl1"].startswith(town) and not any(ch.isdigit() for ch in r["slides_spec"]["hl1"]), r["slides_spec"]["hl1"]
+            assert re.split(r"(?<=[.!?])\s+", r["reel_script"])[0].startswith(town), r["reel_script"][:100]
+            assert r["caption"].split("\n")[0] == f"⚡ {r['headline_ta']}"
+            for a in areas:      # every area stays in the voice and the caption
+                assert a in r["reel_script"] and a in r["caption"]
+            n += 1
+    assert n >= 4
