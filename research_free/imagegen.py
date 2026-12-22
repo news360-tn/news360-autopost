@@ -1,7 +1,7 @@
 """Free AI image generation through the NVIDIA NIM API (build.nvidia.com) - realistic 9:16 news photos.
 generate(prompt, seed) -> PNG/JPEG bytes, or raises. Tries the models in order (best first); a model that answers 401/403/404
 (not in the free plan) is skipped for the rest of the run, 402/429 (credits / rate limit) switches to the next model."""
-import base64, json, os, re, sys, threading, time, requests
+import base64, json, os, re, sys, time, requests
 
 GEN = "https://ai.api.nvidia.com/v1/genai/"
 # (model path, request body builder). FLUX only accepts sizes that are multiples of 64 inside 768..1344 -> 768x1344 is 9:16.

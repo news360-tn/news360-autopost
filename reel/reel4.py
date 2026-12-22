@@ -868,7 +868,7 @@ def build_html(spec, *a, **k):
         if is_cut_news(spec):
             html_ = html_.replace(END_CTA_OLD, END_CTA)      # owner 21 Dec: the end card of a power cut asks to share
             css = newsdesign.CUT_CSS
-            html_ = re.sub(r'(<div class="h2">[^<]*?) • ', lambda m: m.group(1) + "\n", html_, count=1)      # time on one line, the count below
+            html_ = re.sub(r'(<div class="h2">)([^<]*)', lambda m: m.group(1) + newsdesign.cut_line(m.group(2)), html_, count=1)      # time on one line, the count below
             groups_ = spec.get("_cut_groups") or []
             if groups_:      # owner 22 Dec: every area on screen, paged
                 scripts += CUT_PANEL_JS.replace("__PAGES__", json.dumps(cut_pages(groups_), ensure_ascii=False))
@@ -1089,6 +1089,7 @@ document.body.appendChild(box);
 const pp=[...box.querySelectorAll('.pp')];
 function fit(){pp.forEach(p=>{p.style.display='block';let fs=46;p.style.setProperty('--cfs',fs+'px');
  while(fs>40&&(box.scrollHeight>720||[...p.querySelectorAll('.it')].some(e=>e.scrollWidth>e.clientWidth+1))){fs-=2;p.style.setProperty('--cfs',fs+'px');}
+ p.querySelectorAll('.it').forEach(e=>{if(e.scrollWidth>e.clientWidth+1)e.classList.add('w');});      // a name too long for half a row takes the whole row
  p.style.display='none';});}
 let fitted=false;
 window.renderAt=function(t){old(t);try{const a=D.hook_end,b=D.end_t,on=t>=a&&t<b;

@@ -134,3 +134,10 @@ def test_video_is_bt709():
 
 def test_font_is_installed_by_the_job():
     assert "@fontsource-variable/anek-tamil" in (ROOT / "kit" / "package.json").read_text()
+
+
+def test_cut_time_range_never_breaks():
+    import newsdesign
+    assert newsdesign.cut_line("காலை 9 – மாலை 5 • 49 பகுதிகள்") == "காலை\u00a09\u00a0–\u00a0மாலை\u00a05\n49 பகுதிகள்"
+    assert newsdesign.cut_line("காலை 10 – மாலை 3 மணி வரை") == "காலை\u00a010\u00a0–\nமாலை\u00a03\u00a0மணி\u00a0வரை"
+    assert "#sum{display:none" in newsdesign.CUT_CSS

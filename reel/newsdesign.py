@@ -151,7 +151,7 @@ body::before{display:none}
 #hook .h2{margin-top:18px;background:#fff;color:#D7191F;font-size:60px;white-space:pre-line;padding:12px 26px 6px;border-left:14px solid #FFD233}
 #hook .h3w{margin-top:16px}
 #hook .h3{display:inline-block;max-width:100%;background:#FFD233;color:#0A0A0A;border:4px solid #D7191F;border-radius:12px;font-size:40px;font-weight:800;line-height:1.3;padding:10px 22px 4px;text-wrap:balance}
-#mini,.card,#lvmap{display:none !important}
+#mini,.card,#lvmap,#sum{display:none !important}
 #cutp{position:absolute;left:48px;right:70px;top:440px;z-index:27;opacity:0;background:#FFD233;border-top:12px solid #D7191F;border-radius:0 0 18px 18px;padding:18px 28px 20px;overflow:hidden}
 #cutp .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
 #cutp .tt{font-size:46px;font-weight:800;line-height:1.2;color:#fff;background:#D7191F;padding:10px 22px 4px;border-radius:10px}
@@ -250,6 +250,15 @@ def is_calm(spec):
 
 WATER = re.compile(r"குடிநீர்")
 TROUBLE = re.compile(r"இல்லை|தட்டுப்பாடு|புகார்|அவதி|உடைப்பு|வீணா|பாதிப்பு|போராட்ட|மறியல்")
+
+
+def cut_line(s):
+    """the second headline bar of a power cut: the time range never breaks, the area count goes on its own line"""
+    parts = s.split(" • ")
+    if "–" in parts[0]:
+        a, b = (x.strip().replace(" ", "\u00a0") for x in parts[0].split("–", 1))
+        parts[0] = a + ("\u00a0–\u00a0" if len(parts[0]) <= 18 else "\u00a0–\n") + b      # a long range breaks at the dash only
+    return "\n".join(parts)
 
 
 def chip_label(spec):
