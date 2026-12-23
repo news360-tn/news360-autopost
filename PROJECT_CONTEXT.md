@@ -71,6 +71,20 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-23 | `37076bc` | Rasipuram-area news is posted only by Rasipuram 360, with Namakkal 360 invited as collaborator and the invite accepted automatically |
+| 2026-12-23 | `dc4c47b` | stories shared / Instagram pause |
+| 2026-12-23 | `e0c7ad1` | stories shared / Instagram pause |
+| 2026-12-23 | `aac6c90` | stories shared / Instagram pause |
+| 2026-12-23 | `b6dd0d8` | powercut: notices written |
+| 2026-12-23 | `c27f9e2` | stories shared / Instagram pause |
+| 2026-12-23 | `73fa4e1` | stories shared / Instagram pause |
+| 2026-12-23 | `53cca75` | stories shared / Instagram pause |
+| 2026-12-23 | `ff895d9` | stories shared / Instagram pause |
+| 2026-12-23 | `c4b1fde` | autofix: corrected held news |
+| 2026-12-23 | `caa294c` | facebook RN-1439 |
+| 2026-12-23 | `a0904b7` | posted RN-1439 |
+| 2026-12-23 | `98c3493` | stories shared / Instagram pause |
+| 2026-12-23 | `a0e6cf0` | powercut: notices written |
 | 2026-12-23 | `7dc40d7` | Reels: keep words clear of Instagram's buttons, less empty space, complete headlines, numbers stay with their words in subtitles |
 | 2026-12-23 | `86b8e6d` | stories shared / Instagram pause |
 | 2026-12-23 | `387e0f1` | stories shared / Instagram pause |
@@ -87,18 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-23 | `9b78d35` | stories shared / Instagram pause |
 | 2026-12-23 | `75b3a0c` | stories shared / Instagram pause |
 | 2026-12-23 | `b710922` | stories shared / Instagram pause |
-| 2026-12-23 | `c305254` | facebook RN-1448 |
-| 2026-12-23 | `d69dbc1` | posted RN-1448 |
-| 2026-12-23 | `306a788` | stories shared / Instagram pause |
-| 2026-12-23 | `dfacc4f` | powercut: notices written |
-| 2026-12-23 | `d14e29e` | facebook RN-1442 |
-| 2026-12-23 | `de32504` | posted RN-1442 |
-| 2026-12-23 | `e078fc0` | autofix: corrected held news |
-| 2026-12-23 | `64a8826` | stories shared / Instagram pause |
-| 2026-12-23 | `ace7c5e` | facebook RN-1441 |
-| 2026-12-23 | `700df04` | posted RN-1441 |
-| 2026-12-23 | `7d5fe8b` | posted RN-1442 |
-| 2026-12-23 | `8de59fa` | stories shared / Instagram pause |
-| 2026-12-23 | `09ddb17` | posted RN-1442 |
-| 2026-12-23 | `a54d8b8` | powercut: notices written |
 <!-- recent-changes:end -->
