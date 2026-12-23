@@ -1,13 +1,18 @@
 held power cuts that never posted do not count as filed: ['RN-1351']
-writing [R]: நாமகிரிப்பேட்டை அருகே பயங்கரம் வீட்டில் தனியாக வசித்த மூதாட்
+writing [N]: கழிவுநீர் சுத்திகரிப்பு நிலையத்திற்காக 200 ஆண்டு ஆலமரம் வெட்
+writing [N]: பெண்களிடம் அட்டகாசம்: வாலிபர் கைது
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3.6-flash (32s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  event place wrong (இடம் தவறு) in 📍 இடம்: 'உடையார்பாளையம்' is where the people in the news live / were going ('அருகே உடையார்பாளையம் பகுதியை சேர்ந்த'); the article says it happened at நாமகிரிப்பேட்டை / நாமக்கல் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'உடையார்பாளையம்' only as 'X-ஐச் சேர்ந்த' in the story
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('அருகே உள்ள பிலிப்பாகுட்டை பகுதியில் சரோஜா வசித்து வருகிறார்.')
+writing [N]: மாடியில் இருந்து விழுந்தவர் பலி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -18,82 +23,619 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~23387 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~23387 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
-  reel_script has 106 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('அருகே உள்ள பிலிப்பாகுட்டை பகுதியில் சரோஜா வசித்து வருகிறார்.')
-  known issue guilt_word_before_verdict: cards calls a person guilty before any court verdict ('குற்றவாளிகளைப்') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~23508 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23508 tokens, model takes 4096 - not sent
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22332 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22332 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-free fact-check unavailable, using Claude: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. P
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 6 problems
-  The reel_script says the murder happened 'முந்தைய நாள் இரவு' and the caption says 'டிசம்பர் 21 இரவு'; the article says 'நேற்று முன்தினம் இரவு' relative to the discovery day but gives no explicit date, so the date 'டிசம்பர் 22' for the discovery and 'டிசம்பர் 21' for the murder are invented.
-  The reel_script and slides say the body was found on 'டிசம்பர் 22 காலை', but the article gives no calendar date for the discovery, only 'நேற்று காலை'.
-  The reel_script says the neighbours informed 'உறவினருக்குத் தகவல்' (a relative), which is vague but acceptable; however the reel_script omits that the victim's niece Saroja was the one informed and that she found the body, which is an important fact of the article.
-  The reel_script states the victim was 'கழிவறையில் சடலமாகக் கிடந்தார்' on the slide, but the article only says she was found in the toilet in a pool of blood, which matches; no issue there.
-  The reel_script and slides say the victim was 'கொலை செய்யப்பட்டார்' and that a stone was not mentioned, while the caption says the victim was struck with a stone ('கல்லால் தாக்கி'), which is in the article; no issue there.
-  The caption says 'லட்சுமி (75 வயது)' and the reel_script says '75 வயது மூதாட்டி', consistent with the article.
-claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
-  fact-check: The reel_script says the murder happened 'முந்தைய நாள் இரவு' and the caption says 'டிசம்பர் 21 இரவு'; the article says 'நேற்று முன்தினம் இரவு' relative to the discovery day but gives no explicit date, so the date 'டிசம்பர் 22' for the discovery and 'டிசம்பர் 21' for the murder are invented.
-  fact-check: The reel_script and slides say the body was found on 'டிசம்பர் 22 காலை', but the article gives no calendar date for the discovery, only 'நேற்று காலை'.
-  fact-check: The reel_script says the neighbours informed 'உறவினருக்குத் தகவல்' (a relative), which is vague but acceptable; however the reel_script omits that the victim's niece Saroja was the one informed and that she found the body, which is an important fact of the article.
-  fact-check: The reel_script states the victim was 'கழிவறையில் சடலமாகக் கிடந்தார்' on the slide, but the article only says she was found in the toilet in a pool of blood, which matches; no issue there.
-  fact-check: The reel_script and slides say the victim was 'கொலை செய்யப்பட்டார்' and that a stone was not mentioned, while the caption says the victim was struck with a stone ('கல்லால் தாக்கி'), which is in the article; no issue there.
-  fact-check: The caption says 'லட்சுமி (75 வயது)' and the reel_script says '75 வயது மூதாட்டி', consistent with the article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 86 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  not grounded: location 'மேடு' is not in the article
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 26 ('மோகனூர் டவுன் பஞ்.,க்குட்பட்ட சம்பா மேட்டில், 2025-26ம் ஆண்ட'); 2 ('மோகனூர் டவுன் பஞ்.,க்குட்பட்ட சம்பா மேட்டில், 2025-26ம் ஆண்ட')
+ok groq/openai/gpt-oss-20b (2s)
+factcheck by groq/openai/gpt-oss-20b: 2 problems
+  Draft includes specific dates (Dec 21 and Dec 22) that are not mentioned in the article.
+  Draft mentions that police are conducting an ongoing investigation, a detail not present in the article.
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  fact-check: Draft includes specific dates (Dec 21 and Dec 22) that are not mentioned in the article.
+  fact-check: Draft mentions that police are conducting an ongoing investigation, a detail not present in the article.
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22587 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22587 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok groq/openai/gpt-oss-20b (2s)
+factcheck by groq/openai/gpt-oss-20b: 1 problems
+  Specific dates (Dec 21, Dec 22) used in reel_script, slides_spec, and caption are not mentioned in the article.
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: Specific dates (Dec 21, Dec 22) used in reel_script, slides_spec, and caption are not mentioned in the article.
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 52 ('சேந்தமங்கலம்:நாமக்கல், தில்லைபுரம் பகுதியை சேர்ந்தவர் ராமசாம')
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+too large for groq/allam-2-7b - skipped for 30 min
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The article says the incident happened 'நேற்று முன்தினம்' (day before yesterday) and the arrest was 'நேற்று மாலை' (yesterday evening), but the draft states specific dates (டிசம்பர் 21 and டிசம்பர் 22) that are not in the article and cannot be verified from it.
+  The reel_script and caption state that the arrest was 'டிசம்பர் 22 மாலை', an invented date not present in the article.
+  The slides_spec 'பொதுமக்கள்' slide and reel_script state that the public 'தாக்கினர்' (attacked him), while the article says 'தர்ம அடி கொடுத்து' (gave him a beating), which is consistent in meaning; however the slide line 'டிசம்பர் 21 மாலை நடந்த சம்பவம்' repeats the invented date.
+  The slides_spec line 'போதை நபர் மீதான நடவடிக்கை தொடர்கிறது' states that action against the intoxicated person is 'continuing', an invented claim not found in the article.
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The article says the incident happened 'நேற்று முன்தினம்' (day before yesterday) and the arrest was 'நேற்று மாலை' (yesterday evening), but the draft states specific dates (டிசம்பர் 21 and டிசம்பர் 22) that are not in the article and cannot be verified from it.
+  fact-check: The reel_script and caption state that the arrest was 'டிசம்பர் 22 மாலை', an invented date not present in the article.
+  fact-check: The slides_spec 'பொதுமக்கள்' slide and reel_script state that the public 'தாக்கினர்' (attacked him), while the article says 'தர்ம அடி கொடுத்து' (gave him a beating), which is consistent in meaning; however the slide line 'டிசம்பர் 21 மாலை நடந்த சம்பவம்' repeats the invented date.
+  fact-check: The slides_spec line 'போதை நபர் மீதான நடவடிக்கை தொடர்கிறது' states that action against the intoxicated person is 'continuing', an invented claim not found in the article.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 81 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  not grounded: location 'மேடு' is not in the article
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 52 ('சேந்தமங்கலம்:நாமக்கல், தில்லைபுரம் பகுதியை சேர்ந்தவர் ராமசாம')
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
+
+viral: voice send line, caption - பள்ளிப்பாளையம்: பெண்களிடம் ரகளை செய்த வாலிபர் கைது
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
 ok anthropic/claude-haiku-5-5
 claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  reel_script has 102 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 2 ('அருகே உள்ள பிலிப்பாகுட்டை பகுதியில் சரோஜா வசித்து வருகிறார்.')
+  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 52 ('சேந்தமங்கலம்:நாமக்கல், தில்லைபுரம் பகுதியை சேர்ந்தவர் ராமசாம')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21577s, gemini/gemini-3.5-flash 21562s, gemini/gemini-3-flash-preview 21562s, groq/openai/gpt-oss-120b 21562s, groq/qwen/qwen3.8-27b 1762s, groq/allam-2-7b 1788s) - tried again in the next round
+viral: caption - சேந்தமங்கலத்தில் மாடியில் இருந்து விழுந்து ஒருவர் உயிரிழப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+writing [N]: பாண்டமங்கலம் அருகே குட்கா பொருள்கள் விற்றவா் கைது
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21574s, gemini/gemini-3.5-flash 21559s, gemini/ge
+ok anthropic/claude-haiku-5-5
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org
+switching away from groq/openai/gpt-oss-20b for 3 min
+proofread skipped: no free model answered: groq openai/gpt-oss-20b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m5enxj94ehaa58b82eyehvhp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4899, Requested 3819. Please try again in 5.385s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing","type":"tokens","code":"rate_limit_exceeded"}}
+
+viral: caption - மோகனூரில் 200 ஆண்டு ஆலமரம் வெட்டி அகற்றம்: கழிவுநீர் நிலையத்திற்காக
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+every free model is paused - waiting 180 s
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3.6-flash 21568s, gemini/gemini-3.5-fla
+writing [N]: அரசு பஸ் டிரைவரை தாக்கியவர் கைது
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21565s, gemini/gemini-3.5-flash 21550s, gemini/ge
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The reel_script and caption say the police 'seized' (பறிமுதல் செய்யப்பட்டன) the gutka, which matches the article, but the slides say the seizure was 'புகையிலை' not mentioned; however the key issue: the caption says the gutka was 'விற்கப்படுவதாக' while the article says 'விற்பதாக' - no change in meaning, so not a problem; the real problems are below.
+  The slides_spec line 'குட்கா பொருள்கள் பதுக்கி வைக்கப்பட்டிருந்தது தெரியவந்தது' merges the search finding with the hiding detail; the article says the seller had hidden (பதுக்கி வைத்திருந்த) the goods, which is accurate, but the sentence about 'தடைசெய்யப்பட்ட குட்கா பொருள்களை விற்பது தெரியவந்தது' (found that he was selling banned gutka) is omitted from the reel_script, which only says a tip-off was received and the search was conducted, missing the key result that the banned gutka sale was confirmed during the search.
+  The reel_script says the gutka 'விற்றவர் கைது செய்யப்பட்டார்' (seller was arrested) which is consistent, but the caption's 'ஒருவர் கைது' headline and the slide 'கைது' are fine; no invented facts were found beyond these points.
+claude rewrite 1 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The reel_script and caption say the police 'seized' (பறிமுதல் செய்யப்பட்டன) the gutka, which matches the article, but the slides say the seizure was 'புகையிலை' not mentioned; however the key issue: the caption says the gutka was 'விற்கப்படுவதாக' while the article says 'விற்பதாக' - no change in meaning, so not a problem; the real problems are below.
+  fact-check: The slides_spec line 'குட்கா பொருள்கள் பதுக்கி வைக்கப்பட்டிருந்தது தெரியவந்தது' merges the search finding with the hiding detail; the article says the seller had hidden (பதுக்கி வைத்திருந்த) the goods, which is accurate, but the sentence about 'தடைசெய்யப்பட்ட குட்கா பொருள்களை விற்பது தெரியவந்தது' (found that he was selling banned gutka) is omitted from the reel_script, which only says a tip-off was received and the search was conducted, missing the key result that the banned gutka sale was confirmed during the search.
+  fact-check: The reel_script says the gutka 'விற்றவர் கைது செய்யப்பட்டார்' (seller was arrested) which is consistent, but the caption's 'ஒருவர் கைது' headline and the slide 'கைது' are fine; no invented facts were found beyond these points.
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  slides must have 3 or 4 items
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+every free model is paused - waiting 167 s
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 75 words; need 49-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+every free model is paused - waiting 152 s
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3.6-flash 21389s, gemini/gemini-3.5-fla
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3.6-flash 21389s, gemini/gemini-3.5-fla
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 5 problems
+  The article gives the arrested man's age as 56, but the draft omits it; this is allowed since only the main person's name/role is required, so no problem here
+  The reel_script says the man was arrested by police and sent to Namakkal jail, which matches the article; no factual error found in the reel_script
+  The reel_script and caption state the man was 'ரா.கணேசன்' from கொளக்காட்டுபுதூர், matching the article; no problem
+  The caption's 'நடவடிக்கை: குட்கா பொருள்கள் பறிமுதல், ஒருவர் கைது' accurately reflects the article; no problem
+  Slide line 'தடைசெய்யப்பட்ட குட்கா பொருள்களை விற்றது சோதனையில்' is grammatically awkward Tamil and reads as an incomplete sentence (the seller's identity is not clearly stated as a claim of the search result), though the meaning is roughly clear
+claude rewrite 2 anthropic/claude-haiku-5-5: 5 problems
+  fact-check: The article gives the arrested man's age as 56, but the draft omits it; this is allowed since only the main person's name/role is required, so no problem here
+  fact-check: The reel_script says the man was arrested by police and sent to Namakkal jail, which matches the article; no factual error found in the reel_script
+  fact-check: The reel_script and caption state the man was 'ரா.கணேசன்' from கொளக்காட்டுபுதூர், matching the article; no problem
+  fact-check: The caption's 'நடவடிக்கை: குட்கா பொருள்கள் பறிமுதல், ஒருவர் கைது' accurately reflects the article; no problem
+  fact-check: Slide line 'தடைசெய்யப்பட்ட குட்கா பொருள்களை விற்றது சோதனையில்' is grammatically awkward Tamil and reads as an incomplete sentence (the seller's identity is not clearly stated as a claim of the search result), though the meaning is roughly clear
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The draft gives the incident date as டிசம்பர் 21 (December 21), but the article only says 'நேற்று முன்தினம்' (the day before yesterday) with no actual date; the date is invented.
+  The caption's 🗓️ நாள் line repeats the invented date டிசம்பர் 21 as the incident date.
+  The reel_script and caption state the bus was going to வேலாம்பட்டி and that the youth was from துறையூர் and worked as a painter; these details are in the article but the reel_script omits the key arrest-related fact that the accused is Adithya, son of Jayaraman, aged 20, is not a required detail, so this is not a problem; however the English line in the caption ('Bus driver attacked, youth arrested in Erumapatti') is not Tamil but is part of the caption text, which is acceptable as a footer-style addition and not flagged.
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The draft gives the incident date as டிசம்பர் 21 (December 21), but the article only says 'நேற்று முன்தினம்' (the day before yesterday) with no actual date; the date is invented.
+  fact-check: The caption's 🗓️ நாள் line repeats the invented date டிசம்பர் 21 as the incident date.
+  fact-check: The reel_script and caption state the bus was going to வேலாம்பட்டி and that the youth was from துறையூர் and worked as a painter; these details are in the article but the reel_script omits the key arrest-related fact that the accused is Adithya, son of Jayaraman, aged 20, is not a required detail, so this is not a problem; however the English line in the caption ('Bus driver attacked, youth arrested in Erumapatti') is not Tamil but is part of the caption text, which is acceptable as a footer-style addition and not flagged.
+hl1 shortened at a natural break: 'எருமப்பட்டியில் டிரைவரைத் தாக்கியவர் கைது' -> 'எருமப்பட்டியில் தாக்கியவர் கைது'
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
 proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
 
-viral: caption - நாமகிரிப்பேட்டை அருகே தனியாக வசித்த 75 வயது மூதாட்டி கொலை
+viral: caption - எருமப்பட்டியில் அரசு பஸ் டிரைவரைத் தாக்கிய வாலிபர் கைது
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2656 tokens, model takes 4096 - not sent
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok groq/openai/gpt-oss-20b (2s)
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  slides must have 3 or 4 items
+  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+hl1 shortened at a natural break: 'பாண்டமங்கலம் அருகே குட்கா விற்பனை: ஒருவர் கைது' -> 'பாண்டமங்கலம் அருகே குட்கா ஒருவர் கைது'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
+
+viral: caption - பாண்டமங்கலம் அருகே குட்கா விற்ற ஒருவர் கைது
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org
+switching away from groq/openai/gpt-oss-20b for 3 min
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2718 tokens, model takes 4096 - not sent
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
 ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-Cloudflare R2 refused (R2 daily safety limit reached for news360 (299 MB, 48 files today) - R2 is skipped until tomorrow (free tier protected)) - trying Cloudinary
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for '75-year-old woman living alone found mur'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0440","first":"RN-1437"}
+images made: 2 for '200-year-old banyan tree cut down in Moh'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0836","first":"RN-1439"}
 posting job started at once
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+writing [N]: முட்டை விலை ரூ. 6.30-ஆக நீடிப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21340s, gemini/gemini-3.5-flash 21325s, gemini/ge
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  slide 2 line 3 longer than 60 characters
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+every free model is paused - waiting 144 s
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Youth arrested for assaulting government'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0836","first":"RN-1440"}
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match: False The photo only shows police officers standing outside a building talking, with no evidence of gutka, contraband items, o
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Man arrested for selling banned gutka ne'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0837","first":"RN-1441"}
+writing [R]: உழவர் சந்தை விவசாயிகளின் வயல்களில் அதிகாரிகள் ஆய்வு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21228s, gemini/gemini-3.5-flash 21213s, gemini/ge
+writing [N]: கே.எஸ்.ஆர்., கல்லூரியில் ஆராய்ச்சி மையம் அமைச்சர் விஸ்வநாதன்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+every free model is paused - waiting 44 s
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 78 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+every free model is paused - waiting 20 s
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3.6-flash 21181s, gemini/gemini-3.5-fla
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok groq/openai/gpt-oss-20b (1s)
+factcheck by groq/openai/gpt-oss-20b: 0 problems
+claude rewrite 2 anthropic/claude-haiku-5-5: 0 problems
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The caption's 'Rasipuram farm inspection at Uzhavar Sandhai | Namakkal news' line is in English, while the rest of the content is in Tamil; this is a wording choice rather than a factual error, so it is noted but not a fact problem.
+  The slides_spec line 'சொந்தமாக சாகுபடி செய்த பொருட்கள் மட்டுமே விற்கப்படுகிறதா என' is an incomplete sentence that ends mid-clause with no clear meaning ('என' is left dangling without its verb).
+  The slides_spec line 'உண்மையான விவசாயிகள் நேரடியாக விற்க நடவடிக்கை' is ungrammatical and unclear in Tamil; it does not form a clear meaningful sentence.
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The caption's 'Rasipuram farm inspection at Uzhavar Sandhai | Namakkal news' line is in English, while the rest of the content is in Tamil; this is a wording choice rather than a factual error, so it is noted but not a fact problem.
+  fact-check: The slides_spec line 'சொந்தமாக சாகுபடி செய்த பொருட்கள் மட்டுமே விற்கப்படுகிறதா என' is an incomplete sentence that ends mid-clause with no clear meaning ('என' is left dangling without its verb).
+  fact-check: The slides_spec line 'உண்மையான விவசாயிகள் நேரடியாக விற்க நடவடிக்கை' is ungrammatical and unclear in Tamil; it does not form a clear meaningful sentence.
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21179s, gemini/gemini-3.5-flash 21164s, gemini/gemini-3-flash-preview 21164s, groq/openai/gpt-oss-120b 21164s, groq/qwen/qwen3.8-27b 1365s, groq/allam-2-7b 1390s) - tried again in the next round
+viral: caption - நாமக்கல்லில் முட்டை விலை ரூ.6.30-ஆக நீடிப்பு: மாற்றமில்லை
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21179s, gemini/gemini-3.5-flash 21164s, gemini/gemini-3-flash-preview 21164s, groq/openai/gpt-oss-120b 21164s, groq/qwen/qwen3.8-27b 1365s, groq/allam-2-7b 1390s) - tried again in the next round
+viral: caption - ராசிபுரம் உழவர் சந்தை விவசாயிகளின் வயல்களில் அதிகாரிகள் ஆய்வு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+writing [N]: தனியாரிடம் மின்வாரிய பணி கைவிடக்கோரி ஆர்ப்பாட்டம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21171s, gemini/gemini-3.5-flash 21156s, gemini/ge
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 93 words; need 55-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script must have no English letters (write English words and abbreviations in Tamil script)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21155s, gemini/gemini-3.5-flash 21140s, gemini/gemini-3-flash-preview 21140s, groq/openai/gpt-oss-120b 21140s, groq/qwen/qwen3.8-27b 1340s, groq/allam-2-7b 1366s) - tried again in the next round
+viral: caption - திருச்செங்கோட்டில் கே.எஸ்.ஆர். கல்லூரியில் புதிய ஆராய்ச்சி மையம் திறப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: every model is paused (groq/openai/gpt-oss-20b 1773s, gemini/gemini-3.6-flas
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  reel_script says the retirees 'protested against handing power board work to private firms' and the article supports this, but the reel_script omits that the protest was called to urge dropping privatisation of power board work (minor), and the reel_script omits the demand to change the power board split contract and insurance scheme implementation, plus family welfare fund delay (important demands missing)
+  slides_spec 'hl2' and the caption headline are fine, but the caption's trailing English line 'Namakkal retired power board staff protest against privatisation | Namakkal news' is a claim not supported as a separate fact only if it adds unsourced wording; it is a translation of the headline and is acceptable, so no problem here
+  reel_script says 'கிளைத் தலைவர் சின்னுசாமி' and the article says 'கிளை தலைவர்' - consistent, no problem
+  reel_script states the 65/70/75 age bonus demand as being for 'வயதானவர்களுக்கு' via slides; slides_spec line '65 வயதானவர்களுக்கு 5%' is consistent with the article, no problem
+claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: reel_script says the retirees 'protested against handing power board work to private firms' and the article supports this, but the reel_script omits that the protest was called to urge dropping privatisation of power board work (minor), and the reel_script omits the demand to change the power board split contract and insurance scheme implementation, plus family welfare fund delay (important demands missing)
+  fact-check: slides_spec 'hl2' and the caption headline are fine, but the caption's trailing English line 'Namakkal retired power board staff protest against privatisation | Namakkal news' is a claim not supported as a separate fact only if it adds unsourced wording; it is a translation of the headline and is acceptable, so no problem here
+  fact-check: reel_script says 'கிளைத் தலைவர் சின்னுசாமி' and the article says 'கிளை தலைவர்' - consistent, no problem
+  fact-check: reel_script states the 65/70/75 age bonus demand as being for 'வயதானவர்களுக்கு' via slides; slides_spec line '65 வயதானவர்களுக்கு 5%' is consistent with the article, no problem
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 50 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 108 words; need 55-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+hl1 shortened at a natural break: 'நாமக்கல்லில் மின்வாரிய ஓய்வு பெற்றோர் ஆர்ப்பாட்டம்' -> 'நாமக்கல்லில் பெற்றோர் ஆர்ப்பாட்டம்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21142s, gemini/gemini-3.5-flash 21127s, gemini/gemini-3-flash-preview 21127s, groq/openai/gpt-oss-120b 21127s, groq/qwen/qwen3.8-27b 1328s, groq/allam-2-7b 1353s) - tried again in the next round
+viral: caption - நாமக்கல்: தனியாரிடம் மின்வாரிய பணி கைவிடக்கோரி ஓய்வு பெற்றோர் ஆர்ப்பாட்டம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Officials inspect farmers' fields linked'
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0839","first":"RN-1442"}
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+writing [N]: உயர் கல்விக்கான ஊக்க ஊதிய நிலுவை தொகை உடனடியாக வழங்கக்கோரி க
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21133s, gemini/gemini-3.5-flash 21118s, gemini/ge
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 72 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 73 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: every model is paused (groq/openai/gpt-oss-20b 1724s, gemini/gemini-3.6-flash 21105s, gemini/gemini-3.5-flash 21090s, gemini/gemini-3-flash-preview 21090s, groq/openai/gpt-oss-120b 21090s, groq/qwen/qwen3.8-27b 1291s) - tried again in the next round
+viral: caption - நாமக்கல்: உயர் கல்வி ஊக்க ஊதிய நிலுவை வழங்கக்கோரி ஆசிரியர்கள் கண்டன ஆர்ப்பாட்டம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'New research centre opened at KSR Colleg'
+ok anthropic/claude-haiku-5-5
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0840","first":"RN-1443"}
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Namakkal: Retired power board staff prot'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0840","first":"RN-1444"}
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+writing [N]: லேம்ப் கூட்டுறவு சங்கம் இடமாற்றம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21055s, gemini/gemini-3.5-flash 21040s, gemini/ge
+writing [N]: மின் சிக்கன விழிப்புணர்வு பேரணி அமைச்சர் கொடியசைத்து துவக்கம
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: every model is paused (groq/openai/gpt-oss-20b 1672s, gemini/gemini-3.6-flash 21053s, gemini/gem
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3.6-flash 21048s, gemini/gemini-3.5-fla
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21047s, gemini/gemini-3.5-flash 21032s, gemini/gemini-3-flash-preview 21032s, groq/openai/gpt-oss-120b 21032s, groq/qwen/qwen3.8-27b 1232s, groq/allam-2-7b 1258s) - tried again in the next round
+viral: caption - சேந்தமங்கலத்தில் லேம்ப் கூட்டுறவு சங்கம் இடமாற்றம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 52 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: every model is paused (groq/openai/gpt-oss-20b 1658s, gemini/gemini-3.6-flas
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 2 anthropic/claude-haiku-5-5: 0 problems
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: every model is paused (groq/openai/gpt-oss-20b 1657s, gemini/gemini-3.6-flash 21039s, gemini/gemini-3.5-flash 21024s, gemini/gemini-3-flash-preview 21024s, groq/openai/gpt-oss-120b 21024s, groq/qwen/qwen3.8-27b 1224s) - tried again in the next round
+viral: caption - குமாரபாளையத்தில் மின் சிக்கன விழிப்புணர்வு பேரணி: அமைச்சர் கொடியசைத்து துவக்கம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+ok anthropic/claude-haiku-5-5
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Namakkal: Graduate teachers protest dema'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0841","first":"RN-1445"}
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'LAMP cooperative society in Senthamangal'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0842","first":"RN-1446"}
+imagegen (wide): black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+imagegen (wide): black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
+
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+carousel news: one wide picture made for 'Kumarapalayam power-saving awareness ral'
+bridge: 200 <!DOCTYPE html><html><head><script nonce="IrVbJdM7pfhhxZcqVjBUGA">window['ppConfig'] = {productName: '26981ed0d57bbad37e728ff58134270c', deleteIsEnforced:  false , sealIsEnforced:  false , heartbeatRate:  0.5 , periodicReportingRateMillis:  60000.0 , disableAllReporting:  false };(function(){'use st
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261223-0843","first":"RN-1447"}
+write_stories.yml started
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 3 news waiting in the queue (written in priority order)
-candidate filter: collected=2, already filed=1
-to write: 2 Rasipuram + 0 other district candidates (max 200 + 200 stories)
-daily maximum 30: 1 written today - this round writes at most 2 + 27
-candidates waiting: 2 Rasipuram, 0 Namakkal; time left 29 min
-try (R) manual=False: நாமகிரிப்பேட்டை அருகே பயங்கரம் வீட்டில் தனியாக வசித்த மூதாட்
-try (R) manual=False: மூதாட்டியை கொலை செய்து நகை, ரூ.1 லட்சம் கொள்ளை
-skip (R) similar to a filed story: மூதாட்டியை கொலை செய்து நகை, ரூ.1 லட்சம் கொள்ளை
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+write round: 14 news waiting in the queue (written in priority order)
+candidate filter: collected=12, already filed=2
+to write: 1 Rasipuram + 11 other district candidates (max 200 + 200 stories)
+daily maximum 30: 3 written today - this round writes at most 1 + 26
+candidates waiting: 1 Rasipuram, 11 Namakkal; time left 29 min
+try (N) manual=False: மாடியில் இருந்து விழுந்தவர் பலி
+try (N) manual=False: கழிவுநீர் சுத்திகரிப்பு நிலையத்திற்காக 200 ஆண்டு ஆலமரம் வெட்
+try (N) manual=False: பெண்களிடம் அட்டகாசம்: வாலிபர் கைது
+NOT filed (N) பெண்களிடம் அட்டகாசம்: வாலிபர் கைது: duplicate after write
+try (N) manual=False: பாண்டமங்கலம் அருகே குட்கா பொருள்கள் விற்றவா் கைது
+NOT filed (N) மாடியில் இருந்து விழுந்தவர் பலி: duplicate after write
+try (N) manual=False: அரசு பஸ் டிரைவரை தாக்கியவர் கைது
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 1, 'fal-ai/flux/schnell': 1})
 posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 0}, done={'R': 1, 'N': 0}, time left 28 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 1 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":1,"updated":0} 
-stories: 1
+try (N) manual=False: முட்டை விலை ரூ. 6.30-ஆக நீடிப்பு
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 2, 'fal-ai/flux/schnell': 2})
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 4, 'fal-ai/flux/schnell': 3})
+try (R) manual=False: உழவர் சந்தை விவசாயிகளின் வயல்களில் அதிகாரிகள் ஆய்வு
+try (N) manual=False: கே.எஸ்.ஆர்., கல்லூரியில் ஆராய்ச்சி மையம் அமைச்சர் விஸ்வநாதன்
+NOT filed (N) முட்டை விலை ரூ. 6.30-ஆக நீடிப்பு: stale: announced date 30 Aug has passed
+try (N) manual=False: தனியாரிடம் மின்வாரிய பணி கைவிடக்கோரி ஆர்ப்பாட்டம்
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 5, 'fal-ai/flux/schnell': 4})
+try (N) manual=False: உயர் கல்விக்கான ஊக்க ஊதிய நிலுவை தொகை உடனடியாக வழங்கக்கோரி க
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 6, 'fal-ai/flux/schnell': 5})
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 7, 'fal-ai/flux/schnell': 6})
+try (N) manual=False: மின் சிக்கன விழிப்புணர்வு பேரணி அமைச்சர் கொடியசைத்து துவக்கம
+try (N) manual=False: லேம்ப் கூட்டுறவு சங்கம் இடமாற்றம்
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 8, 'fal-ai/flux/schnell': 7})
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 9, 'fal-ai/flux/schnell': 8})
+carousel news (low-interest): wide picture for 'Kumarapalayam power-saving awareness ral'
+auto images: 1 of 1 stories ({'fal-ai/flux/dev': 9, 'fal-ai/flux/schnell': 9})
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 11}, done={'R': 1, 'N': 8}, time left 17 min
+carousel for 0 of 9 stories, the rest reel only
+filed: 1 Rasipuram + 8 Namakkal (targets 200 + 200)
+queue: 3 news waiting to be written
+write_stories.yml started
+All News sheet: {"ok":true,"added":0,"updated":12} 
+stories: 9
