@@ -1,10 +1,4 @@
-21:18:20 1 held news to fix: ['RN-1451']
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-ok gemini/gemini-3.6-flash (51s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  reel_script has 40 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  not grounded: only 34% of the words come from the article (e.g. கொலை, செய்யப்பட்ட, சம்பவம், நடந்துள்ளது, மர்ம); use the article's own words and facts
+22:03:13 1 held news to fix: ['RN-1451']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -17,13 +11,6 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (24s)
-attempt 2 gemini/gemini-3-flash-preview: 3 problems
-  hl2 is 35 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  not grounded: only 38% of the words come from the article (e.g. ஒருவரின், மர்ம, நபர்கள், சம்பவம், நடந்துள்ளது); use the article's own words and facts
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -33,31 +20,26 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message"
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22705 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22705 tokens, model takes 4096 - not sent
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  reel_script talks about the article instead of the news (கட்டுரை) - if the article has no real news, return an empty reel_script
-  not grounded: only 34% of the words come from the article (e.g. செய்யப்பட்டுள்ளார், அவரின், திருடப்பட்டுள்ளதாக, செய்தி, கூறுகிறது); use the article's own words and facts
-  known issue meta_article: script talks about the article instead of the news ('கட்டுரை') - rewrite so it does not happen again
-  known issue guilt_word_before_verdict: script calls a person guilty before any court verdict ('குற்றவாளி') - write கைது செய்யப்பட்டவர் / குற்றம் சாட்டப்பட்டவர் / மர்ம நபர்கள், and say who says it (போலீசார் தெரிவித்தனர்) - rewrite so it does not happen again
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  reel_script has 37 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  not grounded: only 34% of the words come from the article (e.g. கொல்லப்பட்டு, அவரின், காது, அறுக்கப்பட்டு, திருடப்பட்டதாகத்); use the article's own words and facts
 ok anthropic/claude-haiku-5-5
-claude answer not JSON (Expecting ',' delimiter: line 1 column 1863 (char 1862)); stop_reason=end_turn blocks=['text'] usage={'input_tokens': 1315, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 22727, 'cache_creation': {'ephemeral_5m_input_tokens': 0, 'ephemeral_1h_input_tokens': 0}, 'output_tokens': 1218, 'output_tokens_details': {'thinking_tokens': 0}, 'service_tier': 'standard', 'inference_geo': 'global', 'speed': 'standard'} head='{"tamil_headline": "ராசிபுரம் அருகே மூதாட்டி கொலை: தோடுடன் காதை அறுத்துச் சென்ற கொடூரம்", "english_headline": "Elderly woman murdered near Rasipuram; ear severed with earring taken", "category": "Crim'
-claude rewrite failed: Expecting ',' delimiter: line 1 column 1863 (char 1862)
+claude answer not JSON (Expecting ',' delimiter: line 1 column 2075 (char 2074)); stop_reason=end_turn blocks=['text'] usage={'input_tokens': 1157, 'cache_creation_input_tokens': 0, 'cache_read_input_tokens': 22727, 'cache_creation': {'ephemeral_5m_input_tokens': 0, 'ephemeral_1h_input_tokens': 0}, 'output_tokens': 1431, 'output_tokens_details': {'thinking_tokens': 0}, 'service_tier': 'standard', 'inference_geo': 'global', 'speed': 'standard'} head='{"tamil_headline": "ராசிபுரம் அருகே மூதாட்டி கொலை: தோடுடன் காதை அறுத்த கொடூரம்", "english_headline": "Elderly woman murdered near Rasipuram, ear cut and earrings taken, police probe", "category": "Cri'
+claude rewrite failed: Expecting ',' delimiter: line 1 column 2075 (char 2074)
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  slides must have 3 or 4 items
-  reel_script has 28 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  not grounded: only 29% of the words come from the article (e.g. கொலை, செய்யப்பட்டதாக, போலீசார், தெரிவித்தனர், பறிக்கப்பட்டதாக); use the article's own words and facts
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  not grounded: only 25% of the words come from the article (e.g. ஒருவர், கொலை, செய்யப்பட்ட, சம்பவம், அப்பகுதி); use the article's own words and facts
 ok anthropic/claude-haiku-5-5
 claude rewrite 4 anthropic/claude-haiku-5-5: 3 problems
   slides must have 3 or 4 items
-  reel_script has 42 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  not grounded: only 44% of the words come from the article (e.g. கொலை, செய்யப்பட்டதாக, போலீசார், தெரிவித்தனர், பறிக்கப்பட்டதாக); use the article's own words and facts
+  reel_script has 40 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  not grounded: only 33% of the words come from the article (e.g. ஒருவர், கொல்லப்பட்டார், அவரின், காது, அறுக்கப்பட்டு); use the article's own words and facts
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
-proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
-
-viral: caption - ராசிபுரம் அருகே மூதாட்டி கொடூரமாக கொலை: காதை அறுத்து தோடு திருட்டு
-21:20:07 RN-1451 NOT fixed (try 2 of 3 ): still held: held: voice script too short (40 words, needs 45+ for 40-45 s) - rewritten with every key fact
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21571s, gemini/gemini-3.5-flash 21571s, gemini/gemini-3-flash-preview 21572s, groq/openai/gpt-oss-120b 1772s, groq/qwen/qwen3.8-27b 1772s, groq/openai/gpt-oss-20b 1772s) - tried again in the next round
+viral: caption - ராசிபுரம் அருகே மூதாட்டி கொலை: தோடுடன் காதை அறுத்து கொடூரம்
+22:03:42 RN-1451 NOT fixed (try 3 of 3 ): still held: held: fact-check problems - not grounded: only 25% of the words come from the article (e.g. ஒருவர், கொலை, செய்யப்பட்ட, சம்பவம், அப்பகுதி)
