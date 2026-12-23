@@ -1355,6 +1355,19 @@ def district_wide(story):
     return any(w in head for w in DISTRICT_WORDS)
 
 
+def post_to_for(story, area):
+    """the page(s) of a news. owner 23 Dec (poster/config.json "collab_with"): a news of Rasipuram town or near it is filed
+    Rasipuram-first (Rasipuram 360 posts it, Namakkal 360 is the collaborator); district-wide news stays Namakkal 360's"""
+    sys.path.insert(0, str(HERE.parent / "poster"))
+    import post
+    near = bool(post.collab_with()) and post.near_rasipuram({"headline_ta": story.get("tamil_headline"), "headline_en": story.get("english_headline"),
+                                                             "location": story.get("location")})
+    wide = district_wide(story) and not near
+    if (area == "R" or near) and not (wide and post.collab_with()):
+        return "Rasipuram 360 (collab: Namakkal 360)"
+    return "Namakkal 360 (collab: Rasipuram 360)" if wide else "Namakkal 360"
+
+
 def instagram_recent(log=None):
     """headlines of what both Instagram pages ALREADY show (last 50 posts each), as sheet-like rows, so nothing already posted is written or posted again"""
     rows = []
@@ -1707,12 +1720,7 @@ def main():
                 # Rasipuram news: Rasipuram 360 post (Rasipuram logo), Namakkal 360 invited as collaborator.
                 # District-wide news (Collector / government announcements, district jobs, schemes, camps ...): Namakkal 360 post (Namakkal logo),
                 # Rasipuram 360 invited as collaborator - people in Rasipuram need it too. Every other district news: Namakkal 360 only.
-                if area == "R":
-                    story["post_to"] = "Rasipuram 360 (collab: Namakkal 360)"
-                elif district_wide(story):
-                    story["post_to"] = "Namakkal 360 (collab: Rasipuram 360)"
-                else:
-                    story["post_to"] = "Namakkal 360"
+                story["post_to"] = post_to_for(story, area)
                 story["_area"], story["_score"] = area, n["score"]
                 out.append(story)
                 recent.append({"headline_ta": story["tamil_headline"], "source": art["url"], "reel_script": story.get("reel_script") or "",      # 30 Oct RN-214 = RN-209,

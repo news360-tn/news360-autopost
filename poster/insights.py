@@ -290,6 +290,9 @@ def main():
                 print(page, f"read {reads} posts this run - the older ones follow next run")
                 break
             row = read_row(i, page, tok, hist.get(i["id"]), now)
+            prev = hist.get(i["id"]) or {}
+            if row and prev.get("page") not in (None, page) and prev.get("reach") is not None:
+                row = None      # owner 23 Dec: a collaboration post is in both pages' feeds - the numbers stay with the page that read them
             if row:
                 hist[i["id"]] = row
                 reads += 1

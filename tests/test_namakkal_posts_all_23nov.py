@@ -1,4 +1,5 @@
-"""owner 23 Nov: every Namakkal-district news is posted by Namakkal 360; only a Rasipuram-area news invites Rasipuram 360 as
+"""owner 23 Dec: a Rasipuram-area news is posted by Rasipuram 360 with Namakkal 360 as collaborator.
+owner 23 Nov: every Namakkal-district news is posted by Namakkal 360; only a Rasipuram-area news invites Rasipuram 360 as
 collaborator; Rasipuram 360 never posts on its own (news, rasipalan, gold); Facebook only on the Namakkal page."""
 import sys
 import unittest
@@ -16,7 +17,7 @@ class NamakkalPostsAll(unittest.TestCase):
         for pt in ("Namakkal 360 (collab: Rasipuram 360)", "Namakkal 360", ""):
             self.assertEqual(post.pages_of({"post_to": pt}), ["namakkal"], pt)
         for pt in ("Rasipuram 360 (collab: Namakkal 360)", "Rasipuram 360 + Namakkal 360"):      # owner 20 Dec: Rasipuram 360 posts it too
-            self.assertEqual(post.pages_of({"post_to": pt}), ["namakkal", "rasipuram"], pt)
+            self.assertEqual(post.pages_of({"post_to": pt}), ["rasipuram"], pt)      # owner 23 Dec: Namakkal 360 collaborates
 
     def test_only_rasipuram_news_invites_rasipuram(self):
         self.assertEqual(post.collab_page({"post_to": "Rasipuram 360 (collab: Namakkal 360)"}, "namakkal"), "")      # owner 20 Dec: no collaboration for news

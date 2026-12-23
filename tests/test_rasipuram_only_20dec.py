@@ -4,7 +4,8 @@ town, its municipality, its taluk villages - no Salem towns, no district-wide ne
 own 20; the collection searches Rasipuram municipality / town panchayat news. Later the same day: Namakkal 360 posts as before
 (Rasipuram 360 collaborates); a Rasipuram news Namakkal 360 does not post goes on Rasipuram 360 alone, at most 5 a day.
 Then ("Rasipuram has its own followers"): no collaboration for news; every Rasipuram-area news is posted on Rasipuram 360 itself
-(its own post), at most 20 a day, and Namakkal 360 posts as before."""
+(its own post), at most 20 a day, and Namakkal 360 posts as before.
+owner 23 Dec: Rasipuram 360 alone posts it and invites Namakkal 360 as collaborator (tests/test_collab_rasipuram_23dec.py)."""
 import json
 import sys
 import tempfile
@@ -55,14 +56,14 @@ class RasipuramOnly20Dec(unittest.TestCase):
         self.assertFalse(post.near_rasipuram({"headline_ta": "ராசிபுரம், திருச்செங்கோடு பகுதிகளில் கனமழை"}))      # district-wide
         self.assertFalse(post.near_rasipuram({"headline_ta": "நாமக்கல் மாவட்டத்தில் ராசிபுரம் உள்பட 5 இடங்களில் முகாம்"}))
 
-    def test_no_collaboration_for_news(self):      # owner 20 Dec: "Namakkal district no collab for news"
+    def test_only_the_rasipuram_post_invites(self):      # owner 23 Dec
         self.assertEqual("", post.collab_page(RASI, "namakkal"))
-        self.assertEqual("", post.collab_page(RASI, "rasipuram"))
+        self.assertEqual("namakkal", post.collab_page(RASI, "rasipuram"))
 
-    def test_rasipuram_news_on_both_pages_separately(self):      # owner 20 Dec: Rasipuram 360 has its own followers
-        self.assertEqual(["namakkal", "rasipuram"], post.pages_of(RASI))      # Sheet target (post_to) last
+    def test_rasipuram_news_on_rasipuram_only(self):      # owner 23 Dec: one post, Namakkal 360 is the collaborator
+        self.assertEqual(["rasipuram"], post.pages_of(RASI))
         near = {"story_id": "RN-3", "headline_ta": "வெண்ணந்தூர் அருகே விபத்து", "post_to": "Namakkal 360"}
-        self.assertEqual(["rasipuram", "namakkal"], post.pages_of(near))
+        self.assertEqual(["rasipuram"], post.pages_of(near))
         self.assertEqual(["namakkal"], post.pages_of(NAM))      # a district news never goes to Rasipuram 360
         self.assertEqual(["namakkal"], post.pages_of({"headline_ta": "நாமக்கல் மாவட்டத்தில் ராசிபுரம் உள்பட 5 இடங்களில் முகாம்"}))
 
@@ -83,14 +84,15 @@ class RasipuramOnly20Dec(unittest.TestCase):
             ts.assert_not_called()
             self.assertTrue(post.rasipuram_solo_off())
             self.assertEqual(["namakkal"], post.pages_of(RASI))      # Namakkal 360 still posts it
-            self.assertEqual(["namakkal", "rasipuram"], post.pages_of(dict(RASI, reel_link="இராசிபுரம் 360: https://x")))
+            # posted on Rasipuram 360 with the invite: never a second post on Namakkal 360
+            self.assertEqual(["rasipuram"], post.pages_of(dict(RASI, reel_link="இராசிபுரம் 360: https://x")))
         tomorrow = datetime.fromtimestamp(datetime.now(timezone.utc).timestamp() + 86400, timezone.utc)
         with mock.patch.object(post, "CACHE", self.dir):
             self.assertEqual("", post.rasipuram_solo_off(tomorrow))
 
     def test_second_page_is_not_a_duplicate_of_the_first(self):
         calls = []
-        with mock.patch.object(post, "page_done", return_value=False), mock.patch.object(post, "limit_reached", return_value=False), \
+        with mock.patch.dict(post.CONFIG, {"collab_with": ""}), mock.patch.object(post, "page_done", return_value=False), mock.patch.object(post, "limit_reached", return_value=False), \
                 mock.patch.object(post, "cap_wait", return_value=""), \
                 mock.patch.object(post, "ig_duplicate", side_effect=lambda r, p: "dup" if p in calls else ""), \
                 mock.patch.object(post, "run_story_page", side_effect=lambda r, p: calls.append(p) or [("reel", p)]):

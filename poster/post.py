@@ -294,7 +294,14 @@ def is_rasipuram_news(row):
 def pages_of(row):
     """owner 23 Nov: EVERY Namakkal-district news is posted by Namakkal 360 (its logo, follow line and account). owner 20 Dec (Rasipuram 360
     has its own followers): a Rasipuram-area news is ALSO posted on Rasipuram 360 directly - its own post, logo and follow line, no
-    collaboration (rasipuram_direct); Namakkal 360 posts as before"""
+    collaboration (rasipuram_direct); Namakkal 360 posts as before.
+    owner 23 Dec (config "collab_with"): a Rasipuram-area news is posted ONLY by Rasipuram 360 with Namakkal 360 invited as collaborator
+    (collab_route); both pages post it only when that cannot work (collab state "own")"""
+    if collab_with():
+        if collab_route(row):
+            return ["rasipuram"]
+        if collab_state(row.get("story_id")).get("mode") != "own":
+            return ["namakkal"]
     if not rasipuram_direct(row):
         return ["namakkal"]
     # the Sheet (apps_script targets_) calls a row Posted once the FIRST page of post_to has it: that page goes LAST, so the other one
@@ -359,6 +366,221 @@ def rasipuram_direct(row, now=None):
         return False
 
 
+COLLAB_DIR = ROOT / "poster" / "collab_state"      # owner 23 Dec: one file per collaboration news (committed by post.yml)
+ACCEPT_WAITS = (0, 5, 10, 15, 20)      # seconds between the tries right after publishing: the invite may take a while to appear
+ACCEPT_ALERT_AFTER = 6      # failed rounds (the post job, then each 5-minute check) before the owner is told to tap Accept
+OWED_HOURS = 24      # how long Namakkal 360's own copy stays owed after Rasipuram 360 posted without it
+
+
+def collab_with():
+    """owner 23 Dec: the account Rasipuram 360 invites on its news (config "collab_with"); '' = off, both pages post separately"""
+    return str(CONFIG.get("collab_with") or "").strip()
+
+
+def _collab_file(sid):
+    return COLLAB_DIR / (re.sub(r"[^\w.-]", "_", str(sid)) + ".json")
+
+
+def collab_state(sid):
+    try:
+        return json.loads(_collab_file(sid).read_text(encoding="utf-8")) if sid else {}
+    except Exception:
+        return {}
+
+
+def collab_save(sid, st):
+    try:
+        st.setdefault("story", sid)
+        st.setdefault("at", datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        COLLAB_DIR.mkdir(parents=True, exist_ok=True)
+        _collab_file(sid).write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:
+        log("collaboration record not saved:", str(e)[:120])
+
+
+def _collab_age_h(st):
+    try:
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(st["at"])).total_seconds() / 3600
+    except Exception:
+        return 0.0
+
+
+def district_tagged(row):
+    """post_to "Namakkal 360 (collab: Rasipuram 360)": the writer filed it as district-wide news - never a collaboration news"""
+    t = (row.get("post_to") or "").lower()
+    return "namakkal" in t and "rasipuram" in t and not is_rasipuram_news(row)
+
+
+def _single_rasipuram_post(sid):
+    """Rasipuram 360 posted this news on its own (no invite) before the collaboration rule: Namakkal 360 still posts its copy"""
+    try:
+        return any(not json.loads(f.read_text(encoding="utf-8")).get("collab") for f in POSTED_DIR.glob(f"*-rasipuram-{sid}.json"))
+    except Exception:
+        return False
+
+
+def collab_route(row, now=None):
+    """owner 23 Dec: True = Rasipuram 360 alone posts this news and invites Namakkal 360. False = not a collaboration news, or Rasipuram
+    360 cannot post it now (day's maximum, failed today, paused) - then Namakkal 360 posts it as usual. Once an invite went out it
+    stays True: Namakkal 360 never posts that news a second time."""
+    if not collab_with():
+        return False
+    sid = row.get("story_id")
+    mode = collab_state(sid).get("mode")
+    if mode:
+        return mode == "collab"
+    reel = str(row.get("reel_link") or "")
+    if LABEL["namakkal"] in reel or row.get("namakkal_link"):
+        return False
+    try:
+        if district_tagged(row) or not is_rasipuram_area(row):
+            return False
+        if LABEL["rasipuram"] in reel or row.get("rasipuram_link"):
+            return not _single_rasipuram_post(sid)      # posted there already: never posted again on Namakkal 360
+        if rasipuram_daily_max() <= 0 or rasipuram_solo_off(now):
+            return False
+        if not is_power_cut(row) and news_today("rasipuram", now) >= rasipuram_daily_max():
+            return False
+        return not (LIMIT.get("rasipuram") or (ig_paused("rasipuram") and ig_pause_kind("rasipuram") != "retry"))
+    except Exception as e:
+        log("collaboration route not read (Namakkal 360 posts it):", str(e)[:120])
+        return False
+
+
+def _ig_page_token(page):
+    return bridge_get("token", page=page)["token"]
+
+
+_PROBE = {}
+
+
+def invites_readable():
+    """owner 23 Dec: asked once a run, before publishing - can Namakkal 360's collaboration invites be read (and so accepted)?"""
+    if "ok" not in _PROBE:
+        try:
+            import collab
+            collab.invites("namakkal", "GET", ig_token=_ig_page_token)
+            _PROBE["ok"] = True
+        except Exception as e:
+            _PROBE["ok"] = False
+            log("Namakkal 360's collaboration invites cannot be read - both pages post this news themselves:", str(e)[:300])
+    return _PROBE["ok"]
+
+
+def collab_sent(sid, media_id, ok, final=True):
+    """right after publishing: ok = the invite went out with the post; else (final) Instagram refused it and Namakkal 360 posts its own"""
+    if COLLAB != "namakkal" or DRY:
+        return
+    st = collab_state(sid)
+    if ok:
+        st["mode"] = "collab"
+        st.setdefault("media", {}).setdefault(str(media_id), {"tries": 0})
+    elif final and st.get("mode") != "collab":
+        st.update(mode="own", why="Instagram refused the invite")
+        log(f"{sid}: posted without the invite - {LABEL['namakkal']} posts its own copy")
+    else:
+        return
+    collab_save(sid, st)
+
+
+def _collab_mark(media_id, **values):
+    for f in COLLAB_DIR.glob("*.json") if COLLAB_DIR.exists() else []:
+        try:
+            st = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        m = (st.get("media") or {}).get(str(media_id))
+        if m is not None:
+            m.update(values)
+            collab_save(st.get("story") or f.stem, st)
+
+
+def owner_alert(subject, text):
+    alert(subject, text)
+    try:
+        import html as _h
+        import promo
+        promo.hub_post("digest", {"subject": f"[NEWS360] {subject}"[:180], "text": text,
+                                  "html": "<pre style='white-space:pre-wrap;font-family:Arial,sans-serif;font-size:14px'>" + _h.escape(text) + "</pre>"})
+    except Exception as e:
+        log("alert e-mail not sent:", str(e)[:200])
+
+
+def collab_retry():
+    """check job: invites Namakkal 360 has not accepted yet are tried again (the news is never posted a second time); after
+    ACCEPT_ALERT_AFTER failed rounds the owner is e-mailed once. Records older than 4 days are removed."""
+    for f in list(COLLAB_DIR.glob("*.json")) if COLLAB_DIR.exists() else []:
+        try:
+            st = json.loads(f.read_text(encoding="utf-8"))
+            if _collab_age_h(st) > 96:
+                f.unlink()
+                continue
+            waiting = {mid: m for mid, m in (st.get("media") or {}).items() if not m.get("accepted")}
+            if not waiting or _collab_age_h(st) > 48:
+                continue
+            import collab
+            for mid, m in waiting.items():
+                try:
+                    listed = ""
+                    try:
+                        data = (collab.invites("namakkal", "GET", ig_token=_ig_page_token) or {}).get("data") or []
+                        listed = "" if any(str(i.get("media_id") or i.get("id")) == mid for i in data) else " (not in the invite list)"
+                    except Exception as e:
+                        listed = f" (invite list not readable: {str(e)[:100]})"
+                    collab.accept("namakkal", mid, ig_token=_ig_page_token)
+                    m["accepted"] = True
+                    log(f"{LABEL['namakkal']} accepted the collaboration (later run): {st.get('story')}")
+                except Exception as e:
+                    m["tries"] = int(m.get("tries", 0)) + 1
+                    log(f"collaboration of {st.get('story')} still not accepted{listed}, try {m['tries']}:", str(e)[:200])
+                    if m["tries"] >= ACCEPT_ALERT_AFTER and not m.get("alerted"):
+                        m["alerted"] = True
+                        owner_alert(f"Tap Accept on Namakkal 360: {st.get('story')}",
+                                    f"Rasipuram 360 posted the news {st.get('story')} and invited Namakkal 360 as collaborator, but the automatic "
+                                    f"accept failed {m['tries']} times{listed}: {str(e)[:200]}\n\nOpen Instagram as namakkal360.official, open the "
+                                    "collaboration request (notifications / messages) and tap Accept. The news is not posted a second time.")
+            collab_save(st.get("story") or f.stem, st)
+        except Exception as e:
+            log("collaboration retry skipped:", f.name, str(e)[:150])
+
+
+def with_owed(rows):
+    """the Sheet calls a "Rasipuram 360 (...)" row Posted once Rasipuram 360 has it: when Namakkal 360 still owes its own copy (invite
+    refused, or its post waited), the row kept in the collaboration record is put back in the queue"""
+    have = {r.get("story_id") for r in rows}
+    for f in sorted(COLLAB_DIR.glob("*.json")) if COLLAB_DIR.exists() else []:
+        try:
+            st = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        r = st.get("row")
+        if r and not st.get("done") and r.get("story_id") not in have and _collab_age_h(st) < OWED_HOURS:
+            rows = rows + [dict(r)]
+    return rows
+
+
+def collab_owed(row, links):
+    """own mode, after this run: remember the row while Namakkal 360 still has to post it (links = {page: [(kind, link)]} of this run)"""
+    sid = row.get("story_id")
+    st = collab_state(sid)
+    if st.get("mode") != "own" or DRY:
+        return
+    snap = dict(row)
+    for pg, res in links.items():
+        for kind, link in res:
+            if kind == "reel":
+                snap["reel_link"] = "\n".join(x for x in (snap.get("reel_link"), f"{LABEL[pg]}: {link}") if x)
+            elif kind == "carousel":
+                snap[pg + "_link"] = link
+    if page_done(snap, "namakkal"):
+        if st.pop("row", None) is not None:
+            st["done"] = True
+            collab_save(sid, st)
+    elif links.get("rasipuram"):
+        st["row"] = snap
+        collab_save(sid, st)
+
+
 def near_rasipuram(row):
     """owner 26 Nov: news that is ABOUT or NEAR Rasipuram (config.json "collab_near_words": Rasipuram and the towns around it) invites
     Rasipuram 360 as collaborator, the owner accepts it. Matched on the headline and the location only (the story's subject)."""
@@ -381,8 +603,9 @@ OTHER_TOWNS = re.compile(r"திருச்செங்கோ|குமார�
 def collab_page(row, page):
     """owner 23 Nov - 20 Dec: Rasipuram 360 was invited as collaborator on Rasipuram-area news. owner 20 Dec (Rasipuram 360 has its own
     followers): no collaboration for news any more - Rasipuram 360 posts its news itself (pages_of / rasipuram_direct). The daily
-    rasipalan and gold rate keep their group collaboration (poster/collab.py)"""
-    return ""
+    rasipalan and gold rate keep their group collaboration (poster/collab.py).
+    owner 23 Dec: Rasipuram 360's post of a Rasipuram-area news invites Namakkal 360 (collab_route)"""
+    return "namakkal" if page == "rasipuram" and collab_route(row) else ""
 
 
 def backend_format(row):
@@ -2331,6 +2554,8 @@ def collab_user():
     """the account invited as collaborator: Namakkal 360 on Rasipuram 360 posts, Rasipuram 360 on district-wide Namakkal 360 posts"""
     if COLLAB == "rasipuram":
         return CONFIG.get("collab_username", "rasipuram360.official")
+    if COLLAB == "namakkal" and collab_with():
+        return collab_with()
     return CONFIG.get("collab_namakkal_username", "namakkal360.official")
 
 
@@ -2338,12 +2563,20 @@ def accept_collab(page, mid):
     """owner 23 Nov / 10 Dec: the invited page (Rasipuram 360) accepts the collaboration itself so the news shows on both pages.
     poster/collab.py: Meta accepts it only with the page's Facebook login (FB_PAGE_ID_<PAGE> / FB_TOKEN_<PAGE>); the Instagram
     login is tried after it. Best effort - never raises; when Meta refuses, the owner accepts it in the page's app."""
-    try:
-        import collab
-        collab.accept(page, mid, ig_token=lambda pg: bridge_get("token", page=pg)["token"])
-        log(f"{LABEL.get(page, page)} accepted the collaboration")
-    except Exception as e:
-        log(f"collaboration not accepted automatically (accept it in the {LABEL.get(page, page)} app):", str(e)[:300])
+    err = ""
+    for wait in (ACCEPT_WAITS if page == "namakkal" else (0,)):      # owner 23 Dec: the invite may take a few seconds to appear
+        if wait:
+            time.sleep(wait)
+        try:
+            import collab
+            collab.accept(page, mid, ig_token=_ig_page_token)
+            log(f"{LABEL.get(page, page)} accepted the collaboration")
+            _collab_mark(mid, accepted=True)
+            return
+        except Exception as e:
+            err = str(e)[:300]
+    log(f"collaboration not accepted automatically (accept it in the {LABEL.get(page, page)} app):", err)
+    _collab_mark(mid, tries=1)
 
 
 def label_refused(e):
@@ -3185,6 +3418,7 @@ def still_needed(sid, page, kind):
         except Exception as e:      # owner 2 Nov (review): without the Sheet we cannot know it is not posted yet - wait for the next run
             log("Sheet not readable right before publishing - waits for the next run:", str(e)[:120])
             return False
+    rows = with_owed(rows)
     r = next((x for x in rows if x.get("story_id") == sid), None)
     if r is not None and kind == "reel":
         global ALL_ROWS
@@ -3530,7 +3764,7 @@ def _ig_dup_for_check(row, page):
     try:
         if json.loads(row.get("slides_spec") or "{}").get("ready_reel") or row.get(page + "_link") or row.get("reel_link"):
             return ""
-        return ig_duplicate(row, page)
+        return ig_duplicate(row, page) or (ig_duplicate(row, "namakkal") if page == "rasipuram" and collab_route(row) else "")
     except Exception:
         return ""
 
@@ -3711,7 +3945,13 @@ def manual_email(row, sid, media, caption):
 def run_story(row):
     """every page named in post_to gets its own carousel + reel (own logo and follow line), one page after the other"""
     done, here = [], set()      # here: pages this story was posted on in this run (owner 20 Dec: Namakkal 360 and Rasipuram 360 each post it)
-    for pg in pages_of(row):
+    original, links = dict(row), {}
+    if collab_route(row) and not DRY and not PREBUILD and not MANUAL:      # owner 23 Dec
+        limit_reached("rasipuram")      # Rasipuram 360 at Instagram's limit: the news goes on Namakkal 360 instead
+        if collab_route(row) and not collab_state(row.get("story_id")) and not page_done(row, "rasipuram") and not invites_readable():
+            collab_save(row.get("story_id"), {"mode": "own", "why": "Namakkal 360's invites cannot be read"})
+    todo = list(pages_of(row))
+    for pg in todo:      # grows when Rasipuram 360's post went out without the invite
         if page_done(row, pg):
             continue
         try:
@@ -3736,7 +3976,12 @@ def run_story(row):
         res = run_story_page(row, pg) or []
         if res:
             here.add(pg)
+            links[pg] = [x for x in res if x[0] in ("reel", "carousel")]
         done += res
+        if pg == "rasipuram" and collab_state(row.get("story_id")).get("mode") == "own":
+            collab_owed(original, links)      # recorded before Namakkal 360's copy is built: a job that dies there loses nothing
+            todo += [p for p in pages_of(row) if p not in todo]
+    collab_owed(original, links)
     return done
 
 
@@ -3769,6 +4014,7 @@ def run_ready_reel(row, page):
         mid, link, collab_ok, why = publish_reel(token, url, caption, bool(COLLAB), "")
         log("ready reel posted", sid, link)
         record_posted(sid, row, link, "ready reel", mid, caption)      # owner 21 Nov: for the posted report
+        collab_sent(sid, mid, collab_ok)
         if collab_ok and COLLAB:
             accept_collab(COLLAB, mid)      # owner 10 Dec
         try:
@@ -4081,6 +4327,7 @@ def run_story_page(row, page):
                 mid, link, collab_ok, why = publish_carousel(token, urls, caption, collab, (row.get('headline_en') or '')[:200] + (' - Rasipuram 360 news' if PAGE == 'rasipuram' else ' - Namakkal 360 news'))
                 c_published = True
                 log("carousel posted", sid, link)
+                collab_sent(sid, mid, collab_ok, final=not need_reel)
                 USED[PAGE] = USED.get(PAGE, 0) + 1
                 bridge_post("posted", {"row": row["row"], "page": PAGE, "kind": "carousel", "permalink": link, "media_id": mid,
                                        "media_urls": urls, "caption": caption, "slides": len(urls), "collab": collab_ok, "checks": note,
@@ -4131,6 +4378,7 @@ def run_story_page(row, page):
                 published = True
                 log("reel posted", sid, link)
                 record_posted(sid, row, link, "reel", mid, caption)      # owner 21 Nov: for the posted report
+                collab_sent(sid, mid, collab_ok)
                 if PROMO_NOW:      # owner 20 Nov: counted for the promotion's reels-a-day limit
                     import promo
                     promo.mark_used(PROMO_NOW, PAGE, sid)
@@ -4828,6 +5076,7 @@ def main():
         except Exception as e:      # owner 13 Dec: the Apps Script bridge timed out / answered 500 after its retries - nothing posted this run, no crash
             log("bridge queue not available - nothing posted this run (the next run tries again):", str(e)[:200])
             rows = []
+        rows = with_owed(rows)      # owner 23 Dec
         ALL_ROWS = list(rows)
         try:      # recent rows of the Sheet (already posted ones included) so the same news is never posted twice
             ALL_ROWS += [r for r in bridge_get("recent").get("rows", []) if r.get("story_id") not in {x.get("story_id") for x in rows}]
@@ -4841,6 +5090,8 @@ def main():
         n = len(pick_all(rows))
     READY_N[0] = n      # owner 14 Dec: the gap is checked again right before publishing (still_needed)
     if mode == "check":
+        if not DRY and not PREBUILD:
+            collab_retry()      # owner 23 Dec: invites Namakkal 360 has not accepted yet
         story_catchup()      # owner 1 Nov: no post without its story
         facebook_catchup()      # owner 21 Nov: every news that is on Instagram also goes to Facebook
         if CONFIG.get("owner_emails", True):      # owner 27 Nov: no manual work - config.json owner_emails false = no Facebook-share e-mail

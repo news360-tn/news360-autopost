@@ -210,7 +210,8 @@ def build(req, collect, writer, recent):
     if not story:
         return None, why
     if pages() == ["namakkal"] and hasattr(collect, "district_wide"):      # the Namakkal repository's own rule (collect.py main)
-        story["post_to"] = "Namakkal 360 (collab: Rasipuram 360)" if collect.district_wide(story) else "Namakkal 360"
+        story["post_to"] = collect.post_to_for(story, "") if hasattr(collect, "post_to_for") else (
+            "Namakkal 360 (collab: Rasipuram 360)" if collect.district_wide(story) else "Namakkal 360")
     own = bool(str(req.get("text") or "").strip() or str(req.get("details") or "").strip())
     fmt = str(req.get("format") or "reel").lower()      # reel (normal) | post (one poster) | carousel (2 or more slides)
     story["note"] = (f"manual BACKEND news {req['id']} by {str(req.get('by') or '')[:40]}" +

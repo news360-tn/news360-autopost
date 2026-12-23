@@ -39,3 +39,4 @@ def _media_host_state(monkeypatch, tmp_path):
     if mod is not None:
         monkeypatch.setattr(mod, "ALERT_FILE", tmp_path / ".post_alert", raising=False)
         monkeypatch.setattr(mod, "AUTOIMG_DIR", tmp_path / "_autoimg", raising=False)
+        monkeypatch.setattr(mod, "COLLAB_DIR", tmp_path / "collab_state", raising=False)

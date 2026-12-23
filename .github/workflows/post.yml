@@ -121,7 +121,7 @@ jobs:
           git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
           if grep -q "ready to post: [1-9]" .last_check 2>/dev/null || [ "$(date -u +%M)" -lt 5 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then git add -f .last_check && git commit -qm "check log" || true; fi
           # owner 1 Nov: the list of posts already shared to the story (never twice) is saved after every check
-          [ -f poster/story_shared.json ] && git add -f poster/story_shared.json; for f in poster/prebuilt/_ig_paused_*.json poster/prebuilt/_direct_*.json; do [ -f "$f" ] && git add -f "$f"; done; [ -d poster/fb_posted ] && git add -f poster/fb_posted; [ -d poster/expired ] && git add -f poster/expired; [ -f poster/manual_sent.json ] && git add -f poster/manual_sent.json; [ -f poster/dashboard_status.json ] && git add -f poster/dashboard_status.json; [ -d poster/yt_uploaded ] && git add -f poster/yt_uploaded; [ -d poster/prebuilt/_autoimg ] && git add -f poster/prebuilt/_autoimg; [ -f poster/prebuilt/_cloudinary_full.json ] && git add -f poster/prebuilt/_cloudinary_full.json; git diff --cached --quiet || git commit -qm "stories shared / Instagram pause" || true      # owner 21 Nov: a pause made by the story catch-up is kept too
+          [ -f poster/story_shared.json ] && git add -f poster/story_shared.json; for f in poster/prebuilt/_ig_paused_*.json poster/prebuilt/_direct_*.json; do [ -f "$f" ] && git add -f "$f"; done; [ -d poster/fb_posted ] && git add -f poster/fb_posted; [ -d poster/expired ] && git add -f poster/expired; [ -f poster/manual_sent.json ] && git add -f poster/manual_sent.json; [ -f poster/dashboard_status.json ] && git add -f poster/dashboard_status.json; [ -d poster/yt_uploaded ] && git add -f poster/yt_uploaded; [ -d poster/prebuilt/_autoimg ] && git add -f poster/prebuilt/_autoimg; [ -f poster/prebuilt/_cloudinary_full.json ] && git add -f poster/prebuilt/_cloudinary_full.json; [ -d poster/collab_state ] && git add -f poster/collab_state; git diff --cached --quiet || git commit -qm "stories shared / Instagram pause" || true      # owner 21 Nov: a pause made by the story catch-up is kept too
           bash tools/push_state.sh || true
       - name: Facebook - try failed reels again (at most 2 more times, within 24 h)
         if: always() && env.BRIDGE_URL != '' && env.DRY_RUN == ''
@@ -271,6 +271,7 @@ jobs:
           if [ -n "$(ls poster/prebuilt 2>/dev/null)" ]; then
             git add -f poster/prebuilt && git commit -qm "prebuilt ${{ matrix.story }}" || true
           fi
+          if [ -d poster/collab_state ]; then git add -f poster/collab_state && git commit -qm "collab ${{ matrix.story }}" || true; fi      # owner 23 Dec
           if [ -f poster/manual_sent.json ]; then git add -f poster/manual_sent.json && git commit -qm "manual post e-mail ${{ matrix.story }}" || true; fi      # owner 22 Nov
           if [ -n "$(ls poster/posted 2>/dev/null)" ]; then git add -f poster/posted && git commit -qm "posted ${{ matrix.story }}" || true; fi      # owner 21 Nov: read by the posted report
           # owner 2 Nov: the Facebook record (posted / failed) - a reel is never posted to Facebook twice
