@@ -1,13 +1,143 @@
 held power cuts that never posted do not count as filed: ['RN-1351']
+writing [R]: ஏரிக்கரை அருகில் இறைச்சிக்கழிவுகள் அகற்றம் - Dinakaran
+writing [R]: மல்லசமுத்திரத்தில் ரூ.1.11 லட்சத்திற்கு பருத்தி ஏலம் - Dinak
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+skip groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b: prompt ~22640 tokens, model takes 8000 - not sent
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
+too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22531 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22531 tokens, model takes 4096 - not sent
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok anthropic/claude-haiku-5-5
+claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  source/outlet name or link appears: தினகரன்
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3.6-flash 21590s, gemini/gemini-3.5-fla
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 1 problems
+  The reel_script and slides_spec state the auction was held on December 23 (டிசம்பர் 23), but the article gives only the dateline 'டிச.24' and says the auction was 'நேற்று' (yesterday), which would make it December 23; this date is not explicitly stated in the article body, so it is an unsupported specific date claim. Additionally, the reel_script says the auction was held 'டிசம்பர் 23ஆம் தேதி' while the article only says 'நேற்று' relative to the December 24 dateline.
+claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
+  fact-check: The reel_script and slides_spec state the auction was held on December 23 (டிசம்பர் 23), but the article gives only the dateline 'டிச.24' and says the auction was 'நேற்று' (yesterday), which would make it December 23; this date is not explicitly stated in the article body, so it is an unsupported specific date claim. Additionally, the reel_script says the auction was held 'டிசம்பர் 23ஆம் தேதி' while the article only says 'நேற்று' relative to the December 24 dateline.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2651 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2651 tokens, model takes 4096 - not sent
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
+  reel_script has 72 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The reel_script's first sentence says waste was 'கொட்டப்பட்டன' (dumped) near the lake, which is a fair paraphrase, but the reel_script's opening line places the dumping at 'ஏரிக்கரையில' (on the lake bank), while the article says the waste was on the roadside near the lake bank (சாலையோரத்தில ... அருகில்); this is a location mismatch.
+  The slides_spec 'மக்கள் கருத்து' slide and caption attribute the satisfaction to 'பொதுமக்கள்', which matches the article, but the slide line 'மேல்முகம் ஊராட்சி, மல்லசமுத்திரம்' is placed under the public-opinion heading, mixing the location fact into a sentence about public reaction.
+  The caption says 'உடனடியாக நடவடிக்கை எடுத்தது' (acted immediately), but the article says the panchayat acted after the news was published without explicitly stating 'immediately' for the cleanup timing; the immediacy claim is an embellishment, although the article does say 'உடனடியாக' for the removal itself, so this is minor.
+  The reel_script's second sentence says the waste was dumped by 'மர்ம நபர்கள்' at night, which the article supports, but the reel_script's 'தகவல் உள்ளது' framing is an added hedge not in the article, not a factual error but a shift in certainty.
+claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The reel_script's first sentence says waste was 'கொட்டப்பட்டன' (dumped) near the lake, which is a fair paraphrase, but the reel_script's opening line places the dumping at 'ஏரிக்கரையில' (on the lake bank), while the article says the waste was on the roadside near the lake bank (சாலையோரத்தில ... அருகில்); this is a location mismatch.
+  fact-check: The slides_spec 'மக்கள் கருத்து' slide and caption attribute the satisfaction to 'பொதுமக்கள்', which matches the article, but the slide line 'மேல்முகம் ஊராட்சி, மல்லசமுத்திரம்' is placed under the public-opinion heading, mixing the location fact into a sentence about public reaction.
+  fact-check: The caption says 'உடனடியாக நடவடிக்கை எடுத்தது' (acted immediately), but the article says the panchayat acted after the news was published without explicitly stating 'immediately' for the cleanup timing; the immediacy claim is an embellishment, although the article does say 'உடனடியாக' for the removal itself, so this is minor.
+  fact-check: The reel_script's second sentence says the waste was dumped by 'மர்ம நபர்கள்' at night, which the article supports, but the reel_script's 'தகவல் உள்ளது' framing is an added hedge not in the article, not a factual error but a shift in certainty.
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free fact-check unavailable, using Claude: no free model answered: every model is paused (gemini/gemini-3.6-flash 21574s, gemini/gemini-3.5-fla
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 3 problems
+  The article is dated டிச.24 and says the auction was held 'நேற்று' (yesterday), which means 23 December; the draft's date 'டிசம்பர் 23' is consistent with this, so no problem there. However, the draft's caption and slides state the auction was 'டிசம்பர் 23 நடந்த ஏலத்தில', which is grammatically broken Tamil (missing the verb/particle 'அன்று'), making the sentence unclear.
+  The caption says the auction is held 'ஒவ்வொரு புதன்கிழமையும்', while the article says 'வாரம்தோறும் புதன்கிழமைகளில' — equivalent, no issue. The caption's description of 'சேலம், ஈரோடு, அவிநாசி, கோவை மாவட்ட வியாபாரிகள்' calls them district traders; the article lists districts of the traders, so this is acceptable.
+  The reel_script omits the important fact that the farmers came from specific villages (கருமனூர், கோட்டப்பாளையம், பாலமேடு, ஆத்துமேடு, மதியம்பட்டி, மாமுண்டி) in the caption, while the slides list only some; this is a minor omission in the slides, not the reel_script.
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
+  fact-check: The article is dated டிச.24 and says the auction was held 'நேற்று' (yesterday), which means 23 December; the draft's date 'டிசம்பர் 23' is consistent with this, so no problem there. However, the draft's caption and slides state the auction was 'டிசம்பர் 23 நடந்த ஏலத்தில', which is grammatically broken Tamil (missing the verb/particle 'அன்று'), making the sentence unclear.
+  fact-check: The caption says the auction is held 'ஒவ்வொரு புதன்கிழமையும்', while the article says 'வாரம்தோறும் புதன்கிழமைகளில' — equivalent, no issue. The caption's description of 'சேலம், ஈரோடு, அவிநாசி, கோவை மாவட்ட வியாபாரிகள்' calls them district traders; the article lists districts of the traders, so this is acceptable.
+  fact-check: The reel_script omits the important fact that the farmers came from specific villages (கருமனூர், கோட்டப்பாளையம், பாலமேடு, ஆத்துமேடு, மதியம்பட்டி, மாமுண்டி) in the caption, while the slides list only some; this is a minor omission in the slides, not the reel_script.
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  source/outlet name or link appears: தினகரன்
+hl1 shortened at a natural break: 'மல்லசமுத்திரம் ஏரிக்கரையில் கழிவு அகற்றம்' -> 'மல்லசமுத்திரம் கழிவு அகற்றம்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2977 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~2977 tokens, model takes 4096 - not sent
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21572s, gemini/gemini-3.5-flash 21572s, gemini/gemini-3-flash-preview 21572s, groq/openai/gpt-oss-120b 1772s, groq/qwen/qwen3.8-27b 1772s, groq/openai/gpt-oss-20b 1772s) - tried again in the next round
+viral: caption - மல்லசமுத்திரத்தில் ரூ.1.11 லட்சத்திற்கு பருத்தி ஏலம்
+viral: caption - மல்லசமுத்திரத்தில் ஏரிக்கரை அருகே இறைச்சிக் கழிவுகள் அகற்றம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+ok anthropic/claude-haiku-5-5
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+images made: 2 for 'Meat and poultry waste near Mamarapatti '
+bridge: 200 <!DOCTYPE html><html><head><script nonce="E-DciCctJ5LRcb6KYtDwsQ">window['ppConfig'] = {productName: '26981ed0d57bbad37e728ff58134270c', deleteIsEnforced:  false , sealIsEnforced:  false , heartbeatRate:  0.5 , periodicReportingRateMillis:  60000.0 , disableAllReporting:  false };(function(){'use st
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-0439","first":"RN-1456"}
+posting job started at once
+image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
+carousel news: one wide picture made for 'Mallasamudram cotton auction sells for R'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-0439","first":"RN-1457"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 4 news waiting in the queue (written in priority order)
-candidate filter: already filed=4
-to write: 0 Rasipuram + 0 other district candidates (max 200 + 200 stories)
-daily maximum 30: 2 written today - this round writes at most 0 + 28
-candidates waiting: 0 Rasipuram, 0 Namakkal; time left 29 min
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+write round: 6 news waiting in the queue (written in priority order)
+candidate filter: already filed=4, collected=2
+to write: 2 Rasipuram + 0 other district candidates (max 200 + 200 stories)
+daily maximum 30: 2 written today - this round writes at most 2 + 26
+candidates waiting: 2 Rasipuram, 0 Namakkal; time left 29 min
+try (R) manual=False: ஏரிக்கரை அருகில் இறைச்சிக்கழிவுகள் அகற்றம் - Dinakaran
+try (R) manual=False: மல்லசமுத்திரத்தில் ரூ.1.11 லட்சத்திற்கு பருத்தி ஏலம் - Dinak
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+posting job started at once
+carousel news (low-interest): wide picture for 'Mallasamudram cotton auction sells for R'
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 0}, done={'R': 2, 'N': 0}, time left 27 min
+carousel for 0 of 2 stories, the rest reel only
+filed: 2 Rasipuram + 0 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":2} 
+stories: 2
