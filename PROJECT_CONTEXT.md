@@ -71,6 +71,17 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-23 | `b03f92e` | First comment only on sensitive news, every line with its mark, DM line for update or removal requests; Tamil links shown as words |
+| 2026-12-23 | `2b92b4b` | stories shared / Instagram pause |
+| 2026-12-23 | `eca389c` | powercut: notices written |
+| 2026-12-23 | `468ce19` | stories shared / Instagram pause |
+| 2026-12-23 | `ca5d162` | stories shared / Instagram pause |
+| 2026-12-23 | `f934fe7` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-23 | `d702614` | autofix: corrected held news |
+| 2026-12-23 | `554424a` | powercut: notices written |
+| 2026-12-23 | `db3541f` | stories shared / Instagram pause |
+| 2026-12-23 | `e9b4002` | autofix: corrected held news |
+| 2026-12-23 | `510b003` | stories shared / Instagram pause |
 | 2026-12-23 | `1be2029` | Fix doubled words, old-print letters and two spelling slips on screen and voice; keep SI in Tamil on screen; fix the kilogram reading; keep caption length and hashtag count in insights |
 | 2026-12-23 | `c6fdaf2` | stories shared / Instagram pause |
 | 2026-12-23 | `37076bc` | Rasipuram-area news is posted only by Rasipuram 360, with Namakkal 360 invited as collaborator and the invite accepted automatically |
@@ -90,15 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-23 | `7dc40d7` | Reels: keep words clear of Instagram's buttons, less empty space, complete headlines, numbers stay with their words in subtitles |
 | 2026-12-23 | `86b8e6d` | stories shared / Instagram pause |
 | 2026-12-23 | `387e0f1` | stories shared / Instagram pause |
-| 2026-12-23 | `7624170` | stories shared / Instagram pause |
-| 2026-12-23 | `a5e425e` | stories shared / Instagram pause |
-| 2026-12-23 | `be269cc` | stories shared / Instagram pause |
-| 2026-12-23 | `aa50938` | stories shared / Instagram pause |
-| 2026-12-23 | `d4a1e8b` | powercut: notices written |
-| 2026-12-23 | `b6e0181` | autofix: corrected held news |
-| 2026-12-23 | `dac80d5` | stories shared / Instagram pause |
-| 2026-12-23 | `1d7776c` | goldrate posted |
-| 2026-12-23 | `f7df86f` | stories shared / Instagram pause |
-| 2026-12-23 | `89a5bd6` | stories shared / Instagram pause |
-| 2026-12-23 | `9b78d35` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
