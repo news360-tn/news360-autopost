@@ -71,6 +71,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-23 | `1be2029` | Fix doubled words, old-print letters and two spelling slips on screen and voice; keep SI in Tamil on screen; fix the kilogram reading; keep caption length and hashtag count in insights |
+| 2026-12-23 | `c6fdaf2` | stories shared / Instagram pause |
 | 2026-12-23 | `37076bc` | Rasipuram-area news is posted only by Rasipuram 360, with Namakkal 360 invited as collaborator and the invite accepted automatically |
 | 2026-12-23 | `dc4c47b` | stories shared / Instagram pause |
 | 2026-12-23 | `e0c7ad1` | stories shared / Instagram pause |
@@ -99,6 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-23 | `f7df86f` | stories shared / Instagram pause |
 | 2026-12-23 | `89a5bd6` | stories shared / Instagram pause |
 | 2026-12-23 | `9b78d35` | stories shared / Instagram pause |
-| 2026-12-23 | `75b3a0c` | stories shared / Instagram pause |
-| 2026-12-23 | `b710922` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
