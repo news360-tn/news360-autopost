@@ -71,6 +71,15 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-24 | `b317df7` | Backend: own logos for Rasipuram, Madurai, Ranipet and Kallakurichi |
+| 2026-12-24 | `a6dfbf6` | Backend: reply to comments and messages, only on a click and only when REPLY_ON is set |
+| 2026-12-24 | `12ea957` | Backend: every page's posts, comments, messages and insights in one place (read only), with a permission check screen |
+| 2026-12-24 | `75530aa` | autofix: corrected held news |
+| 2026-12-24 | `b78ae6b` | stories shared / Instagram pause |
+| 2026-12-24 | `e17712f` | stories shared / Instagram pause |
+| 2026-12-24 | `30a9edf` | stories shared / Instagram pause |
+| 2026-12-24 | `4436e5d` | powercut: notices written |
+| 2026-12-24 | `1dc1e0f` | stories shared / Instagram pause |
 | 2026-12-24 | `b5265af` | YouTube: a power cut also uploads at night (after 22:00 and just after midnight) |
 | 2026-12-24 | `9fb21cc` | stories shared / Instagram pause |
 | 2026-12-24 | `59102c0` | Posting limits: Instagram 24 a day, Facebook and YouTube 10 a day |
@@ -92,13 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-24 | `9a8d41e` | stories shared / Instagram pause |
 | 2026-12-24 | `d333c35` | stories shared / Instagram pause |
 | 2026-12-24 | `701fe08` | stories shared / Instagram pause |
-| 2026-12-24 | `f0b93ae` | autofix: corrected held news |
-| 2026-12-24 | `8d3b03c` | stories shared / Instagram pause |
-| 2026-12-24 | `6348131` | stories shared / Instagram pause |
-| 2026-12-24 | `a136f33` | powercut: notices written |
-| 2026-12-24 | `ab4d833` | stories shared / Instagram pause |
-| 2026-12-24 | `f67d135` | stories shared / Instagram pause |
-| 2026-12-24 | `2d2bee9` | powercut: notices written |
-| 2026-12-24 | `b377cdf` | stories shared / Instagram pause |
-| 2026-12-24 | `aa7af69` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
