@@ -71,6 +71,21 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-24 | `e2c3ebb` | News writing: 32 written a day (was 25), so refused drafts no longer empty the evening; posts stay at 24-25 |
+| 2026-12-24 | `8620c53` | stories shared / Instagram pause |
+| 2026-12-24 | `b574e4a` | powercut: notices written |
+| 2026-12-24 | `e33f5a7` | autofix: corrected held news |
+| 2026-12-24 | `acf3597` | stories shared / Instagram pause |
+| 2026-12-24 | `df5f074` | stories shared / Instagram pause |
+| 2026-12-24 | `a0243e5` | stories shared / Instagram pause |
+| 2026-12-24 | `63c49c8` | stories shared / Instagram pause |
+| 2026-12-24 | `0230d8b` | stories shared / Instagram pause |
+| 2026-12-24 | `e6d4883` | stories shared / Instagram pause |
+| 2026-12-24 | `5a6c335` | powercut: notices written |
+| 2026-12-24 | `00a8f62` | stories shared / Instagram pause |
+| 2026-12-24 | `80adc3a` | stories shared / Instagram pause |
+| 2026-12-24 | `63f0cca` | news carousel posted |
+| 2026-12-24 | `9b77115` | stories shared / Instagram pause |
 | 2026-12-24 | `b317df7` | Backend: own logos for Rasipuram, Madurai, Ranipet and Kallakurichi |
 | 2026-12-24 | `a6dfbf6` | Backend: reply to comments and messages, only on a click and only when REPLY_ON is set |
 | 2026-12-24 | `12ea957` | Backend: every page's posts, comments, messages and insights in one place (read only), with a permission check screen |
@@ -86,19 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-24 | `08be198` | stories shared / Instagram pause |
 | 2026-12-24 | `7de5405` | stories shared / Instagram pause |
 | 2026-12-24 | `579b052` | stories shared / Instagram pause |
-| 2026-12-24 | `c9aca99` | stories shared / Instagram pause |
-| 2026-12-24 | `551a2e7` | powercut: notices written |
-| 2026-12-24 | `60124e6` | autofix: corrected held news |
-| 2026-12-24 | `fa7d952` | stories shared / Instagram pause |
-| 2026-12-24 | `3ff97e8` | Every reel ends with the same spoken line: Follow <page> Three Sixty for more local news; no spoken share request |
-| 2026-12-24 | `a55e0fa` | stories shared / Instagram pause |
-| 2026-12-24 | `f7049f5` | stories shared / Instagram pause |
-| 2026-12-24 | `ad7be66` | facebook RN-1476 |
-| 2026-12-24 | `6b59bd7` | posted RN-1476 |
-| 2026-12-24 | `937842e` | stories shared / Instagram pause |
-| 2026-12-24 | `16797a2` | Reel header: the page name at its medium size again; a taller red band with the place half on its yellow edge; the boxes back to their 23 Dec size |
-| 2026-12-24 | `e97799a` | powercut: notices written |
-| 2026-12-24 | `9a8d41e` | stories shared / Instagram pause |
-| 2026-12-24 | `d333c35` | stories shared / Instagram pause |
-| 2026-12-24 | `701fe08` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
