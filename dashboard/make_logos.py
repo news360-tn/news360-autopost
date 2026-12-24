@@ -7,10 +7,11 @@ import json
 import re
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-PAGES = ["namakkal", "coimbatore", "erode", "karur", "salem", "tirupur", "trichy"]
+PAGES = ["namakkal", "coimbatore", "erode", "karur", "salem", "tirupur", "trichy",
+         "rasipuram", "madurai", "ranipet", "kallakurichi"]
 
 
 def round_icon(path, size):
@@ -20,7 +21,7 @@ def round_icon(path, size):
     im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s)).resize((size, size), Image.LANCZOS)
     mask = Image.new("L", (size * 4, size * 4), 0)
     ImageDraw.Draw(mask).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
-    im.putalpha(mask.resize((size, size), Image.LANCZOS))
+    im.putalpha(ImageChops.multiply(im.getchannel("A"), mask.resize((size, size), Image.LANCZOS)))      # keeps a logo's own see-through edge
     buf = io.BytesIO()
     im.save(buf, "WEBP", quality=82, method=6)
     return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
