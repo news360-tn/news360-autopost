@@ -71,6 +71,12 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-24 | `3ff97e8` | Every reel ends with the same spoken line: Follow <page> Three Sixty for more local news; no spoken share request |
+| 2026-12-24 | `a55e0fa` | stories shared / Instagram pause |
+| 2026-12-24 | `f7049f5` | stories shared / Instagram pause |
+| 2026-12-24 | `ad7be66` | facebook RN-1476 |
+| 2026-12-24 | `6b59bd7` | posted RN-1476 |
+| 2026-12-24 | `937842e` | stories shared / Instagram pause |
 | 2026-12-24 | `16797a2` | Reel header: the page name at its medium size again; a taller red band with the place half on its yellow edge; the boxes back to their 23 Dec size |
 | 2026-12-24 | `e97799a` | powercut: notices written |
 | 2026-12-24 | `9a8d41e` | stories shared / Instagram pause |
@@ -95,10 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-24 | `ce11d7a` | stories shared / Instagram pause |
 | 2026-12-24 | `303d806` | stories shared / Instagram pause |
 | 2026-12-24 | `732da69` | stories shared / Instagram pause |
-| 2026-12-24 | `0f449cd` | stories shared / Instagram pause |
-| 2026-12-24 | `5419272` | stories shared / Instagram pause |
-| 2026-12-24 | `2539ba7` | powercut: notices written |
-| 2026-12-24 | `3c2907f` | stories shared / Instagram pause |
-| 2026-12-24 | `c42f105` | stories shared / Instagram pause |
-| 2026-12-24 | `ffc1b8c` | autofix: corrected held news |
 <!-- recent-changes:end -->
