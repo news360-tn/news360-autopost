@@ -1,7 +1,7 @@
 held power cuts that never posted do not count as filed: ['RN-1351']
-writing [N]: தத்தாத்ரேயர் ஜெயந்தி
+writing [N]: முட்டை விலை ரூ. 6.30-ஆக நீடிப்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -12,65 +12,60 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (8s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  hl1 (the first headline on screen) must name the place 'சேந்தமங்கலம்', e.g. 'சேந்தமங்கலம்: ...' or 'சேந்தமங்கலம்-இல் ...' - viewers share news of their own area
+writing [R]: அரசு கல்லூரியில் தேசிய கணித நாள் விழா
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok gemini/gemini-3-flash-preview (8s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-ok groq/openai/gpt-oss-120b (2s)
-factcheck by groq/openai/gpt-oss-120b: 5 problems
-  Reel script adds specific date "December 23" which is not in the article
-  Slides_spec slide 1 mentions "December 23" date not in article
-  Slides_spec slide 3 includes invented detail "special decoration for Swami" not mentioned in article
-  Caption mentions "December 23" and year 2026, which are not in article
-  Caption date line "🗓️ நாள்: 23 டிசம்பர் 2026" is not supported by article
-attempt 2 gemini/gemini-3-flash-preview: 5 problems
-  fact-check: Reel script adds specific date "December 23" which is not in the article
-  fact-check: Slides_spec slide 1 mentions "December 23" date not in article
-  fact-check: Slides_spec slide 3 includes invented detail "special decoration for Swami" not mentioned in article
-  fact-check: Caption mentions "December 23" and year 2026, which are not in article
-  fact-check: Caption date line "🗓️ நாள்: 23 டிசம்பர் 2026" is not supported by article
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
 too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+ok gemini/gemini-3-flash-preview (8s)
+attempt 1 gemini/gemini-3-flash-preview: 1 problems
+  reel_script has 76 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22731 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22731 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
-too large for groq/allam-2-7b - skipped for 30 min
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~2624 tokens, model takes 4096 - not sent
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b: prompt ~2624 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 1 problems
-  The draft states the date as டிசம்பர் 23 (December 23), but the article gives no date; it only says the puja happened 'நேற்று' (yesterday) relative to the article's publication, so the date is an invented detail.
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  fact-check: The draft states the date as டிசம்பர் 23 (December 23), but the article gives no date; it only says the puja happened 'நேற்று' (yesterday) relative to the article's publication, so the date is an invented detail.
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+factcheck by anthropic/claude-haiku-5-5: 0 problems
+claude rewrite 1 anthropic/claude-haiku-5-5: 0 problems
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: every model is paused (groq/openai/gpt-oss-120b 1776s, gemini/gemini-3.6-flash 21556s, gemini/gemini-3.5-flash 21556s, gemini/gemini-3-flash-preview 21573s, groq/qwen/qwen3.8-27b 1776s, groq/openai/gpt-oss-20b 1777s) - tried again in the next round
-viral: caption - சேந்தமங்கலத்தில் தத்தாத்ரேயர் ஜெயந்தி சிறப்பு பூஜை
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21585s, gemini/gemini-3.6-flash 21582s, gemini/gemini-3.5-flash 21582s, groq/openai/gpt-oss-120b 21585s, groq/qwen/qwen3.8-27b 1785s, groq/openai/gpt-oss-20b 1785s) - tried again in the next round
+viral: caption - நாமக்கல்லில் முட்டை விலை ரூ.6.30 ஆக நீடிப்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 429: {"error":{"message":"Rate limit reached for model `allam-2-7b` in organization `org_01m5enxj94ehaa5
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  hl1 is 44 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+ok anthropic/claude-haiku-5-5
+claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
+  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+hl2 shortened at a natural break: 'ராமானுஜன் கணித மன்றம் சார்பில்' -> 'ராமானுஜன் மன்றம் சார்பில்'
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21577s, gemini/gemini-3.6-flash 21574s, gemini/gemini-3.5-flash 21574s, groq/openai/gpt-oss-120b 21577s, groq/qwen/qwen3.8-27b 1777s, groq/openai/gpt-oss-20b 1777s) - tried again in the next round
+viral: voice send line, caption - பாப்பிரெட்டிப்பட்டி அரசு கல்லூரியில் தேசிய கணித நாள் விழா
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 ok anthropic/claude-haiku-5-5
 imagegen (wide): cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
 imagegen (wide): pollinations 402
@@ -78,25 +73,42 @@ imagegen (wide): black-forest-labs/flux.1-schnell 410: {"type":"about:blank","ti
 
 imagegen (wide): black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
 
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-carousel news: one wide picture made for 'Special puja held at Thathagiri Murugan '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-0848","first":"RN-1473"}
+carousel news: one wide picture made for 'National Mathematics Day event held at P'
+ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261224-1239","first":"RN-1474"}
 posting job started at once
+ok anthropic/claude-haiku-5-5
+write_stories.yml started
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 2 news waiting in the queue (written in priority order)
-candidate filter: collected=1, checked earlier=1
-to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)
-daily maximum 30: 19 written today - this round writes at most 0 + 11
-candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min
-try (N) manual=False: தத்தாத்ரேயர் ஜெயந்தி
-carousel news (low-interest): wide picture for 'Special puja held at Thathagiri Murugan '
+write round: 14 news waiting in the queue (written in priority order)
+candidate filter: already filed=8, collected=6
+to write: 2 Rasipuram + 4 other district candidates (max 200 + 200 stories)
+daily maximum 30: 20 written today - this round writes at most 2 + 8
+candidates waiting: 2 Rasipuram, 4 Namakkal; time left 29 min
+try (N) manual=False: முட்டை விலை ரூ. 6.30-ஆக நீடிப்பு
+try (R) manual=False: அரசு கல்லூரியில் தேசிய கணித நாள் விழா
+try (N) manual=False: நாமக்கல் மண்டலத்தில் கறிக்கோழி விலை  உயர்வு
+skip (N) similar to a filed story: நாமக்கல் மண்டலத்தில் கறிக்கோழி விலை  உயர்வு
+try (N) manual=False: சிறப்பு ரயில் அறிவிக்காததால் நாமக்கல் - கரூர் பயணிகள் அதிர்ச
+skip (N) similar to a filed story: சிறப்பு ரயில் அறிவிக்காததால் நாமக்கல் - கரூர் பயணி
+try (R) manual=False: 2016, 2018, 2020, 2021 போக்சோ வழக்குகளில் 4 பேருக்கு 20 ஆண்ட
+skip (R) similar to a filed story: 2016, 2018, 2020, 2021 போக்சோ வழக்குகளில் 4 பேருக்
+try (N) manual=False: கல்குவாரியை மூடக்கோரி 8வது நாளாக போராட்டம்
+skip (N) similar to a filed story: கல்குவாரியை மூடக்கோரி 8வது நாளாக போராட்டம்
+carousel news (low-interest): wide picture for 'National Mathematics Day event held at P'
 auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 1})
 posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 1}, time left 28 min
+NOT filed (N) முட்டை விலை ரூ. 6.30-ஆக நீடிப்பு: stale: announced date 30 Aug has passed
+candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 4}, done={'R': 1, 'N': 0}, time left 29 min
 carousel for 0 of 1 stories, the rest reel only
-filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
+filed: 1 Rasipuram + 0 Namakkal (targets 200 + 200)
+queue: 1 news waiting to be written
+write_stories.yml started
+All News sheet: {"ok":true,"added":1,"updated":1} 
 stories: 1
