@@ -95,3 +95,18 @@ Good to know:
 - Instagram gives only the newest 20 messages of a chat. Earlier ones stay in the app; from the first reading on, everything is kept here.
 - Messages are shown only to the logins in `DASH_POSTERS`.
 - Limits: at most 8,000 of the 20,000 outside calls a day and about 40 of the 90 minutes of timed runs a day of the Google account.
+
+## 8. Reply from the backend (owner 24 Dec) - off until it is switched on
+Comment reply on Instagram, Facebook and YouTube, message reply on Instagram and Facebook. A reply leaves only when **Send** is pressed.
+There is no automatic reply, and nothing can be hidden or deleted here.
+
+1. Take the tokens of section 7 with these permissions as well, so they are made only once: Facebook `pages_manage_engagement`.
+   Instagram needs nothing more (its comment and message permissions cover reading and replying).
+2. YouTube: Script properties `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN_<PAGE>` per channel, from a login with
+   `https://www.googleapis.com/auth/youtube.force-ssl`.
+3. Script property `DASH_REPLIERS` = the usernames that may reply, for example `siva`.
+4. When viewing works, Script property `REPLY_ON` = `1`. Delete it to switch replying off at once. No new deployment is needed.
+
+A chat can be answered for 24 hours after the viewer's last message (platform rule); then the box closes. The same reply is never sent
+twice; when the platform gives no clear answer, the screen asks you to look in the app. Every reply is noted with the login and the time
+in `news360-view-sent.json` in your Drive.

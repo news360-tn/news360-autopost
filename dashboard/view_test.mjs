@@ -45,6 +45,30 @@ W.locked = true; t('two readings never run together', W.ask({action: 'view_sync'
 t('opening a page reads it now, then waits', W.ask({action: 'view_sync', token: siva, page: 'salem'}).ok && W.ask({action: 'view_sync', token: siva, page: 'salem'}).fresh);
 v = W.ask({action: 'inbox', token: siva}); t('the all-pages screens get the newest', v.pages.salem.comments.length === 37 && v.pages.salem.messages.length >= 25 && v.pages.salem.counts['90000'][0] === 400 && /IG_TOKEN_ERODE/.test(v.pages.erode.notes.instagram), [v.pages.salem.comments.length, v.pages.salem.messages.length]);
 t('messages of the all-pages screen only for DASH_POSTERS', W.ask({action: 'inbox', token: team}).pages.salem.messages.length === 0);
+// ---- reply
+const T3 = 3 * 3600000, NEW = {id: 'aLive', updated_time: new Date(W.now).toISOString(), participants: {data: [{id: '555', username: 'salem360'}, {id: '321', username: 'live_viewer'}]}, messages: {data: [{id: 'lv1', created_time: new Date(Date.now() - T3).toISOString(), from: {id: '321', username: 'live_viewer'}, message: 'hello'}]}};
+W.conv.unshift(NEW); W.ctx.viewSync();
+let k = 0; const rep = (o, tok) => W.ask(Object.assign({action: 'reply', token: tok || siva, page: 'salem', pl: 'instagram', kind: 'comment', id: '900001', text: 'நன்றி', nonce: 'nonce-' + (++k) + '-xx'}, o));
+t('reply is off until REPLY_ON is set', !rep({}).ok && W.posts.length === 0); W.props.REPLY_ON = '1';
+t('no login on the reply list: refused', !rep({}).ok && W.posts.length === 0); W.props.DASH_REPLIERS = 'Siva';
+t('no session, or a login that may not reply: refused', rep({}, 'x.y').error === 'login' && /DASH_REPLIERS/.test(rep({}, team).error) && W.posts.length === 0);
+t('unknown page, platform, kind, comment, chat: refused', [{page: 'x'}, {pl: 'x'}, {kind: 'delete'}, {id: '123'}, {id: '__proto__'}, {kind: 'message', id: 'nope'}, {kind: 'message', pl: 'youtube', id: 'yc1'}, {text: '  '}, {nonce: 'a'}].every(o => !rep(o).ok) && W.posts.length === 0);
+v = rep({nonce: 'same-nonce-1'}); t('Instagram comment reply', v.ok && W.posts[0].p === '/900001/replies' && W.posts[0].body.message === 'நன்றி' && W.posts[0].auth === 'Bearer TOK-IG-SALEM', [v, W.posts]);
+t('the reply shows at once', view('comments').items.find(c => c.id === '900001').r.some(r => r.me && r.x === 'நன்றி'));
+t('a second click or a second tab sends nothing', rep({nonce: 'same-nonce-1'}).sent && rep({}).sent && W.posts.length === 1);
+const G = W.igc; W.igc = id => { const l = G(id); if (id === '90000') l[0].replies.data.push({id: 'real1', text: 'நன்றி', username: 'salem360', timestamp: new Date().toISOString()}); return l; }; W.media[0].comments_count = 4; W.ctx.viewSync();
+t('the platform\'s own row replaces it (never twice)', view('comments').items.find(c => c.id === '900001').r.filter(r => r.x === 'நன்றி').length === 1);
+v = rep({kind: 'message', id: 'aLive', text: 'வணக்கம்'}); t('Instagram message reply', v.ok && W.posts[1].p === '/me/messages' && W.posts[1].body.recipient.id === '321', [v, W.posts[1]]); t('the message shows at once', view('chat', {id: 'aLive'}).items.length === 2 && view('chat', {id: 'aLive'}).until > new Date().toISOString());
+t('a chat older than 24 hours is closed', /24/.test(rep({kind: 'message', id: 'aWdf8'}).error) && W.posts.length === 2);
+t('Instagram message longer than 1000 bytes refused', !rep({kind: 'message', id: 'aLive', text: 'அ'.repeat(400)}).ok && W.posts.length === 2);
+v = rep({pl: 'facebook', id: '555_0_c1'}); t('Facebook comment reply', v.ok && W.posts[2].p === '/555_0_c1/comments' && W.posts[2].auth === 'Bearer TOK-FB-SALEM', v);
+v = rep({pl: 'facebook', kind: 'message', id: 't_1'}); t('Facebook message reply', v.ok && W.posts[3].body.messaging_type === 'RESPONSE' && W.posts[3].body.recipient.id === '66', v);
+t('YouTube reply needs its own login', /YT_REFRESH_TOKEN_SALEM/.test(rep({pl: 'youtube', id: 'yc1'}).error)); Object.assign(W.props, {YT_CLIENT_ID: 'c', YT_CLIENT_SECRET: 'TOK-S', YT_REFRESH_TOKEN_SALEM: 'TOK-R'});
+v = rep({pl: 'youtube', id: 'yc1'}); t('YouTube comment reply', v.ok && W.posts[4].body.snippet.parentId === 'yc1' && W.posts[4].auth === 'Bearer TOK-YT-LOGIN', v);
+W.postFail = {http: 400, body: {error: {code: 200}}}; v = rep({text: 'a1'}); t('a refused reply names the permission and may be tried again', /manage_comments/.test(v.error)); t('Facebook names pages_manage_engagement', /pages_manage_engagement/.test(rep({pl: 'facebook', id: '555_0_c1', text: 'a2'}).error)); W.postFail = null; t('tried again', rep({text: 'a1'}).ok);
+W.postFail = {http: 500, body: {}}; v = rep({text: 'b1'}); W.postFail = null; const p0 = W.posts.length; t('no clear answer: never sent again by itself', v.unsure && rep({text: 'b1'}).unsure && W.posts.length === p0);
+W.ctx.viewSync(); t('reading never sends anything', W.posts.length === p0); const st0 = Object.values(W.drive).map(f => f.text).join() + W.logs.join(); t('no token in files or logs after replies', !st0.includes('TOK-'));
+t('who replied is written down', W.read('news360-view-sent.json').filter(x => x.state === 'sent' && x.by === 'siva').length === 6, W.read('news360-view-sent.json').map(x => x.state));
 // how many calls: 11 pages with every token, one quiet day
 const Q = make({props: Object.fromEntries(['NAMAKKAL', 'RASIPURAM', 'COIMBATORE', 'ERODE', 'KARUR', 'SALEM', 'TIRUPUR', 'TRICHY', 'MADURAI', 'RANIPET', 'KALLAKURICHI'].map(p => ['IG_TOKEN_' + p, 'a']).concat(['NAMAKKAL', 'RASIPURAM', 'COIMBATORE', 'ERODE', 'KARUR', 'SALEM', 'TIRUPUR', 'TRICHY'].map(p => ['FB_TOKEN_' + p, 'b'])))});
 Q.put({posts: [], pages: {}, followers: Object.fromEntries(['namakkal', 'coimbatore', 'erode', 'karur', 'salem', 'tirupur', 'trichy'].map(p => [p, {youtube: {channel: 'UC' + p}}])), updated: 'x'});

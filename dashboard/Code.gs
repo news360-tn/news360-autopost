@@ -11,6 +11,7 @@
  *                           the tokens are signed with DASH_WRITE_KEY as before (a warning is logged); setting it logs everyone out once.
  *   VIEW (owner 24 Dec)     IG_TOKEN_<PAGE>, FB_TOKEN_<PAGE> (e.g. IG_TOKEN_SALEM) and YT_API_KEY. They are this project's own
  *                           copies; the posting jobs keep their own. After saving them run setupView once.
+ *   REPLY (owner 24 Dec)    REPLY_ON = 1, DASH_REPLIERS = usernames that may reply; for YouTube YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN_<PAGE>
  * Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone  (without a correct login the page shows nothing).
  * Files in this project: Code.gs (this file) and Index.html (the page).
  */
@@ -114,6 +115,7 @@ function doPost(e) {
     // owner 24 Dec: every page's posts, comments, messages and insights (view = read the store, view_sync = read the platforms now)
     if (b.action === 'view') return out_(viewGet_(b));
     if (b.action === 'view_sync') return out_(viewSyncPage_(b));
+    if (b.action === 'reply') return out_(replySend_(b));      // only on a click, only with REPLY_ON (see REPLY)
     if (b.action === 'manual_add') return out_(manualAdd_(b));
     if (b.action === 'manual_list') return out_(manualList_(b));
     if (b.action === 'manual_cancel') return out_(manualCancel_(b));
@@ -481,10 +483,11 @@ function vMeta_(B, page, pl) {
     all();
   });
 }
-function vMerge_(list, r) { for (var i = 0; i < list.length; i++) if (list[i].id === r.id) { list[i] = r; return; } list.push(r); list.sort(function (a, b) { return a.t < b.t ? -1 : 1; }); }
+function vTmp_(list, r) { if (r.me) for (var i = 0; i < list.length; i++) if (list[i].tmp && list[i].x === r.x) { list.splice(i, 1); return; } }      // the reply shown at once gives way to the platform's own row
+function vMerge_(list, r) { for (var i = 0; i < list.length; i++) if (list[i].id === r.id) { list[i] = r; return; } vTmp_(list, r); list.push(r); list.sort(function (a, b) { return a.t < b.t ? -1 : 1; }); }
 function vAddMsgs_(h, list, mine) {
   var have = {}; h.m.forEach(function (m) { have[m.id] = 1; });
-  list.forEach(function (m) { if (!has_(have, String(m.id))) h.m.push({ id: String(m.id), me: mine(m.from) ? 1 : 0, x: clip_(m.message, 4000), t: isoT_(m.created_time) }); });
+  list.forEach(function (m) { if (has_(have, String(m.id))) return; var r = { id: String(m.id), me: mine(m.from) ? 1 : 0, x: clip_(m.message, 4000), t: isoT_(m.created_time) }; vTmp_(h.m, r); h.m.push(r); });
   h.m.sort(function (a, b) { return a.t < b.t ? -1 : 1; });
 }
 function safeLink_(u) { u = String(u || ''); return /^https:\/\/[^\s"'<>]+$/.test(u) ? u.slice(0, 400) : ''; }
@@ -652,11 +655,11 @@ function viewGet_(b) {
   if (part === 'check') {
     var all = {};
     INBOX_PAGES.forEach(function (p) { all[p] = {}; VIEW_PL.forEach(function (x) { all[p][x] = viewFeat_(S, p, x); }); });
-    return { ok: true, pages: all, calls: S.day === istDay_() ? S.calls || 0 : 0, max: VIEW_DAY_CALLS };
+    return { ok: true, pages: all, reply: { on: replyOn_() ? 1 : 0, can: canReply_(w.user) ? 1 : 0, yt: INBOX_PAGES.filter(function (p) { return ytLogin_(p); }) }, calls: S.day === istDay_() ? S.calls || 0 : 0, max: VIEW_DAY_CALLS };
   }
   var page = clip_(b.page, 20).toLowerCase(), pl = String(b.pl || ''), off = Math.max(0, Math.floor(Number(b.off) || 0)), N = 40, q = clip_(b.q, 80).toLowerCase(), id = clip_(b.id, 200);
   if (INBOX_PAGES.indexOf(page) < 0 || VIEW_PL.indexOf(pl) < 0) return { ok: false, error: 'unknown page' };
-  var head = { ok: true, page: page, pl: pl, part: part, at: (S.at || {})[page] || '', info: viewFeat_(S, page, pl), messages_ok: w.can };
+  var head = { ok: true, page: page, pl: pl, part: part, at: (S.at || {})[page] || '', info: viewFeat_(S, page, pl), messages_ok: w.can, reply: replyInfo_(w.user, page, pl) };
   var cut = function (list) { head.total = list.length; head.off = off; head.items = list.slice(off, off + N); return head; };
   try {
     if (part === 'chats' || part === 'chat') {
@@ -666,6 +669,7 @@ function viewGet_(b) {
       if (!has_(M.threads, id)) return { ok: false, error: 'Not found.' };
       var h = M.threads[id], end = Math.max(0, h.m.length - off);      // newest at the end; off = how many of the newest are already on the screen
       head.id = id; head.user = h.u; head.total = h.m.length; head.off = off; head.older = h.old ? (h.old === 'closed' ? 'closed' : 'loading') : '';
+      head.until = h.uid ? replyUntil_(h) : '';
       head.items = h.m.slice(Math.max(0, end - 60), end);
       return head;
     }
@@ -711,6 +715,107 @@ function viewSyncPage_(b) {
 }
 function viewGet(req) { return viewGet_(req || {}); }
 function viewSyncPage(req) { return viewSyncPage_(req || {}); }
+
+/* ------------------------------------------------------------------ owner 24 Dec: REPLY - only on a click in the backend, never by itself
+ * Script properties: REPLY_ON = 1 switches it on (without it nothing can be sent); DASH_REPLIERS = the logins that may reply ("siva").
+ *   YouTube: YT_REFRESH_TOKEN_<PAGE> with YT_CLIENT_ID_<PAGE> + YT_CLIENT_SECRET_<PAGE>, or one YT_CLIENT_ID + YT_CLIENT_SECRET for all.
+ * Only a comment or chat already in the store can be answered. A chat closes 24 hours after the viewer's last message (platform rule).
+ * Every try is written to news360-view-sent.json (private Drive) BEFORE it is sent; the same reply is never sent twice. */
+var SENT_FILE = 'news360-view-sent.json';
+var SENT_SAME_MIN = 15;                // the same text to the same comment / chat is refused for this long
+var REPLY_HOURS = 24;
+
+function replyOn_() { return /^(1|on|yes|true)$/i.test(prop_('REPLY_ON')); }
+function canReply_(user) {
+  var u = String(user || '').trim().toLowerCase();
+  return !!u && prop_('DASH_REPLIERS').split(',').map(function (x) { return x.trim().toLowerCase(); }).indexOf(u) >= 0;
+}
+function ytLogin_(page) {
+  var P = page.toUpperCase(), a = [prop_('YT_CLIENT_ID_' + P) || prop_('YT_CLIENT_ID'), prop_('YT_CLIENT_SECRET_' + P) || prop_('YT_CLIENT_SECRET'), prop_('YT_REFRESH_TOKEN_' + P)];
+  return a[0] && a[1] && a[2] ? a : null;
+}
+function replyInfo_(user, page, pl) { return { on: replyOn_() ? 1 : 0, can: canReply_(user) ? 1 : 0, login: (pl === 'youtube' ? !!ytLogin_(page) : !!vToken_(page, pl)) ? 1 : 0 }; }
+/** the chat's window: when it closes, or '' when the viewer never wrote */
+function replyUntil_(h) {
+  for (var i = h.m.length - 1; i >= 0; i--) if (!h.m[i].me) return new Date(new Date(h.m[i].t).getTime() + REPLY_HOURS * 3600000).toISOString();
+  return '';
+}
+function bytes_(s) { return unescape(encodeURIComponent(s)).length; }
+
+/** {token, page, pl, kind: comment | message, id, text, nonce} -> {ok} | {ok:false, error, unsure} */
+function replySend_(b) {
+  var user = checkToken_(b.token);
+  if (!user) return { ok: false, error: 'login' };
+  if (!replyOn_()) return { ok: false, error: 'Reply இன்னும் on பண்ணவில்லை (Script property REPLY_ON).' };
+  if (!canReply_(user)) return { ok: false, error: 'இந்த login-க்கு reply அனுமதி இல்லை (Script property DASH_REPLIERS).' };
+  var page = clip_(b.page, 20).toLowerCase(), pl = String(b.pl || ''), kind = String(b.kind || ''), id = clip_(b.id, 200), nonce = clip_(b.nonce, 40), text = String(b.text || '').replace(/\r/g, '').trim();
+  if (INBOX_PAGES.indexOf(page) < 0 || VIEW_PL.indexOf(pl) < 0 || (kind !== 'comment' && kind !== 'message') || (pl === 'youtube' && kind === 'message') || !/^[A-Za-z0-9-]{8,40}$/.test(nonce)) return { ok: false, error: 'bad request' };
+  if (!text) return { ok: false, error: 'Reply எழுதுங்கள்.' };
+  if (kind === 'message' && pl === 'instagram' ? bytes_(text) > 1000 : text.length > 2000) return { ok: false, error: 'Reply மிக நீளம். சுருக்கி அனுப்புங்கள்.' };
+  if (!replyInfo_(user, page, pl).login) return { ok: false, error: pl === 'youtube' ? 'YouTube reply-க்கு YT_REFRESH_TOKEN_' + page.toUpperCase() + ' தேவை.' : 'இந்த page-ன் token இல்லை.' };
+  var S = vState_(), to = '', F;
+  try { F = vRead_(S, vFile_(page, pl, kind === 'message' ? 'm' : 'c'), null); } catch (e) { return { ok: false, error: 'சேமித்த file-ஐ படிக்க முடியவில்லை. சிறிது நேரம் கழித்து முயற்சிக்கவும்.' }; }
+  if (kind === 'comment') {
+    if (!F || !has_(F.comments, id)) return { ok: false, error: 'Not found.' };
+  } else {
+    if (!F || !has_(F.threads, id) || !F.threads[id].uid) return { ok: false, error: 'Not found.' };
+    var until = replyUntil_(F.threads[id]);
+    if (!until || new Date(until).getTime() <= Date.now()) return { ok: false, error: '24 மணி நேரம் முடிந்தது. App-ல் reply பண்ணுங்கள்.' };
+    to = F.threads[id].uid;
+  }
+  // written down first, then sent: a second click, another tab or a repeated request finds it here
+  var mark = vPrint_([page, pl, kind, id, text]), entry = { n: nonce, h: mark, at: new Date().toISOString(), by: user, page: page, pl: pl, kind: kind, id: id, text: text, state: 'sending' };
+  var held = locked_(function () {
+    var list = vRead_(S, SENT_FILE, []);
+    var dup = list.filter(function (x) { return x.state !== 'failed' && (x.n === nonce || (x.h === mark && mins_(x.at) < SENT_SAME_MIN)); })[0];
+    if (dup) return dup;
+    list.push(entry); vWrite_(S, SENT_FILE, list.slice(-2000));
+    return null;
+  });
+  if (held) return held.state === 'sent' ? { ok: false, sent: true, error: 'இதே reply ஏற்கனவே அனுப்பப்பட்டது.' } : { ok: false, unsure: true, error: 'இதே reply அனுப்ப முயற்சி நடந்தது. App-ல் பார்த்து உறுதி செய்யுங்கள்.' };
+  var r = replyCall_(page, pl, kind, id, to, text);
+  try { locked_(function () {
+    var list = vRead_(S, SENT_FILE, []); list.forEach(function (x) { if (x.n === nonce && x.at === entry.at) x.state = r.ok ? 'sent' : r.unsure ? 'unsure' : 'failed'; }); vWrite_(S, SENT_FILE, list);
+  }); } catch (e) { }      // it stays "sending": still never sent twice
+  if (r.ok) replyShow_(page, pl, kind, id, text);
+  return r;
+}
+function replyCall_(page, pl, kind, id, to, text) {
+  var res, d, tok, feat = kind === 'message' ? 'messages' : 'comments', opt = { method: 'post', muteHttpExceptions: true, contentType: 'application/json' };
+  try {
+    if (pl === 'youtube') {
+      var y = ytLogin_(page), a;
+      try { a = JSON.parse(UrlFetchApp.fetch('https://oauth2.googleapis.com/token', { method: 'post', muteHttpExceptions: true, payload: { client_id: y[0], client_secret: y[1], refresh_token: y[2], grant_type: 'refresh_token' } }).getContentText()); } catch (e) { a = {}; }
+      if (!a.access_token) return { ok: false, error: 'YouTube login வேலை செய்யவில்லை. YT_REFRESH_TOKEN_' + page.toUpperCase() + ' புதிதாக எடுக்க வேண்டும்.' };
+      opt.headers = { Authorization: 'Bearer ' + a.access_token }; opt.payload = JSON.stringify({ snippet: { parentId: id, textOriginal: text } });
+      res = UrlFetchApp.fetch(YT_API + 'comments?part=snippet', opt);
+    } else {
+      tok = vToken_(page, pl); opt.headers = { Authorization: 'Bearer ' + tok };
+      if (kind === 'message') { opt.payload = JSON.stringify(pl === 'instagram' ? { recipient: { id: to }, message: { text: text } } : { recipient: { id: to }, messaging_type: 'RESPONSE', message: { text: text } }); res = UrlFetchApp.fetch((pl === 'instagram' ? IG_API : FB_API) + 'me/messages', opt); }
+      else { opt.payload = JSON.stringify({ message: text }); res = UrlFetchApp.fetch((pl === 'instagram' ? IG_API : FB_API) + id + (pl === 'instagram' ? '/replies' : '/comments'), opt); }
+    }
+  } catch (e) { return { ok: false, unsure: true, error: 'பதில் வரவில்லை. Reply போயிருக்கலாம்; app-ல் பார்த்து உறுதி செய்யுங்கள்.' }; }
+  var http = res.getResponseCode();
+  try { d = JSON.parse(res.getContentText()); } catch (e2) { d = null; }
+  if (http < 300 && d && !d.error) return { ok: true };
+  if (http >= 500 || !d) return { ok: false, unsure: true, error: 'Platform சரியாக பதில் தரவில்லை. App-ல் பார்த்து உறுதி செய்யுங்கள்.' };
+  var er = d.error || {}, reason = er.errors && er.errors[0] ? er.errors[0].reason : '';
+  if (pl === 'youtube') return { ok: false, error: reason === 'insufficientPermissions' || /scope/i.test(String(er.message)) ? 'YouTube permission இல்லை: youtube.force-ssl. புதிய login தேவை.' : reason === 'quotaExceeded' ? 'YouTube-ன் இன்றைய அளவு முடிந்தது.' : 'YouTube reply-ஐ ஏற்கவில்லை (' + clip_(String(reason).replace(/[^A-Za-z]/g, ''), 40) + ' ' + http + ').' };
+  if (kind === 'message' && Number(er.code) === 10 && /^(2534022|2018278)$/.test(String(er.error_subcode))) return { ok: false, error: '24 மணி நேரம் முடிந்தது. App-ல் reply பண்ணுங்கள்.' };
+  var w = vWhy_(page, pl, feat, er.code, er.error_subcode, http);
+  return { ok: false, error: w[0] === 'perm' && pl === 'facebook' && kind === 'comment' ? w[1].replace('pages_read_user_content', 'pages_manage_engagement') : w[0] === 'later' || w[0] === 'limit' ? 'Platform இப்போது ஏற்கவில்லை. சிறிது நேரம் கழித்து மீண்டும் அனுப்புங்கள்.' : w[1].replace('படிக்க முடியவில்லை', 'Reply போகவில்லை') };
+}
+/** shows the reply at once; the next reading replaces this row by the platform's own */
+function replyShow_(page, pl, kind, id, text) {
+  var lock = LockService.getUserLock();
+  if (!lock.tryLock(3000)) return;
+  try {
+    var B = vBox_(vState_(), 5), k = kind === 'message' ? 'm' : 'c', F = B.file(page, pl, k), t = new Date().toISOString();
+    if (kind === 'message') F.threads[id].m.push({ id: 'tmp-' + t, tmp: 1, me: 1, x: text, t: t }); else F.comments[id].r.push({ id: 'tmp-' + t, tmp: 1, u: '', x: text, t: t, l: 0, me: 1 });
+    B.touch(page, pl, k); vSave_(B);
+  } catch (e) { } finally { lock.releaseLock(); }
+}
+function replySend(req) { return replySend_(req || {}); }
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 

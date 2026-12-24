@@ -356,6 +356,9 @@ table.pages .mb{display:block;height:4px;border-radius:2px;background:var(--acce
 .note1{align-self:center;text-align:center;font-size:12.5px;color:var(--mute);padding:8px 12px;max-width:60ch}
 .chead:has(+.chk){align-items:center}.chk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.chk h3{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.chk h3 small{font:400 12px var(--font-body);color:var(--mute)}
 .chk p{font-size:13px;margin:8px 0 0;overflow-wrap:anywhere}.chk ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}.chk li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;font-size:13.5px;align-items:start}.chk li .pill{justify-content:center}.chk li small{display:block;color:var(--new);font-size:12.5px;overflow-wrap:anywhere}.badt{color:var(--new)}
+.rpo{margin-top:6px;min-height:36px;padding:4px 12px;font-size:13px;font-weight:600;color:var(--accent)}
+.rpb{margin-top:10px;display:grid;gap:8px}.rpb textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font:inherit;line-height:1.5;resize:vertical}
+.rpm{font-size:13.5px;color:var(--new)}.rpm.ok{color:var(--good)}.rpc{border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
 @media (max-width:900px){.chk{grid-template-columns:1fr}}
 @media (max-width:700px){.msg.c1{grid-template-columns:34px minmax(0,1fr)}.bub{max-width:86%}
   .tabs button{padding:10px 8px;font-size:14px}.seg button{padding:6px 8px;gap:5px}table.posts.pv tr{grid-template-columns:repeat(4,1fr)}table.posts.pv td.title{grid-row:1}table.posts.pv td.c-when{grid-row:2}.chat{max-height:58vh}}
@@ -592,7 +595,57 @@ function pvSync(pg, done) {      // the platforms are read now for this page, th
     if (done) done(d);
   }, function () { if (done) done(null); });
 }
-PV.typing = function () { return false; };
+/* reply: one box at a time; nothing leaves before Send is pressed. The text stays when the screen is drawn again. */
+var RP = {id: '', text: '', busy: false, msg: '', ok: false, nonce: '', lock: false};
+PV.typing = function () { return !!RP.text.trim() || RP.busy; };
+function rpNew(id) { RP = {id: id, text: '', busy: false, msg: '', ok: false, nonce: 'r-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10), lock: false}; }
+function rpBytes(s) { return unescape(encodeURIComponent(s)).length; }
+function rpBox(kind) {
+  var ig = kind === 'message' && S.plat === 'instagram';
+  return '<div class="rpb"><textarea id="rpt" rows="2" maxlength="2000" aria-label="Reply" placeholder="Reply as ' + esc(pageName(routeNow())) + '…"' + (RP.busy ? ' disabled' : '') + '>' + esc(RP.text) + '</textarea><div class="fmact"><button type="button" class="primary" data-rpsend="' + kind + '"' + (RP.busy || RP.lock ? ' disabled' : '') + '>' + (RP.busy ? 'Sending…' : 'Send') + '</button>' +
+    (kind === 'comment' ? '<button type="button" data-rpclose="1">Cancel</button><span class="hint">Everyone can see this reply.</span>' : '') + (ig ? '<span class="hint" id="rpn"></span>' : '') + '</div>' + (RP.msg ? '<div class="rpm' + (RP.ok ? ' ok' : '') + '" role="status">' + esc(RP.msg) + '</div>' : '') + '</div>';
+}
+function rpMay() { var r = PV.d && PV.d.reply; return !!(r && r.on && r.can); }
+function commentTools(c) {
+  if (!rpMay()) return '';
+  if (!PV.d.reply.login) return S.plat === 'youtube' ? '<div class="on">Reply-க்கு YT_REFRESH_TOKEN_' + routeNow().toUpperCase() + ' தேவை.</div>' : '';
+  if (RP.id === c.id) return rpBox('comment');
+  return '<button type="button" class="rpo" data-rpopen="' + esc(c.id) + '">Reply</button>';
+}
+function chatTools(d) {
+  if (!rpMay()) return '';
+  if (RP.id !== d.id) rpNew(d.id);
+  var left = d.until ? new Date(d.until).getTime() - Date.now() : 0;
+  if (left <= 0) return '<div class="rpc"><div class="note1"><b>Reply closed.</b> Viewer கடைசியாக எழுதி 24 மணி நேரம் முடிந்தது. App-ல் மட்டும் reply பண்ணலாம்.</div></div>';
+  return '<div class="rpc"><div class="mute" style="font-size:12.5px">Reply open until ' + when(d.until) + ' (' + (left > 3600000 ? Math.floor(left / 3600000) + ' h ' : '') + Math.floor(left % 3600000 / 60000) + ' min left)</div>' + rpBox('message') + '</div>';
+}
+function rpSend(kind) {
+  var text = RP.text.trim(), me = RP;
+  if (RP.busy || RP.lock || !text) return;
+  if (kind === 'message' && S.plat === 'instagram' && rpBytes(text) > 1000) { RP.msg = 'Reply மிக நீளம். சுருக்கி அனுப்புங்கள்.'; render(); return; }
+  RP.busy = true; RP.msg = ''; render();
+  var req = {token: TOKEN, page: routeNow(), pl: S.plat, kind: kind, id: RP.id, text: text, nonce: RP.nonce};
+  var fin = function (d) {
+    if (d && d.error === 'login') { store('n360_token', ''); location.reload(); return; }
+    me.busy = false;
+    if (RP !== me) return;
+    if (d && (d.ok || d.sent)) { rpNew(kind === 'message' ? me.id : ''); RP.msg = d.ok ? 'Sent.' : d.error; RP.ok = true; PV.stale = true; }
+    else { RP.msg = (d && d.error) || 'பதில் வரவில்லை. Reply போயிருக்கலாம்; app-ல் பார்த்து உறுதி செய்யுங்கள்.'; if (!d || d.unsure || !d.error) RP.lock = true; else { var t = RP.text; var m = RP.msg; rpNew(me.id); RP.text = t; RP.msg = m; } }
+    render();
+  };
+  api('reply', ['replySend', [req]], req, fin, function () { fin(null); });
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('button[data-rpopen],button[data-rpclose],button[data-rpsend]');
+  if (!b) return;
+  if (b.hasAttribute('data-rpsend')) { rpSend(b.getAttribute('data-rpsend')); return; }
+  rpNew(b.getAttribute('data-rpopen') || ''); render(); if ($('rpt')) $('rpt').focus();
+});
+document.addEventListener('input', function (e) {
+  if (e.target.id !== 'rpt') return;
+  RP.text = e.target.value;
+  var n = $('rpn'), k = rpBytes(RP.text); if (n) n.textContent = k > 700 ? (k > 1000 ? 'Too long' : Math.round(k / 10) + '% of the length used') : '';
+});
 function when(t) { return t ? new Date(t).toLocaleString('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: String(t).slice(0, 4) === T0().slice(0, 4) ? undefined : 'numeric', hour: '2-digit', minute: '2-digit'}) : ''; }
 function openBtn(u, label) { u = safeUrl(u); return u ? '<a class="btn" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + (label || 'Open in app') + '</a>' : ''; }
 function help(tag, text) { return '<div class="help"><span class="pill wait">' + tag + '</span><span>' + text + '</span></div>'; }
@@ -614,8 +667,6 @@ function comment(c, on) {
     (att ? '<span class="pill att">Needs attention</span>' : q ? '<span class="pill q">Question</span>' : '') + (open ? '' : '<span class="pill ok">Answered</span>') + '</div><div class="x">' + esc(c.x || '(no text)') + '</div>' +
     (on && c.on ? '<button type="button" class="on" data-pvpost="' + esc(c.p) + '">On: ' + esc(c.on) + '</button>' : '') + (c.r.length ? '<div class="reps">' + c.r.map(reply).join('') + '</div>' : '') + commentTools(c) + '</div>' + (on ? openBtn(c.url) : '') + '</div>';
 }
-function commentTools() { return ''; }
-function chatTools() { return ''; }
 function dataPost(id) { return ((DATA && DATA.posts) || []).filter(function (x) { return x.id === id; })[0] || {}; }
 function pvPosts(d) {
   if (!d.items.length) return '<div class="card"><div class="empty">No posts here yet.</div></div>';
@@ -678,12 +729,12 @@ function checkLoad() { api('view', ['viewGet', [{token: TOKEN, part: 'check'}]],
 function checkView() {
   if (!CHK.d) { if (!CHK.err) checkLoad(); return CHK.err ? '<div class="card"><div class="empty">' + esc(CHK.err) + '</div></div>' : '<div class="sk"></div><div class="sk"></div>'; }
   var P = CHK.d.pages;
-  return help('Read only', 'ஒவ்வொரு page-க்கும் எது வேலை செய்கிறது, எந்த token-ஐ புதுப்பிக்க வேண்டும் என்று இங்கே தெரியும். Token இங்கே காட்டப்படாது.') + Object.keys(P).map(function (k) {
+  return help('Check', 'ஒவ்வொரு page-க்கும் எது வேலை செய்கிறது, எந்த token-ஐ புதுப்பிக்க வேண்டும் என்று இங்கே தெரியும். Token இங்கே காட்டப்படாது.') + Object.keys(P).map(function (k) {
     return '<div class="card sec"><div class="chead">' + plogo(k, 'md') + '<h2>' + esc(pageName(k)) + '</h2><button type="button" class="more1" data-check="' + k + '"' + (CHK.busy ? ' disabled' : '') + '>' + (CHK.busy === k ? 'Checking…' : 'Check now') + '</button></div><div class="chk">' + PL.map(function (pl) {
       var i = P[k][pl], key = pl === 'youtube' ? 'YT_API_KEY' : (pl === 'instagram' ? 'IG_TOKEN_' : 'FB_TOKEN_') + k.toUpperCase();
       return '<div><h3>' + logo(pl) + NAMES[pl] + (i.name ? '<small>' + esc(i.name) + '</small>' : '') + '</h3>' + (i.none ? '<p class="mute">YouTube channel இல்லை.</p>' : !i.set ? '<p class="mute">Token இல்லை: <b>' + key + '</b></p>' : i.wrong ? '<p class="badt">Token வேறு page-க்கு உரியது: ' + esc(i.wrong) + '</p>' :
         '<ul>' + Object.keys(i.feat).map(function (f) { var x = i.feat[f]; return '<li><span class="pill ' + (x.ok ? 'ok' : x.ok === 0 ? 'att' : 'q') + '">' + (x.ok ? 'Works' : x.ok === 0 ? 'Problem' : 'Not checked') + '</span><span>' + FEAT[f] + (x.ok === 0 ? '<small>' + esc(x.msg) + '</small>' : '') + '</span></li>'; }).join('') + '</ul>') + '</div>'; }).join('') + '</div></div>'; }).join('') +
-    '<p class="mute" style="font-size:12.5px">Outside calls today: ' + fmt(CHK.d.calls) + ' of ' + fmt(CHK.d.max) + '</p>';
+    '<p class="mute" style="font-size:12.5px">Reply: ' + (CHK.d.reply.on ? 'on' : 'off (REPLY_ON)') + ' · this login ' + (CHK.d.reply.can ? 'may' : 'may not') + ' reply (DASH_REPLIERS) · YouTube reply login: ' + (CHK.d.reply.yt.map(pageName).join(', ') || 'none') + '. A reply permission shows only with a real reply.<br>Outside calls today: ' + fmt(CHK.d.calls) + ' of ' + fmt(CHK.d.max) + '</p>';
 }
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('button[data-tab],button[data-open],button[data-insn],button[data-pvmore],button[data-pvpost],button[data-pvchat],button[data-pvback],button[data-check]');
@@ -692,6 +743,7 @@ document.addEventListener('click', function (e) {
   if (b.hasAttribute('data-check')) { CHK.busy = a('check'); render(); pvSync(CHK.busy, function () { CHK.busy = ''; checkLoad(); }); return; }
   if (b.hasAttribute('data-pvmore')) { if (!PV.busy) pvAsk(true); return; }
   if (b.hasAttribute('data-insn')) S.period = Number(a('insn')) === 7 ? 7 : 1;
+  if (['data-tab', 'data-pvpost', 'data-pvchat', 'data-pvback'].some(function (k) { return b.hasAttribute(k); })) rpNew('');
   if (b.hasAttribute('data-tab')) { S.tab = a('tab'); PV.id = ''; S.q = ''; }
   if (b.hasAttribute('data-open')) S.open = a('open') === '1';
   if (b.hasAttribute('data-pvpost')) { PV.back = S.tab; S.tab = 'posts'; PV.id = a('pvpost'); }
@@ -809,7 +861,7 @@ function inboxLoad() {
     render();
   }, function () { INOTE = 'Comments and messages could not be loaded. Press Refresh.'; render(); });
 }
-setInterval(function () { if (TOKEN && DATA && !document.hidden && !MAN.busy && !CAMP.busy && ['addnews', 'campaigns'].indexOf(routeNow()) < 0) load(); }, 300000);      // a page left open stays current
+setInterval(function () { if (TOKEN && DATA && !document.hidden && !MAN.busy && !CAMP.busy && !PV.typing() && ['addnews', 'campaigns'].indexOf(routeNow()) < 0) load(); }, 300000);      // a page left open stays current
 
 /* filtering */
 function pick(o) {
@@ -1152,7 +1204,7 @@ document.addEventListener('submit', function (e) { if (e.target.id === 'campForm
 function render() {
   if (!DATA) return;
   var r = routeNow(), pageKey = (DATA.pages || {})[r] ? r : '';
-  if (S.was !== r) { if (S.was !== undefined) S.q = ''; S.was = r; PV.id = ''; PV.key = ''; PV.d = null; }      // another screen starts clean
+  if (S.was !== r) { if (S.was !== undefined) S.q = ''; S.was = r; rpNew(''); PV.id = ''; PV.key = ''; PV.d = null; }      // another screen starts clean
   if (!SCREENS[r] && !pageKey) r = 'home';
   if (r === 'addnews' && MAN.known && !MAN.can) r = 'home';      // a view-only login never sees the form
   if (r === 'campaigns' && CAMP.known && !CAMP.can) r = 'home';
@@ -1216,7 +1268,7 @@ document.addEventListener('click', function (e) {
   if (b.hasAttribute('data-more')) S.more = (S.more || 60) + 100;
   if (b.hasAttribute('data-period')) { S.period = Number(b.getAttribute('data-period')); store('n360_period', S.period); }
   if (b.hasAttribute('data-box')) S.box = b.getAttribute('data-box');
-  if (b.hasAttribute('data-plat')) { S.plat = b.getAttribute('data-plat'); PV.id = ''; S.q = ''; }
+  if (b.hasAttribute('data-plat')) { S.plat = b.getAttribute('data-plat'); rpNew(''); PV.id = ''; S.q = ''; }
   render();
 });
 document.addEventListener('change', function (e) {

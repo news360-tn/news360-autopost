@@ -24,6 +24,12 @@ export function make(o = {}) {
   W.answer = (raw, opt) => {
     const u = new URL(raw), q = u.searchParams, host = u.host, p = u.pathname.replace(/^\/v26\.0/, '').replace(/^\/youtube\/v3/, ''), tok = q.get('access_token') || ((opt || {}).payload || {}).access_token;
     if (W.down) return {http: 503, body: {}};
+    if ((opt || {}).method === 'post' && p !== '/refresh_access_token') {      // a reply: only written down here
+      if (host === 'oauth2.googleapis.com') return {body: W.badYt ? {error: 'invalid_grant'} : {access_token: 'TOK-YT-LOGIN'}};
+      W.posts.push({host, p, auth: opt.headers.Authorization, body: JSON.parse(opt.payload)});
+      if (W.postFail) return W.postFail;
+      return {body: {id: 'r' + W.posts.length}};
+    }
     if (tok === 'TOK-DEAD') return err(190, 401);
     if (host === 'graph.instagram.com') {
       if (p === '/refresh_access_token') return {body: {access_token: tok}};
@@ -50,7 +56,6 @@ export function make(o = {}) {
       if (p === '/videos') return {body: {items: [{id: 'vid1', snippet: {title: HEAD[2], publishedAt: iso(400)}, statistics: {viewCount: '1520', likeCount: '33', commentCount: '1'}}]}};
       if (p === '/channels') return {body: {items: [{snippet: {title: 'Salem 360'}, statistics: {subscriberCount: '910'}}]}};
     }
-    if (W.send) { const r = W.send(host, p, q, opt); if (r) return r; }
     return err(100);
   };
   const go = (url, opt) => { W.calls.push({url, opt}); const a = W.answer(url, opt); return {getResponseCode: () => a.http || 200, getContentText: () => JSON.stringify(a.body)}; };

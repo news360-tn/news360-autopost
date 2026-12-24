@@ -11,7 +11,7 @@ DASH = Path(__file__).resolve().parent.parent / "dashboard"
 @pytest.mark.skipif(not shutil.which("node"), reason="node is not installed")
 def test_view_with_made_up_answers():
     r = subprocess.run(["node", str(DASH / "view_test.mjs")], capture_output=True, text=True, timeout=180)
-    assert r.returncode == 0 and "FAIL" not in r.stdout and r.stdout.count("PASS") > 30, r.stdout[-1500:] + r.stderr[-1500:]
+    assert r.returncode == 0 and "FAIL" not in r.stdout and r.stdout.count("PASS") > 60, r.stdout[-1500:] + r.stderr[-1500:]
 
 
 def test_tokens_stay_in_the_store():
