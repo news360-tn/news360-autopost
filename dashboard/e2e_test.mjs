@@ -147,3 +147,18 @@ const safeUrlSrc = h.match(/function safeUrl\(u\)[^\n]*/)[0];
 const safeUrl = vm.runInNewContext('(' + safeUrlSrc.replace(/\s*\/\/ owner.*$/, '') + ')');
 t('page links: only https', safeUrl('https://www.instagram.com/p/x') && !safeUrl('javascript:alert(1)') && !safeUrl('JAVASCRIPT:alert(1)') && !safeUrl('data:text/html,x') && !safeUrl('http://x.com') && !safeUrl(' javascript:x'));
 t('no page link is written without the https check', !/href="' \+ esc\((x|p)\.url\)/.test(h));
+
+// ---------------------------------------------------------------- owner 23 Dec: comments and messages (read only) + YouTube per day
+const own2 = storeAsk({action: 'login', user: 'siva', pass: 'abc123'}).token, team2 = storeAsk({action: 'login', user: 'team', pass: 'xyz789'}).token;      // fresh logins: the secret changed above
+const CM = {platform: 'instagram', page: 'erode', id: 'c1', text: 'x', t: '2026-12-23T05:00:00Z'}, MS = {platform: 'instagram', page: 'erode', id: 'm1', last: []};
+t('inbox needs the key', storeAsk({action: 'inbox_put', key: 'wrong', page: 'erode', comments: [CM]}).error === 'refused');
+t('inbox takes a page', storeAsk({action: 'inbox_put', key: KEY, page: 'erode', comments: [CM], messages: [MS]}).ok);
+t('a part not read keeps the last one', storeAsk({action: 'inbox_put', key: KEY, page: 'erode', comments: null, messages: [MS]}).comments === 1);
+j = await (await call('/api/inbox', {token: own2})).json(); t('the owner sees comments and messages', j.ok && j.messages_ok && j.pages.erode.comments.length === 1 && j.pages.erode.messages.length === 1);
+j = await (await call('/api/inbox', {token: team2})).json(); t('messages only for the DASH_POSTERS logins', j.ok && !j.messages_ok && j.pages.erode.comments.length === 1 && j.pages.erode.messages.length === 0);
+j = await (await call('/api/inbox', {token: 'bad.token'})).json(); t('no login, no inbox', j.error === 'login' && !j.pages);
+r = await call('/api/inbox_put', {key: KEY, page: 'erode'}); t('the website never writes the inbox', r.status === 404);
+const yt = (today, v, ch, n) => ({today, posts: [{platform: 'youtube', page: 'erode', id: 'v', t: '2026-12-20T05:00:00Z', views: v}], followers: {erode: {youtube: {n, views: ch}}}});
+storeAsk({action: 'put', key: KEY, data: yt('2026-12-22', 100, 5000, 40)}); storeAsk({action: 'put', key: KEY, data: yt('2026-12-23', 160, 5300, 43)});
+j = await (await call('/api/data', {token: own2})).json();
+t('YouTube views and subscribers of the day', j.posts[0].g1 === 60 && j.daily.erode.youtube['2026-12-23'] === 300 && j.followers.erode.youtube.days['2026-12-23'] === 3);

@@ -208,6 +208,15 @@ def autofix_due(now, af_runs):
     return AF_FROM <= hm < AF_TO and not busy(af_runs, now, AF_EVERY)
 
 
+DASH_EVERY = 60
+
+
+def dashboard_due(now, dash_runs):
+    """owner 23 Dec: the backend's hourly numbers (dashboard.yml, only in news360) - GitHub started it only 3 times a day, so "today" was
+    up to 8 hours old. True when no run is queued / running or started in the last 60 minutes, at any hour; the run takes about a minute"""
+    return dash_runs is not None and not busy(dash_runs, now, DASH_EVERY)
+
+
 LOWCAR_SLOTS = ((9, 0), (18, 0))      # owner 11 Dec: the news carousels (lowcar.yml) - GitHub started neither schedule on any page today
 
 
@@ -278,6 +287,8 @@ def main():
         todo.append("lowcar.yml")
     if autofix_due(now, runs("autofix.yml")):      # owner 13 Dec: held news are fixed every 40 min, not when GitHub's timer fires
         todo.append("autofix.yml")
+    if dashboard_due(now, runs("dashboard.yml")):
+        todo.append("dashboard.yml")
     rep_runs = runs("posted_report.yml")      # owner 12 Dec: only news360 has it (None elsewhere)
     if rep_runs is not None:
         try:
@@ -312,6 +323,8 @@ def main():
         elif wf == "lowcar.yml":
             start(wf, "dry=0")
         elif wf == "autofix.yml":
+            start(wf)
+        elif wf == "dashboard.yml":
             start(wf)
 
 

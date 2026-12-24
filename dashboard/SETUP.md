@@ -3,7 +3,7 @@
 Website: **https://news360-backend.pages.dev** (Cloudflare Pages). Home: / - each district has its own link: /namakkal /coimbatore /erode /karur /salem /tirupur /trichy - plus /overview /instagram /facebook /youtube /posts. Nothing here changes the posting workflows; the site only READS.
 
 How it fits: website (Cloudflare Pages, `pages/_worker.js`) -> private store + login (Google Apps Script, `Code.gs`) <- collector
-(GitHub Actions `dashboard.yml`, every 3 hours, read-only). The Apps Script link is never shown on the website.
+(GitHub Actions `dashboard.yml`, every hour, read-only). The Apps Script link is never shown on the website.
 
 ## 1. Store + login (Google Apps Script) - already created
 1. script.google.com -> News360 Dashboard -> `Code.gs`: replace all with `dashboard/Code.gs` from GitHub -> Save.
@@ -61,3 +61,13 @@ After a change to `dashboard/Index.html`: `python dashboard/build_worker.py`, co
 (Deployments -> Create deployment).
 
 Username / password: only in the Apps Script properties and your own note - never in chat, a page or a repository.
+
+## 6. Everything in one place (owner 23 Dec) - Today, Comments, Messages, Followers
+Screen **Today** (the first screen): views gained, top posts, new followers, comments and messages of every page, for today / yesterday /
+7 days, for all pages or one page, for all platforms or one. **Views** are the views gained in that period, also by older reels.
+One-time setup:
+1. **Website**: upload the new `dashboard/pages/news360-backend.zip` (section 2, step 5). Views, top posts and followers work after this step.
+2. **Store**: replace `Code.gs` with `dashboard/Code.gs` and deploy a **New version** (section 4, step 1). This adds YouTube views and
+   subscribers per day (they start counting from that day) and the private place for comments and messages.
+3. Messages are private: only the logins in `DASH_POSTERS` see them. Comments are visible to every login.
+Comments and messages are only shown. Replies are written in the Instagram / Facebook app ("Open to reply").

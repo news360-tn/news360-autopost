@@ -108,6 +108,7 @@ function doPost(e) {
     if (b.action === 'login') return out_(login(String(b.user || ''), String(b.pass || '')));
     if (b.action === 'data') return ContentService.createTextOutput(getData(b.token)).setMimeType(ContentService.MimeType.JSON);
     // owner 28 Nov: "Add news" - news typed in the backend is kept here until the page's own GitHub job takes it, writes it and posts it
+    if (b.action === 'inbox') return out_(inboxGet_(b));      // owner 23 Dec: comments and messages of every page in one place (read only)
     if (b.action === 'manual_add') return out_(manualAdd_(b));
     if (b.action === 'manual_list') return out_(manualList_(b));
     if (b.action === 'manual_cancel') return out_(manualCancel_(b));
@@ -123,7 +124,12 @@ function doPost(e) {
       if (!prop_('DASH_WRITE_KEY') || !same_(b.key || '', prop_('DASH_WRITE_KEY'))) return out_({ ok: false, error: 'refused' });
       return out_(b.action === 'manual_take' ? manualTake_(b) : manualDone_(b));
     }
+    if (b.action === 'inbox_put') {
+      if (!prop_('DASH_WRITE_KEY') || !same_(b.key || '', prop_('DASH_WRITE_KEY'))) return out_({ ok: false, error: 'refused' });
+      return out_(inboxPut_(b));
+    }
     if (b.action !== 'put' || !prop_('DASH_WRITE_KEY') || !same_(b.key || '', prop_('DASH_WRITE_KEY'))) return out_({ ok: false, error: 'refused' });
+    try { ytDays_(b.data); } catch (e2) { }      // the YouTube day counts never stop the numbers themselves
     var text = JSON.stringify(b.data);
     var f = dataFile_();
     if (f) f.setContent(text); else DriveApp.createFile(DATA_FILE, text, MimeType.PLAIN_TEXT);
@@ -132,6 +138,103 @@ function doPost(e) {
     return out_({ ok: false, error: 'bad request' });
   }
 }
+
+/* ------------------------------------------------------------------ owner 23 Dec: YOUTUBE PER DAY
+ * YouTube gives only the total views and subscribers of the moment. The last reading of each day is kept here (16 days), so the page can
+ * show views and subscribers gained today / yesterday / in 7 days, like Instagram. */
+var DAYS_FILE = 'news360-dashboard-days.json';
+var DAYS_KEEP = 16;
+
+function readJson_(name, empty) {
+  var it = DriveApp.getFilesByName(name);
+  if (!it.hasNext()) return empty;
+  try { return JSON.parse(it.next().getBlob().getDataAsString()) || empty; } catch (e) { return empty; }
+}
+function writeJson_(name, obj) {
+  var it = DriveApp.getFilesByName(name), text = JSON.stringify(obj);
+  if (it.hasNext()) it.next().setContent(text); else DriveApp.createFile(name, text, MimeType.PLAIN_TEXT);
+}
+function dayBack_(day, n) { return new Date(new Date(day + 'T00:00:00Z').getTime() - n * 86400000).toISOString().slice(0, 10); }
+
+/** adds g1 / gy / g7 to the YouTube posts, daily[page].youtube and followers[page].youtube.days / d7, then keeps today's reading */
+function ytDays_(data) {
+  if (!data || !data.today || !Array.isArray(data.posts)) return;
+  var today = data.today, days = readJson_(DAYS_FILE, {}), now = { v: {}, ch: {}, subs: {} };
+  data.posts.forEach(function (p) { if (p.platform === 'youtube' && typeof p.views === 'number') now.v[p.id] = p.views; });
+  Object.keys(data.followers || {}).forEach(function (pg) {
+    var y = data.followers[pg].youtube;
+    if (!y) return;
+    if (typeof y.views === 'number') now.ch[pg] = y.views;
+    if (typeof y.n === 'number') now.subs[pg] = y.n;
+  });
+  if (!Object.keys(now.v).length && !Object.keys(now.ch).length) return;      // YouTube was not read this time
+  var at = function (n) { return n < 0 ? now : days[dayBack_(today, n + 1)]; };      // the reading that closed the day before `n` days ago
+  data.posts.forEach(function (p) {
+    if (p.platform !== 'youtube' || typeof p.views !== 'number') return;
+    var val = function (n) {
+      var d = at(n);
+      if (!d) return null;
+      if (typeof d.v[p.id] === 'number') return d.v[p.id];
+      return new Date(p.t).getTime() + 330 * 60000 >= new Date(dayBack_(today, n + 1) + 'T00:00:00Z').getTime() ? 0 : null;
+    };
+    var a = val(0), y = val(1), w = val(6);
+    if (a !== null) p.g1 = Math.max(0, p.views - a);
+    if (a !== null && y !== null) p.gy = Math.max(0, a - y);
+    if (w !== null) p.g7 = Math.max(0, p.views - w);
+  });
+  data.daily = data.daily || {};
+  Object.keys(now.ch).forEach(function (pg) {
+    var views = {}, subs = {};
+    for (var n = 0; n < 14; n++) {
+      var a = at(n), b = at(n - 1), day = dayBack_(today, n);
+      if (!a || !b) continue;
+      if (n < 8 && typeof a.ch[pg] === 'number' && typeof b.ch[pg] === 'number') views[day] = Math.max(0, b.ch[pg] - a.ch[pg]);
+      if (typeof a.subs[pg] === 'number' && typeof b.subs[pg] === 'number') subs[day] = b.subs[pg] - a.subs[pg];
+    }
+    if (Object.keys(views).length) { data.daily[pg] = data.daily[pg] || {}; data.daily[pg].youtube = views; }
+    var y = data.followers[pg].youtube, w = at(6);
+    y.days = subs;
+    y.d7 = w && typeof w.subs[pg] === 'number' && typeof y.n === 'number' ? y.n - w.subs[pg] : null;
+  });
+  days[today] = now;
+  Object.keys(days).sort().slice(0, -DAYS_KEEP).forEach(function (d) { delete days[d]; });
+  writeJson_(DAYS_FILE, days);
+}
+
+/* ------------------------------------------------------------------ owner 23 Dec: INBOX - comments and messages of every page, READ ONLY
+ * Each page's own job (poster/inbox.py) sends its newest comments and messages here with the write key; they are kept only in this
+ * private file, never in GitHub. Nothing can be answered, hidden or deleted from the backend - the owner replies in the app.
+ * Comments are public on the platforms: every login sees them. Messages are private: only the logins in DASH_POSTERS get them. */
+var INBOX_FILE = 'news360-inbox.json';
+var INBOX_PAGES = ['namakkal', 'rasipuram', 'coimbatore', 'erode', 'karur', 'salem', 'tirupur', 'trichy', 'madurai', 'ranipet', 'kallakurichi'];
+
+/** the page's job (key): {page, comments:[..], messages:[..], counts:{post id:[likes, comments]}, notes:{..}} - replaces that page's part;
+ *  a part that could not be read this time (null) keeps what was there */
+function inboxPut_(b) {
+  var page = clip_(b.page, 20).toLowerCase();
+  if (INBOX_PAGES.indexOf(page) < 0) return { ok: false, error: 'unknown page' };
+  return locked_(function () {
+    var all = readJson_(INBOX_FILE, {}), old = all[page] || {};
+    all[page] = {
+      at: new Date().toISOString(),
+      comments: Array.isArray(b.comments) ? b.comments.slice(0, 400) : (old.comments || []),
+      messages: Array.isArray(b.messages) ? b.messages.slice(0, 60) : (old.messages || []),
+      counts: b.counts || old.counts || {}, notes: b.notes || {}
+    };
+    writeJson_(INBOX_FILE, all);
+    return { ok: true, comments: all[page].comments.length, messages: all[page].messages.length };
+  });
+}
+
+/** the website: {token} -> {ok, messages_ok, pages:{page:{at, comments, messages, counts, notes}}} */
+function inboxGet_(b) {
+  var user = checkToken_(b.token);
+  if (!user) return { ok: false, error: 'login' };
+  var all = readJson_(INBOX_FILE, {}), can = canPost_(user);
+  if (!can) Object.keys(all).forEach(function (p) { all[p].messages = []; });
+  return { ok: true, messages_ok: can, pages: all };
+}
+function inboxList(token) { return inboxGet_({ token: token }); }      // the same question inside Apps Script (google.script.run)
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 

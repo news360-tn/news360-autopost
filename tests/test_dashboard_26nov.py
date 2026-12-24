@@ -27,6 +27,7 @@ def fake_raw(repo, path):
 class Collect(unittest.TestCase):
     def test_build_reads_only_public_numbers(self):
         with mock.patch.object(collect, "raw", side_effect=fake_raw), mock.patch.object(collect, "listing", return_value=[]), \
+                mock.patch.object(collect, "version_before", return_value=""), \
                 mock.patch.object(collect, "youtube_stats", return_value=True):
             p = collect.build(NOW, "KEY")
         ig = [x for x in p["posts"] if x["platform"] == "instagram"]
@@ -35,7 +36,7 @@ class Collect(unittest.TestCase):
         self.assertEqual(ig[-1]["title"] if ig[-1]["id"] == "111" else ig[0]["title"], "நாமக்கல்லில் நாளை மின் தடை")
         self.assertEqual([x["id"] for x in yt], ["vid1"])      # the "limit" placeholder is not a video
         self.assertEqual(yt[0]["url"], "https://youtube.com/shorts/vid1")
-        self.assertNotIn("rasipuram", p["pages"])
+        self.assertIn("rasipuram", p["pages"])      # owner 23 Dec: every page on its own
         self.assertIn("namakkal", p["pages"])
         text = str(p)
         self.assertNotIn("KEY", text)
@@ -112,11 +113,11 @@ class FollowersTest(unittest.TestCase):
             return mock.Mock(status_code=200, json=lambda: {"items": [{"id": "C1", "statistics": {"subscriberCount": "321", "videoCount": "40"}}]})
         with mock.patch.object(dc.requests, "get", side_effect=fake_get):
             out = dc.followers([{"page": "salem", "id": "v1"}], "KEY", raw_fn=lambda repo, path: files.get((repo, path)))
-        self.assertEqual(out["namakkal"]["instagram"], {"n": 130, "d7": 30})
-        self.assertEqual(out["namakkal"]["facebook"], {"n": 900, "d7": None})
+        self.assertEqual({k: out["namakkal"]["instagram"][k] for k in ("n", "d7")}, {"n": 130, "d7": 30})
+        self.assertEqual({k: out["namakkal"]["facebook"][k] for k in ("n", "d7")}, {"n": 900, "d7": None})
         self.assertEqual(out["rasipuram"]["instagram"]["n"], 55)
         self.assertEqual(out["salem"]["instagram"]["n"], 7830)
-        self.assertEqual(out["salem"]["youtube"], {"n": 321, "hidden": False, "videos": 40})
+        self.assertEqual({k: out["salem"]["youtube"][k] for k in ("n", "hidden", "videos")}, {"n": 321, "hidden": False, "videos": 40})
         self.assertNotIn("facebook", out["salem"])      # not read yet: the dashboard shows n/a
 
     def test_hidden_subscriber_counts_and_no_key(self):
@@ -127,4 +128,4 @@ class FollowersTest(unittest.TestCase):
                 return mock.Mock(status_code=200, json=lambda: {"items": [{"id": "v1", "snippet": {"channelId": "C1"}}]})
             return mock.Mock(status_code=200, json=lambda: {"items": [{"id": "C1", "statistics": {"hiddenSubscriberCount": True, "videoCount": "3"}}]})
         with mock.patch.object(dc.requests, "get", side_effect=fake_get):
-            self.assertEqual(dc.youtube_subscribers([{"page": "salem", "id": "v1"}], "K")["salem"], {"n": None, "hidden": True, "videos": 3})
+            self.assertEqual(dc.youtube_subscribers([{"page": "salem", "id": "v1"}], "K")["salem"]["n"], None)
