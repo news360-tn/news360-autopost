@@ -38,7 +38,7 @@ export default {
     // owner 28 Nov: "Add news" - /api/manual (add one news, may carry one picture), /api/manual_list, /api/manual_cancel. The store checks
     // the login and whether this login may post; the Worker only limits the size and passes the known fields on.
     // owner 28 Nov: news campaigns - /api/camp (add one, may carry one picture), /api/camp_list, /api/camp_decide (approve / reject / retry sample / pause)
-    const API = {'/api/login': 2000, '/api/data': 2000, '/api/inbox': 2000, '/api/manual_list': 2000, '/api/manual_cancel': 2000, '/api/manual': 6500000,
+    const API = {'/api/login': 2000, '/api/data': 2000, '/api/inbox': 2000, '/api/view': 2000, '/api/view_sync': 2000, '/api/manual_list': 2000, '/api/manual_cancel': 2000, '/api/manual': 6500000,
                  '/api/camp_list': 2000, '/api/camp_decide': 5000, '/api/camp': 6500000};
     if (request.method === 'POST' && API[url.pathname]) {
       if (!env.DASH_URL) return json({ok: false, error: 'The dashboard is not connected yet (DASH_URL is missing).'}, 500);
@@ -54,6 +54,9 @@ export default {
         if (url.pathname === '/api/login') ask = {action: 'login', user: str(b.user, 80), pass: str(b.pass, 200)};
         else if (url.pathname === '/api/data') ask = {action: 'data', token: token};
         else if (url.pathname === '/api/inbox') ask = {action: 'inbox', token: token};      // owner 23 Dec: comments and messages, read only
+        // owner 24 Dec: one page's posts, comments, messages, insights (view) and "read this page now" (view_sync)
+        else if (url.pathname === '/api/view') ask = {action: 'view', token: token, part: str(b.part, 12), page: str(b.page, 20), pl: str(b.pl, 12), id: str(b.id, 200), off: Number(b.off) || 0, open: !!b.open, q: str(b.q, 80)};
+        else if (url.pathname === '/api/view_sync') ask = {action: 'view_sync', token: token, page: str(b.page, 20)};
         else if (url.pathname === '/api/manual_list') ask = {action: 'manual_list', token: token};
         else if (url.pathname === '/api/manual_cancel') ask = {action: 'manual_cancel', token: token, id: str(b.id, 40)};
         else if (url.pathname === '/api/camp_list') ask = {action: 'camp_list', token: token};

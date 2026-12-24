@@ -70,4 +70,28 @@ One-time setup:
 2. **Store**: replace `Code.gs` with `dashboard/Code.gs` and deploy a **New version** (section 4, step 1). This adds YouTube views and
    subscribers per day (they start counting from that day) and the private place for comments and messages.
 3. Messages are private: only the logins in `DASH_POSTERS` see them. Comments are visible to every login.
-Comments and messages are only shown. Replies are written in the Instagram / Facebook app ("Open to reply").
+
+## 7. Every page, every platform (owner 24 Dec) - posts, comments, messages, insights
+Open a page (for example /salem), choose Instagram, Facebook or YouTube, then **Posts**, **Comments**, **Messages** or **Insights**.
+Screen **Permission check** (/check) shows for every page which feature works and which token has to be renewed.
+
+Everything is read inside the private store (Google Apps Script) with its OWN tokens. Nothing passes through GitHub, and the tokens
+the posting jobs use are not touched.
+
+1. script.google.com -> **News360 Dashboard** (not the posting bridge) -> replace `Code.gs` with `dashboard/Code.gs` -> Save.
+2. Project Settings -> Script properties -> add: `IG_TOKEN_<PAGE>` (11 pages), `FB_TOKEN_<PAGE>` (8 pages), `YT_API_KEY`.
+   `<PAGE>` = NAMAKKAL, RASIPURAM, COIMBATORE, ERODE, KARUR, SALEM, TIRUPUR, TRICHY, and for Instagram also MADURAI, RANIPET,
+   KALLAKURICHI. A page without its token simply stays empty; the others work.
+3. In the editor choose the function **setupView** -> Run -> Review permissions -> Allow. It reads the first part and then every 15 minutes.
+4. Deploy -> Manage deployments -> pencil -> **New version** -> Deploy. Then upload the new `dashboard/pages/news360-backend.zip` (section 2, step 5).
+5. Open /check: everything says "Works", or names the permission or token that is missing.
+
+Permissions to read: Instagram `instagram_business_basic`, `instagram_business_manage_comments`, `instagram_business_manage_messages`,
+`instagram_business_manage_insights`. Facebook `pages_show_list`, `pages_read_engagement`, `pages_read_user_content`, `pages_messaging`,
+`pages_manage_metadata`, `read_insights`.
+
+Good to know:
+- Older history arrives bit by bit in the first hours. What was read once stays in Drive (files `news360-view-...json`) - do not delete them.
+- Instagram gives only the newest 20 messages of a chat. Earlier ones stay in the app; from the first reading on, everything is kept here.
+- Messages are shown only to the logins in `DASH_POSTERS`.
+- Limits: at most 8,000 of the 20,000 outside calls a day and about 40 of the 90 minutes of timed runs a day of the Google account.

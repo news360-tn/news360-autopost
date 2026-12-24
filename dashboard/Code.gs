@@ -9,6 +9,8 @@
  *   DASH_POSTERS            owner 28 Nov: the usernames that may ADD NEWS ("siva,manju"); every other login stays view-only
  *   SESSION_SECRET          owner 14 Dec: long random text that signs the login tokens (only here, never in GitHub). Until it is set
  *                           the tokens are signed with DASH_WRITE_KEY as before (a warning is logged); setting it logs everyone out once.
+ *   VIEW (owner 24 Dec)     IG_TOKEN_<PAGE>, FB_TOKEN_<PAGE> (e.g. IG_TOKEN_SALEM) and YT_API_KEY. They are this project's own
+ *                           copies; the posting jobs keep their own. After saving them run setupView once.
  * Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone  (without a correct login the page shows nothing).
  * Files in this project: Code.gs (this file) and Index.html (the page).
  */
@@ -109,6 +111,9 @@ function doPost(e) {
     if (b.action === 'data') return ContentService.createTextOutput(getData(b.token)).setMimeType(ContentService.MimeType.JSON);
     // owner 28 Nov: "Add news" - news typed in the backend is kept here until the page's own GitHub job takes it, writes it and posts it
     if (b.action === 'inbox') return out_(inboxGet_(b));      // owner 23 Dec: comments and messages of every page in one place (read only)
+    // owner 24 Dec: every page's posts, comments, messages and insights (view = read the store, view_sync = read the platforms now)
+    if (b.action === 'view') return out_(viewGet_(b));
+    if (b.action === 'view_sync') return out_(viewSyncPage_(b));
     if (b.action === 'manual_add') return out_(manualAdd_(b));
     if (b.action === 'manual_list') return out_(manualList_(b));
     if (b.action === 'manual_cancel') return out_(manualCancel_(b));
@@ -123,10 +128,6 @@ function doPost(e) {
     if (b.action === 'manual_take' || b.action === 'manual_done') {
       if (!prop_('DASH_WRITE_KEY') || !same_(b.key || '', prop_('DASH_WRITE_KEY'))) return out_({ ok: false, error: 'refused' });
       return out_(b.action === 'manual_take' ? manualTake_(b) : manualDone_(b));
-    }
-    if (b.action === 'inbox_put') {
-      if (!prop_('DASH_WRITE_KEY') || !same_(b.key || '', prop_('DASH_WRITE_KEY'))) return out_({ ok: false, error: 'refused' });
-      return out_(inboxPut_(b));
     }
     if (b.action !== 'put' || !prop_('DASH_WRITE_KEY') || !same_(b.key || '', prop_('DASH_WRITE_KEY'))) return out_({ ok: false, error: 'refused' });
     try { ytDays_(b.data); } catch (e2) { }      // the YouTube day counts never stop the numbers themselves
@@ -201,40 +202,515 @@ function ytDays_(data) {
   writeJson_(DAYS_FILE, days);
 }
 
-/* ------------------------------------------------------------------ owner 23 Dec: INBOX - comments and messages of every page, READ ONLY
- * Each page's own job (poster/inbox.py) sends its newest comments and messages here with the write key; they are kept only in this
- * private file, never in GitHub. Nothing can be answered, hidden or deleted from the backend - the owner replies in the app.
- * Comments are public on the platforms: every login sees them. Messages are private: only the logins in DASH_POSTERS get them. */
-var INBOX_FILE = 'news360-inbox.json';
+/* ------------------------------------------------------------------ owner 24 Dec: VIEW - posts, comments, messages and insights of every page
+ * Read here, inside this private project, with this project's own tokens (Script properties). Nothing passes through GitHub.
+ *   IG_TOKEN_<PAGE>  Instagram-login token   FB_TOKEN_<PAGE>  never-expiring Page token   YT_API_KEY  public YouTube data
+ * What was read once stays in Drive (news360-view-<page>-<platform>-c.json = posts, comments, insight days; ...-m.json = messages), so the
+ * history grows beyond what the platforms give back (Instagram: details of only the 20 newest messages of a chat).
+ * viewSync runs every 15 minutes (setupView starts it), at most VIEW_SECONDS long: first the newest of every page, then older history.
+ * A missing token or permission is written down per page and feature (Permission check screen) and never stops another page.
+ * Error texts are never logged: an address can carry a token. */
+var INBOX_FILE = 'news360-inbox.json';      // the newest comments and chats of every page, for the screens that show all pages
 var INBOX_PAGES = ['namakkal', 'rasipuram', 'coimbatore', 'erode', 'karur', 'salem', 'tirupur', 'trichy', 'madurai', 'ranipet', 'kallakurichi'];
+var VIEW_PL = ['instagram', 'facebook', 'youtube'];
+var VIEW_STATE = 'news360-view-state.json';
+var VIEW_SECONDS = 25;                 // one run; a Google account has 90 minutes of timed runs a day for ALL its scripts
+var VIEW_DAY_CALLS = 8000;             // of the 20,000 outside calls a day Google gives the account
+var VIEW_BATCH = 12;                   // calls sent side by side
+var VIEW_FRESH_MIN = 3;                // opening a page reads the platforms again only after this many minutes
+var VIEW_DAYS = 28;                    // insight days read the first time
+var IG_API = 'https://graph.instagram.com/', FB_API = 'https://graph.facebook.com/v26.0/', YT_API = 'https://www.googleapis.com/youtube/v3/';
+var MSG_FIELDS = 'id,created_time,from,to,message';
 
-/** the page's job (key): {page, comments:[..], messages:[..], counts:{post id:[likes, comments]}, notes:{..}} - replaces that page's part;
- *  a part that could not be read this time (null) keeps what was there */
-function inboxPut_(b) {
-  var page = clip_(b.page, 20).toLowerCase();
-  if (INBOX_PAGES.indexOf(page) < 0) return { ok: false, error: 'unknown page' };
-  return locked_(function () {
-    var all = readJson_(INBOX_FILE, {}), old = all[page] || {};
-    all[page] = {
-      at: new Date().toISOString(),
-      comments: Array.isArray(b.comments) ? b.comments.slice(0, 400) : (old.comments || []),
-      messages: Array.isArray(b.messages) ? b.messages.slice(0, 60) : (old.messages || []),
-      counts: b.counts || old.counts || {}, notes: b.notes || {}
+function has_(o, k) { return Object.prototype.hasOwnProperty.call(o || {}, k); }
+function vKey_(page, pl) { return page + '-' + pl; }
+function vToken_(page, pl) { return pl === 'youtube' ? prop_('YT_API_KEY') : prop_((pl === 'instagram' ? 'IG_TOKEN_' : 'FB_TOKEN_') + page.toUpperCase()); }
+function isoT_(t) { var d = new Date(String(t || '').replace(/\+0000$/, 'Z')); return isNaN(d.getTime()) ? '' : d.toISOString(); }
+function qs_(o) { return Object.keys(o).filter(function (k) { return o[k] !== undefined && o[k] !== null && o[k] !== ''; }).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&'); }
+function first_(s, n) { return clip_(String(s || '').split('\n')[0], n); }
+
+/* ---- the private files. A file that exists but cannot be read is never replaced (its history would be lost). */
+function vRead_(S, name, empty) {
+  S.ids = S.ids || {};
+  var f = null;
+  if (S.ids[name]) { try { f = DriveApp.getFileById(S.ids[name]); } catch (e) { f = null; } }
+  if (!f) { var it = DriveApp.getFilesByName(name); if (!it.hasNext()) return empty; f = it.next(); S.ids[name] = f.getId(); }
+  return JSON.parse(f.getBlob().getDataAsString());
+}
+function vWrite_(S, name, obj) {
+  S.ids = S.ids || {};
+  var text = JSON.stringify(obj), it;
+  if (!S.ids[name]) { it = DriveApp.getFilesByName(name); if (it.hasNext()) S.ids[name] = it.next().getId(); }
+  if (S.ids[name]) DriveApp.getFileById(S.ids[name]).setContent(text); else S.ids[name] = DriveApp.createFile(name, text, MimeType.PLAIN_TEXT).getId();
+}
+function vState_() {
+  var it = DriveApp.getFilesByName(VIEW_STATE);
+  if (it.hasNext()) { try { return JSON.parse(it.next().getBlob().getDataAsString()); } catch (e) { } }      // only reading positions: they are built again
+  return { p: {}, ids: {} };
+}
+function vFile_(page, pl, kind) { return 'news360-view-' + vKey_(page, pl) + '-' + kind + '.json'; }
+var V_EMPTY = { c: function () { return { posts: {}, comments: {}, days: {} }; }, m: function () { return { threads: {} }; } };
+
+/** one run's working set: state, opened files, tasks waiting */
+function vBox_(S, seconds) {
+  var B = { S: S, open: {}, dirty: {}, q: [], later: [], end: Date.now() + seconds * 1000, calls: 0, now: new Date().toISOString() };
+  B.file = function (page, pl, kind) {
+    var n = vFile_(page, pl, kind);
+    if (!B.open[n]) B.open[n] = vRead_(S, n, null) || V_EMPTY[kind]();
+    return B.open[n];
+  };
+  B.touch = function (page, pl, kind) { B.dirty[vFile_(page, pl, kind)] = [page, pl, kind]; };
+  B.st = function (page, pl) {
+    var k = vKey_(page, pl);
+    return (S.p[k] = S.p[k] || { feat: {}, back: {} });
+  };
+  return B;
+}
+
+/* ---- the platforms' answers in the owner's words */
+var V_PERM = {
+  instagram: { login: 'instagram_business_basic', posts: 'instagram_business_basic', comments: 'instagram_business_manage_comments', messages: 'instagram_business_manage_messages', insights: 'instagram_business_manage_insights' },
+  facebook: { login: 'pages_show_list', posts: 'pages_read_engagement', comments: 'pages_read_user_content', messages: 'pages_messaging, pages_manage_metadata', insights: 'read_insights' },
+  youtube: { login: 'YT_API_KEY', posts: 'YT_API_KEY', comments: 'YT_API_KEY' }
+};
+function vWhy_(page, pl, feat, code, sub, http) {
+  var name = pl === 'youtube' ? 'YT_API_KEY' : (pl === 'instagram' ? 'IG_TOKEN_' : 'FB_TOKEN_') + page.toUpperCase();
+  code = Number(code) || 0;
+  if (code === 190 || code === 102 || http === 401) return ['token', 'Token காலாவதி அல்லது தவறு. புதிய token எடுத்து ' + name + ' என்ற இடத்தில் save பண்ணுங்கள்.'];
+  if (code === 10 || code === 3 || code === 230 || code === 298 || (code >= 200 && code < 300) || http === 403) return ['perm', 'Permission இல்லை: ' + V_PERM[pl][feat] + '. இதை சேர்த்து புதிய token எடுத்து ' + name + ' என்ற இடத்தில் save பண்ணுங்கள்.'];
+  if (code === 4 || code === 17 || code === 32 || code === 613 || code === 80002 || http === 429) return ['limit', 'அதிக முறை கேட்டதால் platform தற்காலிகமாக நிறுத்தியது. தானாக மீண்டும் முயற்சிக்கும்.'];
+  if (!http || http >= 500 || code === 1 || code === 2) return ['later', 'Platform பதில் தரவில்லை. தானாக மீண்டும் முயற்சிக்கும்.'];
+  return ['error', 'படிக்க முடியவில்லை (error ' + (code || http) + (sub ? '/' + sub : '') + ').'];
+}
+function vFeat_(B, t, ok, err) {
+  var f = B.st(t.page, t.pl).feat, o = f[t.feat] || {};
+  if (ok) f[t.feat] = { ok: 1, at: B.now };
+  else { f[t.feat] = { ok: 0, at: B.now, kind: err[0], msg: err[1], since: o.ok === 0 && o.since ? o.since : B.now }; }
+}
+
+/** runs the waiting tasks {page, pl, feat, url, done(answer), fail(kind)} until none is left or the time / the day's calls are over */
+function vRun_(B) {
+  var S = B.S, day = istDay_();
+  if (S.day !== day) { S.day = day; S.calls = 0; }
+  while ((B.q.length || B.later.length) && Date.now() < B.end && S.calls < VIEW_DAY_CALLS) {
+    if (!B.q.length) B.q = B.later.splice(0, VIEW_BATCH);
+    var batch = B.q.splice(0, VIEW_BATCH).filter(function (t) {
+      return !(B.dead || {})[vKey_(t.page, t.pl)] && !(B.dead || {})[vKey_(t.page, t.pl) + '-' + t.feat];
+    }), res;
+    if (!batch.length) continue;
+    S.calls += batch.length; B.calls += batch.length;
+    try { res = UrlFetchApp.fetchAll(batch.map(function (t) { return { url: t.url, muteHttpExceptions: true }; })); } catch (e) { res = null; }
+    batch.forEach(function (t, i) {
+      var http = 0, d = null;
+      try { http = res[i].getResponseCode(); d = JSON.parse(res[i].getContentText()); } catch (e2) { d = null; }
+      if (d && http < 400 && !d.error) {
+        try { t.done(d); vFeat_(B, t, true); } catch (e3) { vFeat_(B, t, false, ['error', 'பதிலை அல்லது சேமித்த file-ஐ படிக்க முடியவில்லை.']); }
+        return;
+      }
+      var er = (d && d.error) || {}, code = er.code, reason = t.pl === 'youtube' && er.errors && er.errors[0] ? er.errors[0].reason : '';
+      if (t.pl === 'youtube') code = 0;
+      var why = reason === 'quotaExceeded' || reason === 'rateLimitExceeded' ? ['limit', 'YouTube-ன் இன்றைய அளவு முடிந்தது. நாளை தானாக தொடரும்.'] : vWhy_(t.page, t.pl, t.feat, code, er.error_subcode, http);
+      if (t.fail && t.fail(why[0], code)) return;            // this answer is normal for this one item
+      vFeat_(B, t, false, why);
+      B.dead = B.dead || {};
+      if (why[0] === 'token') B.dead[vKey_(t.page, t.pl)] = 1; else B.dead[vKey_(t.page, t.pl) + '-' + t.feat] = 1;      // not asked again in this run
+    });
+  }
+}
+
+/* ---- tasks: Instagram and Facebook */
+function mins_(t) { return t ? (Date.now() - new Date(t).getTime()) / 60000 : 1e9; }
+function vPrint_(x) { return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(JSON.stringify(x), 'print')).slice(0, 16); }
+
+function vMeta_(B, page, pl) {
+  var tok = vToken_(page, pl), st = B.st(page, pl), ig = pl === 'instagram', base = ig ? IG_API : FB_API;
+  st.set = tok ? 1 : 0;
+  if (!tok) { st.feat = {}; return; }
+  var add = function (feat, path, q, done, later, fail) { q.access_token = tok; (later ? B.later : B.q).push({ page: page, pl: pl, feat: feat, url: base + path + '?' + qs_(q), done: done, fail: fail }); };
+
+  var mine = function (w) { return !!w && ((w.id && (String(w.id) === String(st.uid) || String(w.id) === String(st.sid))) || (!!st.name && (w.username || w.name) === st.name)); };
+
+  /* comments of one post, page by page; replies go under their comment */
+  var readComments = function (pid, after, later) {
+    var q = ig ? { fields: 'id,text,username,timestamp,like_count,replies{id,text,username,timestamp,like_count}', limit: 50 }
+               : { fields: 'id,message,created_time,from,parent{id},like_count', filter: 'stream', limit: 100 };
+    q.after = after;
+    add('comments', pid + '/comments', q, function (d) {
+      var F = B.file(page, pl, 'c'), p = F.posts[pid], list = d.data || [];
+      if (!p) return;
+      list.forEach(function (c) {
+        var row = function (r) { return { id: String(r.id), u: clip_(ig ? r.username : (r.from || {}).name, 80), x: clip_(ig ? r.text : r.message, 2200), t: isoT_(ig ? r.timestamp : r.created_time), l: r.like_count || 0,
+                                          me: (ig ? !!st.name && r.username === st.name : mine(r.from)) ? 1 : 0 }; };
+        var parent = !ig && c.parent && c.parent.id ? String(c.parent.id) : '';
+        if (parent) {
+          var top = F.comments[parent] || (F.comments[parent] = { id: parent, p: pid, u: '', x: '', t: isoT_(c.created_time), l: 0, me: 0, r: [] });
+          vMerge_(top.r, row(c));
+          return;
+        }
+        var n = row(c), o = F.comments[n.id];
+        n.p = pid; n.r = o ? o.r : [];
+        ((c.replies || {}).data || []).forEach(function (r) { vMerge_(n.r, row(r)); });
+        F.comments[n.id] = n;
+      });
+      var next = d.paging && d.paging.next && ((d.paging.cursors || {}).after);
+      if (next && list.length) readComments(pid, next, true);
+      else { p.cr = p.cc; p.cf = 0; }
+      if (!after && !list.length && p.cc > 0 && ig) p.ce = 1; else delete p.ce;      // a count without text: hidden comments, or the permission is missing
+      B.touch(page, pl, 'c');
+    }, later, function (kind) {
+      if (kind !== 'error') return false;
+      var F = B.file(page, pl, 'c'), p = F.posts[pid];      // a deleted post: three tries, then left alone
+      if (p) { p.cf = (p.cf || 0) + 1; if (p.cf >= 3) p.cr = p.cc; B.touch(page, pl, 'c'); }
+      return true;
+    });
+  };
+  var waitingPosts = function (n, later) {
+    var P = B.file(page, pl, 'c').posts;
+    Object.keys(P).filter(function (i) { return P[i].cc > 0 && P[i].cr !== P[i].cc; }).sort(function (a, b) { return P[a].t < P[b].t ? 1 : -1; }).slice(0, n)
+      .forEach(function (i) { readComments(i, '', later); });
+  };
+
+  /* posts with likes and comment counts: newest = every run, older pages of the list = history */
+  var postsQ = function (after, limit) {
+    return ig ? { fields: 'id,caption,timestamp,permalink,media_type,media_product_type,like_count,comments_count', limit: limit, after: after }
+              : { fields: 'id,message,created_time,permalink_url,shares,reactions.summary(true).limit(0),comments.summary(true).filter(stream).limit(0)', limit: Math.min(limit, 25), after: after };
+  };
+  var savePosts = function (list) {
+    var F = B.file(page, pl, 'c');
+    list.forEach(function (m) {
+      var id = String(m.id), p = F.posts[id] || {};
+      p.x = first_(ig ? m.caption : m.message, 160) || p.x || ''; p.t = isoT_(ig ? m.timestamp : m.created_time); p.url = safeLink_(ig ? m.permalink : m.permalink_url);
+      p.l = ig ? m.like_count : ((m.reactions || {}).summary || {}).total_count; p.cc = (ig ? m.comments_count : ((m.comments || {}).summary || {}).total_count) || 0;
+      if (ig) p.k = m.media_product_type === 'REELS' ? 'reel' : 'post'; else p.sh = (m.shares || {}).count || 0;
+      if (p.l === undefined || p.l === null) p.l = null;
+      F.posts[id] = p;
+    });
+    B.touch(page, pl, 'c');
+  };
+  var olderPosts = function (n) {
+    if (st.back.posts === 'done' || st.back.posts === undefined || n < 1) return;
+    add('posts', 'me/' + (ig ? 'media' : 'published_posts'), postsQ(st.back.posts, 50), function (d) {
+      savePosts(d.data || []);
+      var c = d.paging && d.paging.next && (d.paging.cursors || {}).after;
+      st.back.posts = c && (d.data || []).length ? c : 'done';
+      waitingPosts(8, true); olderPosts(n - 1);
+    }, true);
+  };
+  var newest = function () {
+    add('posts', 'me/' + (ig ? 'media' : 'published_posts'), postsQ('', 25), function (d) {
+      var list = d.data || [], print = vPrint_(list.map(function (m) { return [m.id, ig ? m.comments_count : ((m.comments || {}).summary || {}).total_count]; }));
+      if (print !== st.fpC || mins_(st.fullC) > 60) { savePosts(list); st.fpC = print; st.fullC = B.now; waitingPosts(15); }
+      if (st.back.posts === undefined) st.back.posts = (d.paging && d.paging.next && (d.paging.cursors || {}).after) || 'done';
+      if (st.back.posts !== 'done') olderPosts(3);
+    });
+  };
+
+  /* messages */
+  var saveThreads = function (list) {
+    var F = B.file(page, pl, 'm');
+    list.forEach(function (c) {
+      var id = String(c.id), h = F.threads[id] || (F.threads[id] = { u: '', uid: '', t: '', m: [] }), ms = (c.messages || {}).data || [];
+      var other = ((c.participants || {}).data || []).filter(function (w) { return !mine(w); })[0] || ms.map(function (m) { return m.from; }).filter(function (w) { return w && !mine(w); })[0];
+      if (other) { h.u = clip_(other.username || other.name, 80); h.uid = String(other.id || h.uid); }
+      vAddMsgs_(h, ms, mine);
+      h.t = isoT_(c.updated_time) || (h.m.length ? h.m[h.m.length - 1].t : '');
+      var pg = (c.messages || {}).paging || {};
+      if (h.old === undefined && pg.next) delete st.back.deep;
+      if (h.old === undefined) h.old = pg.next ? (ig ? 'closed' : (pg.cursors || {}).after || 'closed') : '';      // '' = the chat is here from its first message
+    });
+    B.touch(page, pl, 'm');
+  };
+  var deeper = function (n) {      // Facebook only: older messages of the chats, one page of 50 at a time
+    if (ig || n < 1 || st.back.deep === 'done') return;
+    var T = B.file(page, pl, 'm').threads, id = Object.keys(T).filter(function (i) { return T[i].old && T[i].old !== 'closed'; })[0];
+    if (!id) { st.back.deep = 'done'; return; }
+    add('messages', id + '/messages', { fields: MSG_FIELDS, limit: 50, after: T[id].old }, function (d) {
+      vAddMsgs_(T[id], d.data || [], mine);
+      T[id].old = (d.data || []).length ? (d.paging && d.paging.next && (d.paging.cursors || {}).after) || '' : 'closed';
+      B.touch(page, pl, 'm'); deeper(n - 1);
+    }, true, function (kind) { if (kind !== 'error' && kind !== 'perm') return false; T[id].old = 'closed'; B.touch(page, pl, 'm'); deeper(n - 1); return true; });
+  };
+  var chats = function (after, n) {
+    add('messages', 'me/conversations', { platform: ig ? 'instagram' : 'messenger', limit: 20, after: after, fields: 'id,updated_time,participants,messages.limit(20){' + MSG_FIELDS + '}' }, function (d) {
+      var list = d.data || [], next = d.paging && d.paging.next && (d.paging.cursors || {}).after, print = vPrint_(list.map(function (c) { return [c.id, c.updated_time]; }));
+      if (after || print !== st.fpM) { if (list.length) saveThreads(list); if (!after) st.fpM = print; }
+      if (after || st.back.chats === undefined) st.back.chats = next && list.length ? next : 'done';
+      if (st.back.chats !== 'done' && n > 0) chats(st.back.chats, n - 1);
+      else deeper(5);
+    }, !!after);
+  };
+
+  /* insights: page numbers of each day; views of the newest Facebook posts */
+  var insights = function () {
+    if (mins_(st.insAt) < 180) return;
+    st.insAt = B.now;
+    var today = istDay_(), dayCall = function (day, later) {
+      var from = Math.floor(new Date(day + 'T00:00:00+05:30').getTime() / 1000);
+      add('insights', 'me/insights', { metric: 'views,reach,total_interactions,accounts_engaged,likes,comments,shares,saves,profile_links_taps', metric_type: 'total_value', period: 'day', since: from, until: from + 86399 }, function (d) {
+        var o = {}; (d.data || []).forEach(function (m) { if (m.total_value && typeof m.total_value.value === 'number') o[m.name] = m.total_value.value; });
+        B.file(page, pl, 'c').days[day] = o; B.touch(page, pl, 'c');
+      }, later);
     };
-    writeJson_(INBOX_FILE, all);
-    return { ok: true, comments: all[page].comments.length, messages: all[page].messages.length };
+    if (ig) {
+      dayCall(today); dayCall(dayBack_(today, 1));
+      for (var i = 2, n = 0; i < VIEW_DAYS && n < 8; i++) { var d0 = dayBack_(today, i); if (!has_(B.file(page, pl, 'c').days, d0)) { dayCall(d0, true); n++; } }
+      if (n && !(st.feat.insights && !st.feat.insights.ok)) st.insAt = '';      // more days are still missing: again in the next run
+      return;
+    }
+    add('insights', 'me/insights', { metric: 'page_media_view,page_total_media_view_unique,page_daily_follows_unique', period: 'day', since: dayBack_(today, VIEW_DAYS), until: today }, function (d) {
+      var F = B.file(page, pl, 'c'), name = { page_media_view: 'views', page_total_media_view_unique: 'reach', page_daily_follows_unique: 'follows' };
+      (d.data || []).forEach(function (m) { (m.values || []).forEach(function (v) {
+        var day = dayBack_(String(v.end_time).slice(0, 10), 1); if (typeof v.value === 'number') { F.days[day] = F.days[day] || {}; F.days[day][name[m.name] || m.name] = v.value; } }); });
+      B.touch(page, pl, 'c');
+    });
+    add('insights', 'me/published_posts', { fields: 'id,insights.metric(post_media_view,post_total_media_view_unique){name,values}', limit: 50 }, function (d) {
+      var F = B.file(page, pl, 'c');
+      (d.data || []).forEach(function (m) { var p = F.posts[String(m.id)]; if (p) ((m.insights || {}).data || []).forEach(function (x) { var v = ((x.values || [])[0] || {}).value; if (typeof v === 'number') p[x.name === 'post_media_view' ? 'v' : 'rc'] = v; }); });
+      B.touch(page, pl, 'c');
+    });
+  };
+
+  var all = function () { newest(); chats('', 3); insights(); };
+  if (st.uid && st.tk === vPrint_(tok) && mins_(st.meAt) < 360) { all(); return; }
+  add('login', 'me', { fields: ig ? 'id,user_id,username,followers_count,media_count' : 'id,name,followers_count' }, function (d) {
+    var nm = ig ? d.username : d.name;
+    var uid = String(ig ? d.user_id || d.id : d.id);
+    if (st.uid && st.uid !== uid) { st.wrong = clip_(nm, 80); B.dead = B.dead || {}; B.dead[vKey_(page, pl)] = 1; return; }      // a token of another page must never mix two histories
+    delete st.wrong;
+    st.uid = uid; st.sid = String(d.id || ''); st.name = nm; st.fol = d.followers_count; st.meAt = B.now; st.tk = vPrint_(tok);
+    all();
+  });
+}
+function vMerge_(list, r) { for (var i = 0; i < list.length; i++) if (list[i].id === r.id) { list[i] = r; return; } list.push(r); list.sort(function (a, b) { return a.t < b.t ? -1 : 1; }); }
+function vAddMsgs_(h, list, mine) {
+  var have = {}; h.m.forEach(function (m) { have[m.id] = 1; });
+  list.forEach(function (m) { if (!has_(have, String(m.id))) h.m.push({ id: String(m.id), me: mine(m.from) ? 1 : 0, x: clip_(m.message, 4000), t: isoT_(m.created_time) }); });
+  h.m.sort(function (a, b) { return a.t < b.t ? -1 : 1; });
+}
+function safeLink_(u) { u = String(u || ''); return /^https:\/\/[^\s"'<>]+$/.test(u) ? u.slice(0, 400) : ''; }
+
+/* ---- tasks: YouTube (public data, one key) */
+function vTube_(B, page) {
+  var key = prop_('YT_API_KEY'), st = B.st(page, 'youtube'), pl = 'youtube';
+  st.set = key ? 1 : 0;
+  if (!key) { st.feat = {}; return; }
+  if (!st.uid) {
+    if (B.channels === undefined) { B.channels = {}; try { var f = dataFile_(); if (f) B.channels = JSON.parse(f.getBlob().getDataAsString()).followers || {}; } catch (e) { } }
+    st.uid = ((B.channels[page] || {}).youtube || {}).channel || '';
+    if (!st.uid) { st.none = 1; return; }
+    delete st.none;
+  }
+  var add = function (feat, path, q, done, later) { q.key = key; (later ? B.later : B.q).push({ page: page, pl: pl, feat: feat, url: YT_API + path + '?' + qs_(q), done: done }); };
+  var row = function (c) { var s = c.snippet || {}; return { id: String(c.id), u: clip_(s.authorDisplayName, 80), x: clip_(s.textOriginal || s.textDisplay, 2200), t: isoT_(s.publishedAt), l: s.likeCount || 0, me: (s.authorChannelId || {}).value === st.uid ? 1 : 0 }; };
+  var threads = function (after, n) {
+    add('comments', 'commentThreads', { part: 'snippet,replies', allThreadsRelatedToChannelId: st.uid, order: 'time', maxResults: 100, textFormat: 'plainText', pageToken: after }, function (d) {
+      var list = d.items || [], print = vPrint_(list.map(function (t) { return [t.id, (t.snippet || {}).totalReplyCount]; }));
+      if (after || print !== st.fpC) {
+        var F = B.file(page, pl, 'c');
+        list.forEach(function (t) {
+          var s = t.snippet || {}, c = row(s.topLevelComment || {}), o = F.comments[c.id];
+          c.p = String(s.videoId || ''); c.r = o ? o.r : [];
+          ((t.replies || {}).comments || []).forEach(function (r) { vMerge_(c.r, row(r)); });
+          F.comments[c.id] = c;
+          if ((s.totalReplyCount || 0) > c.r.length) add('comments', 'comments', { part: 'snippet', parentId: c.id, maxResults: 100, textFormat: 'plainText' }, function (e) {
+            (e.items || []).forEach(function (r) { vMerge_(c.r, row(r)); }); B.touch(page, pl, 'c'); }, true);
+        });
+        B.touch(page, pl, 'c'); if (!after) st.fpC = print;
+      }
+      if (after || st.back.chats === undefined) st.back.chats = d.nextPageToken || 'done';
+      if (st.back.chats !== 'done' && n > 0) threads(st.back.chats, n - 1);
+    }, !!after);
+  };
+  var videos = function (after, n) {
+    add('posts', 'playlistItems', { part: 'contentDetails', playlistId: 'UU' + st.uid.slice(2), maxResults: 50, pageToken: after }, function (d) {
+      var ids = (d.items || []).map(function (i) { return (i.contentDetails || {}).videoId; }).filter(Boolean);
+      if (after || st.back.posts === undefined) st.back.posts = d.nextPageToken || 'done';
+      if (ids.length) add('posts', 'videos', { part: 'snippet,statistics', id: ids.join(',') }, function (e) {
+        var F = B.file(page, pl, 'c'), num = function (x) { return x === undefined ? null : Number(x); };
+        (e.items || []).forEach(function (v) { var s = v.statistics || {}, p = F.posts[v.id] || (F.posts[v.id] = {});
+          p.x = clip_(v.snippet.title, 160); p.t = isoT_(v.snippet.publishedAt); p.url = 'https://www.youtube.com/watch?v=' + v.id; p.v = num(s.viewCount); p.l = num(s.likeCount); p.cc = num(s.commentCount) || 0; });
+        B.touch(page, pl, 'c');
+      }, !!after);
+      if (st.back.posts !== 'done' && n > 0) videos(st.back.posts, n - 1);
+    }, !!after);
+  };
+  threads('', 2);
+  if (mins_(st.fullC) > 60) { st.fullC = B.now; videos('', 4); }
+  if (mins_(st.meAt) > 360) add('login', 'channels', { part: 'snippet,statistics', id: st.uid }, function (d) {
+    var c = (d.items || [])[0]; if (!c) throw new Error('no channel');
+    st.name = clip_(c.snippet.title, 80); st.fol = c.statistics.hiddenSubscriberCount ? null : Number(c.statistics.subscriberCount); st.meAt = B.now;
   });
 }
 
-/** the website: {token} -> {ok, messages_ok, pages:{page:{at, comments, messages, counts, notes}}} */
-function inboxGet_(b) {
+/* ---- one round */
+function vRound_(pages, seconds) {
+  var lock = LockService.getUserLock();      // its own lock: Add news and Campaigns never wait for a round
+  if (!lock.tryLock(1000)) return { ok: false, busy: true };
+  try {
+    var S = vState_(), B = vBox_(S, seconds);
+    pages = pages.slice().sort(function (a, b) { return String((S.at || {})[a] || '') < String((S.at || {})[b] || '') ? -1 : 1; });      // the page read longest ago goes first
+    S.at = S.at || {};
+    pages.forEach(function (pg) { if (Date.now() > B.end) return;
+      VIEW_PL.forEach(function (pl) { try { if (pl === 'youtube') vTube_(B, pg); else vMeta_(B, pg, pl); } catch (e) { vFeat_(B, { page: pg, pl: pl, feat: 'posts' }, false, ['error', 'சேமித்த file-ஐ படிக்க முடியவில்லை; அது மாற்றப்படவில்லை.']); } });
+    });
+    vRun_(B);
+    pages.forEach(function (pg) { if (!B.q.some(function (t) { return t.page === pg; })) S.at[pg] = new Date().toISOString(); });
+    vSave_(B);
+    return { ok: true, calls: B.calls };
+  } finally { lock.releaseLock(); }
+}
+function vSave_(B) {
+  var S = B.S, dirty = Object.keys(B.dirty), box = null;
+  dirty.forEach(function (n) {
+    var d = B.dirty[n], st = B.st(d[0], d[1]), F = B.open[n];
+    vWrite_(S, n, F);
+    if (d[2] === 'c') { st.nPosts = Object.keys(F.posts).length; var l = vComments_(F); st.nCom = l.length; st.nOpen = l.filter(vOpen_).length; }
+    else { var t = Object.keys(F.threads); st.nChats = t.length; st.nWait = t.filter(function (i) { return !vAnswered_(F.threads[i]); }).length; }
+    box = box || readJson_(INBOX_FILE, {});
+    var pg = box[d[0]] = box[d[0]] || {}; pg.pl = pg.pl || {}; pg.at = B.now;
+    var part = pg.pl[d[1]] = pg.pl[d[1]] || { comments: [], messages: [] };
+    if (d[2] === 'c') part.comments = vComments_(F).slice(0, 60).map(function (c) { return { platform: d[1], page: d[0], id: c.id, post: d[1] === 'youtube' ? c.p : (F.posts[c.p] || {}).x || '', url: (F.posts[c.p] || {}).url || '', user: c.u, text: c.x.slice(0, 600), t: c.t, answered: !vOpen_(c) }; });
+    else part.messages = vThreads_(F).slice(0, 25).map(function (h) { var x = F.threads[h.id].m; return { platform: d[1], page: d[0], id: h.id, user: h.u, t: h.t, answered: h.a === 1,
+      url: d[1] === 'instagram' ? 'https://www.instagram.com/direct/inbox/' : 'https://business.facebook.com/latest/inbox/all', last: x.slice(-4).reverse().map(function (m) { return { me: !!m.me, text: (m.x || V_MEDIA).slice(0, 500), t: m.t }; }) }; });
+    if (d[2] === 'c' && d[1] === 'instagram') { pg.counts = {}; Object.keys(F.posts).sort(function (x, y) { return F.posts[x].t < F.posts[y].t ? 1 : -1; }).slice(0, 300).forEach(function (i) { pg.counts[i] = [F.posts[i].l, F.posts[i].cc]; }); }
+  });
+  if (box) writeJson_(INBOX_FILE, box);
+  writeJson_(VIEW_STATE, S);
+}
+var V_MEDIA = '(photo, video, share or sticker)';
+function vComments_(F) { return Object.keys(F.comments).map(function (i) { return F.comments[i]; }).filter(function (c) { return !c.me || c.r.some(function (r) { return !r.me; }); }).sort(function (a, b) { return a.t < b.t ? 1 : -1; }); }
+function vOpen_(c) { var l = c.r.length ? c.r[c.r.length - 1] : c; return !l.me; }      // the last word is a viewer's
+function vAnswered_(h) { return !h.m.length || !!h.m[h.m.length - 1].me; }
+function vThreads_(F) {
+  return Object.keys(F.threads).map(function (i) { var h = F.threads[i], l = h.m[h.m.length - 1] || {}; return { id: i, u: h.u, t: h.t || l.t || '', a: vAnswered_(h) ? 1 : 0, x: (l.x || (l.id ? V_MEDIA : '')).slice(0, 160), me: l.me || 0, n: h.m.length }; })
+    .sort(function (a, b) { return a.t < b.t ? 1 : -1; });
+}
+
+/** every 15 minutes (time trigger) */
+function viewSync() {
+  try { vTokens_(); } catch (e) { }
+  vRound_(INBOX_PAGES, VIEW_SECONDS);
+}
+/** this project's own Instagram tokens live 60 days: renewed once a week */
+function vTokens_() {
+  var P = PropertiesService.getScriptProperties(), last = {};
+  try { last = JSON.parse(prop_('VIEW_RENEWED') || '{}'); } catch (e) { }
+  INBOX_PAGES.forEach(function (p) {
+    var k = 'IG_TOKEN_' + p.toUpperCase(), t = prop_(k);
+    if (!t || Date.now() - (last[p] || 0) < 7 * 86400000) return;
+    last[p] = Date.now() - 6 * 86400000;      // a refused renewal is tried again after a day (Instagram renews a token only when it is 24 hours old)
+    try {
+      var d = JSON.parse(UrlFetchApp.fetch(IG_API + 'refresh_access_token?' + qs_({ grant_type: 'ig_refresh_token', access_token: t }), { muteHttpExceptions: true }).getContentText());
+      if (d.access_token) { P.setProperty(k, d.access_token); last[p] = Date.now(); }
+    } catch (e) { }
+    P.setProperty('VIEW_RENEWED', JSON.stringify(last));
+  });
+}
+/** run ONCE from the editor (Run > setupView, then Allow) after the tokens are saved: starts the reading every 15 minutes */
+function setupView() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'viewSync') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('viewSync').timeBased().everyMinutes(15).create();
+  viewSync();
+}
+
+/* ---- the website's questions. Comments, posts and insights: every login. Messages: only the logins in DASH_POSTERS. */
+function vWho_(b) {
   var user = checkToken_(b.token);
-  if (!user) return { ok: false, error: 'login' };
-  var all = readJson_(INBOX_FILE, {}), can = canPost_(user);
-  if (!can) Object.keys(all).forEach(function (p) { all[p].messages = []; });
-  return { ok: true, messages_ok: can, pages: all };
+  if (!user) return { error: 'login' };
+  return { user: user, can: canPost_(user) };
+}
+function inboxGet_(b) {
+  var w = vWho_(b);
+  if (w.error) return { ok: false, error: 'login' };
+  var all = readJson_(INBOX_FILE, {}), S = vState_(), out = {};
+  INBOX_PAGES.forEach(function (p) {
+    var o = { at: '', comments: [], messages: [], counts: {}, notes: {} }, a = all[p] || {};
+    o.at = a.at || ''; o.counts = a.counts || {};
+    VIEW_PL.forEach(function (pl) {
+      var part = (a.pl || {})[pl] || {}, f = (S.p[vKey_(p, pl)] || {}).feat || {};
+      o.comments = o.comments.concat(part.comments || []);
+      if (w.can) o.messages = o.messages.concat(part.messages || []);
+      ['login', 'comments', 'messages'].forEach(function (k) { if (f[k] && !f[k].ok) o.notes[k === 'login' ? pl : pl + '_' + k] = f[k].msg; });
+    });
+    out[p] = o;
+  });
+  return { ok: true, messages_ok: w.can, pages: out };
 }
 function inboxList(token) { return inboxGet_({ token: token }); }      // the same question inside Apps Script (google.script.run)
+
+function viewFeat_(S, page, pl) {
+  var st = S.p[vKey_(page, pl)] || {}, F = st.feat || {}, o = {};
+  Object.keys(V_PERM[pl]).forEach(function (k) { o[k] = F[k] ? { ok: F[k].ok, at: F[k].at, msg: F[k].msg || '', perm: V_PERM[pl][k] } : { ok: null, perm: V_PERM[pl][k] }; });
+  return { set: vToken_(page, pl) ? 1 : 0, none: st.none || 0, wrong: st.wrong || '', name: st.name || '', fol: st.fol === undefined ? null : st.fol, feat: o, posts: st.nPosts || 0, comments: st.nCom || 0, open: st.nOpen || 0, chats: st.nChats || 0, wait: st.nWait || 0,
+           older: st.set && !st.none && ((st.back || {}).posts !== 'done' || (st.back || {}).chats !== 'done') ? 1 : 0 };
+}
+/** {token, part, page, pl, id, off, open, q} -> one screen's part, 40 rows at a time */
+function viewGet_(b) {
+  var w = vWho_(b);
+  if (w.error) return { ok: false, error: 'login' };
+  var S = vState_(), part = String(b.part || '');
+  if (part === 'check') {
+    var all = {};
+    INBOX_PAGES.forEach(function (p) { all[p] = {}; VIEW_PL.forEach(function (x) { all[p][x] = viewFeat_(S, p, x); }); });
+    return { ok: true, pages: all, calls: S.day === istDay_() ? S.calls || 0 : 0, max: VIEW_DAY_CALLS };
+  }
+  var page = clip_(b.page, 20).toLowerCase(), pl = String(b.pl || ''), off = Math.max(0, Math.floor(Number(b.off) || 0)), N = 40, q = clip_(b.q, 80).toLowerCase(), id = clip_(b.id, 200);
+  if (INBOX_PAGES.indexOf(page) < 0 || VIEW_PL.indexOf(pl) < 0) return { ok: false, error: 'unknown page' };
+  var head = { ok: true, page: page, pl: pl, part: part, at: (S.at || {})[page] || '', info: viewFeat_(S, page, pl), messages_ok: w.can };
+  var cut = function (list) { head.total = list.length; head.off = off; head.items = list.slice(off, off + N); return head; };
+  try {
+    if (part === 'chats' || part === 'chat') {
+      if (!w.can) { head.items = []; head.total = 0; return head; }
+      var M = vRead_(S, vFile_(page, pl, 'm'), null) || V_EMPTY.m();
+      if (part === 'chats') return cut(vThreads_(M).filter(function (h) { return (!b.open || !h.a) && (!q || (h.u + ' ' + M.threads[h.id].m.map(function (m) { return m.x; }).join(' ')).toLowerCase().indexOf(q) >= 0); }));
+      if (!has_(M.threads, id)) return { ok: false, error: 'Not found.' };
+      var h = M.threads[id], end = Math.max(0, h.m.length - off);      // newest at the end; off = how many of the newest are already on the screen
+      head.id = id; head.user = h.u; head.total = h.m.length; head.off = off; head.older = h.old ? (h.old === 'closed' ? 'closed' : 'loading') : '';
+      head.items = h.m.slice(Math.max(0, end - 60), end);
+      return head;
+    }
+    var F = vRead_(S, vFile_(page, pl, 'c'), null) || V_EMPTY.c(), pub = function (i) { var p = F.posts[i]; return { id: i, x: p.x, t: p.t, url: p.url, k: p.k, v: p.v, rc: p.rc, l: p.l, c: p.cc, sh: p.sh }; };
+    if (part === 'posts') return cut(Object.keys(F.posts).filter(function (i) { return !q || (F.posts[i].x || '').toLowerCase().indexOf(q) >= 0; }).sort(function (x, y) { return F.posts[x].t < F.posts[y].t ? 1 : -1; }).map(pub));
+    if (part === 'comments') return cut(vComments_(F).filter(function (c) { return (!b.open || vOpen_(c)) && (!q || (c.u + ' ' + c.x + ' ' + c.r.map(function (r) { return r.u + ' ' + r.x; }).join(' ')).toLowerCase().indexOf(q) >= 0); })
+      .map(function (c) { return { id: c.id, u: c.u, x: c.x, t: c.t, l: c.l, me: c.me, r: c.r, p: c.p, on: (F.posts[c.p] || {}).x || '', url: (F.posts[c.p] || {}).url || '' }; }));
+    if (part === 'post') {
+      if (!has_(F.posts, id)) return { ok: false, error: 'Not found.' };
+      head.post = pub(id); head.ins = pl === 'instagram' ? vPostIns_(S, page, id, F.posts[id]) : null;
+      return cut(vComments_(F).filter(function (c) { return c.p === id; }));
+    }
+    if (part === 'days') { head.days = F.days; return head; }
+  } catch (e) { return { ok: false, error: 'சேமித்த file-ஐ படிக்க முடியவில்லை.' }; }
+  return { ok: false, error: 'bad request' };
+}
+/** the insight numbers of one Instagram post, asked when it is opened (kept 30 minutes) */
+function vPostIns_(S, page, id, p) {
+  var tok = vToken_(page, 'instagram'), cache = CacheService.getScriptCache(), k = 'ins_' + id, had = cache.get(k);
+  if (had) return JSON.parse(had);
+  if (!tok || !/^\d+$/.test(id)) return null;
+  try {
+    var r = UrlFetchApp.fetch(IG_API + id + '/insights?' + qs_({ metric: 'views,reach,likes,comments,saved,shares,total_interactions' + (p.k === 'reel' ? ',ig_reels_avg_watch_time' : ''), access_token: tok }), { muteHttpExceptions: true });
+    var d = JSON.parse(r.getContentText()), o = {};
+    if (d.error) return { error: vWhy_(page, 'instagram', 'insights', d.error.code, d.error.error_subcode, r.getResponseCode())[1] };
+    (d.data || []).forEach(function (m) { var v = m.total_value ? m.total_value.value : ((m.values || [])[0] || {}).value; if (typeof v === 'number') o[m.name] = v; });
+    cache.put(k, JSON.stringify(o), 1800);
+    return o;
+  } catch (e) { return null; }
+}
+/** the page was opened, or "Check now": reads this page's platforms now (at most every VIEW_FRESH_MIN minutes) */
+function viewSyncPage_(b) {
+  var w = vWho_(b);
+  if (w.error) return { ok: false, error: 'login' };
+  var page = clip_(b.page, 20).toLowerCase();
+  if (INBOX_PAGES.indexOf(page) < 0) return { ok: false, error: 'unknown page' };
+  var cache = CacheService.getScriptCache(), k = 'vsync_' + page;
+  if (cache.get(k)) return { ok: true, fresh: true };
+  cache.put(k, '1', VIEW_FRESH_MIN * 60);
+  var r = vRound_([page], 20);
+  if (r.busy) cache.remove(k);
+  return r;
+}
+function viewGet(req) { return viewGet_(req || {}); }
+function viewSyncPage(req) { return viewSyncPage_(req || {}); }
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 

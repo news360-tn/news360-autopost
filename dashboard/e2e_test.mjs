@@ -151,9 +151,10 @@ t('no page link is written without the https check', !/href="' \+ esc\((x|p)\.ur
 // ---------------------------------------------------------------- owner 23 Dec: comments and messages (read only) + YouTube per day
 const own2 = storeAsk({action: 'login', user: 'siva', pass: 'abc123'}).token, team2 = storeAsk({action: 'login', user: 'team', pass: 'xyz789'}).token;      // fresh logins: the secret changed above
 const CM = {platform: 'instagram', page: 'erode', id: 'c1', text: 'x', t: '2026-12-23T05:00:00Z'}, MS = {platform: 'instagram', page: 'erode', id: 'm1', last: []};
-t('inbox needs the key', storeAsk({action: 'inbox_put', key: 'wrong', page: 'erode', comments: [CM]}).error === 'refused');
-t('inbox takes a page', storeAsk({action: 'inbox_put', key: KEY, page: 'erode', comments: [CM], messages: [MS]}).ok);
-t('a part not read keeps the last one', storeAsk({action: 'inbox_put', key: KEY, page: 'erode', comments: null, messages: [MS]}).comments === 1);
+t('comments and messages come only from the store itself, never from outside', storeAsk({action: 'inbox_put', key: KEY, page: 'erode', comments: [CM]}).error === 'refused');
+ctx.DriveApp.createFile('news360-inbox.json', JSON.stringify({erode: {at: 'x', pl: {instagram: {comments: [CM], messages: [MS]}}}}), 't');
+j = await (await call('/api/view', {token: own2, part: 'posts', page: 'erode', pl: 'instagram'})).json(); t('the page view answers through the website', j.ok && j.total === 0 && j.info.set === 0);
+j = await (await call('/api/view', {token: 'bad.token', part: 'check'})).json(); t('no login, no page view', j.error === 'login' && !j.pages);
 j = await (await call('/api/inbox', {token: own2})).json(); t('the owner sees comments and messages', j.ok && j.messages_ok && j.pages.erode.comments.length === 1 && j.pages.erode.messages.length === 1);
 j = await (await call('/api/inbox', {token: team2})).json(); t('messages only for the DASH_POSTERS logins', j.ok && !j.messages_ok && j.pages.erode.comments.length === 1 && j.pages.erode.messages.length === 0);
 j = await (await call('/api/inbox', {token: 'bad.token'})).json(); t('no login, no inbox', j.error === 'login' && !j.pages);
