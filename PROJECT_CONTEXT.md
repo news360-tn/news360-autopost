@@ -71,34 +71,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-24 | `e2c3ebb` | News writing: 32 written a day (was 25), so refused drafts no longer empty the evening; posts stay at 24-25 |
-| 2026-12-24 | `8620c53` | stories shared / Instagram pause |
-| 2026-12-24 | `b574e4a` | powercut: notices written |
-| 2026-12-24 | `e33f5a7` | autofix: corrected held news |
-| 2026-12-24 | `acf3597` | stories shared / Instagram pause |
-| 2026-12-24 | `df5f074` | stories shared / Instagram pause |
-| 2026-12-24 | `a0243e5` | stories shared / Instagram pause |
-| 2026-12-24 | `63c49c8` | stories shared / Instagram pause |
-| 2026-12-24 | `0230d8b` | stories shared / Instagram pause |
-| 2026-12-24 | `e6d4883` | stories shared / Instagram pause |
-| 2026-12-24 | `5a6c335` | powercut: notices written |
-| 2026-12-24 | `00a8f62` | stories shared / Instagram pause |
-| 2026-12-24 | `80adc3a` | stories shared / Instagram pause |
-| 2026-12-24 | `63f0cca` | news carousel posted |
-| 2026-12-24 | `9b77115` | stories shared / Instagram pause |
-| 2026-12-24 | `b317df7` | Backend: own logos for Rasipuram, Madurai, Ranipet and Kallakurichi |
-| 2026-12-24 | `a6dfbf6` | Backend: reply to comments and messages, only on a click and only when REPLY_ON is set |
-| 2026-12-24 | `12ea957` | Backend: every page's posts, comments, messages and insights in one place (read only), with a permission check screen |
-| 2026-12-24 | `75530aa` | autofix: corrected held news |
-| 2026-12-24 | `b78ae6b` | stories shared / Instagram pause |
-| 2026-12-24 | `e17712f` | stories shared / Instagram pause |
-| 2026-12-24 | `30a9edf` | stories shared / Instagram pause |
-| 2026-12-24 | `4436e5d` | powercut: notices written |
-| 2026-12-24 | `1dc1e0f` | stories shared / Instagram pause |
-| 2026-12-24 | `b5265af` | YouTube: a power cut also uploads at night (after 22:00 and just after midnight) |
-| 2026-12-24 | `9fb21cc` | stories shared / Instagram pause |
-| 2026-12-24 | `59102c0` | Posting limits: Instagram 24 a day, Facebook and YouTube 10 a day |
-| 2026-12-24 | `08be198` | stories shared / Instagram pause |
-| 2026-12-24 | `7de5405` | stories shared / Instagram pause |
-| 2026-12-24 | `579b052` | stories shared / Instagram pause |
+| 2026-12-24 | `282deb5` | Reel header: the place and the AI label back inside the red band |
+| 2026-12-24 | `2c29530` | stories shared / Instagram pause |
+| 2026-12-24 | `85d55d0` | stories shared / Instagram pause |
+| 2026-12-24 | `9cb2a35` | powercut: notices written |
+| 2026-12-24 | `63e5688` | autofix: corrected held news |
+| 2026-12-24 | `286eab1` | stories shared / Instagram pause |
+| 2026-12-24 | `ad57541` | stories shared / Instagram pause |
+| 2026-12-24 | `bd90be9` | stories shared / Instagram pause |
+| 2026-12-24 | `2abc51e` | stories shared / Instagram pause |
+| 2026-12-24 | `3e37e4c` | stories shared / Instagram pause |
+| 2026-12-24 | `d603735` | stories shared / Instagram pause |
+| 2026-12-24 | `1e634ba` | powercut: daily report |
+| 2026-12-24 | `3eb9cbc` | powercut: notices written |
+| 2026-12-24 | `6f117f9` | stories shared / Instagram pause |
+| 2026-12-24 | `1434701` | stories shared / Instagram pause |
+| 2026-12-24 | `acf569d` | stories shared / Instagram pause |
+| 2026-12-24 | `49905fc` | autofix: corrected held news |
+| 2026-12-24 | `e2a7cf8` | stories shared / Instagram pause |
+| 2026-12-24 | `81b345f` | stories shared / Instagram pause |
+| 2026-12-24 | `561d7b0` | stories shared / Instagram pause |
+| 2026-12-24 | `f77b579` | powercut: notices written |
+| 2026-12-24 | `f5ee302` | stories shared / Instagram pause |
+| 2026-12-24 | `8c390ae` | stories shared / Instagram pause |
+| 2026-12-24 | `676748e` | stories shared / Instagram pause |
+| 2026-12-24 | `3b0d2d0` | stories shared / Instagram pause |
+| 2026-12-24 | `354a37f` | stories shared / Instagram pause |
+| 2026-12-24 | `6cba279` | stories shared / Instagram pause |
+| 2026-12-24 | `377cf3c` | autofix: corrected held news |
+| 2026-12-24 | `e376797` | stories shared / Instagram pause |
+| 2026-12-24 | `9e68e4f` | powercut: notices written |
 <!-- recent-changes:end -->
