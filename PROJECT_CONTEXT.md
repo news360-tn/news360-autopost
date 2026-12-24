@@ -71,6 +71,23 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-24 | `29386c9` | Voice: amounts of 1,000 crore and more no longer stop the reel; the backup voice gets its missing package |
+| 2026-12-24 | `826af0b` | stories shared / Instagram pause |
+| 2026-12-24 | `35383bf` | stories shared / Instagram pause |
+| 2026-12-24 | `415a75c` | stories shared / Instagram pause |
+| 2026-12-24 | `5687627` | stories shared / Instagram pause |
+| 2026-12-24 | `0768509` | stories shared / Instagram pause |
+| 2026-12-24 | `d2a8b4b` | stories shared / Instagram pause |
+| 2026-12-24 | `8a61160` | autofix: corrected held news |
+| 2026-12-24 | `c8e3ccf` | stories shared / Instagram pause |
+| 2026-12-24 | `afc806a` | stories shared / Instagram pause |
+| 2026-12-24 | `acac038` | stories shared / Instagram pause |
+| 2026-12-24 | `8fc64e4` | stories shared / Instagram pause |
+| 2026-12-24 | `aaf3cc0` | powercut: notices written |
+| 2026-12-24 | `f792af7` | stories shared / Instagram pause |
+| 2026-12-24 | `37f0949` | stories shared / Instagram pause |
+| 2026-12-24 | `b8e9c06` | stories shared / Instagram pause |
+| 2026-12-24 | `c3af403` | stories shared / Instagram pause |
 | 2026-12-24 | `282deb5` | Reel header: the place and the AI label back inside the red band |
 | 2026-12-24 | `2c29530` | stories shared / Instagram pause |
 | 2026-12-24 | `85d55d0` | stories shared / Instagram pause |
@@ -84,21 +101,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-24 | `d603735` | stories shared / Instagram pause |
 | 2026-12-24 | `1e634ba` | powercut: daily report |
 | 2026-12-24 | `3eb9cbc` | powercut: notices written |
-| 2026-12-24 | `6f117f9` | stories shared / Instagram pause |
-| 2026-12-24 | `1434701` | stories shared / Instagram pause |
-| 2026-12-24 | `acf569d` | stories shared / Instagram pause |
-| 2026-12-24 | `49905fc` | autofix: corrected held news |
-| 2026-12-24 | `e2a7cf8` | stories shared / Instagram pause |
-| 2026-12-24 | `81b345f` | stories shared / Instagram pause |
-| 2026-12-24 | `561d7b0` | stories shared / Instagram pause |
-| 2026-12-24 | `f77b579` | powercut: notices written |
-| 2026-12-24 | `f5ee302` | stories shared / Instagram pause |
-| 2026-12-24 | `8c390ae` | stories shared / Instagram pause |
-| 2026-12-24 | `676748e` | stories shared / Instagram pause |
-| 2026-12-24 | `3b0d2d0` | stories shared / Instagram pause |
-| 2026-12-24 | `354a37f` | stories shared / Instagram pause |
-| 2026-12-24 | `6cba279` | stories shared / Instagram pause |
-| 2026-12-24 | `377cf3c` | autofix: corrected held news |
-| 2026-12-24 | `e376797` | stories shared / Instagram pause |
-| 2026-12-24 | `9e68e4f` | powercut: notices written |
 <!-- recent-changes:end -->
