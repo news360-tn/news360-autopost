@@ -19,144 +19,55 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
 dead for this round: gemini/gemini-3-flash-preview
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
-writing [N]: கறிக்கோழி விலை மேலும் 3 ரூபாய் உயர்வு
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-skip groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b: prompt ~23412 tokens, model takes 7000 - not sent
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
 skip groq/allam-2-7b: groq allam-2-7b: prompt ~23517 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~23517 tokens, model takes 4096 - not sentwriting [N]: அடுத்த மாதம் நடைபெறும் சிறப்பு ஆசிரியர் தகுதித்தேர்வை 2,226 
-
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21598s, gemini/gemini-3.5-flash 21598s, gemini/ge
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23517 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 3 problemsclaude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  reel_script has 102 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  
-  month 'ஜனவரி' is not in the article (and is not the article's day +-3) - write only dates the article gives
-  reel_script has 93 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  claude rewrite 1 anthropic/claude-haiku-5-5: 7 problems
-  Child-in-crime news: a person is named (லட்சுமி) - name NOBODY (not the child, the family, the accused or a witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்
-  Child-in-crime news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city (or the police station's town), also in "location"sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentencesnumbers not found in the article: 953
-  
-  
+claude rewrite 1 anthropic/claude-haiku-5-5: 6 problems
+  Child-in-crime news: a person is named (லட்சுமி, செல்வகுமார்) - name NOBODY (not the child, the family, the accused or a witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்
+  Child-in-crime news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city (or the police station's town), also in "location"
   event place wrong (இடம் தவறு) in slides_spec.loc: 'உடையார்பாளையம்' is where the people in the news live / were going ('அடுத்த உடையார்பாளையத்தில், தனியாக வசித்து'); the article says it happened at வெள்ளத்தில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'உடையார்பாளையம்' only as 'X-ஐச் சேர்ந்த' in the story
-  event place wrong (இடம் தவறு) in voice sentence 1: 'கொல்லப்பட்டார்' is where the people in the news live / were going ('கொள்ளையடித்த வழக்கில், கொல்லிமலையை சேர்ந்த'); the article says it happened at வெள்ளத்தில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'கொல்லப்பட்டார்' only as 'X-ஐச் சேர்ந்த' in the story
-  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-reel_script leaves out the headline's key number(s) 2 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  reel_script has 81 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)caption misses facts of the article (put every one in 📰 முழு விவரம்): 1000 ('விலை உயர்வு பண்ணையாளர்களுக்கு மகிழ்ச்சியை ஏற்படுத்தியுள்ளது.'); 80 ('80 ரூபாயாக இருந்த முட்டை கோழி விலை கிலோவுக்கு 5 ரூபாய் சரிந்')
-
+  event place wrong (இடம் தவறு) in 📍 இடம்: 'உடையார்பாளையம்' is where the people in the news live / were going ('அடுத்த உடையார்பாளையத்தில், தனியாக வசித்து'); the article says it happened at வெள்ளத்தில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'உடையார்பாளையம்' only as 'X-ஐச் சேர்ந்த' in the story
+  event place wrong (இடம் தவறு) in voice sentence 1: 'உடையார்பாளையத்தில்' is where the people in the news live / were going ('அடுத்த உடையார்பாளையத்தில், தனியாக வசித்து'); the article says it happened at வெள்ளத்தில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'உடையார்பாளையத்தில்' only as 'X-ஐச் சேர்ந்த' in the story
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): மெட்டாலா ('நாமகிரிப்பேட்டை, மெட்டாலா அருகே உடையார்பாளையத்தை சேர்ந்த பெர')
+ok anthropic/claude-haiku-5-5
+claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
+  Child-in-crime news: a person is named (லட்சுமி) - name NOBODY (not the child, the family, the accused or a witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்
+  event place wrong (இடம் தவறு) in tamil_headline: 'வழக்கில்' is where the people in the news live / were going ('கொள்ளையடித்த வழக்கில், கொல்லிமலையை சேர்ந்த'); the article says it happened at வெள்ளத்தில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வழக்கில்' only as 'X-ஐச் சேர்ந்த' in the story
+  event place wrong (இடம் தவறு) in voice sentence 1: 'வழக்கில்' is where the people in the news live / were going ('கொள்ளையடித்த வழக்கில், கொல்லிமலையை சேர்ந்த'); the article says it happened at வெள்ளத்தில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வழக்கில்' only as 'X-ஐச் சேர்ந்த' in the story
+  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 79 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
   caption misses facts of the article (put every one in 📰 முழு விவரம்): மெட்டாலா ('நாமகிரிப்பேட்டை, மெட்டாலா அருகே உடையார்பாளையத்தை சேர்ந்த பெர'); 20 ('இதில், சிவக்குமார் வீட்டின் பின்புறம் தென்னங்கன்று அடியில் ப')
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  numbers not found in the article: 953
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 4 problems
-  Child-in-crime news: a person is named (செல்வகுமார்) - name NOBODY (not the child, the family, the accused or a witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script leaves out the headline's key number(s) 2 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  reel_script writes ages as newspaper shorthand (தங்கத்தோடு, 20,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
-  Child-in-crime news: a person is named (லட்சுமி) - name NOBODY (not the child, the family, the accused or a witness); say only the role: சிறுமி, மாணவி, உறவினர், இளைஞர், ஆசிரியர்
+claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
   Child-in-crime news: the place is told in detail (village / street / colony / school / hostel) - tell ONLY the town or city (or the police station's town), also in "location"
-  event place wrong (இடம் தவறு) in 📍 இடம்: 'உடையார்பாளையம்' is where the people in the news live / were going ('அடுத்த உடையார்பாளையத்தில், தனியாக வசித்து'); the article says it happened at வெள்ளத்தில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'உடையார்பாளையம்' only as 'X-ஐச் சேர்ந்த' in the story
+  event place wrong (இடம் தவறு) in slides_spec.loc: 'உடையார்பாளையம்' is where the people in the news live / were going ('அடுத்த உடையார்பாளையத்தில், தனியாக வசித்து'); the article says it happened at வெள்ளத்தில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'உடையார்பாளையம்' only as 'X-ஐச் சேர்ந்த' in the story
   reel_script leaves out the headline's key number(s) 2 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): மெட்டாலா ('நாமகிரிப்பேட்டை, மெட்டாலா அருகே உடையார்பாளையத்தை சேர்ந்த பெர')
-hl2 shortened at a natural break: '2 பேர் கைது; நகை, பணம் பறிமுதல்' -> '2 பேர் கைது பணம் பறிமுதல்'
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3225 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3225 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~3258 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: groq allam-2-7b: prompt ~3258 tokens, model takes 4096 - not sent
 viral: caption - நாமகிரிப்பேட்டை அருகே மூதாட்டி கொலை: 2 பேர் கைது
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 80 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 953
-  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21571s, gemini/gemini-3.5-flash 21571s, gemini/gemini-3-flash-preview 21571s, groq/openai/gpt-oss-120b 21572s, groq/qwen/qwen3.8-27b 1772s, groq/openai/gpt-oss-20b 1772s) - tried again in the next round
-viral: caption - நாமக்கல்லில் சிறப்பு ஆசிரியர் தகுதித்தேர்வு: 2,226 பேர் எழுதுகின்றனர்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2786 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  reel_script has 87 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 80 ('80 ரூபாயாக இருந்த முட்டை கோழி விலை கிலோவுக்கு 5 ரூபாய் சரிந்')
-hl2 shortened at a natural break: 'கிலோ ரூ.119; சில்லரையில் ரூ.230' -> 'கிலோ ரூ.119; சில்லரையில்'
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3451 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3451 tokens, model takes 4096 - not sent
-viral: caption - நாமக்கல்: கறிக்கோழி கொள்முதல் விலை ரூ.3 உயர்வு, கிலோ ரூ.119
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
 ok anthropic/claude-haiku-5-5
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2847 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-ok anthropic/claude-haiku-5-5
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Namakkal broiler farm-gate price rises b'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261225-1239","first":"RN-1485"}
-posting job started at once
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-image match check unavailable: gemini-3.5-flash: 429 Client Error: Too Many Requests for url: https://generativelanguage.googleapis.com/v1beta/models/g
-images made: 2 for 'Namakkal: 2,226 candidates to write the '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261225-1240","first":"RN-1486"}
-write_stories.yml started
+ok groq/openai/gpt-oss-20b (2s)
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 15 news waiting in the queue (written in priority order)
-candidate filter: collected=8, already filed=7
-to write: 2 Rasipuram + 6 other district candidates (max 200 + 200 stories)
-daily maximum 30: 7 written today - this round writes at most 2 + 21
-candidates waiting: 2 Rasipuram, 6 Namakkal; time left 29 min
-try (N) manual=False: கஞ்சா விற்ற வாலிபர் கைது
-try (R) manual=False: காதுகளை அறுத்து திருடப்பட்ட தோடு… ராசிபுரம் மூதாட்டி கொலையில
+write round: 1 news waiting in the queue (written in priority order)
+candidate filter: collected=1
+to write: 1 Rasipuram + 0 other district candidates (max 200 + 200 stories)
+daily maximum 30: 9 written today - this round writes at most 1 + 20
+candidates waiting: 1 Rasipuram, 0 Namakkal; time left 29 min
 try (R) manual=False: மூதாட்டி கொலை வழக்கில் 2 பேர் கைது; நகை, பணம் பறிமுதல்
-skip (R) similar to a filed story: காதுகளை அறுத்து திருடப்பட்ட தோடு… ராசிபுரம் மூதாட்
-try (N) manual=False: உயர்நீதிமன்ற உத்தரவு எதிரொலி; நல்லிபாளையம் ஏரி நீர்வழி பாதை 
-skip (N) similar to a filed story: கஞ்சா விற்ற வாலிபர் கைது
-try (N) manual=False: அடுத்த மாதம் நடைபெறும் சிறப்பு ஆசிரியர் தகுதித்தேர்வை 2,226 
-skip (N) similar to a filed story: உயர்நீதிமன்ற உத்தரவு எதிரொலி; நல்லிபாளையம் ஏரி நீர
-try (N) manual=False: கறிக்கோழி விலை மேலும் 3 ரூபாய் உயர்வு
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
-posting job started at once
-try (N) manual=False: சேந்தமங்கலம் பெருமாள் கோவிலில் கருட சேவை
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 4})
 NOT filed (R) மூதாட்டி கொலை வழக்கில் 2 பேர் கைது; நகை, பணம் பறிம: duplicate after write
-try (N) manual=False: நாமக்கல் மாவட்டத்தில் ஆருத்ரா தரிசன விழா
-skip (N) similar to a filed story: சேந்தமங்கலம் பெருமாள் கோவிலில் கருட சேவை
-skip (N) same event as RN-1464: நாமக்கல் மாவட்டத்தில் ஆருத்ரா தரிசன விழா
-candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 6}, done={'R': 0, 'N': 2}, time left 28 min
-carousel for 0 of 2 stories, the rest reel only
-filed: 0 Rasipuram + 2 Namakkal (targets 200 + 200)
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
 queue: 1 news waiting to be written
-write_stories.yml started
-All News sheet: {"ok":true,"added":0,"updated":3} 
-stories: 2
+All News sheet: {"ok":true,"added":0,"updated":1} 
+stories: 0
