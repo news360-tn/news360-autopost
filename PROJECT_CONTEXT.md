@@ -75,6 +75,19 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `42bf82e` | Channel list: only the pages that have a broadcast channel |
+| 2026-12-26 | `2a7ac57` | powercut: notices written |
+| 2026-12-26 | `7e06788` | stories shared / Instagram pause |
+| 2026-12-26 | `72a6cc1` | facebook RN-1509 |
+| 2026-12-26 | `220832b` | posted RN-1509 |
+| 2026-12-26 | `b4aa524` | collab RN-1509 |
+| 2026-12-26 | `7280b42` | stories shared / Instagram pause |
+| 2026-12-26 | `bbdf7b4` | autofix: corrected held news |
+| 2026-12-26 | `5117911` | stories shared / Instagram pause |
+| 2026-12-26 | `d1adec0` | stories shared / Instagram pause |
+| 2026-12-26 | `e79c266` | stories shared / Instagram pause |
+| 2026-12-26 | `cff271c` | powercut: notices written |
+| 2026-12-26 | `493cb30` | stories shared / Instagram pause |
 | 2026-12-26 | `38c5eb3` | Daily e-mail with every page's news to paste into the broadcast channels |
 | 2026-12-26 | `2634d8e` | stories shared / Instagram pause |
 | 2026-12-26 | `76ad868` | stories shared / Instagram pause |
@@ -92,17 +105,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-26 | `6061246` | stories shared / Instagram pause |
 | 2026-12-26 | `81757f8` | stories shared / Instagram pause |
 | 2026-12-26 | `37b65d6` | stories shared / Instagram pause |
-| 2026-12-26 | `e0f2e54` | stories shared / Instagram pause |
-| 2026-12-26 | `14ffcc9` | powercut: notices written |
-| 2026-12-26 | `64768b9` | stories shared / Instagram pause |
-| 2026-12-26 | `a2d8125` | stories shared / Instagram pause |
-| 2026-12-26 | `25ef512` | stories shared / Instagram pause |
-| 2026-12-26 | `8e3a036` | autofix: corrected held news |
-| 2026-12-26 | `80e829e` | stories shared / Instagram pause |
-| 2026-12-26 | `48377fd` | stories shared / Instagram pause |
-| 2026-12-26 | `5630117` | stories shared / Instagram pause |
-| 2026-12-26 | `de0791b` | stories shared / Instagram pause |
-| 2026-12-26 | `65df5bc` | powercut: notices written |
-| 2026-12-26 | `4c65fd3` | stories shared / Instagram pause |
-| 2026-12-26 | `cd47717` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
