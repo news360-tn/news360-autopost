@@ -75,6 +75,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `0554c06` | First comment and end card: 'news video link' instead of 'Reel link' |
+| 2026-12-26 | `7a3fb30` | facebook RN-1504 |
+| 2026-12-26 | `63e7d58` | posted RN-1504 |
+| 2026-12-26 | `aa06399` | Broadcast channel: the link line says it is the news video |
 | 2026-12-26 | `2173c79` | Rasipalan: whole sentences only, one lucky list for cover, voice and caption, cards inside the mat, long names fit; Pudukottai notice page address |
 | 2026-12-26 | `f82005d` | stories shared / Instagram pause |
 | 2026-12-26 | `0565d81` | End card: no condolence line on the release or bail of an accused person |
@@ -101,8 +105,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-26 | `bbdf7b4` | autofix: corrected held news |
 | 2026-12-26 | `5117911` | stories shared / Instagram pause |
 | 2026-12-26 | `d1adec0` | stories shared / Instagram pause |
-| 2026-12-26 | `e79c266` | stories shared / Instagram pause |
-| 2026-12-26 | `cff271c` | powercut: notices written |
-| 2026-12-26 | `493cb30` | stories shared / Instagram pause |
-| 2026-12-26 | `38c5eb3` | Daily e-mail with every page's news to paste into the broadcast channels |
 <!-- recent-changes:end -->
