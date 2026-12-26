@@ -7,29 +7,30 @@ Apps Script bridge) is the working store. Owner rules, main files and recent cha
 ## How a story gets from news to Instagram
 
 ```
-research_free.yml (every 4 h) -> queue.json -> write_stories.yml (every 20 min) -> Google Sheet -> post.yml (every 5 min) -> Instagram + website
+research_free.yml (6 a day) -> queue.json -> write_stories.yml (every 20 min) -> Google Sheet -> post.yml (every 5 min) -> Instagram + website
                                                                                                         ^
                                                                     insights.yml (daily) -> topic weights for the writer
 ```
 
-1. **Collect** (`.github/workflows/research_free.yml`, every 4 hours at :07, `research_free/collect.py`).
+1. **Collect** (`.github/workflows/research_free.yml`, 6 rounds a day: 00:15 / 04:15 / 08:15 / 12:15 / 16:15 / 20:15 IST, `research_free/collect.py`).
    Searches newspaper sites and Google/Bing News, opens and checks each article, keeps only Namakkal-district news of
    today or yesterday, removes duplicates and queues the rest by priority in `research_free/archive/queue.json`.
    Manual run with `manual_url` = one article link written and posted at once.
 2. **Write** (`.github/workflows/write_stories.yml`, every 20 minutes, same `collect.py` in write mode).
    Takes the queue by priority (3 at a time), writes the Tamil headline, caption and reel script (free LLM chain,
-   Claude Haiku only as backup), makes 3 new AI images (cover FLUX dev, scenes FLUX schnell, uploaded to Cloudinary),
+   Claude Haiku only as backup), makes 3 new AI images (free services first, paid FAL only when all of them fail),
    saves the story in the Sheet and starts the posting job at once. An empty queue ends the run in seconds.
 3. **Post** (`.github/workflows/post.yml`, every 5 minutes, `poster/post.py`).
    - `check`: reads the Sheet queue and skips stories that are on hold, stale (older than yesterday, finished power cut,
      passed date - `poster/freshness.py`), not Namakkal-district news, or a duplicate of an already posted story.
-     Urgent news goes out at once; other reels are made ahead and posted in prime time (`poster/config.json` `prime_time`,
-     never more than 12 h wait). Up to 50 posts per page per 24 h, up to 12 stories per run.
+     Urgent news goes out at once. At most 24 normal news a day per page (`DAILY_CAP`; 25 with a must / viral topic, `DAILY_MAX`), spread
+     over the day by `time_shape` in `poster/config.json`; Rasipuram 360 at most 8. Power cuts (`powercut.yml`, checked every 30
+     minutes) are outside the count. Facebook and YouTube get at most 10 posts a day each: power cuts, rasipalan, gold rate, important news.
      A watchdog restarts the collector or writer if GitHub skipped their schedule.
-   - `run`: builds the carousel (`kit/`) and the reel (`reel/reel4.py`, Google Chirp 3 HD Charon voice within the free
-     allowance, then Valluvar), runs the checks (`poster/verify.py`), publishes through the bridge and sends the story to
-     the website (`poster/website.py`). Rasipuram-area news posts on இராசிபுரம் 360 with நாமக்கல் 360 as collaborator;
-     district-wide news the other way round. Finished media is kept in `poster/prebuilt/` so a retry does not rebuild.
+   - `run`: builds the reel (`reel/reel4.py`, at most 45 seconds; Google Charon voice only with `GOOGLE_TTS_API_KEY` and inside the free
+     allowance, else Valluvar), runs the checks (`poster/verify.py`), publishes through the bridge and sends the story to
+     the website (`poster/website.py`). Rasipuram-area news posts on இராசிபுரம் 360 with நாமக்கல் 360
+     as collaborator; every other news on நாமக்கல் 360 only. Finished media is kept in `poster/prebuilt/` so a retry does not rebuild.
 4. **Insights** (`.github/workflows/insights.yml`, daily 02:10 IST, `poster/insights.py`): Instagram insights become
    learned topic weights used for the writer's priority.
 
