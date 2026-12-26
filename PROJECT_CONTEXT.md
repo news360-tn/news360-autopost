@@ -73,6 +73,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `f36185d` | Picture library: lists of the pictures still to create, 100 per file, most needed first |
+| 2026-12-26 | `1dd1553` | stories shared / Instagram pause |
 | 2026-12-26 | `9f2ab96` | Picture library: two vision models must agree; switched on. New pictures: the check has free models left |
 | 2026-12-26 | `3773c3a` | autofix: corrected held news |
 | 2026-12-26 | `7edd390` | stories shared / Instagram pause |
@@ -101,6 +103,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-26 | `7dc8580` | autofix: corrected held news |
 | 2026-12-26 | `3183b2b` | facebook RN-1499 |
 | 2026-12-26 | `1d35632` | posted RN-1499 |
-| 2026-12-26 | `ab82d82` | stories shared / Instagram pause |
-| 2026-12-26 | `341f6cb` | powercut: notices written |
 <!-- recent-changes:end -->
