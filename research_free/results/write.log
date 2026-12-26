@@ -1,72 +1,18 @@
-writing [N]: ரூ.50,000 எரிந்து சாம்பல் பெண் தொழிலாளி கண்ணீர்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-dead for this round: groq/openai/gpt-oss-120b
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  numbers not found in the article: 7
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
-  numbers not found in the article: 7
-  known issue meta_article: cards talks about the article instead of the news ('விவரம் இல்லை') - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
-too large for groq/allam-2-7b - skipped for 30 min
-free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 4 problems
-  The article says the fire happened 'நேற்று முன்தினம்' (the day before yesterday) but gives no calendar date; the draft states 'டிசம்பர் 24ஆம் தேதி' and repeats it in the caption and slides, which is not in the article.
-  The draft says the money was shown on 'டிசம்பர் 25ஆம் தேதி', but the article only says 'நேற்று' (yesterday) with no date; this date is invented.
-  The draft calls the Rs 50,000 'சீட்டு பணம்' kept in the house; the article says the chit money (சீட்டு பணம்) burned, which matches, but the reel_script also says it was 'வீட்டில் வைத்திருந்த', a detail not stated in the article.
-  The slides say 'விபத்து நடந்தது டிசம்பர் 24', repeating the unsupported date as a fact.
-claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
-  fact-check: The article says the fire happened 'நேற்று முன்தினம்' (the day before yesterday) but gives no calendar date; the draft states 'டிசம்பர் 24ஆம் தேதி' and repeats it in the caption and slides, which is not in the article.
-  fact-check: The draft says the money was shown on 'டிசம்பர் 25ஆம் தேதி', but the article only says 'நேற்று' (yesterday) with no date; this date is invented.
-  fact-check: The draft calls the Rs 50,000 'சீட்டு பணம்' kept in the house; the article says the chit money (சீட்டு பணம்) burned, which matches, but the reel_script also says it was 'வீட்டில் வைத்திருந்த', a detail not stated in the article.
-  fact-check: The slides say 'விபத்து நடந்தது டிசம்பர் 24', repeating the unsupported date as a fact.
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21575s, gemini/gemini-3.5-flash 21575s, gemini/gemini-3-flash-preview 21575s, groq/openai/gpt-oss-120b 21575s, groq/qwen/qwen3.8-27b 1776s, groq/openai/gpt-oss-20b 1776s) - tried again in the next round
-viral: voice send line, caption - பள்ளிப்பாளையத்தில் தீ விபத்து: 7 குடிசை வீடுகள் எரிந்தன
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 1 news waiting in the queue (written in priority order)
-candidate filter: collected=1
-to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)
+write round: 8 news waiting in the queue (written in priority order)
+candidate filter: already filed=6, collected=2
+to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
 daily maximum 30: 20 written today - this round writes at most 0 + 10
-candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min
-try (N) manual=False: ரூ.50,000 எரிந்து சாம்பல் பெண் தொழிலாளி கண்ணீர்
-NOT filed (N) ரூ.50,000 எரிந்து சாம்பல் பெண் தொழிலாளி கண்ணீர்: duplicate after write
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 0}, time left 29 min
+candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
+try (N) manual=False: ஜன. 2, 3 இல் சிறப்பு ஆசிரியா் தகுதித் தோ்வு:
+நாமக்கல்லில் 2
+try (N) manual=False: கைத்தறி நெசவாளர்களின் வாரிசுகளுக்கு ரூ.2 லட்சம் கல்வி உதவித்
+skip (N) similar to a filed story: ஜன. 2, 3 இல் சிறப்பு ஆசிரியா் தகுதித் தோ்வு:
+நாமக
+skip (N) same event as RN-1491: கைத்தறி நெசவாளர்களின் வாரிசுகளுக்கு ரூ.2 லட்சம் கல
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 0}, time left 29 min
 carousel for 0 of 0 stories, the rest reel only
 filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 1 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
+queue: 0 news waiting to be written 
 stories: 0
