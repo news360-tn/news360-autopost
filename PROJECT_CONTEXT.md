@@ -75,6 +75,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `0330d3e` | Backend: Broadcast channel screen - unsent news of each page in order of importance, copy, mark as sent; the e-mail version is removed |
+| 2026-12-26 | `cf26368` | stories shared / Instagram pause |
+| 2026-12-26 | `3a39d62` | stories shared / Instagram pause |
+| 2026-12-26 | `ba4f901` | stories shared / Instagram pause |
 | 2026-12-26 | `42bf82e` | Channel list: only the pages that have a broadcast channel |
 | 2026-12-26 | `2a7ac57` | powercut: notices written |
 | 2026-12-26 | `7e06788` | stories shared / Instagram pause |
@@ -101,8 +105,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-26 | `e12a9d0` | autofix: corrected held news |
 | 2026-12-26 | `3834889` | facebook RN-1505 |
 | 2026-12-26 | `2279660` | posted RN-1505 |
-| 2026-12-26 | `60383d4` | stories shared / Instagram pause |
-| 2026-12-26 | `6061246` | stories shared / Instagram pause |
-| 2026-12-26 | `81757f8` | stories shared / Instagram pause |
-| 2026-12-26 | `37b65d6` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
