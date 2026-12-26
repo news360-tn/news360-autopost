@@ -40,12 +40,14 @@ STEP 1 - "facts": read the article and list ONLY what a camera could see, copied
  police station, temple, lake, farm field, market, poultry farm, textile/power-loom unit, house, hill road), the people by role and their number,
  vehicles, objects, animals, crops, buildings, weather, time of day. Write "unknown" for anything the article does not say. Never invent.
 
-STEP 2 - "scenes": 2 different photographs of THIS event, each 100-150 words of plain English (owner 30 Oct: 2 pictures per reel; a reader who
+STEP 2 - "scenes": 3 different photographs of THIS event, each 100-150 words of plain English (6 Dec: 3 pictures per reel; a reader who
  sees only the cover must already know WHICH news it is):
  1. COVER - the main event itself: the main action exactly as the article describes it, in its real place (this is the picture people see first).
  2. DETAIL - a close-up of the one object or sign of the event that tells the story (the damaged vehicle part, the seized goods, the egg trays,
     the water on the road, the paddy crop, the transformer, the closed shop shutter, the handed-over documents) - no faces; if the news has no
     such object, a WIDE shot of the real place with the event visible in it.
+ 3. WIDE - a wide shot of the real place with the event in it, from a different angle than the cover (if picture 2 is already wide: a medium
+    shot of the people or officials of the news).
 Every scene is written in THIS order: SUBJECT + ACTION of this news in the first sentence; PLACE (type and look); PEOPLE (role, number, clothes,
  what they do; from behind or far away); VEHICLES / OBJECTS (exact types from the article); TIME + LIGHT + WEATHER; CAMERA (angle, 35 mm).
  Every scene MUST contain at least THREE concrete facts from STEP 1 (place type, action, objects, numbers) - never a generic scene.
@@ -63,7 +65,7 @@ CATEGORY GUIDE: accident = the vehicles after the crash on that road, police and
  itself (garbage heap, pothole with rain water, overflowing drain, broken street light, people waiting with water pots, workers fixing it).
 NEVER: readable text, letters, numbers, signboards, logos, brand or company names, product labels, watermarks, a recognisable face of any real person or politician, blood, injuries,
  dead bodies, weapons pointed at people, collages or split frames. People only from behind, far away or slightly blurred.
-Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene"]}"""
+Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene", "wide scene"]}"""
 
 # owner 29 Oct: the news scene comes FIRST (some image models read only the start of a long prompt), the photo style after it
 IMG_TEMPLATE = ("{scene} "
