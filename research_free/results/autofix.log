@@ -1,4 +1,4 @@
-08:40:13 3 held news to fix: ['RN-1494', 'RN-1500', 'RN-1501']
+08:49:53 1 held news to fix: ['RN-1501']
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -20,73 +20,34 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message"
 dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22860 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22860 tokens, model takes 4096 - not sent
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~23626 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23626 tokens, model takes 4096 - not sent
 ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
+  hl2 is 39 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script must have no English letters (write English words and abbreviations in Tamil script)
+  source/outlet name or link appears: http
+  known issue english_in_voice: voice script has English words the voice skips (gov, in, pms, tn) - rewrite so it does not happen again
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+claude rewrite 2 anthropic/claude-haiku-5-5: 8 problems
+  reel_script reads out phone / contact numbers (99948 14434) - keep every contact number in the caption only; in the voice say: 'தொடர்பு எண்கள், முழு விவரம் விவரப்பகுதியில் உள்ளன'
+  slide 1 line 1 longer than 60 characters
+  reel_script must have no English letters (write English words and abbreviations in Tamil script)
+  reel_script has 78 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 14434, 99948
+  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 9994814434 ('கூடுதல் விவரங்களுக்கு, 'திருச்செங்கோடு சரக கைத்தறி உதவி இயக்')
+  known issue english_in_voice: voice script has English words the voice skips (gov, in, pms, tn) - rewrite so it does not happen again
 ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-hl2 shortened at a natural break: 'பொது இடத்தில் மது குடித்ததால்' -> 'பொது மது குடித்ததால்'
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2764 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2764 tokens, model takes 4096 - not sent
-viral: caption - குமாரபாளையத்தில் பொது இடத்தில் மது குடித்த 6 பேர் கைது
-08:40:36 RN-1494 FIXED - posts with the corrected text: குமாரபாளையத்தில் பொது இடத்தில் மது குடித்த 6 பேர் கைது
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~23070 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~23070 tokens, model takes 4096 - not sent
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 1 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-hl1 shortened at a natural break: 'காளிபாளையத்தில் டிசம்பர் 27 கால்நடை முகாம்' -> 'காளிபாளையத்தில் 27 கால்நடை முகாம்'
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  reel_script must have no English letters (write English words and abbreviations in Tamil script)
+  source/outlet name or link appears: http
+  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  known issue english_in_voice: voice script has English words the voice skips (gov, in, pms, tn) - rewrite so it does not happen again
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
 proofread skipped: no free model answered: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.","type":"invalid_request_error","code":"json_validate_failed","failed_generation":""}}
 
-viral: caption - காளிபாளையத்தில் டிசம்பர் 27 கால்நடை சுகாதார முகாம்: சிறந்த கன்றுக்கு பரிசு
-08:41:04 RN-1500 FIXED - posts with the corrected text: காளிபாளையத்தில் டிசம்பர் 27 கால்நடை சுகாதார முகாம்: சிறந்த கன்றுக்கு பரிசு
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 4 problems
-  reel_script must have no English letters (write English words and abbreviations in Tamil script)
-  source/outlet name or link appears: http
-  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-  known issue english_in_voice: voice script has English words the voice skips (gov, in, pms, tn) - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 6 problems
-  slide 1 line 2 longer than 60 characters
-  slide 1 line 3 longer than 60 characters
-  reel_script must have no English letters (write English words and abbreviations in Tamil script)
-  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  hl1 (the first headline on screen) must name the place 'நாமக்கல்', e.g. 'நாமக்கல்: ...' or 'நாமக்கல்-இல் ...' - viewers share news of their own area
-  known issue english_in_voice: voice script has English words the voice skips (gov, in, pms, tn) - rewrite so it does not happen again
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  reel_script must have no English letters (write English words and abbreviations in Tamil script)
-  source/outlet name or link appears: http
-  known issue english_in_voice: voice script has English words the voice skips (gov, in, pms, tn) - rewrite so it does not happen again
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~3210 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~3210 tokens, model takes 4096 - not sent
-viral: caption - நாமக்கல்: விசைத்தறி நவீனமாக்கலுக்கு 50% மானியம், விண்ணப்பிக்கலாம்
-08:41:32 RN-1501 NOT fixed (try 1 of 2 ): still held: known issue english_in_voice: voice script has English words the voice skips (gov, in, pms, tn)
+viral: caption - நாமக்கல் விசைத்தறிகளை நவீனமாக்க 50 சதவீதம் மானியம்: விண்ணப்பிக்கலாம்
+08:50:25 RN-1501 NOT fixed (try 2 of 2 ): still held: known issue english_in_voice: voice script has English words the voice skips (gov, in, pms, tn)
