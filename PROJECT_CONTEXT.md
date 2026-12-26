@@ -72,34 +72,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-25 | `7b58a06` | stories shared / Instagram pause |
-| 2026-12-25 | `9709006` | stories shared / Instagram pause |
-| 2026-12-25 | `6c8d49c` | stories shared / Instagram pause |
-| 2026-12-25 | `a9619c3` | stories shared / Instagram pause |
-| 2026-12-25 | `1bde82b` | powercut: notices written |
-| 2026-12-25 | `2119610` | Power cut: no false alerts, no double filing, namesake villages never lead |
-| 2026-12-25 | `ab33b73` | stories shared / Instagram pause |
-| 2026-12-25 | `fa040cd` | stories shared / Instagram pause |
-| 2026-12-25 | `34099d0` | stories shared / Instagram pause |
-| 2026-12-25 | `b33289e` | stories shared / Instagram pause |
-| 2026-12-25 | `2d55902` | autofix: corrected held news |
-| 2026-12-25 | `b3355b3` | stories shared / Instagram pause |
-| 2026-12-25 | `5467231` | stories shared / Instagram pause |
-| 2026-12-25 | `42486fb` | powercut: notices written |
-| 2026-12-25 | `254c227` | stories shared / Instagram pause |
-| 2026-12-25 | `d707cbb` | stories shared / Instagram pause |
-| 2026-12-25 | `a4cbf37` | stories shared / Instagram pause |
-| 2026-12-25 | `c5b060a` | stories shared / Instagram pause |
-| 2026-12-25 | `d225a4f` | stories shared / Instagram pause |
-| 2026-12-25 | `1317c5e` | stories shared / Instagram pause |
-| 2026-12-25 | `3002c54` | powercut: notices written |
-| 2026-12-25 | `4ee55cf` | autofix: corrected held news |
-| 2026-12-25 | `3cdb751` | stories shared / Instagram pause |
-| 2026-12-25 | `690d347` | stories shared / Instagram pause |
-| 2026-12-25 | `b0c83d4` | stories shared / Instagram pause |
-| 2026-12-25 | `74ec238` | stories shared / Instagram pause |
-| 2026-12-25 | `39aa602` | stories shared / Instagram pause |
-| 2026-12-25 | `f342fff` | facebook RN-1488 |
-| 2026-12-25 | `6e76b1d` | posted RN-1488 |
-| 2026-12-25 | `59a7b23` | stories shared / Instagram pause |
+| 2026-12-26 | `4dcdc62` | Docs: schedule, limits, pictures and status as the code runs now |
+| 2026-12-26 | `6866b66` | Tool: drift_check.py shows where the shared code of the pages differs |
+| 2026-12-26 | `8d2b585` | Tests: a check of the names on new commits |
+| 2026-12-26 | `8dd4a05` | Pictures: the scene prompt asks for 3 pictures; a missing one no longer holds the news |
+| 2026-12-26 | `7c22d54` | YouTube titles: cut at a word end, search word from the headline |
+| 2026-12-26 | `574c68d` | Gold rate: a 22K move over 3.5% waits for a second read, as on Coimbatore |
+| 2026-12-26 | `a94dea0` | stories shared / Instagram pause |
+| 2026-12-26 | `fd4cc8f` | facebook RN-1498 |
+| 2026-12-26 | `9b70e05` | posted RN-1498 |
+| 2026-12-26 | `07133bd` | powercut: notices written |
+| 2026-12-26 | `17b1dce` | autofix: corrected held news |
+| 2026-12-26 | `5899b7f` | stories shared / Instagram pause |
+| 2026-12-26 | `eda261b` | stories shared / Instagram pause |
+| 2026-12-26 | `0c41a46` | autofix: corrected held news |
+| 2026-12-26 | `5a2d133` | facebook RN-1496 |
+| 2026-12-26 | `73ac568` | posted RN-1496 |
+| 2026-12-26 | `db82bf6` | stories shared / Instagram pause |
+| 2026-12-26 | `45624f4` | stories shared / Instagram pause |
+| 2026-12-26 | `eb006ef` | stories shared / Instagram pause |
+| 2026-12-26 | `b82eaac` | powercut: notices written |
+| 2026-12-26 | `d4d0b1c` | stories shared / Instagram pause |
+| 2026-12-26 | `49aa0dd` | facebook RN-1492 |
+| 2026-12-26 | `8c2d601` | posted RN-1492 |
+| 2026-12-26 | `aa06e10` | stories shared / Instagram pause |
+| 2026-12-26 | `32ace39` | stories shared / Instagram pause |
+| 2026-12-26 | `9c2cbf7` | stories shared / Instagram pause |
+| 2026-12-26 | `c0feaa9` | stories shared / Instagram pause |
+| 2026-12-26 | `b8002da` | autofix: corrected held news |
+| 2026-12-26 | `ed8cd2f` | stories shared / Instagram pause |
+| 2026-12-26 | `16a7554` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
