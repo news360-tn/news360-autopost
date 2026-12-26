@@ -37,7 +37,7 @@ let c = at('2026-12-26T18:30'); c.CH.d = {items: news};
 const ids = () => Array.from(c.chItems(), p => p.id).join();
 t('evening: power cut, crime, useful, local, small, daily; the finished cut is gone', ids().startsWith('4,8,2,3,1,') && !ids().includes('5') && ids().endsWith('7,6'), ids());
 c.chAuto(); t('ticked at first: at most 5, never small, daily or without a title', Object.keys(c.CH.on).sort().join() === '1,2,3,4,8', Object.keys(c.CH.on));
-let m = c.chParts(); t('one message: title and link only, the most important first', m.length === 1 && m[0].startsWith('🌆 நாமக்கல் 360 - மாலை செய்திகள் (26 டிசம்பர்)\n\n⚡ மின்தடை\nபரமத்தியில் நாளை (டிசம்பர் 27) மின்தடை\n👉 https://www.instagram.com/reel/R4/\n\n🚑 சாலை விபத்து\n'), m[0]);
+let m = c.chParts(); t('one message: title and link only, the most important first', m.length === 1 && m[0].startsWith('🌆 நாமக்கல் 360 - மாலை செய்திகள் (26 டிசம்பர்)\n\n⚡ மின்தடை\nபரமத்தியில் நாளை (டிசம்பர் 27) மின்தடை\n👉 நியூஸ் வீடியோ லிங்க்: https://www.instagram.com/reel/R4/\n\n🚑 சாலை விபத்து\n'), m[0]);
 c = at('2026-12-27T06:30'); c.CH.d = {items: news}; t('morning: useful before crime, and today\'s cut is still there', ids().startsWith('4,3,8,2,1'), ids()); c.chAuto(); t('morning heading', c.chParts()[0].startsWith('🌅 நாமக்கல் 360 - காலை செய்திகள் (27 டிசம்பர்)'));
 c = at('2026-12-31T20:00'); c.CH.d = {items: [P(1, 'கரூரில் ஜனவரி 1 மின்தடை', '2026-12-31T12:00'), P(2, 'கரூரில் டிசம்பர் 31 மின்தடை', '2026-12-31T08:00')]}; t('a cut over the new year', ids() === '1', ids());
 c = at('2026-12-26T18:30'); c.CH.n = 10; c.CH.d = {items: Array.from({length: 14}, (_, i) => P(100 + i, 'நாமக்கல் அருகே நீளமான செய்தித் தலைப்பு ' + 'அ'.repeat(70) + i, '2026-12-26T10:' + (10 + i)))}; c.chAuto(); m = c.chParts();

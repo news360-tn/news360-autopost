@@ -1297,7 +1297,7 @@ function chParts() {      // the messages, cut only between two news
   if (!it.length) return [];
   var top = (am ? '🌅 ' : '🌆 ') + CPAGES[CH.page] + ' 360 - ' + (am ? 'காலை' : 'மாலை') + ' செய்திகள் (' + Number(d.slice(8)) + ' ' + CMON[Number(d.slice(5, 7)) - 1] + ')', parts = [[]];
   it.forEach(function (p) {
-    var x = p.lab + '\n' + (p.h ? p.h + '\n' : '') + '👉 ' + p.url, last = parts[parts.length - 1];
+    var x = p.lab + '\n' + (p.h ? p.h + '\n' : '') + '👉 நியூஸ் வீடியோ லிங்க்: ' + p.url, last = parts[parts.length - 1];
     if (last.length && (top + ' 1/2\n\n' + last.concat(x).join('\n\n')).length > CMAX) parts.push([x]); else last.push(x);
   });
   return parts.map(function (l, i) { return top + (parts.length > 1 ? ' ' + (i + 1) + '/' + parts.length : '') + '\n\n' + l.join('\n\n'); });
