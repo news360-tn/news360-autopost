@@ -387,6 +387,7 @@ function vMeta_(B, page, pl) {
       p.l = ig ? m.like_count : ((m.reactions || {}).summary || {}).total_count; p.cc = (ig ? m.comments_count : ((m.comments || {}).summary || {}).total_count) || 0;
       if (ig) p.k = m.media_product_type === 'REELS' ? 'reel' : 'post'; else p.sh = (m.shares || {}).count || 0;
       if (p.l === undefined || p.l === null) p.l = null;
+      if (ig && Date.now() - new Date(p.t).getTime() < 3 * 86400000) p.d = clip_(m.caption, 900); else delete p.d;      // owner 26 Dec: the Broadcast channel screen knows a shop's video by it; only for new posts
       F.posts[id] = p;
     });
     B.touch(page, pl, 'c');
@@ -849,7 +850,7 @@ function chanGet_(b) {
   try {
     var S = vState_(), C = chanRead_(), done = C.sent[page] || {}, P = (vRead_(S, vFile_(page, 'instagram', 'c'), null) || V_EMPTY.c()).posts, from = Date.now() - CHAN_HOURS * 3600000;
     var items = Object.keys(P).filter(function (i) { return P[i].url && new Date(P[i].t).getTime() >= from && !has_(done, i); })
-      .sort(function (x, y) { return P[x].t < P[y].t ? 1 : -1; }).slice(0, 80).map(function (i) { return { id: i, x: P[i].x || '', t: P[i].t, url: P[i].url, l: P[i].l || 0 }; });
+      .sort(function (x, y) { return P[x].t < P[y].t ? 1 : -1; }).slice(0, 80).map(function (i) { return { id: i, x: P[i].x || '', t: P[i].t, url: P[i].url, l: P[i].l || 0, d: P[i].d || '' }; });
     return { ok: true, page: page, at: (S.at || {})[page] || '', set: vToken_(page, 'instagram') ? 1 : 0, items: items, last: C.last };
   } catch (e) { return { ok: false, error: 'The saved list could not be read. Try again in a moment.' }; }
 }

@@ -122,6 +122,7 @@ Every day at about 6:30 AM and 6:30 PM, for each page:
 1. Choose the page. The list is read from Instagram, so posts made by hand are there too. The 5 most important news are ticked.
    Morning order: power cut, important notice, useful, crime / accident, local. Evening: crime / accident before useful.
    Small arrests, rasipalan and gold rate are at the end and never ticked by themselves; a finished power cut is not shown.
+   Above each title stands what it is about (`CLAB` in `Index.html`); a shop's own video is not in the list (known by its caption), send it by hand.
 2. Change the ticks or the text if you want, press **Copy**, paste it in the channel, send.
 3. Press **அனுப்பிட்டேன்**. Those news never come back (**Undo** if it was a mistake). News of the last 30 hours that were not sent stay on the list.
 
