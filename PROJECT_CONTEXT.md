@@ -34,7 +34,8 @@ daily        insights.yml       Instagram insights -> learned topic weights (wri
 | Voice | Google Chirp 3 HD **Charon** only while the secret `GOOGLE_TTS_API_KEY` is set and Google's free allowance lasts (code stops at 700,000 characters/month); otherwise Valluvar (edge-tts). Never paid |
 | Reel opening | Striking fact spoken first with the big headline; no double reading when the one-line story already says it; then one-line story, then full news |
 | Reel language | Formal news Tamil, no slang; everyday Tamil Nadu words in voice, subtitles and cards (பஸ், டூவீலர், போலீசார், கலெக்டர் ...); dates always with the month |
-| Images | New AI images for every story, made from the story's own scenes; older pictures are never reused |
+| Images | New AI images for every story, made from the story's own scenes; posted pictures are never reused |
+| Picture library | Owner 26 Dec: ready-made pictures shared by all pages (branch `library-pictures` of news360-autopost: catalog.json, pictures/, thumbs/). `research_free/imagelib.py` uses one only when the headline words fit AND the vision check gives 90+ of 100 for this news; at most 2 per reel, the cover is always new, power cuts never. The same page gets the same picture again only after 3 days, another page any time (`research_free/archive/library_used.json`). Nothing close enough = all pictures are made new. Settings: `image_library` in poster/config.json |
 | Text | No `<b>` marks on screen; website never shows long dashes |
 | Proofread | The last Tamil proofread only fixes small spelling/sandhi mistakes of whole words; never page/place names, the follow line, English lines, words the article itself uses, or anything that changes meaning |
 | Costs | Free tiers first (Gemini, Groq; pictures: Cloudflare, Pollinations, NVIDIA); Claude Haiku and FAL pictures only as backup |

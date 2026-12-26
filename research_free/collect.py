@@ -964,8 +964,13 @@ def make_images(group, log=None):
                 log.append(f"earlier picture reused for '{sid}' (matching news)")
             continue
         try:
+            import imagelib      # owner 26 Dec: a ready picture of the library only where one shows this news very closely; the rest is made new, as before
+            ready = imagelib.plan(st.get("tamil_headline"), st.get("english_headline"), st.get("post_to"), len(prompts))
+
             def one(ip):
                 i, pr = ip
+                if i in ready:
+                    return ai_link(_upload_image(ready[i][1]))
                 data = None
                 for k in range(2):      # a picture that does not show this news is made once more with another seed
                     data = imagegen.generate((STYLE + pr)[:1800], seed=random.randint(1, 10**6), cheap=i > 0)      # cover: dev; scenes 2-3: schnell
@@ -980,7 +985,9 @@ def make_images(group, log=None):
                     rest = list(ex.map(one, list(enumerate(prompts))[1:]))
             urls = [first] + rest
             st["images"] = urls
-            print(f"images made: {len(urls)} for '{sid}'")
+            for name, _ in ready.values():
+                imagelib.mark(name, st.get("post_to"))
+            print(f"images made: {len(urls)} ({len(ready)} from the library) for '{sid}'")
         except Exception as e:
             print(f"images NOT made for '{sid}': {str(e)[:200]}")
             st["auto_images"] = True      # the bridge queues it as "Auto images": the posting job tries the image models again within minutes
