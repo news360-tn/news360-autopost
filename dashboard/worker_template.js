@@ -38,7 +38,7 @@ export default {
     // owner 28 Nov: "Add news" - /api/manual (add one news, may carry one picture), /api/manual_list, /api/manual_cancel. The store checks
     // the login and whether this login may post; the Worker only limits the size and passes the known fields on.
     // owner 28 Nov: news campaigns - /api/camp (add one, may carry one picture), /api/camp_list, /api/camp_decide (approve / reject / retry sample / pause)
-    const API = {'/api/login': 2000, '/api/data': 2000, '/api/inbox': 2000, '/api/view': 2000, '/api/view_sync': 2000, '/api/reply': 20000, '/api/manual_list': 2000, '/api/manual_cancel': 2000, '/api/manual': 6500000,
+    const API = {'/api/login': 2000, '/api/data': 2000, '/api/inbox': 2000, '/api/view': 2000, '/api/view_sync': 2000, '/api/reply': 20000, '/api/manual_list': 2000, '/api/channel': 2000, '/api/channel_sent': 6000, '/api/manual_cancel': 2000, '/api/manual': 6500000,
                  '/api/camp_list': 2000, '/api/camp_decide': 5000, '/api/camp': 6500000};
     if (request.method === 'POST' && API[url.pathname]) {
       if (!env.DASH_URL) return json({ok: false, error: 'The dashboard is not connected yet (DASH_URL is missing).'}, 500);
@@ -58,6 +58,9 @@ export default {
         else if (url.pathname === '/api/view') ask = {action: 'view', token: token, part: str(b.part, 12), page: str(b.page, 20), pl: str(b.pl, 12), id: str(b.id, 200), off: Number(b.off) || 0, open: !!b.open, q: str(b.q, 80)};
         else if (url.pathname === '/api/view_sync') ask = {action: 'view_sync', token: token, page: str(b.page, 20)};
         else if (url.pathname === '/api/reply') ask = {action: 'reply', token: token, page: str(b.page, 20), pl: str(b.pl, 12), kind: str(b.kind, 10), id: str(b.id, 200), text: str(b.text, 4000), nonce: str(b.nonce, 40)};
+        // owner 26 Dec: the news for a page's broadcast channel, and "I have sent these"
+        else if (url.pathname === '/api/channel') ask = {action: 'channel', token: token, page: str(b.page, 20)};
+        else if (url.pathname === '/api/channel_sent') ask = {action: 'channel_sent', token: token, page: str(b.page, 20), ids: (Array.isArray(b.ids) ? b.ids : []).slice(0, 80).map(i => str(i, 30)), undo: b.undo === true};
         else if (url.pathname === '/api/manual_list') ask = {action: 'manual_list', token: token};
         else if (url.pathname === '/api/manual_cancel') ask = {action: 'manual_cancel', token: token, id: str(b.id, 40)};
         else if (url.pathname === '/api/camp_list') ask = {action: 'camp_list', token: token};

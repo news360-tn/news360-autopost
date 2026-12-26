@@ -116,6 +116,8 @@ function doPost(e) {
     if (b.action === 'view') return out_(viewGet_(b));
     if (b.action === 'view_sync') return out_(viewSyncPage_(b));
     if (b.action === 'reply') return out_(replySend_(b));      // only on a click, only with REPLY_ON (see REPLY)
+    if (b.action === 'channel') return out_(chanGet_(b));      // owner 26 Dec: news not yet sent to a page's Instagram broadcast channel
+    if (b.action === 'channel_sent') return out_(chanSent_(b));
     if (b.action === 'manual_add') return out_(manualAdd_(b));
     if (b.action === 'manual_list') return out_(manualList_(b));
     if (b.action === 'manual_cancel') return out_(manualCancel_(b));
@@ -816,6 +818,62 @@ function replyShow_(page, pl, kind, id, text) {
   } catch (e) { } finally { lock.releaseLock(); }
 }
 function replySend(req) { return replySend_(req || {}); }
+
+/* ------------------------------------------------------------------ owner 26 Dec: BROADCAST CHANNEL - the owner copies the text and sends it himself
+ * Instagram has no API for broadcast channels, so nothing is ever sent from here. The posts are the page's own Instagram posts as they were
+ * read for the Posts screen, so a post made by hand is among them. "I have sent it" is kept in one private Drive file; such a news is not
+ * offered again. Only the logins in DASH_POSTERS. */
+var CHAN_FILE = 'news360-channel-sent.json';
+var CHAN_PAGES = ['namakkal', 'rasipuram', 'coimbatore', 'erode', 'karur', 'salem', 'tirupur', 'trichy'];      // add a page here (and in Index.html) when its channel is made
+var CHAN_HOURS = 30;                   // a post older than this is no longer offered
+var CHAN_KEEP_DAYS = 10;
+
+function chanWho_(b) {
+  var w = vWho_(b);
+  if (w.error) return w;
+  return w.can ? w : { error: 'This login can only view. The owner adds logins in the DASH_POSTERS setting.' };
+}
+function chanRead_() {                 // a damaged or unreachable file stops here: sent news must never look unsent, and the file is never overwritten
+  var it = DriveApp.getFilesByName(CHAN_FILE);
+  if (!it.hasNext()) return { sent: {}, last: {} };
+  var o = JSON.parse(it.next().getBlob().getDataAsString());
+  if (!o || !o.sent || !o.last) throw new Error('channel file');
+  return o;
+}
+/** {token, page} -> the page's posts of the last CHAN_HOURS that were not sent, newest first, and when each page was sent last */
+function chanGet_(b) {
+  var w = chanWho_(b);
+  if (w.error) return { ok: false, error: w.error };
+  var page = clip_(b.page, 20).toLowerCase();
+  if (CHAN_PAGES.indexOf(page) < 0) return { ok: false, error: 'unknown page' };
+  try {
+    var S = vState_(), C = chanRead_(), done = C.sent[page] || {}, P = (vRead_(S, vFile_(page, 'instagram', 'c'), null) || V_EMPTY.c()).posts, from = Date.now() - CHAN_HOURS * 3600000;
+    var items = Object.keys(P).filter(function (i) { return P[i].url && new Date(P[i].t).getTime() >= from && !has_(done, i); })
+      .sort(function (x, y) { return P[x].t < P[y].t ? 1 : -1; }).slice(0, 80).map(function (i) { return { id: i, x: P[i].x || '', t: P[i].t, url: P[i].url, l: P[i].l || 0 }; });
+    return { ok: true, page: page, at: (S.at || {})[page] || '', set: vToken_(page, 'instagram') ? 1 : 0, items: items, last: C.last };
+  } catch (e) { return { ok: false, error: 'The saved list could not be read. Try again in a moment.' }; }
+}
+/** {token, page, ids:[..], undo} -> these news are sent (or, with undo, not sent after all) */
+function chanSent_(b) {
+  var w = chanWho_(b);
+  if (w.error) return { ok: false, error: w.error };
+  var page = clip_(b.page, 20).toLowerCase(), ids = (Array.isArray(b.ids) ? b.ids : []).map(String).filter(function (i) { return /^\d{1,30}$/.test(i); }).slice(0, 80);
+  if (CHAN_PAGES.indexOf(page) < 0) return { ok: false, error: 'unknown page' };
+  if (!ids.length) return { ok: false, error: 'No news chosen.' };
+  try {
+    return locked_(function () {
+      var C = chanRead_(), now = new Date().toISOString(), old = new Date(Date.now() - CHAN_KEEP_DAYS * 86400000).toISOString(), p = C.sent[page] = C.sent[page] || {};
+      ids.forEach(function (i) { if (b.undo) delete p[i]; else p[i] = now; });
+      Object.keys(p).forEach(function (i) { if (p[i] < old) delete p[i]; });
+      var times = Object.keys(p).map(function (i) { return p[i]; }).sort();
+      if (times.length) C.last[page] = times[times.length - 1]; else delete C.last[page];
+      writeJson_(CHAN_FILE, C);
+      return { ok: true, last: C.last };
+    });
+  } catch (e) { return { ok: false, error: 'Could not save. Try again.' }; }
+}
+function chanGet(req) { return chanGet_(req || {}); }
+function chanSent(req) { return chanSent_(req || {}); }
 
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 

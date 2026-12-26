@@ -187,6 +187,21 @@ table.mini tr:last-child td{border-bottom:0}
 #distNav{gap:2px}
 #distNav a{padding:7px 10px}
 @media (max-width:900px){#distNav{flex-direction:row}}
+/* owner 26 Dec: Broadcast channel */
+.chpages{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chpages button{display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.chpages button[aria-pressed=true]{background:var(--accent-soft);font-weight:600}
+.chopt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.chtwo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;align-items:start}
+.chrow{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.chrow input{width:20px;height:20px;flex:none;margin:2px 0 0}
+.chrow>span{min-width:0}
+.chrow .pill{background:var(--raise);margin-right:4px}
+.chrow .mute{display:block;font-size:12.5px;margin-top:2px}
+.chmsg{margin-bottom:14px}
+.chmsg textarea{display:block;width:100%;box-sizing:border-box;margin-bottom:8px;resize:vertical;background:var(--raise);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:14px/1.5 var(--font-body)}
+@media (min-width:1001px){.chtwo>.card:last-child{position:sticky;top:12px}}
+@media (max-width:1000px){.chtwo{grid-template-columns:minmax(0,1fr)}}
 .empty{padding:28px 12px;text-align:center;color:var(--mute);font-size:14px}
 .sec{margin-bottom:12px}
 .toplist{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
@@ -403,6 +418,7 @@ table.pages .mb{display:block;height:4px;border-radius:2px;background:var(--acce
       <div id="distNav" class="nav"></div>
       <div class="lbl">Publish</div>
       <a href="#addnews" data-r="addnews" id="navAdd" class="hide"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Add news</a>
+      <a href="#channel" data-r="channel" id="navChan" class="hide"><svg class="ic" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6z"/><path d="M9 13l12-9"/></svg>Broadcast channel</a>
       <a href="#campaigns" data-r="campaigns" id="navCamp" class="hide"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>Campaigns</a>
       <div class="lbl">Settings</div>
       <a href="#check" data-r="check"><svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>Permission check</a>
@@ -444,6 +460,7 @@ var SCREENS = {
   posts: ['Posts', 'Every post in one list. Sort by views gained, total views, likes or comments.'],
   check: ['Permission check', 'Which token works for what, page by page.'],
   campaigns: ['Campaigns', 'A sponsor\'s ad in the bottom space of news reels. A sample reel is made first; nothing is published until you approve it.'],
+  channel: ['Broadcast channel', 'News that is not in the page\'s Instagram channel yet, the most important first. Copy, send it in the channel, then press அனுப்பிட்டேன்.'],
   addnews: ['Add news', 'Type a news here and choose reel, post or carousel. The page\'s own pipeline writes it, checks it and posts it.']
 };
 function $(id) { return document.getElementById(id); }
@@ -861,7 +878,7 @@ function inboxLoad() {
     render();
   }, function () { INOTE = 'Comments and messages could not be loaded. Press Refresh.'; render(); });
 }
-setInterval(function () { if (TOKEN && DATA && !document.hidden && !MAN.busy && !CAMP.busy && !PV.typing() && ['addnews', 'campaigns'].indexOf(routeNow()) < 0) load(); }, 300000);      // a page left open stays current
+setInterval(function () { if (TOKEN && DATA && !document.hidden && !MAN.busy && !CAMP.busy && !PV.typing() && ['addnews', 'campaigns', 'channel'].indexOf(routeNow()) < 0) load(); }, 300000);      // a page left open stays current
 
 /* filtering */
 function pick(o) {
@@ -938,9 +955,9 @@ function manLoad() {
   api('manual_list', ['manualList', [TOKEN]], {token: TOKEN}, function (d) {
     if (d && d.error === 'login') { store('n360_token', ''); location.reload(); return; }
     MAN.known = true; MAN.can = !!(d && d.can_post); MAN.items = (d && d.items) || [];
-    $('navAdd').classList.toggle('hide', !MAN.can);
-    if (routeNow() === 'addnews') render();
-  }, function () { MAN.known = true; if (routeNow() === 'addnews') render(); });
+    $('navAdd').classList.toggle('hide', !MAN.can); $('navChan').classList.toggle('hide', !MAN.can);
+    if (['addnews', 'channel'].indexOf(routeNow()) >= 0) render();
+  }, function () { MAN.known = true; if (['addnews', 'channel'].indexOf(routeNow()) >= 0) render(); });
 }
 function manField(id, label, hint, html) {
   return '<div class="fmrow"><label for="' + id + '">' + label + (hint ? ' <span class="hint">' + hint + '</span>' : '') + '</label>' + html + '</div>';
@@ -1200,6 +1217,151 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('submit', function (e) { if (e.target.id === 'campForm') { e.preventDefault(); if (!CAMP.busy) campSend(); } });
 
+/* owner 26 Dec: BROADCAST CHANNEL - the most important news first, ready to copy; the owner sends it in the Instagram app or website himself */
+var CPAGES = {namakkal: 'நாமக்கல்', rasipuram: 'இராசிபுரம்', coimbatore: 'கோயம்புத்தூர்', erode: 'ஈரோடு', karur: 'கரூர்', salem: 'சேலம்', tirupur: 'திருப்பூர்', trichy: 'திருச்சி'};
+var CMON = ['ஜனவரி', 'பிப்ரவரி', 'மார்ச்', 'ஏப்ரல்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆகஸ்ட்', 'செப்டம்பர்', 'அக்டோபர்', 'நவம்பர்', 'டிசம்பர்'];
+var CMAX = 950;      // characters of one message (Instagram takes about 1,000)
+var CKIND = {power: ['⚡', 'மின்தடை'], alert: ['🚨', 'முக்கிய அறிவிப்பு'], useful: ['💼', 'பயனுள்ள தகவல்'], crime: ['🚔', 'குற்றம் / விபத்து'], local: ['🏛️', 'உள்ளூர் செய்தி'], small: ['📌', 'சிறு செய்தி'], daily: ['🔆', 'தினசரி']};
+var CH = {page: 'namakkal', slot: '', n: 5, d: null, on: {}, busy: false, msg: '', ok: false, undo: null, seq: 0, text: {}};
+function chHour() { return new Date(Date.now() + 330 * 60000).getUTCHours(); }
+function chSlot() { return CH.slot || (chHour() < 13 ? 'am' : 'pm'); }
+function chHead(x) { return String(x || '').replace(/^[^\u0B80-\u0BFFA-Za-z0-9₹]+/, '').replace(/\s+/g, ' ').trim(); }
+function chKind(x) {
+  if (/ராசி\s?பலன்|தங்கம்[^:]{0,14}விலை|வெள்ளி விலை/.test(x)) return 'daily';
+  if (/மின்\s?தடை|மின்\s?நிறுத்த|மின்\s?விநியோகம்[^:]{0,12}(நிறுத்த|இருக்காது|தடை)/.test(x) && !/மறியல்|போராட்ட|கண்டித்து|அவதி/.test(x)) return 'power';
+  if (/(பள்ளி|கல்லூரி|மாவட்ட|உள்ளூர்)[^:]{0,30}விடுமுறை|வேலை\s?நிறுத்த|ஸ்டிரைக்|கனமழை|மிக கன|வெள்ள(ம்|ப்பெருக்கு|\s?அபாய)|புயல்|(ரெட்|ஆரஞ்சு)\s?அலர்ட்|நிலச்சரிவு|போக்குவரத்து மாற்ற|சாலை மூட/.test(x)) return 'alert';
+  if (/மது குடி|மது அருந்தி|மது விற்ற|மதுபாட்டில்|குட்கா|புகையிலை|சீட்டு விளையாடி|சூதாட்ட|சூதாடி/.test(x)) return 'small';
+  if (/(^|[\s:])பலி|உயிரிழ|படுகாய|பலத்த காய|இருதரப்பு|ரத்தக்கறை|தலையைத் தேடு|இறந்த|கொலை|தற்கொலை|சடல|விபத்து|மோதி|கவிழ்ந்த|தீ விபத்து|கைது|கொள்ளை|திருட்டு|திருடி|பறிப்பு|பறிமுதல்|மோசடி|கஞ்சா|தாக்கு|வெட்டு|மாயம்|கடத்தல்|போக்சோ|சிறை|வழக்கு/.test(x)) return 'crime';
+  if (/வேலைவாய்ப்பு|வேலை வாய்ப்பு|பணியிட(?!\s?மாற்ற)|உதவித்தொகை|உதவித் தொகை|விண்ணப்ப|முகாம்|கடைசி (நாள்|தேதி)|கடனுதவி|மானிய|இலவச|பயிற்சி|(தகுதி|எழுத்து|நுழைவு|குரூப்|பொது)[^\s]*\s?தேர்வு|சிறப்புப?\u0BCD?\s(ரயில்|பஸ்|பேருந்து)/.test(x)) return 'useful';
+  return 'local';
+}
+/* a power cut that is over is not offered: the day in the title, or "today" / "tomorrow" counted from the day of the post */
+function chOver(p, x) {
+  if (chKind(x) !== 'power') return false;
+  var today = istDay(new Date()), post = istDay(new Date(p.t)), day = '', m = x.match(/(ஜனவரி|பிப்ரவரி|மார்ச்|ஏப்ரல்|மே|ஜூன்|ஜூலை|ஆகஸ்ட்|செப்டம்பர்|அக்டோபர்|நவம்பர்|டிசம்பர்)\s*(\d{1,2})(?!\d)/);
+  if (m) {
+    var mo = CMON.indexOf(m[1]) + 1, y = Number(post.slice(0, 4)) + (mo === 1 && post.slice(5, 7) === '12' ? 1 : 0);
+    day = y + '-' + ('0' + mo).slice(-2) + '-' + ('0' + m[2]).slice(-2);
+  } else if (/இன்று/.test(x)) day = post;
+  else if (/நாளை/.test(x)) day = istDay(new Date(new Date(p.t).getTime() + 86400000));
+  return !!day && (day < today || (day === today && chHour() >= 15));
+}
+function chRank(k) { return (chSlot() === 'am' ? ['power', 'alert', 'useful', 'crime', 'local', 'small', 'daily'] : ['power', 'alert', 'crime', 'useful', 'local', 'small', 'daily']).indexOf(k); }
+function chItems() {
+  return ((CH.d && CH.d.items) || []).map(function (p) { var h = chHead(p.x); return {id: String(p.id), h: h, k: chKind(h), t: p.t, url: safeUrl(p.url), l: p.l || 0, over: chOver(p, h)}; })
+    .filter(function (p) { return p.url && !p.over; })
+    .sort(function (a, b) { return chRank(a.k) - chRank(b.k) || b.l - a.l || (a.t < b.t ? 1 : -1); });
+}
+function chAuto() {      // the first news of the order are ticked; small and daily posts and a post without a title only by hand
+  CH.on = {}; CH.text = {};
+  chItems().filter(function (p) { return p.h && p.k !== 'small' && p.k !== 'daily'; }).slice(0, CH.n).forEach(function (p) { CH.on[p.id] = 1; });
+}
+function chParts() {      // the messages, cut only between two news
+  var it = chItems().filter(function (p) { return CH.on[p.id]; }), d = istDay(new Date()), am = chSlot() === 'am';
+  if (!it.length) return [];
+  var top = (am ? '🌅 ' : '🌆 ') + CPAGES[CH.page] + ' 360 - ' + (am ? 'காலை' : 'மாலை') + ' செய்திகள் (' + Number(d.slice(8)) + ' ' + CMON[Number(d.slice(5, 7)) - 1] + ')', parts = [[]];
+  it.forEach(function (p) {
+    var x = CKIND[p.k][0] + ' ' + CKIND[p.k][1] + '\n' + (p.h ? p.h + '\n' : '') + '👉 ' + p.url, last = parts[parts.length - 1];
+    if (last.length && (top + ' 1/2\n\n' + last.concat(x).join('\n\n')).length > CMAX) parts.push([x]); else last.push(x);
+  });
+  return parts.map(function (l, i) { return top + (parts.length > 1 ? ' ' + (i + 1) + '/' + parts.length : '') + '\n\n' + l.join('\n\n'); });
+}
+function chLoad(read) {      // the list at once; then Instagram is read now and the list is asked again (ticks changed by hand stay)
+  var pg = CH.page, seq = ++CH.seq, body = {token: TOKEN, page: pg};
+  var get = function (first) {
+    api('channel', ['chanGet', [body]], body, function (d) {
+      if (d && d.error === 'login') { store('n360_token', ''); location.reload(); return; }
+      if (seq !== CH.seq) return;
+      var had = {}; ((CH.d && CH.d.items) || []).forEach(function (p) { had[p.id] = 1; });
+      var fresh = d && d.ok && !first && d.items.some(function (p) { return !had[p.id]; });
+      if (d && d.ok) { CH.d = d; if (first || (fresh && !CH.touched)) chAuto(); } else if (first) CH.d = {error: (d && d.error) || 'The store needs its update first (dashboard/SETUP.md, section 9).', items: []};
+      CH.busy = !!(first && read);
+      if (routeNow() === 'channel' && (first || fresh || !CH.touched)) render();
+      if (routeNow() === 'channel') chBusy();
+      if (first && read && d && d.ok) api('view_sync', ['viewSyncPage', [body]], body, function () { if (seq === CH.seq) get(false); }, function () { if (seq === CH.seq) { CH.busy = false; chBusy(); } });
+      else CH.busy = false, chBusy();
+    }, function () { if (seq !== CH.seq) return; CH.busy = false; if (first) CH.d = {error: 'Could not load. Press Read Instagram now.', items: []}; if (routeNow() === 'channel') render(); });
+  };
+  CH.busy = true; get(true);
+}
+function chBusy() { var b = $('chRead'); if (b) { b.disabled = CH.busy; b.textContent = CH.busy ? 'Reading Instagram…' : 'Read Instagram now'; } }
+function chOpen(pg) { CH.page = pg; CH.all = false; CH.d = null; CH.on = {}; CH.text = {}; CH.touched = false; CH.msg = ''; CH.undo = null; store('n360_chpage', pg); chLoad(true); render(); }
+function chDone(pg) {      // sent in this morning / this evening
+  var t = CH.d && CH.d.last && CH.d.last[pg]; if (!t) return false;
+  var x = new Date(new Date(t).getTime() + 330 * 60000);
+  return x.toISOString().slice(0, 10) === istDay(new Date()) && (x.getUTCHours() < 13 ? 'am' : 'pm') === (chHour() < 13 ? 'am' : 'pm');
+}
+function chTime(t) { return new Date(t).toLocaleString('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}); }
+function chView() {
+  if (!MAN.known) return '<div class="sk"></div><div class="sk"></div>';
+  if (!MAN.can) return '<div class="card"><div class="empty"><b>This login can only view.</b><br>The owner chooses the logins (the DASH_POSTERS setting of the store).</div></div>';
+  if (!CH.d && !CH.busy) chLoad(true);
+  var press = function (on) { return ' aria-pressed="' + (on ? 'true' : 'false') + '"'; };
+  var tabs = '<div class="chpages" role="group" aria-label="Page">' + Object.keys(CPAGES).map(function (k) { return '<button type="button" data-chpage="' + k + '"' + press(CH.page === k) + '>' + plogo(k) + '<span>' + esc(pageName(k)) + '</span>' + (chDone(k) ? '<b class="up" title="Sent">✓</b>' : '') + '</button>'; }).join('') + '</div>';
+  var opt = '<div class="chopt"><div class="seg" role="group" aria-label="Time"><button type="button" data-chslot="am"' + press(chSlot() === 'am') + '>காலை 6:30</button><button type="button" data-chslot="pm"' + press(chSlot() === 'pm') + '>மாலை 6:30</button></div>' +
+    '<div class="seg" role="group" aria-label="How many news"><button type="button" data-chn="5"' + press(CH.n === 5) + '>5 news</button><button type="button" data-chn="10"' + press(CH.n === 10) + '>10 news</button></div>' +
+    '<button type="button" id="chRead"' + (CH.busy ? ' disabled' : '') + '>' + (CH.busy ? 'Reading Instagram…' : 'Read Instagram now') + '</button></div>';
+  var note = (CH.msg ? '<p class="fmmsg' + (CH.ok ? ' good' : '') + '" role="status">' + esc(CH.msg) + (CH.undo ? ' <button type="button" id="chUndo">Undo</button>' : '') + '</p>' : '');
+  if (!CH.d) return tabs + opt + note + '<div class="sk"></div><div class="sk"></div>';
+  if (CH.d.error) return tabs + opt + note + '<div class="card"><div class="empty">' + esc(CH.d.error) + '</div></div>';
+  var it = chItems(), n = it.filter(function (p) { return CH.on[p.id]; }).length, parts = chParts();
+  var some = CH.all ? it : it.filter(function (p, i) { return i < CH.n || CH.on[p.id]; }), rest = it.length - some.length;      // only the most important at first
+  var list = some.map(function (p) {
+    return '<label class="chrow"><input type="checkbox" data-chid="' + esc(p.id) + '"' + (CH.on[p.id] ? ' checked' : '') + '><span><span class="pill">' + CKIND[p.k][0] + ' ' + CKIND[p.k][1] + '</span> <b>' + (p.h ? esc(p.h) : '(no title)') + '</b>' +
+      '<span class="mute">' + esc(chTime(p.t)) + ' · ' + fmt(p.l) + ' likes · <a href="' + esc(safeUrl(p.url)) + '" target="_blank" rel="noopener noreferrer">Open</a></span></span></label>'; }).join('');
+  var msgs = parts.map(function (m, i) { var x = CH.text[i] === undefined ? m : CH.text[i];
+    return '<div class="chmsg"><textarea data-chtext="' + i + '" rows="' + Math.min(24, x.split('\n').length + 5) + '" aria-label="Message ' + (i + 1) + '">' + esc(x) + '</textarea><div class="fmact"><button class="primary" type="button" data-chcopy="' + i + '">Copy' + (parts.length > 1 ? ' message ' + (i + 1) : '') + '</button><span class="hint" data-chlen="' + i + '">' + x.length + ' / 1000</span></div></div>'; }).join('');
+  return tabs + opt + note + '<div class="chtwo"><div class="card"><div class="chead"><h2>Not sent yet</h2><span class="hint">' + it.length + ' news · ' + n + ' chosen' + (CH.d.at ? ' · read ' + esc(chTime(CH.d.at)) : '') + '</span></div>' +
+    (list ? list + (rest || CH.all ? '<div class="fmact"><button type="button" id="chAll">' + (CH.all ? 'குறைவாகக் காட்டு' : 'மேலும் ' + rest + ' செய்திகளைக் காட்டு') + '</button></div>' : '') : '<div class="empty"><b>' + (CH.d.set ? 'Nothing left to send.' : 'Instagram is not connected for this page.') + '</b><br>' + (CH.d.set ? 'New posts appear here by themselves.' : 'See Permission check.') + '</div>') + '</div>' +
+    '<div class="card"><div class="chead"><h2>Message</h2><span class="hint">you can change the text before you copy it</span></div>' +
+    (msgs ? msgs + '<div class="fmact"><button type="button" id="chSent"' + (CH.saving ? ' disabled' : '') + '>✓ அனுப்பிட்டேன் (' + n + ')</button><span class="hint">Press after you sent it in the channel. These news do not come again.</span></div>' : '<div class="empty">Choose a news on the list.</div>') + '</div></div>';
+}
+function chMark(ids, undo) {
+  if (CH.saving || !ids.length) return;
+  var pg = CH.page, body = {token: TOKEN, page: pg, ids: ids, undo: !!undo};
+  CH.saving = true; CH.seq++; render();      // an answer still on its way was asked before this and must not bring the news back
+  var end = function (d) {
+    CH.saving = false;
+    if (d && d.error === 'login') { store('n360_token', ''); location.reload(); return; }
+    if (pg !== CH.page) { if (d && d.ok && CH.d) CH.d.last = d.last; render(); return; }
+    CH.ok = !!(d && d.ok); CH.busy = false;
+    if (CH.ok) {
+      CH.undo = undo ? null : ids; CH.msg = undo ? 'Back on the list.' : ids.length + ' news marked as sent.'; CH.touched = false;
+      if (undo) chLoad(false); else { CH.d.items = CH.d.items.filter(function (p) { return ids.indexOf(String(p.id)) < 0; }); CH.d.last = d.last; CH.on = {}; CH.text = {}; }
+    } else CH.msg = (d && d.error) || 'Could not save. Try again.';
+    render();
+  };
+  api('channel_sent', ['chanSent', [body]], body, end, function () { end(null); });
+}
+function chCopy(i, b) {
+  var a = document.querySelector('[data-chtext="' + i + '"]'), word = b.textContent;
+  var ok = function () { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = word; }, 1800); };
+  var old = function () { a.focus(); a.select(); var y = false; try { y = document.execCommand('copy'); } catch (e) {} if (y) ok(); else b.textContent = 'Press Ctrl+C'; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(a.value).then(ok, old); else old();
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('button[data-chpage],button[data-chslot],button[data-chn],button[data-chcopy],#chRead,#chSent,#chUndo,#chAll') : null;
+  if (!t || CH.saving) return;
+  if (t.hasAttribute('data-chpage')) chOpen(t.getAttribute('data-chpage'));
+  else if (t.hasAttribute('data-chslot')) { CH.slot = t.getAttribute('data-chslot'); CH.touched = false; chAuto(); render(); }
+  else if (t.hasAttribute('data-chn')) { CH.n = Number(t.getAttribute('data-chn')); store('n360_chn', CH.n); CH.touched = false; chAuto(); render(); }
+  else if (t.hasAttribute('data-chcopy')) chCopy(t.getAttribute('data-chcopy'), t);
+  else if (t.id === 'chRead') { CH.touched = false; CH.msg = ''; CH.undo = null; CH.d = null; chLoad(true); render(); }
+  else if (t.id === 'chAll') { CH.all = !CH.all; render(); }
+  else if (t.id === 'chUndo') chMark(CH.undo || [], true);
+  else if (t.id === 'chSent') chMark(chItems().filter(function (p) { return CH.on[p.id]; }).map(function (p) { return p.id; }));
+});
+document.addEventListener('change', function (e) {
+  var i = e.target.getAttribute && e.target.getAttribute('data-chid'); if (!i) return;
+  if (e.target.checked) CH.on[i] = 1; else delete CH.on[i];
+  CH.touched = true; CH.text = {}; render();
+  var b = document.querySelector('[data-chid="' + i + '"]'); if (b) b.focus();
+});
+document.addEventListener('input', function (e) {
+  var i = e.target.getAttribute && e.target.getAttribute('data-chtext'); if (i === null || i === undefined) return;
+  CH.touched = true; CH.text[i] = e.target.value; var n = document.querySelector('[data-chlen="' + i + '"]'); n.textContent = e.target.value.length + ' / 1000'; n.style.color = e.target.value.length > 1000 ? 'var(--bad, #c62828)' : '';
+});
+
 /* screens */
 function render() {
   if (!DATA) return;
@@ -1208,6 +1370,7 @@ function render() {
   if (!SCREENS[r] && !pageKey) r = 'home';
   if (r === 'addnews' && MAN.known && !MAN.can) r = 'home';      // a view-only login never sees the form
   if (r === 'campaigns' && CAMP.known && !CAMP.can) r = 'home';
+  if (r === 'channel' && MAN.known && !MAN.can) r = 'home';
   document.querySelectorAll('.nav a').forEach(function (a) { if (a.getAttribute('data-r') === (pageKey || r)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   var nc = inbox('comments').filter(isNew).length, nm = inbox('messages').filter(isNew).length, allNew = nc + nm;
   [['belln', allNew], ['nCom', nc], ['nMsg', nm]].forEach(function (x) { $(x[0]).textContent = x[1] > 99 ? '99+' : x[1]; $(x[0]).classList.toggle('hide', !x[1]); });
@@ -1245,6 +1408,9 @@ function render() {
   } else if (r === 'campaigns') {
     $('h1').textContent = SCREENS[r][0]; $('hp').textContent = SCREENS[r][1];
     v = campView();
+  } else if (r === 'channel') {
+    $('h1').textContent = SCREENS[r][0]; $('hp').textContent = SCREENS[r][1];
+    v = chView();
   } else if (r === 'addnews') {
     $('h1').textContent = SCREENS[r][0]; $('hp').textContent = SCREENS[r][1];
     v = addNewsView();
@@ -1254,7 +1420,7 @@ function render() {
     var pl0 = pick({plat: S.plat, page: S.page, q: S.q}).filter(function (p) { return S.sort === 'gain' ? gainOf(p) > 0 : inPeriod(p.t); });      // by views gained: older reels that are still watched too
     v = stale + postsTable(pl0, {plat: true, page: true, ig: true, title: S.sort === 'gain' ? 'Posts with views ' + PER[S.period] : 'Posts published ' + PER[S.period]});
   }
-  if (['addnews', 'campaigns', 'comments', 'messages', 'check'].indexOf(r) < 0 && !(pageKey && S.plat !== 'all') && !(DATA.posts || []).length) v = '<div class="card"><div class="empty"><b>No numbers yet.</b><br>The collector sends them every hour. Press Refresh later.</div></div>';
+  if (['addnews', 'campaigns', 'channel', 'comments', 'messages', 'check'].indexOf(r) < 0 && !(pageKey && S.plat !== 'all') && !(DATA.posts || []).length) v = '<div class="card"><div class="empty"><b>No numbers yet.</b><br>The collector sends them every hour. Press Refresh later.</div></div>';
   $('bar').innerHTML = bar; $('view').innerHTML = v;
   var key = IS_GAS ? location.hash : location.pathname;      // the soft fade only when the SCREEN changes (not on every filter click or key press)
   if (key !== lastScreen) { lastScreen = key; var vw = $('view'); vw.classList.remove('swap'); void vw.offsetWidth; vw.classList.add('swap'); }
@@ -1290,6 +1456,7 @@ function buildNav() {
   buildNav();
   if (LOGOS.main) { $('loginLogo').src = LOGOS.main; $('sideLogo').src = LOGOS.main; }
   var p = Number(store('n360_period')); if (p === 1 || p === 2 || p === 7) S.period = p;
+  if (CPAGES[store('n360_chpage')]) CH.page = store('n360_chpage'); if (store('n360_chn') === '10') CH.n = 10;
   TOKEN = store('n360_token') || ''; USER = store('n360_user') || '';
   if (TOKEN && USER) start();
 })();

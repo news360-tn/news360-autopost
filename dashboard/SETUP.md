@@ -110,3 +110,20 @@ There is no automatic reply, and nothing can be hidden or deleted here.
 A chat can be answered for 24 hours after the viewer's last message (platform rule); then the box closes. The same reply is never sent
 twice; when the platform gives no clear answer, the screen asks you to look in the app. Every reply is noted with the login and the time
 in `news360-view-sent.json` in your Drive.
+
+## 9. Broadcast channel (owner 26 Dec) - what to send in each page's Instagram channel
+Screen **Broadcast channel** (https://news360-backend.pages.dev/channel), for the 8 pages that have a channel. Instagram has no API for
+broadcast channels, so nothing is sent from here: the screen makes the text, you paste it.
+
+One-time setup: replace `Code.gs` and deploy a **New version** (section 4, step 1), then upload the new `dashboard/pages/news360-backend.zip`
+(section 2, step 5). It uses the Instagram tokens of section 7 and the logins in `DASH_POSTERS`; there is no new setting.
+
+Every day at about 6:30 AM and 6:30 PM, for each page:
+1. Choose the page. The list is read from Instagram, so posts made by hand are there too. The 5 most important news are ticked.
+   Morning order: power cut, important notice, useful, crime / accident, local. Evening: crime / accident before useful.
+   Small arrests, rasipalan and gold rate are at the end and never ticked by themselves; a finished power cut is not shown.
+2. Change the ticks or the text if you want, press **Copy**, paste it in the channel, send.
+3. Press **அனுப்பிட்டேன்**. Those news never come back (**Undo** if it was a mistake). News of the last 30 hours that were not sent stay on the list.
+
+A new channel (Madurai, Ranipet, Kallakurichi): add the page to `CHAN_PAGES` in `Code.gs` and `CPAGES` in `Index.html`.
+The number of channel members cannot be shown: Instagram does not give it to apps.

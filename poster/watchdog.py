@@ -167,15 +167,6 @@ def daily_report_due(now, rep_runs, sent_day):
     return DAILY_FROM <= hm < DAILY_TO and sent_day != yday and not busy(rep_runs, now, 40)
 
 
-def channel_list_due(now, list_runs, sent_day):
-    """owner 26 Dec: True 20:50-23:50 IST when today's broadcast channel list is not sent and no run started in the last 30 min.
-    list_runs None (this repo has no channel_list.yml): never. channel_list.py itself never sends a day twice"""
-    if list_runs is None:
-        return False
-    ist = now.astimezone(IST)
-    return 20 * 60 + 50 <= ist.hour * 60 + ist.minute < 23 * 60 + 50 and sent_day != ist.strftime("%Y-%m-%d") and not busy(list_runs, now, 30)
-
-
 def clean_due(now, clean_runs, minutes=390):
     """the Cloudinary clean-up has not started for 6 h 30 min (its schedule is every 6 hours)"""
     return clean_runs is not None and not busy(clean_runs, now, minutes)
@@ -306,14 +297,6 @@ def main():
             sent_day = ""
         if daily_report_due(now, rep_runs, sent_day):
             todo.append("posted_report.yml day")
-    list_runs = runs("channel_list.yml") if rep_runs is not None else None      # only news360 has it
-    if list_runs is not None:
-        try:
-            list_day = json.loads(raw("poster/channel_state.json") or "{}").get("day", "")
-        except ValueError:
-            list_day = ""
-        if channel_list_due(now, list_runs, list_day):
-            todo.append("channel_list.yml")
     print(f"watchdog {now.astimezone(IST):%H:%M} IST: rasipalan posted={rasi} gold posted={gold} afternoon check={pm} round={round_wf}"
           f" -> {todo or 'nothing due'}")
     for wf in todo:
@@ -335,8 +318,6 @@ def main():
             start(wf)
         elif wf == "posted_report.yml day":      # owner 12 Dec: the daily summary only (one e-mail with every news posted that day)
             start("posted_report.yml", "day=true")
-        elif wf == "channel_list.yml":
-            start(wf)
         elif wf == "powercut.yml":
             start(wf, "dry=0")
         elif wf == "lowcar.yml":
