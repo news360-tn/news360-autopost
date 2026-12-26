@@ -75,6 +75,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `38c5eb3` | Daily e-mail with every page's news to paste into the broadcast channels |
+| 2026-12-26 | `2634d8e` | stories shared / Instagram pause |
+| 2026-12-26 | `76ad868` | stories shared / Instagram pause |
+| 2026-12-26 | `03713f1` | stories shared / Instagram pause |
 | 2026-12-26 | `b777ff2` | First comment on every news, source and link above the hashtags, correction box on the end card, copy and child-name checks |
 | 2026-12-26 | `fb96edf` | stories shared / Instagram pause |
 | 2026-12-26 | `fa21fa1` | stories shared / Instagram pause |
@@ -101,8 +105,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-26 | `65df5bc` | powercut: notices written |
 | 2026-12-26 | `4c65fd3` | stories shared / Instagram pause |
 | 2026-12-26 | `cd47717` | stories shared / Instagram pause |
-| 2026-12-26 | `cc135e8` | stories shared / Instagram pause |
-| 2026-12-26 | `2022988` | facebook RN-1503 |
-| 2026-12-26 | `36953a7` | posted RN-1503 |
-| 2026-12-26 | `4e4972b` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
