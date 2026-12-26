@@ -74,6 +74,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `b777ff2` | First comment on every news, source and link above the hashtags, correction box on the end card, copy and child-name checks |
+| 2026-12-26 | `fb96edf` | stories shared / Instagram pause |
+| 2026-12-26 | `fa21fa1` | stories shared / Instagram pause |
 | 2026-12-26 | `13e6838` | Library trial job: choose the public or the private copy |
 | 2026-12-26 | `7e74b81` | Picture library: opening picture per kind of news, one-day rest, private copy with a read-only key |
 | 2026-12-26 | `9f2de9d` | powercut: notices written |
@@ -101,7 +104,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-26 | `2022988` | facebook RN-1503 |
 | 2026-12-26 | `36953a7` | posted RN-1503 |
 | 2026-12-26 | `4e4972b` | stories shared / Instagram pause |
-| 2026-12-26 | `f36185d` | Picture library: lists of the pictures still to create, 100 per file, most needed first |
-| 2026-12-26 | `1dd1553` | stories shared / Instagram pause |
-| 2026-12-26 | `9f2ab96` | Picture library: two vision models must agree; switched on. New pictures: the check has free models left |
 <!-- recent-changes:end -->
