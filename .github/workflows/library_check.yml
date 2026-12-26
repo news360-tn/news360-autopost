@@ -16,6 +16,7 @@ jobs:
         with: {python-version: "3.11"}
       - run: pip install -q requests==2.32.5
       - env:
+          LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}      # read-only key of the private picture library
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           HEADLINES: ${{ inputs.headlines }}
         run: python -u tools/library_check.py

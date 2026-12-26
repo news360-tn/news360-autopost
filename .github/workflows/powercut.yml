@@ -35,6 +35,7 @@ jobs:
       POWERCUT_DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '0' }}
       BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
       BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
+      LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}      # read-only key of the private picture library
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -137,6 +138,7 @@ jobs:
       POWERCUT_DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry || '0' }}
       BRIDGE_URL: ${{ secrets.BRIDGE_URL }}
       BRIDGE_KEY: ${{ secrets.BRIDGE_KEY }}
+      LIBRARY_KEY: ${{ secrets.LIBRARY_KEY }}      # read-only key of the private picture library
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
