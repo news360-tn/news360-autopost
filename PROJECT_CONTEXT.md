@@ -73,34 +73,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-26 | `e21dc19` | Picture library: ready pictures used in reels where one shows the news very closely (off until checked) |
-| 2026-12-26 | `e20cb03` | Picture library: ready pictures used in reels where one shows the news very closely (off until checked) |
-| 2026-12-26 | `8b0b08a` | facebook RN-1500 |
-| 2026-12-26 | `d1bb4cd` | posted RN-1500 |
-| 2026-12-26 | `3654ea4` | stories shared / Instagram pause |
-| 2026-12-26 | `8d19c9c` | stories shared / Instagram pause |
-| 2026-12-26 | `fa0c0a8` | facebook RN-1502 |
-| 2026-12-26 | `b8e9f0e` | posted RN-1502 |
-| 2026-12-26 | `24eb925` | stories shared / Instagram pause |
-| 2026-12-26 | `11bf539` | powercut: notices written |
-| 2026-12-26 | `6881c46` | stories shared / Instagram pause |
-| 2026-12-26 | `2ca2849` | goldrate posted |
-| 2026-12-26 | `11d3040` | stories shared / Instagram pause |
-| 2026-12-26 | `df725b0` | autofix: corrected held news |
-| 2026-12-26 | `0f9f900` | facebook RN-1508 |
-| 2026-12-26 | `d238e1f` | posted RN-1508 |
-| 2026-12-26 | `a1e4076` | stories shared / Instagram pause |
-| 2026-12-26 | `98b19ef` | stories shared / Instagram pause |
-| 2026-12-26 | `9174934` | powercut: notices written |
-| 2026-12-26 | `b22a7cb` | facebook RN-1494 |
-| 2026-12-26 | `6e14de4` | posted RN-1494 |
-| 2026-12-26 | `ad8351e` | stories shared / Instagram pause |
-| 2026-12-26 | `1bc9b28` | stories shared / Instagram pause |
-| 2026-12-26 | `82883c7` | facebook RN-1495 |
-| 2026-12-26 | `dfeb6bc` | posted RN-1495 |
-| 2026-12-26 | `5df24a6` | stories shared / Instagram pause |
-| 2026-12-26 | `4dcdc62` | Docs: schedule, limits, pictures and status as the code runs now |
-| 2026-12-26 | `6866b66` | Tool: drift_check.py shows where the shared code of the pages differs |
-| 2026-12-26 | `8d2b585` | Tests: a check of the names on new commits |
-| 2026-12-26 | `8dd4a05` | Pictures: the scene prompt asks for 3 pictures; a missing one no longer holds the news |
+| 2026-12-26 | `9f2ab96` | Picture library: two vision models must agree; switched on. New pictures: the check has free models left |
+| 2026-12-26 | `3773c3a` | autofix: corrected held news |
+| 2026-12-26 | `7edd390` | stories shared / Instagram pause |
+| 2026-12-26 | `174bd96` | powercut: notices written |
+| 2026-12-26 | `31ae1b3` | stories shared / Instagram pause |
+| 2026-12-26 | `1fcaac4` | stories shared / Instagram pause |
+| 2026-12-26 | `d0c33c9` | stories shared / Instagram pause |
+| 2026-12-26 | `3cba5dd` | stories shared / Instagram pause |
+| 2026-12-26 | `2867af6` | stories shared / Instagram pause |
+| 2026-12-26 | `b0accee` | powercut: notices written |
+| 2026-12-26 | `c83117e` | stories shared / Instagram pause |
+| 2026-12-26 | `d3b720d` | powercut: notices written |
+| 2026-12-26 | `7127773` | stories shared / Instagram pause |
+| 2026-12-26 | `9b06e14` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-26 | `2d606ce` | stories shared / Instagram pause |
+| 2026-12-26 | `9198d8f` | autofix: corrected held news |
+| 2026-12-26 | `1fb9d72` | stories shared / Instagram pause |
+| 2026-12-26 | `4500dcd` | stories shared / Instagram pause |
+| 2026-12-26 | `a9b08f3` | stories shared / Instagram pause |
+| 2026-12-26 | `7945f0a` | stories shared / Instagram pause |
+| 2026-12-26 | `85c7256` | powercut: notices written |
+| 2026-12-26 | `f2651e1` | stories shared / Instagram pause |
+| 2026-12-26 | `18cb12e` | stories shared / Instagram pause |
+| 2026-12-26 | `1e57cfa` | stories shared / Instagram pause |
+| 2026-12-26 | `b8438d5` | stories shared / Instagram pause |
+| 2026-12-26 | `7dc8580` | autofix: corrected held news |
+| 2026-12-26 | `3183b2b` | facebook RN-1499 |
+| 2026-12-26 | `1d35632` | posted RN-1499 |
+| 2026-12-26 | `ab82d82` | stories shared / Instagram pause |
+| 2026-12-26 | `341f6cb` | powercut: notices written |
 <!-- recent-changes:end -->
