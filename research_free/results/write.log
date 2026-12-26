@@ -1,41 +1,21 @@
-writing [R]: வாஜ்பாய் பிறந்தநாள் கொண்டாட்டம்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 writing [N]: ரூ.50,000 எரிந்து சாம்பல் பெண் தொழிலாளி கண்ணீர்
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (9s)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-ok groq/openai/gpt-oss-120b (2s)
-factcheck by groq/openai/gpt-oss-120b: 2 problems
-  Reel script mentions a date (டிசம்பர் 25) that is not in the article
-  Caption includes a date (டிசம்பர் 25) that is not in the article
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  fact-check: Reel script mentions a date (டிசம்பர் 25) that is not in the article
-  fact-check: Caption includes a date (டிசம்பர் 25) that is not in the article
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
 dead for this round: groq/openai/gpt-oss-120b
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
@@ -45,150 +25,48 @@ too large for groq/openai/gpt-oss-20b - skipped for 30 min
 free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
 ok anthropic/claude-haiku-5-5
 claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  slides must have 3 or 4 items
-  reel_script has 42 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 1 problems
-  reel_script has 41 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok anthropic/claude-haiku-5-5
-claude rewrite 3 anthropic/claude-haiku-5-5: 3 problems
-  slides must have 3 or 4 items
-  hl1 is 46 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  reel_script has 43 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2621 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2621 tokens, model takes 4096 - not sent
-viral: caption - மல்லசமுத்திரத்தில் வாஜ்பாய் பிறந்தநாள்: மரியாதை செலுத்தப்பட்டது
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-ok anthropic/claude-haiku-5-5
-library check: nothing fits
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-image match: False The photo shows a group of men paying tribute to a framed portrait of a deceased individual who is not Atal Bihari Vajpa
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-free models unavailable: no free model answered: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded 
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-ok anthropic/claude-haiku-5-5
-claude rewrite 1 anthropic/claude-haiku-5-5: 2 problems
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
   numbers not found in the article: 7
 ok anthropic/claude-haiku-5-5
-claude rewrite 2 anthropic/claude-haiku-5-5: 3 problems
-  hl1 is 48 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 32 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  known issue meta_article: cards talks about the article instead of the news ('விவரம் வெளியாகவில்லை') - rewrite so it does not happen again
-image match: False The image depicts a tribute scene with a framed portrait and men in white, but there is no specific visual evidence conf
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
+claude rewrite 2 anthropic/claude-haiku-5-5: 2 problems
+  numbers not found in the article: 7
+  known issue meta_article: cards talks about the article instead of the news ('விவரம் இல்லை') - rewrite so it does not happen again
 ok anthropic/claude-haiku-5-5
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the messages or completion.","type":"invalid_reque
+too large for groq/allam-2-7b - skipped for 30 min
+free fact-check unavailable, using Claude: no free model answered: groq allam-2-7b 400: {"error":{"message":"Please reduce the length of the me
+ok anthropic/claude-haiku-5-5
+factcheck by anthropic/claude-haiku-5-5: 4 problems
+  The article says the fire happened 'நேற்று முன்தினம்' (the day before yesterday) but gives no calendar date; the draft states 'டிசம்பர் 24ஆம் தேதி' and repeats it in the caption and slides, which is not in the article.
+  The draft says the money was shown on 'டிசம்பர் 25ஆம் தேதி', but the article only says 'நேற்று' (yesterday) with no date; this date is invented.
+  The draft calls the Rs 50,000 'சீட்டு பணம்' kept in the house; the article says the chit money (சீட்டு பணம்) burned, which matches, but the reel_script also says it was 'வீட்டில் வைத்திருந்த', a detail not stated in the article.
+  The slides say 'விபத்து நடந்தது டிசம்பர் 24', repeating the unsupported date as a fact.
+claude rewrite 3 anthropic/claude-haiku-5-5: 4 problems
+  fact-check: The article says the fire happened 'நேற்று முன்தினம்' (the day before yesterday) but gives no calendar date; the draft states 'டிசம்பர் 24ஆம் தேதி' and repeats it in the caption and slides, which is not in the article.
+  fact-check: The draft says the money was shown on 'டிசம்பர் 25ஆம் தேதி', but the article only says 'நேற்று' (yesterday) with no date; this date is invented.
+  fact-check: The draft calls the Rs 50,000 'சீட்டு பணம்' kept in the house; the article says the chit money (சீட்டு பணம்) burned, which matches, but the reel_script also says it was 'வீட்டில் வைத்திருந்த', a detail not stated in the article.
+  fact-check: The slides say 'விபத்து நடந்தது டிசம்பர் 24', repeating the unsupported date as a fact.
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free fact-check unavailable, using Claude: no free model answered: every model is paused (groq/openai/gpt-oss-120b 21526s, gemini/gemini-3.6-fl
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-ok anthropic/claude-haiku-5-5
-factcheck by anthropic/claude-haiku-5-5: 5 problems
-  The draft says the fire happened on December 24, but the article only says 'நேற்று முன்தினம்' (the day before yesterday) and gives no date; the date is invented.
-  The caption says the money was shown in hand on December 25, but the article only says 'நேற்று' (yesterday) with no date; the date is invented.
-  The reel_script says the money was kept as 'சீட்டு பணம்' and 'அதில் அவர் வைத்திருந்த' (kept in the house), which mixes facts: the article says the 'அதில்' refers to the hut, while the money is the chit fund amount, and the phrase is ambiguous.
-  The reel_script and slides say 'ரூ.50,000 சாம்பலானது' as the headline fact, but the article says the money was 'முற்றிலும் எரிந்து சாம்பலானது' (burnt entirely), consistent; however the slide line 'சீட்டு பணம் ரூ.50,000 எரிந்து சாம்பலானது' is fine. No issue there.
-  The reel_script states the labourer was 'கூலித்தொழிலாளி செல்லத்தாய், 60 வயது' - the age is correct, but the 'யார் பாதிப்பு' slide header and 'குடிசை வீடு முற்றிலும் எரிந்தது' are accurate; no further problem.
-claude rewrite 3 anthropic/claude-haiku-5-5: 5 problems
-  fact-check: The draft says the fire happened on December 24, but the article only says 'நேற்று முன்தினம்' (the day before yesterday) and gives no date; the date is invented.
-  fact-check: The caption says the money was shown in hand on December 25, but the article only says 'நேற்று' (yesterday) with no date; the date is invented.
-  fact-check: The reel_script says the money was kept as 'சீட்டு பணம்' and 'அதில் அவர் வைத்திருந்த' (kept in the house), which mixes facts: the article says the 'அதில்' refers to the hut, while the money is the chit fund amount, and the phrase is ambiguous.
-  fact-check: The reel_script and slides say 'ரூ.50,000 சாம்பலானது' as the headline fact, but the article says the money was 'முற்றிலும் எரிந்து சாம்பலானது' (burnt entirely), consistent; however the slide line 'சீட்டு பணம் ரூ.50,000 எரிந்து சாம்பலானது' is fine. No issue there.
-  fact-check: The reel_script states the labourer was 'கூலித்தொழிலாளி செல்லத்தாய், 60 வயது' - the age is correct, but the 'யார் பாதிப்பு' slide header and 'குடிசை வீடு முற்றிலும் எரிந்தது' are accurate; no further problem.
-hl2 shortened at a natural break: '<b>7</b> குடிசை வீடுகள் எரிந்தன' -> '<b>7</b> குடிசை வீடுகள்'
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~2779 tokens, model takes 4096 - not sent
-proofread skipped: no free model answered: groq allam-2-7b: prompt ~2779 tokens, model takes 4096 - not sent
+proofread skipped: no free model answered: every model is paused (gemini/gemini-3.6-flash 21575s, gemini/gemini-3.5-flash 21575s, gemini/gemini-3-flash-preview 21575s, groq/openai/gpt-oss-120b 21575s, groq/qwen/qwen3.8-27b 1776s, groq/openai/gpt-oss-20b 1776s) - tried again in the next round
 viral: voice send line, caption - பள்ளிப்பாளையத்தில் தீ விபத்து: 7 குடிசை வீடுகள் எரிந்தன
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-fail groq/allam-2-7b: groq allam-2-7b 400: {"error":{"message":"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' fo
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 ok anthropic/claude-haiku-5-5
-image match: False The image shows a portrait of General Bipin Rawat, not Atal Bihari Vajpayee.
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-image match: False The photo shows a tribute to a person, but the individual in the portrait is not Atal Bihari Vajpayee, and there is no e
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-image match: False The image shows a portrait with floral garlands and flower petals, which represents a general tribute, but there is no s
-image match: False The image shows a gathering of people paying tribute to a portrait, but the context does not match Atal Bihari Vajpayee'
-images made: 3 (0 from the library) for 'Vajpayee's 102nd birth anniversary marke'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261226-1240","first":"RN-1509"}
-posting job started at once
-write_stories.yml started
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 8 news waiting in the queue (written in priority order)
-candidate filter: already filed=5, collected=3
-to write: 1 Rasipuram + 2 other district candidates (max 200 + 200 stories)
-daily maximum 30: 19 written today - this round writes at most 1 + 10
-candidates waiting: 1 Rasipuram, 2 Namakkal; time left 29 min
-try (N) manual=False: கைத்தறி நெசவாளர்களின் வாரிசுகளுக்கு ரூ.2 லட்சம் கல்வி உதவித்
+write round: 1 news waiting in the queue (written in priority order)
+candidate filter: collected=1
+to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)
+daily maximum 30: 20 written today - this round writes at most 0 + 10
+candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min
 try (N) manual=False: ரூ.50,000 எரிந்து சாம்பல் பெண் தொழிலாளி கண்ணீர்
-try (R) manual=False: வாஜ்பாய் பிறந்தநாள் கொண்டாட்டம்
-skip (N) same event as RN-1491: கைத்தறி நெசவாளர்களின் வாரிசுகளுக்கு ரூ.2 லட்சம் கல
-auto images: 1 of 1 stories ({'fal-ai/flux/dev': 2, 'fal-ai/flux/schnell': 4})
-posting job started at once
 NOT filed (N) ரூ.50,000 எரிந்து சாம்பல் பெண் தொழிலாளி கண்ணீர்: duplicate after write
-candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 2}, done={'R': 1, 'N': 0}, time left 27 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 1 Rasipuram + 0 Namakkal (targets 200 + 200)
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 0}, time left 29 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
 queue: 1 news waiting to be written
-write_stories.yml started
-All News sheet: {"ok":true,"added":2,"updated":0} 
-stories: 1
+All News sheet: {"ok":true,"added":0,"updated":1} 
+stories: 0
