@@ -75,6 +75,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `2173c79` | Rasipalan: whole sentences only, one lucky list for cover, voice and caption, cards inside the mat, long names fit; Pudukottai notice page address |
+| 2026-12-26 | `f82005d` | stories shared / Instagram pause |
 | 2026-12-26 | `0565d81` | End card: no condolence line on the release or bail of an accused person |
 | 2026-12-26 | `0b1cafc` | stories shared / Instagram pause |
 | 2026-12-26 | `f73c2f3` | stories shared / Instagram pause |
@@ -103,6 +105,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-26 | `cff271c` | powercut: notices written |
 | 2026-12-26 | `493cb30` | stories shared / Instagram pause |
 | 2026-12-26 | `38c5eb3` | Daily e-mail with every page's news to paste into the broadcast channels |
-| 2026-12-26 | `2634d8e` | stories shared / Instagram pause |
-| 2026-12-26 | `76ad868` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
