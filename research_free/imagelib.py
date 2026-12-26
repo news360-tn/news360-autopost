@@ -9,7 +9,8 @@ A library picture is used only when all of this is true:
 No key, no answer, an error, a slow answer or a lower mark = no library picture. Nothing here ever raises or stops a reel.
 Power cuts never use it (owner 22 Dec: every notice gets its own pictures).
 
-Settings: poster/config.json "image_library". Library: catalog.json, pictures/ and thumbs/ under "url" (IMAGE_LIBRARY_DIR = a local copy).
+Settings: poster/config.json "image_library". Library: catalog.json and thumbs/ under "url", the full
+pictures in the GitHub Releases library-1, library-2 ... under "pictures_url" (IMAGE_LIBRARY_DIR = a local copy of all).
 What was used when: research_free/archive/library_used.json {"page|file": "YYYY-MM-DD"} (merged by tools/json_merge.py)."""
 import base64
 import datetime
@@ -24,7 +25,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 USED_FILE = ROOT / "research_free" / "archive" / "library_used.json"
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-DEFAULTS = {"on": False, "url": "", "max_per_reel": 2, "new_cover": True, "rest_days": 3, "min_match": 90, "look_at": 6}
+DEFAULTS = {"on": False, "url": "", "pictures_url": "", "max_per_reel": 2, "new_cover": True, "rest_days": 3, "min_match": 90, "look_at": 6}
 BUDGET = 60      # seconds for one news: after that the normal flow makes the pictures
 POWER_CUT = re.compile(r"மின் ?தடை|மின் ?நிறுத்த|மின் ?வெட்டு|மின் ?விநியோக|power (cut|shutdown|outage)", re.I)
 NAME = re.compile(r"[a-z0-9_]+\.jpg")
@@ -39,17 +40,21 @@ def settings():
     return {**DEFAULTS, **own}
 
 
-def _get(cfg, path, timeout=20):
+def _get(cfg, path, timeout=20, base="url"):
     local = os.environ.get("IMAGE_LIBRARY_DIR")
     if local:
         return (Path(local) / path).read_bytes()
-    r = requests.get(cfg["url"].rstrip("/") + "/" + path, timeout=timeout)
+    r = requests.get(cfg[base].rstrip("/") + "/" + path, timeout=timeout)
     r.raise_for_status()
     return r.content
 
 
-def _picture(cfg, folder, name):
-    data = _get(cfg, f"{folder}/{name}")
+def _picture(cfg, folder, name, release=""):
+    """thumbs: the small copy for the check; pictures: the full one, a file of its GitHub Release"""
+    if folder == "pictures" and not os.environ.get("IMAGE_LIBRARY_DIR"):
+        data = _get(cfg, f"{release}/{name}", base="pictures_url")
+    else:
+        data = _get(cfg, f"{folder}/{name}")
     if data[:3] != b"\xff\xd8\xff" or data[-2:] != b"\xff\xd9":
         raise RuntimeError(f"{folder}/{name} is not a complete picture")
     return data
@@ -167,13 +172,14 @@ def plan(headline_ta, headline_en, post_to, scenes, taken=(), cover=False):
         if not free:
             return {}
         until = time.time() + BUDGET
-        fit, thumbs = [], []
+        fit, thumbs, release = [], [], {}
         for r in candidates(cfg, headline_ta, where):
             if time.time() > until:
                 return {}
             try:
                 thumbs.append(_picture(cfg, "thumbs", r["file"]))
                 fit.append(r["file"])
+                release[r["file"]] = r.get("release", "")
             except Exception as e:
                 print("library picture not read:", str(e)[:120], flush=True)
         marks = scores(thumbs, headline_ta, headline_en, until)
@@ -181,7 +187,7 @@ def plan(headline_ta, headline_en, post_to, scenes, taken=(), cover=False):
         print("library check:", ", ".join(f"{f} {m}" for m, f in zip(marks, fit)) or "nothing fits", flush=True)
         out = {}
         for scene, (_, name) in zip(free, best):
-            out[scene] = (name, _picture(cfg, "pictures", name))
+            out[scene] = (name, _picture(cfg, "pictures", name, release[name]))
         return out
     except Exception as e:
         print("picture library not used:", str(e)[:160], flush=True)

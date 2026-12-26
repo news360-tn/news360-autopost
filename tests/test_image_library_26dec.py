@@ -119,6 +119,25 @@ def test_every_problem_means_no_library(lib, monkeypatch):
     assert imagelib.plan(TA, EN, POST_TO, 3) == {}
 
 
+def test_the_full_picture_comes_from_its_release(lib, monkeypatch):
+    cat = json.loads((lib / "catalog.json").read_text(encoding="utf-8"))
+    for p in cat["pictures"]:
+        p["release"] = "library-2"
+    asked = []
+
+    def get(url, timeout):
+        asked.append(url)
+        body = json.dumps(cat).encode() if url.endswith("catalog.json") else jpg("t" + url.rsplit("/", 1)[1])
+        return mock.Mock(content=body, raise_for_status=lambda: None)
+    monkeypatch.delenv("IMAGE_LIBRARY_DIR")
+    monkeypatch.setattr(imagelib, "settings", lambda: {**imagelib.DEFAULTS, "on": True, "url": "https://raw.x/b", "pictures_url": "https://gh.x/dl"})
+    monkeypatch.setattr(imagelib.requests, "get", get)
+    marks(monkeypatch, {"tomato_1.jpg": 99})
+    assert names(imagelib.plan(TA, EN, POST_TO, 3)) == {1: "tomato_1.jpg"}
+    assert asked[0] == "https://raw.x/b/catalog.json" and "https://raw.x/b/thumbs/tomato_1.jpg" in asked
+    assert asked[-1] == "https://gh.x/dl/library-2/tomato_1.jpg"
+
+
 def make(monkeypatch, plan):
     made = []
     st = {"english_headline": EN, "tamil_headline": TA, "post_to": POST_TO, "prompts": "a\n---\nb\n---\nc", "note": ""}
