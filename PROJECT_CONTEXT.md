@@ -75,6 +75,12 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-26 | `b79b7bf` | Broadcast channel: the exact kind of each news above its title; a shop's own video is not listed |
+| 2026-12-26 | `5825230` | powercut: notices written |
+| 2026-12-26 | `772fa16` | autofix: corrected held news |
+| 2026-12-26 | `117ee1b` | stories shared / Instagram pause |
+| 2026-12-26 | `8f8e984` | stories shared / Instagram pause |
+| 2026-12-26 | `071fd3c` | stories shared / Instagram pause |
 | 2026-12-26 | `0330d3e` | Backend: Broadcast channel screen - unsent news of each page in order of importance, copy, mark as sent; the e-mail version is removed |
 | 2026-12-26 | `cf26368` | stories shared / Instagram pause |
 | 2026-12-26 | `3a39d62` | stories shared / Instagram pause |
@@ -99,10 +105,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-26 | `b777ff2` | First comment on every news, source and link above the hashtags, correction box on the end card, copy and child-name checks |
 | 2026-12-26 | `fb96edf` | stories shared / Instagram pause |
 | 2026-12-26 | `fa21fa1` | stories shared / Instagram pause |
-| 2026-12-26 | `13e6838` | Library trial job: choose the public or the private copy |
-| 2026-12-26 | `7e74b81` | Picture library: opening picture per kind of news, one-day rest, private copy with a read-only key |
-| 2026-12-26 | `9f2de9d` | powercut: notices written |
-| 2026-12-26 | `e12a9d0` | autofix: corrected held news |
-| 2026-12-26 | `3834889` | facebook RN-1505 |
-| 2026-12-26 | `2279660` | posted RN-1505 |
 <!-- recent-changes:end -->
