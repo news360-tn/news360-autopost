@@ -1,7 +1,7 @@
 """owner 26 Dec: ONE e-mail a day (8:30 PM IST, channel_list.yml) with the news of the day, ready to copy into every page's Instagram
 broadcast channel: per page a numbered list "headline + Instagram link" (the reel itself is never uploaded again - the link brings the
 views to it). Instagram has no API for broadcast channels, so the owner pastes the list himself.
-A message holds 1,000 characters: a long list is cut into parts between two news, never inside one. News of all 11 pages:
+A message holds 1,000 characters: a long list is cut into parts between two news, never inside one. News of every page that has a channel (NO_CHANNEL = not yet):
 poster/posted/*.json of the 7 repositories and poster/pcpages_state/<page>.json (Madurai, Ranipet, Kallakurichi). Since the last list
 (at most 26 hours). A power cut that was only for today is left out (it is over). Sent once a day: poster/channel_state.json.
 Usage: python poster/channel_list.py [--dry]      (--dry prints the e-mail instead of sending it)"""
@@ -18,6 +18,7 @@ NAME = {"namakkal": "நாமக்கல் 360", "rasipuram": "இராச�
         "erode": "ஈரோடு 360", "karur": "கரூர் 360", "tirupur": "திருப்பூர் 360", "trichy": "திருச்சி 360", "madurai": "மதுரை 360",
         "ranipet": "ராணிப்பேட்டை 360", "kallakurichi": "கள்ளக்குறிச்சி 360"}
 MONTH = ("ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்")
+NO_CHANNEL = ("madurai", "ranipet", "kallakurichi")      # owner 26 Dec: no channel until they have more followers - take a page out of this list when its channel is made
 LIMIT = 950      # characters of one message (Instagram takes 1,000)
 
 
@@ -66,7 +67,7 @@ def collect(now):
             recs = []
         for p in pgs:
             pages[p] = [r for r in recs if r.get("page") == p]
-    for p in SMALL[1]:
+    for p in (x for x in SMALL[1] if x not in NO_CHANNEL):
         try:
             pages[p] = small_records(SMALL[0], p, lo, now)
         except Exception as e:

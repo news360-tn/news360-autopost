@@ -22,7 +22,15 @@ def test_a_long_list_is_cut_between_news_and_nothing_is_lost():
     assert C.messages("salem", news[:1], NOW)[0].split("\n")[0].endswith("(26 டிசம்பர்)") and C.messages("salem", [], NOW) == []
 
 
+def test_a_page_without_a_channel_is_not_in_the_list(monkeypatch, tmp_path):
+    monkeypatch.setattr(C, "STATE", tmp_path / "s.json")
+    monkeypatch.setattr(C.R, "posted_records", lambda *a: ([], {}))
+    monkeypatch.setattr(C.R, "raw", lambda *a: None)
+    assert set(C.collect(NOW)[0]) == set(C.NAME) - set(C.NO_CHANNEL)
+
+
 def test_all_eleven_pages_each_link_once_and_no_finished_power_cut(monkeypatch, tmp_path):
+    monkeypatch.setattr(C, "NO_CHANNEL", ())
     monkeypatch.setattr(C, "STATE", tmp_path / "s.json")
     at = "2026-12-26T07:00:00+00:00"
     recs = [{"page": "salem", "headline": "சேலத்தில் இன்று மின்தடை", "link": IG + "1/", "at": at}, {"page": "salem", "headline": "சேலத்தில் நாளை மின்தடை", "link": IG + "2/", "at": at},
