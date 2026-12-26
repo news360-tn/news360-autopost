@@ -1,0 +1,38 @@
+name: channel list
+# owner 26 Dec: one e-mail a day (8:30 PM IST) with every page's news of the day (headline + Instagram link), ready to paste into the
+# page's Instagram broadcast channel (poster/channel_list.py). A run GitHub skipped is started by poster/watchdog.py.
+on:
+  schedule:
+    - cron: "0 15 * * *"      # 20:30 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: channel-list
+  cancel-in-progress: false
+env:
+  PROMO_URL: ${{ secrets.PROMO_URL || 'https://script.google.com/macros/s/AKfycbxwMsz3A3kYGIRzrqJ7SS2Yfu-d0kR2zv4DBp8iWS3N3Ax3QEJ6KQxN69XtCTi2qvVF/exec' }}
+  PROMO_KEY: ${{ secrets.PROMO_KEY }}
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}      # the newest state: a waiting second run sees that the list was sent
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.11"}
+      - run: pip install -q requests==2.32.5
+      - name: E-mail the list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python poster/channel_list.py
+      - name: Remember when the list was sent
+        run: |
+          git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
+          [ -f poster/channel_state.json ] || exit 0
+          git add -f poster/channel_state.json && git commit -qm "channel list sent" && { bash tools/push_state.sh; } || true
+      - name: Fail if the state was not saved
+        if: always() && env.STATE_NOT_SAVED != ''
+        run: |
+          echo "::error::state not saved - another run kept saving at the same time. Files: $STATE_NOT_SAVED"; exit 1
