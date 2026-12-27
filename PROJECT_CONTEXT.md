@@ -42,6 +42,7 @@ daily        insights.yml       Instagram insights -> learned topic weights (wri
 | Text | No `<b>` marks on screen; website never shows long dashes |
 | Proofread | The last Tamil proofread only fixes small spelling/sandhi mistakes of whole words; never page/place names, the follow line, English lines, words the article itself uses, or anything that changes meaning |
 | Writing | Free models first: Gemini flash (20 calls a day per model), then Flash-Lite (about 500), then Groq. A draft with problems is repaired by short prompts (`research_free/mend.py`), not written again. Paid Claude Haiku is the backup (owner 27 Dec): it writes when no free model answers and repairs what they could not (3 calls a news at most); a power cut our code can write is never paid for; `autofix.py` uses it in the last try only |
+| Checks that held right news | Owner 27 Dec: the writer turns நேற்று / சனிக்கிழமை / 24-ஆம் தேதி into a date counted from the article's published day; `research_free/daynote.py` tells the fact-checker those dates and drops a flag that is only about one of them (a wrong date is still a problem). `validate.py` `_home_words()`: only the word with the place ending is a home town (சிறுமி, வயது, ஆற்றில் are not). A voice script up to 2 words short posts. |
 | Costs | Free tiers first (Gemini, Groq; pictures: Cloudflare, Pollinations, NVIDIA); Claude Haiku and FAL pictures only as backup |
 | Privacy | Personal project: commits only as **news360-tn**; no office account, office email or Claude lines in commits; files only in the owner's personal folder |
 
