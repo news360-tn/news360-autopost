@@ -78,6 +78,15 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-27 | `3b9222e` | Fact-check: the article's day words, home towns and day numbers no longer hold right news |
+| 2026-12-27 | `20c8a11` | stories shared / Instagram pause |
+| 2026-12-27 | `1df69f0` | stories shared / Instagram pause |
+| 2026-12-27 | `8515adb` | stories shared / Instagram pause |
+| 2026-12-27 | `965e280` | stories shared / Instagram pause |
+| 2026-12-27 | `51b59ef` | powercut: notices written |
+| 2026-12-27 | `04ed1b1` | stories shared / Instagram pause |
+| 2026-12-27 | `2abd8d9` | stories shared / Instagram pause |
+| 2026-12-27 | `3df6485` | stories shared / Instagram pause |
 | 2026-12-27 | `648e57c` | Rasipalan and gold rate: not on Madurai, Ranipet, Kallakurichi yet |
 | 2026-12-27 | `e435038` | stories shared / Instagram pause |
 | 2026-12-27 | `c7c2982` | autofix: corrected held news |
@@ -99,13 +108,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-27 | `e52fe47` | stories shared / Instagram pause |
 | 2026-12-27 | `621adb9` | stories shared / Instagram pause |
 | 2026-12-27 | `7ec20ae` | stories shared / Instagram pause |
-| 2026-12-27 | `7b60fb9` | stories shared / Instagram pause |
-| 2026-12-27 | `a51caac` | powercut: notices written |
-| 2026-12-27 | `ae80471` | stories shared / Instagram pause |
-| 2026-12-27 | `09569bb` | stories shared / Instagram pause |
-| 2026-12-27 | `b6e17a9` | facebook RN-1522 |
-| 2026-12-27 | `79eb7fe` | posted RN-1522 |
-| 2026-12-27 | `ca353d5` | comments: normal comments recorded (not e-mailed) |
-| 2026-12-27 | `e0a6ce8` | stories shared / Instagram pause |
-| 2026-12-27 | `412d2e4` | autofix: corrected held news |
 <!-- recent-changes:end -->
