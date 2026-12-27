@@ -75,6 +75,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-27 | `3d81674` | One bad Rasipuram news no longer stops Rasipuram 360 for the day |
+| 2026-12-27 | `988f681` | stories shared / Instagram pause |
+| 2026-12-27 | `e92cc14` | facebook RN-1514 |
+| 2026-12-27 | `d139e6d` | posted RN-1514 |
+| 2026-12-27 | `99c1cc6` | stories shared / Instagram pause |
 | 2026-12-27 | `ab784c2` | Fewer paid AI calls for power cuts, same checks |
 | 2026-12-27 | `f7f1ee4` | stories shared / Instagram pause |
 | 2026-12-27 | `457cb4b` | posted RN-1520 |
@@ -100,9 +105,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-27 | `6a2a486` | autofix: corrected held news |
 | 2026-12-27 | `b4b4d2d` | stories shared / Instagram pause |
 | 2026-12-27 | `512dd1c` | powercut: notices written |
-| 2026-12-27 | `7515aef` | stories shared / Instagram pause |
-| 2026-12-27 | `a30ce5d` | stories shared / Instagram pause |
-| 2026-12-27 | `671f36f` | stories shared / Instagram pause |
-| 2026-12-27 | `97132b0` | stories shared / Instagram pause |
-| 2026-12-27 | `c046063` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
