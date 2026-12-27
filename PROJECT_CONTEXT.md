@@ -77,34 +77,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-27 | `3d81674` | One bad Rasipuram news no longer stops Rasipuram 360 for the day |
-| 2026-12-27 | `988f681` | stories shared / Instagram pause |
-| 2026-12-27 | `e92cc14` | facebook RN-1514 |
-| 2026-12-27 | `d139e6d` | posted RN-1514 |
-| 2026-12-27 | `99c1cc6` | stories shared / Instagram pause |
-| 2026-12-27 | `ab784c2` | Fewer paid AI calls for power cuts, same checks |
-| 2026-12-27 | `f7f1ee4` | stories shared / Instagram pause |
-| 2026-12-27 | `457cb4b` | posted RN-1520 |
-| 2026-12-27 | `c63e674` | facebook RN-1515 |
-| 2026-12-27 | `0decc09` | posted RN-1515 |
-| 2026-12-27 | `9628827` | stories shared / Instagram pause |
-| 2026-12-27 | `8fefcbc` | facebook RN-1513 |
-| 2026-12-27 | `44da6cf` | posted RN-1513 |
-| 2026-12-27 | `81a9648` | collab RN-1513 |
-| 2026-12-27 | `a710aa1` | powercut: notices written |
-| 2026-12-27 | `4b00672` | stories shared / Instagram pause |
-| 2026-12-27 | `07404ca` | autofix: corrected held news |
-| 2026-12-27 | `ca02ec7` | stories shared / Instagram pause |
-| 2026-12-27 | `86dc691` | stories shared / Instagram pause |
-| 2026-12-27 | `1273a2f` | stories shared / Instagram pause |
-| 2026-12-27 | `7204285` | stories shared / Instagram pause |
-| 2026-12-27 | `5357c02` | powercut: notices written |
-| 2026-12-27 | `0ab17ce` | stories shared / Instagram pause |
-| 2026-12-27 | `b72218c` | stories shared / Instagram pause |
-| 2026-12-27 | `b12d60d` | stories shared / Instagram pause |
-| 2026-12-27 | `e451109` | stories shared / Instagram pause |
-| 2026-12-27 | `26197f3` | stories shared / Instagram pause |
-| 2026-12-27 | `6a2a486` | autofix: corrected held news |
-| 2026-12-27 | `b4b4d2d` | stories shared / Instagram pause |
-| 2026-12-27 | `512dd1c` | powercut: notices written |
+| 2026-12-27 | `cdaa0be` | Free models write and repair the news, the paid one is only the backup |
+| 2026-12-27 | `21f681a` | Rasipalan and gold rate: two collaborations of 5 pages, none on Rasipuram 360 |
+| 2026-12-27 | `a1f6b99` | stories shared / Instagram pause |
+| 2026-12-27 | `7ae0bae` | stories shared / Instagram pause |
+| 2026-12-27 | `0ffcf89` | stories shared / Instagram pause |
+| 2026-12-27 | `be51560` | powercut: notices written |
+| 2026-12-27 | `a6e5141` | stories shared / Instagram pause |
+| 2026-12-27 | `6e8eff8` | autofix: corrected held news |
+| 2026-12-27 | `0112b20` | stories shared / Instagram pause |
+| 2026-12-27 | `e52fe47` | stories shared / Instagram pause |
+| 2026-12-27 | `621adb9` | stories shared / Instagram pause |
+| 2026-12-27 | `7ec20ae` | stories shared / Instagram pause |
+| 2026-12-27 | `7b60fb9` | stories shared / Instagram pause |
+| 2026-12-27 | `a51caac` | powercut: notices written |
+| 2026-12-27 | `ae80471` | stories shared / Instagram pause |
+| 2026-12-27 | `09569bb` | stories shared / Instagram pause |
+| 2026-12-27 | `b6e17a9` | facebook RN-1522 |
+| 2026-12-27 | `79eb7fe` | posted RN-1522 |
+| 2026-12-27 | `ca353d5` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-27 | `e0a6ce8` | stories shared / Instagram pause |
+| 2026-12-27 | `412d2e4` | autofix: corrected held news |
+| 2026-12-27 | `de9c15d` | facebook RN-1525 |
+| 2026-12-27 | `2f65033` | posted RN-1525 |
+| 2026-12-27 | `061d2a2` | collab RN-1525 |
+| 2026-12-27 | `4898e16` | stories shared / Instagram pause |
+| 2026-12-27 | `9b69cd7` | powercut: notices written |
+| 2026-12-27 | `e5d0a89` | facebook RN-1528 |
+| 2026-12-27 | `2509fa7` | posted RN-1528 |
+| 2026-12-27 | `b634f9e` | stories shared / Instagram pause |
+| 2026-12-27 | `fb3ac6e` | facebook RN-1524 |
 <!-- recent-changes:end -->
