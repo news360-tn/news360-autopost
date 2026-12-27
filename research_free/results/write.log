@@ -1,6 +1,14 @@
-writing [R]: போதையில் கார் ஓட்டியதால் பள்ளத்தில் கவிழ்ந்து விபத்து
+writing [N]: திருடப்பட்ட 10 பைக் மீட்பு
+writing [N]: மது விற்றவர் கைது
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
@@ -11,12 +19,11 @@ fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-writing [N]: திருடப்பட்ட 10 பைக் மீட்பு
-writing [N]: மது விற்றவர் கைது
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
 fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
   "error": {
     "code": 429,
@@ -26,62 +33,70 @@ fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message"
 too large for groq/openai/gpt-oss-120b - skipped for 30 min
 fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 413: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
 too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22469 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22469 tokens, model takes 4096 - not sent
 ::error title=Claude backup cannot write::anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. - the news is kept for the next round; no more Claude calls in this run
 claude rewrite failed: anthropic 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
 writing [R]: நகராட்சியில் சோதனை பிளாஸ்டிக் பறிமுதல்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21595s, gemini/gemini-3.5-flash 21595s, gemini/ge
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22622 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22622 tokens, model takes 4096 - not sent
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: மதுபாட்டில் விற்பனை: தாபா ஓனர் தலைமறைவு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22633 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22633 tokens, model takes 4096 - not sent
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: 29ல் 108 ஆம்புலன்ஸ் டிரைவர், மருத்துவ உதவியாளருக்கான வேலைவாய
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
+too large for groq/openai/gpt-oss-20b - skipped for 30 min
+free models unavailable: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: முட்டை விலை மாற்றமின்றி 
+ரூ. 6-ஆக நீடிப்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
 free models unavailable: no free model answered: every model is paused (gemini/gemini-3.6-flash 21592s, gemini/gemini-3.5-flash 21592s, gemini/ge
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-ok gemini/gemini-3-flash-preview (9s)
-writing [N]: 29ல் 108 ஆம்புலன்ஸ் டிரைவர், மருத்துவ உதவியாளருக்கான வேலைவாய
+ok gemini/gemini-3-flash-preview (10s)
+writing [N]: மலைத்தேனீக்கள் விரட்டியடிப்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21589s, gemini/gemini-3.6-flash 21588s, gem
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22549 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22549 tokens, model takes 4096 - not sent
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 attempt 1 gemini/gemini-3-flash-preview: 1 problems
   hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21589s, gemini/gemini-3.6-flash 21588s, gem
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21588s, gemini/gemini-3.6-flash 21588s, gem
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-ok gemini/gemini-3-flash-preview (12s)
-attempt 1 gemini/gemini-3-flash-preview: 3 problems
-  event place wrong (இடம் தவறு) in voice sentence 1: 'நபர்' is where the people in the news live / were going ('அந்த நபர் சேலத்தை சேர்ந்த'); the article says it happened at பள்ளத்தில் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'நபர்' only as 'X-ஐச் சேர்ந்த' in the story
-  hl2 is 32 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 53 words; need 54-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+writing [N]: கல்குவாரிகளை மூடக் கோரி 
+ஆட்சியா் அலுவலகம் முற்றுகை
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21587s, gemini/gemini-3.6-flash 21587s, gem
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-writing [N]: மலைத்தேனீக்கள் விரட்டியடிப்பு
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21585s, gemini/gemini-3.6-flash 21584s, gem
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~23196 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23196 tokens, model takes 4096 - not sent
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: வள்ளிபுரம் பகுதியில் வெறிநாய் அட்டகாசம்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22816 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22816 tokens, model takes 4096 - not sent
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21586s, gemini/gemini-3.6-flash 21585s, gem
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: கோடிகளை குவிக்கும் கோழி எச்சம்!
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21582s, gemini/gemini-3.6-flash 21581s, gem
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21585s, gemini/gemini-3.6-flash 21585s, gem
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: மாவட்டத்தில் விசைத்தறி நெசவாளர்கள் கணக்கெடுப்பு பணி விரைவில்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21582s, gemini/gemini-3.6-flash 21581s, gem
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~23305 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~23305 tokens, model takes 4096 - not sent
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: மண்டல அளவில் ஓவியப்போட்டி மாணவர்கள் 250 பேர் பங்கேற்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
@@ -90,46 +105,32 @@ skip groq/allam-2-7b: groq allam-2-7b: prompt ~23010 tokens, model takes 4096 - 
 free models unavailable: no free model answered: groq allam-2-7b: prompt ~23010 tokens, model takes 4096 - not sent
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: இன்டர்நேஷனல் கராத்தே போட்டி நாமக்கல் மாவட்ட வீரர்கள் அசத்தல்
-writing [N]: முட்டை விலை மாற்றமின்றி 
-ரூ. 6-ஆக நீடிப்பு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21578s, gemini/gemini-3.6-flash 21578s, gem
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21581s, gemini/gemini-3.6-flash 21581s, gem
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22652 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22652 tokens, model takes 4096 - not sent
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-writing [N]: கல்குவாரிகளை மூடக் கோரி 
-ஆட்சியா் அலுவலகம் முற்றுகை
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21578s, gemini/gemini-3.6-flash 21577s, gem
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-writing [R]: திருமணிமுத்தாற்றில் சட்டவிரோத தடுப்பு அகற்றக்கோரி பாசன விவசா
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~23264 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~23264 tokens, model takes 4096 - not sent
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-writing [R]: அமைச்சர் காரை மறித்து கோரிக்கை வைத்த மக்கள்
 writing [N]: விவசாயிகள் உரங்களை பெற 
 புதிய செயலி அறிமுகம்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
-free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21575s, gemini/gemini-3.6-flash 21574s, gemwriting [N]: ஊராட்சி செயலர் பணி விண்ணப்பம் திருத்த வாய்ப்பு
-
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
-skip groq/allam-2-7b: groq allam-2-7b: prompt ~22667 tokens, model takes 4096 - not sent
-free models unavailable: no free model answered: groq allam-2-7b: prompt ~22667 tokens, model takes 4096 - not sent
-Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
 skip groq/allam-2-7b: groq allam-2-7b: prompt ~23576 tokens, model takes 4096 - not sent
 free models unavailable: no free model answered: groq allam-2-7b: prompt ~23576 tokens, model takes 4096 - not sent
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [R]: திருமணிமுத்தாற்றில் சட்டவிரோத தடுப்பு அகற்றக்கோரி பாசன விவசா
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21580s, gemini/gemini-3.6-flash 21579s, gem
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [R]: அமைச்சர் காரை மறித்து கோரிக்கை வைத்த மக்கள்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, allam-2-7b, openai/gpt-oss-20b
+skip groq/allam-2-7b: groq allam-2-7b: prompt ~22944 tokens, model takes 4096 - not sent
+free models unavailable: no free model answered: groq allam-2-7b: prompt ~22944 tokens, model takes 4096 - not sent
+Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
+writing [N]: ஊராட்சி செயலர் பணி விண்ணப்பம் திருத்த வாய்ப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b, allam-2-7b
+free models unavailable: no free model answered: every model is paused (gemini/gemini-3-flash-preview 21577s, gemini/gemini-3.6-flash 21577s, gem
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 writing [N]: கல்குவாரி அனுமதியை ரத்து செய்யக்கோரி கோக்கலை மக்கள் டி.ஆர்.ஓ
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-omni-1.2-flash, gemini-omni-1.1-flash
@@ -139,64 +140,62 @@ free models unavailable: no free model answered: groq allam-2-7b: prompt ~23404 
 Claude backup not available (no ANTHROPIC_API_KEY, or it failed earlier in this run) - news kept for the next round
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 25 news waiting in the queue (written in priority order)
-candidate filter: collected=22, already filed=3
-to write: 6 Rasipuram + 16 other district candidates (max 200 + 200 stories)
+write round: 24 news waiting in the queue (written in priority order)
+candidate filter: collected=21, already filed=3
+to write: 6 Rasipuram + 15 other district candidates (max 200 + 200 stories)
 daily maximum 30: 1 written today - this round writes at most 6 + 23
-candidates waiting: 6 Rasipuram, 16 Namakkal; time left 29 min
+candidates waiting: 6 Rasipuram, 15 Namakkal; time left 29 min
 try (N) manual=False: மது விற்றவர் கைது
 try (N) manual=False: திருடப்பட்ட 10 பைக் மீட்பு
 try (R) manual=False: போதையில் கார் ஓட்டியதால் பள்ளத்தில் கவிழ்ந்து விபத்து
-NOT filed (N) மது விற்றவர் கைது: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
+skip (R) similar to a filed story: போதையில் கார் ஓட்டியதால் பள்ளத்தில் கவிழ்ந்து விபத
 try (R) manual=False: நகராட்சியில் சோதனை பிளாஸ்டிக் பறிமுதல்
-NOT filed (R) நகராட்சியில் சோதனை பிளாஸ்டிக் பறிமுதல்: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21595s, g
+NOT filed (N) மது விற்றவர் கைது: all free models failed: no usable answer from the models; claude: anthropic 400 Your credit balance is t
 try (N) manual=False: மதுபாட்டில் விற்பனை: தாபா ஓனர் தலைமறைவு
-NOT filed (N) மதுபாட்டில் விற்பனை: தாபா ஓனர் தலைமறைவு: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21592s, g
+NOT filed (R) நகராட்சியில் சோதனை பிளாஸ்டிக் பறிமுதல்: all free models failed: no free model answered: groq allam-2-7b: prompt ~22622 tokens, model takes 4096 
 try (N) manual=False: 29ல் 108 ஆம்புலன்ஸ் டிரைவர், மருத்துவ உதவியாளருக்கான வேலைவாய
-NOT filed (N) 29ல் 108 ஆம்புலன்ஸ் டிரைவர், மருத்துவ உதவியாளருக்க: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
+NOT filed (N) மதுபாட்டில் விற்பனை: தாபா ஓனர் தலைமறைவு: all free models failed: no free model answered: groq allam-2-7b: prompt ~22633 tokens, model takes 4096 
 try (R) manual=False: குடிநீர் கட்டணம் செலுத்தாத 30 இணைப்புகள் துண்டிப்பு
-NOT filed (N) திருடப்பட்ட 10 பைக் மீட்பு: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
+NOT filed (N) 29ல் 108 ஆம்புலன்ஸ் டிரைவர், மருத்துவ உதவியாளருக்க: all free models failed: no free model answered: groq openai/gpt-oss-20b 413: {"error":{"message":"Reques
 try (R) manual=False: தகுதிச்சான்று இல்லாத 7 வாகனங்கள் பறிமுதல்; ரூ.2 லட்சம் அபராத
-NOT filed (R) போதையில் கார் ஓட்டியதால் பள்ளத்தில் கவிழ்ந்து விபத: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
-try (N) manual=False: மலைத்தேனீக்கள் விரட்டியடிப்பு
 skip (R) similar to a filed story: குடிநீர் கட்டணம் செலுத்தாத 30 இணைப்புகள் துண்டிப்ப
-try (R) manual=False: திருமணிமுத்தாற்றில் சட்டவிரோத தடுப்பு அகற்றக்கோரி பாசன விவசா
+try (N) manual=False: முட்டை விலை மாற்றமின்றி 
+ரூ. 6-ஆக நீடிப்பு
+NOT filed (N) முட்டை விலை மாற்றமின்றி 
+ரூ. 6-ஆக நீடிப்பு: all free models failed: no free model answered: every model is paused (gemini/gemini-3.6-flash 21592s, g
+try (N) manual=False: மலைத்தேனீக்கள் விரட்டியடிப்பு
 skip (R) same event as RN-1490: தகுதிச்சான்று இல்லாத 7 வாகனங்கள் பறிமுதல்; ரூ.2 லட
+try (R) manual=False: திருமணிமுத்தாற்றில் சட்டவிரோத தடுப்பு அகற்றக்கோரி பாசன விவசா
+NOT filed (N) மலைத்தேனீக்கள் விரட்டியடிப்பு: all free models failed: no free model answered: groq allam-2-7b: prompt ~22549 tokens, model takes 4096 
 try (N) manual=False: வள்ளிபுரம் பகுதியில் வெறிநாய் அட்டகாசம்
-NOT filed (N) மலைத்தேனீக்கள் விரட்டியடிப்பு: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
+NOT filed (N) திருடப்பட்ட 10 பைக் மீட்பு: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
+try (N) manual=False: கல்குவாரிகளை மூடக் கோரி 
+ஆட்சியா் அலுவலகம் முற்றுகை
+NOT filed (N) கல்குவாரிகளை மூடக் கோரி 
+ஆட்சியா் அலுவலகம் முற்றுக: all free models failed: no free model answered: groq allam-2-7b: prompt ~23196 tokens, model takes 4096 
 try (N) manual=False: மாவட்டத்தில் விசைத்தறி நெசவாளர்கள் கணக்கெடுப்பு பணி விரைவில்
-NOT filed (N) வள்ளிபுரம் பகுதியில் வெறிநாய் அட்டகாசம்: all free models failed: no free model answered: groq allam-2-7b: prompt ~22816 tokens, model takes 4096 
+NOT filed (N) வள்ளிபுரம் பகுதியில் வெறிநாய் அட்டகாசம்: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
 try (N) manual=False: கோடிகளை குவிக்கும் கோழி எச்சம்!
 NOT filed (N) கோடிகளை குவிக்கும் கோழி எச்சம்!: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
 try (N) manual=False: மண்டல அளவில் ஓவியப்போட்டி மாணவர்கள் 250 பேர் பங்கேற்பு
-NOT filed (N) மாவட்டத்தில் விசைத்தறி நெசவாளர்கள் கணக்கெடுப்பு பண: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
+NOT filed (N) மாவட்டத்தில் விசைத்தறி நெசவாளர்கள் கணக்கெடுப்பு பண: all free models failed: no free model answered: groq allam-2-7b: prompt ~23305 tokens, model takes 4096 
 try (N) manual=False: இன்டர்நேஷனல் கராத்தே போட்டி நாமக்கல் மாவட்ட வீரர்கள் அசத்தல்
 NOT filed (N) மண்டல அளவில் ஓவியப்போட்டி மாணவர்கள் 250 பேர் பங்கே: all free models failed: no free model answered: groq allam-2-7b: prompt ~23010 tokens, model takes 4096 
-try (N) manual=False: முட்டை விலை மாற்றமின்றி 
-ரூ. 6-ஆக நீடிப்பு
-NOT filed (N) இன்டர்நேஷனல் கராத்தே போட்டி நாமக்கல் மாவட்ட வீரர்க: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
-try (N) manual=False: கல்குவாரிகளை மூடக் கோரி 
-ஆட்சியா் அலுவலகம் முற்றுகை
-NOT filed (N) முட்டை விலை மாற்றமின்றி 
-ரூ. 6-ஆக நீடிப்பு: all free models failed: no free model answered: groq allam-2-7b: prompt ~22652 tokens, model takes 4096 
 try (R) manual=False: அமைச்சர் காரை மறித்து கோரிக்கை வைத்த மக்கள்
-NOT filed (N) கல்குவாரிகளை மூடக் கோரி 
-ஆட்சியா் அலுவலகம் முற்றுக: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
-try (N) manual=False: ஊராட்சி செயலர் பணி விண்ணப்பம் திருத்த வாய்ப்பு
-NOT filed (R) திருமணிமுத்தாற்றில் சட்டவிரோத தடுப்பு அகற்றக்கோரி : all free models failed: no free model answered: groq allam-2-7b: prompt ~23264 tokens, model takes 4096 
+NOT filed (N) இன்டர்நேஷனல் கராத்தே போட்டி நாமக்கல் மாவட்ட வீரர்க: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
 try (N) manual=False: விவசாயிகள் உரங்களை பெற 
 புதிய செயலி அறிமுகம்
-NOT filed (R) அமைச்சர் காரை மறித்து கோரிக்கை வைத்த மக்கள்: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
-try (N) manual=False: கல்குவாரி அனுமதியை ரத்து செய்யக்கோரி கோக்கலை மக்கள் டி.ஆர்.ஓ
-NOT filed (N) ஊராட்சி செயலர் பணி விண்ணப்பம் திருத்த வாய்ப்பு: all free models failed: no free model answered: groq allam-2-7b: prompt ~22667 tokens, model takes 4096 
-try (N) manual=False: ஓவியப் போட்டி: சிறப்பிடம் பெற்ற மாணவா்களுக்கு பரிசு
 NOT filed (N) விவசாயிகள் உரங்களை பெற 
 புதிய செயலி அறிமுகம்: all free models failed: no free model answered: groq allam-2-7b: prompt ~23576 tokens, model takes 4096 
-skip (N) similar to a filed story: ஓவியப் போட்டி: சிறப்பிடம் பெற்ற மாணவா்களுக்கு பரிச
+try (N) manual=False: ஊராட்சி செயலர் பணி விண்ணப்பம் திருத்த வாய்ப்பு
+NOT filed (R) திருமணிமுத்தாற்றில் சட்டவிரோத தடுப்பு அகற்றக்கோரி : all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
+try (N) manual=False: கல்குவாரி அனுமதியை ரத்து செய்யக்கோரி கோக்கலை மக்கள் டி.ஆர்.ஓ
+NOT filed (R) அமைச்சர் காரை மறித்து கோரிக்கை வைத்த மக்கள்: all free models failed: no free model answered: groq allam-2-7b: prompt ~22944 tokens, model takes 4096 
+NOT filed (N) ஊராட்சி செயலர் பணி விண்ணப்பம் திருத்த வாய்ப்பு: all free models failed: no free model answered: every model is paused (gemini/gemini-3-flash-preview 215
 NOT filed (N) கல்குவாரி அனுமதியை ரத்து செய்யக்கோரி கோக்கலை மக்கள: all free models failed: no free model answered: groq allam-2-7b: prompt ~23404 tokens, model takes 4096 
-candidate loop ended: left R=0 N=0, tried={'R': 6, 'N': 16}, done={'R': 0, 'N': 0}, time left 29 min
+candidate loop ended: left R=0 N=0, tried={'R': 6, 'N': 15}, done={'R': 0, 'N': 0}, time left 29 min
 carousel for 0 of 0 stories, the rest reel only
 filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 19 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":19} 
+queue: 18 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":18} 
 stories: 0
