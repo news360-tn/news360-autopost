@@ -41,3 +41,4 @@ def _media_host_state(monkeypatch, tmp_path):
         monkeypatch.setattr(mod, "ALERT_FILE", tmp_path / ".post_alert", raising=False)
         monkeypatch.setattr(mod, "AUTOIMG_DIR", tmp_path / "_autoimg", raising=False)
         monkeypatch.setattr(mod, "COLLAB_DIR", tmp_path / "collab_state", raising=False)
+        monkeypatch.setattr(mod, "_solo_off_file", lambda: tmp_path / "_rasipuram_solo_off.json", raising=False)      # 27 Dec: today's real stop is not read

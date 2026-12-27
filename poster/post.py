@@ -326,6 +326,10 @@ def _solo_off_file():
     return CACHE / "_rasipuram_solo_off.json"
 
 
+# a problem of ONE news (its facts, its reel, its pictures), not of the page or its Instagram account
+STORY_ONLY = re.compile(r"\s*(?:Fact check:|Reel check failed|Build failed)")
+
+
 def rasipuram_solo_off(now=None):
     """'' = Rasipuram 360 may post alone; else why not (it failed to publish TODAY - IST day; tried again the next day)"""
     try:
@@ -333,6 +337,8 @@ def rasipuram_solo_off(now=None):
     except Exception:
         return ""
     day = (now or datetime.now(timezone.utc)).astimezone(IST).strftime("%Y-%m-%d")
+    if STORY_ONLY.match(str(d.get("why") or "")):      # 27 Dec: one news whose fact-check failed had switched the page off for the whole day
+        return ""
     return str(d.get("why") or "failed") if d.get("day") == day else ""
 
 
@@ -340,6 +346,8 @@ def rasipuram_solo_failed(row, e):
     """owner 20 Dec: when Rasipuram 360 cannot post a news, its own posting stops for the day (no retries, no Hold - Namakkal 360
     posts the news as usual) and starts again the next day. True = handled."""
     if PAGE != "rasipuram" or LABEL["rasipuram"] in str(row.get("reel_link") or "") or row.get("rasipuram_link"):
+        return False
+    if STORY_ONLY.match(str(e)):      # 27 Dec (RN-1525): only this news waits / is held, as on every page; Rasipuram 360 goes on posting
         return False
     try:
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -3424,11 +3432,12 @@ def report_failure(row, kind, e):
         wait = RETRY_PLAN_MIN[n - 1]
         until_min = CUT_RETRY_MIN if wait > 10 and is_power_cut(row) and not power_cut_day_passed(row) else wait      # owner 21 Dec: a power cut whose day is not over waits 10 minutes, not 1 hour
         v.update(last=datetime.now(timezone.utc).isoformat(timespec="seconds"), error=str(e)[:300])
-        if wait > 10:      # owner 27 Nov: the 1-hour wait is for THIS news only (retry_waits) - the page goes on posting other news
+        story_only = PAGE == "rasipuram" and bool(STORY_ONLY.match(str(e)))      # 27 Dec: this news alone waits, never the page
+        if wait > 10 or story_only:      # owner 27 Nov: the 1-hour wait is for THIS news only (retry_waits) - the page goes on posting other news
             v["until"] = (datetime.now(timezone.utc) + timedelta(minutes=until_min)).isoformat(timespec="seconds")
         st[key] = v
         _tries_save(st)
-        if wait <= 10:
+        if wait <= 10 and not story_only:
             ig_pause(PAGE, e, "retry", minutes=wait)
         log(f"NOT POSTED {sid} {kind} (try {n} of {len(RETRY_PLAN_MIN) + 1}) - tried again in {until_min} minutes:", str(e)[:200])
         return
