@@ -111,7 +111,7 @@ def image_scenes(art, d):
     best = []
     for attempt in range(2):
         try:
-            data, _ = llm.ask_json(BRIEF_SYSTEM, user)
+            data, _ = llm.ask_json(BRIEF_SYSTEM, user, light=True)
         except Exception:
             if not llm.claude_available():
                 if best:
@@ -348,6 +348,19 @@ def cut_rescue(art, res, area="", recent=None):
     except Exception as e:
         print("power-cut code writer failed:", str(e)[:120], flush=True)
         return []
+
+
+def code_can_write(art):
+    """owner 27 Dec (23 Dec: 1,096 paid calls, nearly all for power cuts): True for a power-cut notice our own code can write word for word
+    (research_free/cut_code.py) - the free models write it, and when their draft is wrong the code does; the paid writer is not needed"""
+    try:
+        if not _fr()._cutdate().is_cut(f"{art.get('title') or ''} {(art.get('text') or '')[:400]}"):
+            return False
+        import cut_code
+        return bool(cut_code.drafts(art, allnews, _cut_district(), datetime.datetime.now(IST).date(), None)[0])
+    except Exception as e:
+        print("power cut: code writer not tried:", str(e)[:120], flush=True)
+        return False
 
 
 def cut_complete(art, res, recent=None, area=""):
@@ -1722,6 +1735,7 @@ def main():
                 multi.append({"art": art_d, "res": res_d, "scenes": None, "area": area})
             return {"art": art, "res": multi[0]["res"], "scenes": None, "area": area, "multi": multi}
         try:
+            art["_code_cut"] = code_can_write(art)
             res = run.write(art, today)
         except Exception as e:
             res = e
