@@ -75,34 +75,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-26 | `2fa94bd` | Rasipalan and gold reels: bigger words, the panchangam times side by side, the gold rates on screen from the first frame |
-| 2026-12-26 | `b247f89` | stories shared / Instagram pause |
-| 2026-12-26 | `5384c4f` | powercut: notices written |
-| 2026-12-26 | `c9da75d` | facebook RN-1507 |
-| 2026-12-26 | `b9d245a` | posted RN-1507 |
-| 2026-12-26 | `be5abcb` | stories shared / Instagram pause |
-| 2026-12-26 | `f00e470` | stories shared / Instagram pause |
-| 2026-12-26 | `0554c06` | First comment and end card: 'news video link' instead of 'Reel link' |
-| 2026-12-26 | `7a3fb30` | facebook RN-1504 |
-| 2026-12-26 | `63e7d58` | posted RN-1504 |
-| 2026-12-26 | `aa06399` | Broadcast channel: the link line says it is the news video |
-| 2026-12-26 | `2173c79` | Rasipalan: whole sentences only, one lucky list for cover, voice and caption, cards inside the mat, long names fit; Pudukottai notice page address |
-| 2026-12-26 | `f82005d` | stories shared / Instagram pause |
-| 2026-12-26 | `0565d81` | End card: no condolence line on the release or bail of an accused person |
-| 2026-12-26 | `0b1cafc` | stories shared / Instagram pause |
-| 2026-12-26 | `f73c2f3` | stories shared / Instagram pause |
-| 2026-12-26 | `ee00612` | Picture library: the picking job has the key of the private copy too |
-| 2026-12-26 | `b79b7bf` | Broadcast channel: the exact kind of each news above its title; a shop's own video is not listed |
-| 2026-12-26 | `5825230` | powercut: notices written |
-| 2026-12-26 | `772fa16` | autofix: corrected held news |
-| 2026-12-26 | `117ee1b` | stories shared / Instagram pause |
-| 2026-12-26 | `8f8e984` | stories shared / Instagram pause |
-| 2026-12-26 | `071fd3c` | stories shared / Instagram pause |
-| 2026-12-26 | `0330d3e` | Backend: Broadcast channel screen - unsent news of each page in order of importance, copy, mark as sent; the e-mail version is removed |
-| 2026-12-26 | `cf26368` | stories shared / Instagram pause |
-| 2026-12-26 | `3a39d62` | stories shared / Instagram pause |
-| 2026-12-26 | `ba4f901` | stories shared / Instagram pause |
-| 2026-12-26 | `42bf82e` | Channel list: only the pages that have a broadcast channel |
-| 2026-12-26 | `2a7ac57` | powercut: notices written |
-| 2026-12-26 | `7e06788` | stories shared / Instagram pause |
+| 2026-12-27 | `ab784c2` | Fewer paid AI calls for power cuts, same checks |
+| 2026-12-27 | `f7f1ee4` | stories shared / Instagram pause |
+| 2026-12-27 | `457cb4b` | posted RN-1520 |
+| 2026-12-27 | `c63e674` | facebook RN-1515 |
+| 2026-12-27 | `0decc09` | posted RN-1515 |
+| 2026-12-27 | `9628827` | stories shared / Instagram pause |
+| 2026-12-27 | `8fefcbc` | facebook RN-1513 |
+| 2026-12-27 | `44da6cf` | posted RN-1513 |
+| 2026-12-27 | `81a9648` | collab RN-1513 |
+| 2026-12-27 | `a710aa1` | powercut: notices written |
+| 2026-12-27 | `4b00672` | stories shared / Instagram pause |
+| 2026-12-27 | `07404ca` | autofix: corrected held news |
+| 2026-12-27 | `ca02ec7` | stories shared / Instagram pause |
+| 2026-12-27 | `86dc691` | stories shared / Instagram pause |
+| 2026-12-27 | `1273a2f` | stories shared / Instagram pause |
+| 2026-12-27 | `7204285` | stories shared / Instagram pause |
+| 2026-12-27 | `5357c02` | powercut: notices written |
+| 2026-12-27 | `0ab17ce` | stories shared / Instagram pause |
+| 2026-12-27 | `b72218c` | stories shared / Instagram pause |
+| 2026-12-27 | `b12d60d` | stories shared / Instagram pause |
+| 2026-12-27 | `e451109` | stories shared / Instagram pause |
+| 2026-12-27 | `26197f3` | stories shared / Instagram pause |
+| 2026-12-27 | `6a2a486` | autofix: corrected held news |
+| 2026-12-27 | `b4b4d2d` | stories shared / Instagram pause |
+| 2026-12-27 | `512dd1c` | powercut: notices written |
+| 2026-12-27 | `7515aef` | stories shared / Instagram pause |
+| 2026-12-27 | `a30ce5d` | stories shared / Instagram pause |
+| 2026-12-27 | `671f36f` | stories shared / Instagram pause |
+| 2026-12-27 | `97132b0` | stories shared / Instagram pause |
+| 2026-12-27 | `c046063` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
