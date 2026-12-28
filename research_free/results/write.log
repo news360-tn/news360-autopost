@@ -1,110 +1,24 @@
-writing [N]: மாநகராட்சியில் பாதாள சாக்கடை இணைப்பு பெறணும் வடிகாலில் கழிவு
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-ok gemini/gemini-3.1-flash-lite (15s)
-attempt 1 gemini/gemini-3.1-flash-lite: 5 problems
-  hl2 is 38 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  hl1 (the first headline on screen) must name the place 'நாமக்கல் மாநகராட்சி', e.g. 'நாமக்கல் மாநகராட்சி: ...' or 'நாமக்கல் மாநகராட்சி-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 18 ('நாமக்கல் மாநகராட்சிக்குட்பட்ட, 39 வார்டுகளில், ஏற்கனவே, 18 வ')
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 shortened at a natural break: 'வடிகாலில் கழிவுநீர்: நடவடிக்கை' -> 'வடிகாலில் நடவடிக்கை'
-repair 1 gemini/gemini-3.1-flash-lite: 5 -> 2 problems
-  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('ஏற்கனவே, பாதாள சாக்கடை வசதி ஏற்படுத்தப்பட்டுள்ள, 20 வார்டுகள')
-ok gemini/gemini-3.1-flash-lite (7s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.1-flash-lite (3s)
-hl2 shortened at a natural break: 'கழிவுநீர் விட்டால் கடும் நடவடிக்கை' -> 'கழிவுநீர் கடும் நடவடிக்கை'
-attempt 2 gemini/gemini-3.1-flash-lite: 4 problems
-  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  hl1 (the first headline on screen) must name the place 'நாமக்கல் மாநகராட்சி', e.g. 'நாமக்கல் மாநகராட்சி: ...' or 'நாமக்கல் மாநகராட்சி-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 18 ('நாமக்கல் மாநகராட்சிக்குட்பட்ட, 39 வார்டுகளில், ஏற்கனவே, 18 வ')
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
-  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('ஏற்கனவே, பாதாள சாக்கடை வசதி ஏற்படுத்தப்பட்டுள்ள, 20 வார்டுகள')
-ok gemini/gemini-3.1-flash-lite (1s)
-fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, pleas
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (3s)
-proofread rejected (1 problems)
-  hl2 is 34 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-viral: caption - நாமக்கல் மாநகராட்சியில் பாதாள சாக்கடை இணைப்பு கட்டாயம்: வடிகாலில் கழிவுநீர் விட்
-ok gemini/gemini-3.1-flash-lite (1s)
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: nkl_namakkal_town_street_1.jpg 15, tn_council_tax_01.jpg 20, tn_garbage_01.jpg 95, tn_sewage_01.jpg 88
-opening check: th_civic_1.jpg 82, th_civic_2.jpg 85, th_civic_3.jpg 88, th_civic_4.jpg 35
-imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-image match: True The image shows a street with open construction work, likely related to drainage or utility systems, and a construction 
-images made: 3 (2 from the library) for 'Namakkal Corporation mandates undergroun'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0846","first":"RN-1550"}
-posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 11 news waiting in the queue (written in priority order)
-candidate filter: collected=8, already filed=3
-to write: 1 Rasipuram + 7 other district candidates (max 200 + 200 stories)
-daily maximum 30: 15 written today - this round writes at most 1 + 14
-candidates waiting: 1 Rasipuram, 7 Namakkal; time left 29 min
+write round: 8 news waiting in the queue (written in priority order)
+candidate filter: collected=5, already filed=3
+to write: 2 Rasipuram + 3 other district candidates (max 200 + 200 stories)
+daily maximum 30: 16 written today - this round writes at most 2 + 12
+candidates waiting: 2 Rasipuram, 3 Namakkal; time left 29 min
 try (R) manual=False: பள்ளத்தில் காா் கவிழ்ந்து விபத்து:
 ஓட்டுநரிடம் விசாரணை
+try (R) manual=False: தீவிரவாதிகள் ஊடுருவலா?... கடற்கரையில் ஒதுங்கிய மர்ம படகு
 try (N) manual=False: சுற்றுலா பயணிகள் படையெடுப்பு கொல்லிமலையில் கடும் நெரிசல்
-try (N) manual=False: மாநகராட்சியில் பாதாள சாக்கடை இணைப்பு பெறணும் வடிகாலில் கழிவு
+skip (R) similar to a filed story: தீவிரவாதிகள் ஊடுருவலா?... கடற்கரையில் ஒதுங்கிய மர்
+try (N) manual=False: டூவீலர் திருடிய 2 பேர் கைது 17 வாகனங்கள் பறிமுதல்
 skip (R) similar to a filed story: பள்ளத்தில் காா் கவிழ்ந்து விபத்து:
 ஓட்டுநரிடம் விச
-try (N) manual=False: டூவீலர் திருடிய 2 பேர் கைது 17 வாகனங்கள் பறிமுதல்
-skip (N) similar to a filed story: டூவீலர் திருடிய 2 பேர் கைது 17 வாகனங்கள் பறிமுதல்
 try (N) manual=False: 344 கிலோ குட்கா பறிமுதல் 2 பேர் கைது; 2 கார் பறிமுதல்
 skip (N) similar to a filed story: சுற்றுலா பயணிகள் படையெடுப்பு கொல்லிமலையில் கடும் ந
-try (N) manual=False: சுகாதார விழிப்புணர்வு முகாம் 1,100 கால்நடைகளுக்கு சிகிச்சை
+skip (N) similar to a filed story: டூவீலர் திருடிய 2 பேர் கைது 17 வாகனங்கள் பறிமுதல்
 skip (N) similar to a filed story: 344 கிலோ குட்கா பறிமுதல் 2 பேர் கைது; 2 கார் பறிமு
-try (N) manual=False: ஜன. 4 இல் நாமக்கல் அரசு மாதிரிப் பள்ளி திறப்பு! 600 மாணவா்கள
-skip (N) similar to a filed story: ஜன. 4 இல் நாமக்கல் அரசு மாதிரிப் பள்ளி திறப்பு! 60
-try (N) manual=False: நாமக்கல் மாவட்டம் 30ம் ஆண்டு நிறைவு விழா வரலாற்று பயணத்தை து
-skip (N) similar to a filed story: சுகாதார விழிப்புணர்வு முகாம் 1,100 கால்நடைகளுக்கு 
-skip (N) similar to a filed story: நாமக்கல் மாவட்டம் 30ம் ஆண்டு நிறைவு விழா வரலாற்று 
-auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 1})
-posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 7}, done={'R': 0, 'N': 1}, time left 24 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":1} 
-stories: 1
+candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 3}, done={'R': 0, 'N': 0}, time left 29 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written 
+stories: 0
