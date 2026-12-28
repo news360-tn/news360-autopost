@@ -1,197 +1,64 @@
-writing [N]: ஆலாம்பாளையத்தில் கொசு ஒழிப்பு பணி
+writing [N]: நாமக்கல்: 7 மாதங்களாக வழங்கப்படாத ஊதியம்; குமுறும் குடிநீர் 
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-writing [R]: கடலூர் புதுச்சத்திரம் அருகே கரை ஒதுங்கிய 'மர்ம' படகு
-fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 3 min
-ok gemini/gemini-3-flash-preview (12s)
-attempt 1 gemini/gemini-3-flash-preview: 1 problems
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-ok gemini/gemini-3.5-flash-lite (2s)
-repair 1 gemini/gemini-3.5-flash-lite: 1 -> 1 problems
-  reel_script must end with exactly: மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-ok groq/openai/gpt-oss-120b (0s)
-repair not done: the repair changed nothing
-hl2 shortened at a natural break: '15 வார்டுகளிலும் புகை மருந்து' -> '15 வார்டுகளிலும் புகை'
-ok gemini/gemini-3-flash-preview (5s)
-factcheck by gemini/gemini-3-flash-preview: 0 problems
-ok groq/openai/gpt-oss-120b (4s)
-proofread rejected (3 problems)
-  missing key: reel_script
-  missing key: caption
-  missing key: scenes
-viral: caption - ஆலாம்பாளையத்தில் 15 வார்டுகளிலும் கொசு ஒழிப்பு பணி: வீதிதோறும் புகை மருந்து தெளி
-ok groq/openai/gpt-oss-120b (1s)
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
-ok groq/openai/gpt-oss-120b (2s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261228-2041","first":"RN-1552"}
-posting job started at once
-fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-no connection to gemini/gemini-3.5-flash after 3 tries - skipped for 3 min
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-no connection to gemini/gemini-3-flash-preview after 3 tries - skipped for 3 min
-ok gemini/gemini-3.1-flash-lite (10s)
-attempt 1 gemini/gemini-3.1-flash-lite: 4 problems
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  hl1 (the first headline on screen) must name the place 'ரெட்டியார்பேட்டை', e.g. 'ரெட்டியார்பேட்டை: ...' or 'ரெட்டியார்பேட்டை-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 80 ('இதனை அந்த பகுதி பொதுமக்கள் ஆர்வத்துடன் பார்வையிட்டு வருகின்ற')
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-switching away from gemini/gemini-3.1-flash-lite for 1 min
-ok gemini/gemini-3.5-flash-lite (9s)
-repair 1 gemini/gemini-3.5-flash-lite: 4 -> 2 problems
-  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 80 ('இதனை அந்த பகுதி பொதுமக்கள் ஆர்வத்துடன் பார்வையிட்டு வருகின்ற')
-ok gemini/gemini-3.5-flash-lite (2s)
-repair 2 gemini/gemini-3.5-flash-lite: 2 -> 2 problems
-  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 80 ('இதனை அந்த பகுதி பொதுமக்கள் ஆர்வத்துடன் பார்வையிட்டு வருகின்ற')
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 3 min
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-no connection to gemini/gemini-3-flash-preview after 3 tries - skipped for 3 min
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-switching away from gemini/gemini-3.5-flash-lite for 1 min
-fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-120b` in organization `or
-too large for groq/openai/gpt-oss-120b - skipped for 30 min
-fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
-too large for groq/qwen/qwen3.8-27b - skipped for 30 min
-fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 413: {"error":{"message":"Request too large for model `openai/gpt-oss-20b` in organization `org_
-too large for groq/openai/gpt-oss-20b - skipped for 30 min
-no other free model took it - waiting 65 s for Flash-Lite
-ok gemini/gemini-3.1-flash-lite (15s)
-attempt 2 gemini/gemini-3.1-flash-lite: 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 80 ('இதனை அந்த பகுதி பொதுமக்கள் ஆர்வத்துடன் பார்வையிட்டு வருகின்ற')
-ok gemini/gemini-3.1-flash-lite (12s)
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
-  reel_script has 46 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 80 ('இதனை அந்த பகுதி பொதுமக்கள் ஆர்வத்துடன் பார்வையிட்டு வருகின்ற')
-ok gemini/gemini-3.1-flash-lite (4s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 80 ('இதனை அந்த பகுதி பொதுமக்கள் ஆர்வத்துடன் பார்வையிட்டு வருகின்ற')
-ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 4048, cached 0, cache write 0, out 862)
-claude repair not done: the repair changed nothing
-fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-switching away from gemini/gemini-3.5-flash-lite for 1 min
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+writing [N]: பருத்தி நூல் விலை கடும் உயர்வு இந்திய ஜவுளி உற்பத்தி 30% சரி
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
-ok gemini/gemini-3.5-flash (32s)
-proofread by gemini/gemini-3.5-flash: 1 problems
-viral: caption - கடலூர் புதுச்சத்திரம் அருகே கரை ஒதுங்கிய மர்ம சொகுசுப் படகு: வெடிகுண்டு நிபுணர்க
-fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-switching away from gemini/gemini-3.5-flash-lite for 1 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (9s)
+ok gemini/gemini-3.6-flash (43s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  copied sentences: the caption repeats 14 words in a row of the article - tell the same facts in your own short sentences
+ok gemini/gemini-3.5-flash (43s)
+attempt 1 gemini/gemini-3.5-flash: 2 problems
+  numbers not found in the article: 6
+  copied sentences: the caption repeats 13 words in a row of the article - tell the same facts in your own short sentences
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (1 problems)
+  reel_script has 72 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+viral: voice send line, caption - நாமக்கல்லில் 7 மாதங்களாக ஊதியம் இல்லை: 35 குடிநீர் பரிசோதனை ஒப்பந்த தொழிலாளர்கள்
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - நாமக்கல்லில் நூல் விலை உயர்வால் ஜவுளி உற்பத்தி 30% சரிவு: கிலோவுக்கு ₹150 வரை அத
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (2s)
 picture library: the private copy is used
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: lib_sniffer_dog_1.jpg 35
-image match: True The image shows a large luxury wooden boat on a sandy beach with police officers present, matching the news story of a b
-image match: False the image shows a boat on a reddish sand beach with palm trees and women in saris, which does not match a mysterious lux
-image match: False The image shows people on a beach looking at a large wooden boat on orange sand with palm trees in the background, but t
-image match: False The image shows a close-up of wooden objects, bottles, and a pouch on a wooden surface, not an event involving a mysteri
+library check: lib_water_pots_queue_1.jpg 75, mhs_water_testing_1.jpg 85, tn_blood_eye_camp_01.jpg 40, tn_drinking_water_01.jpg 70, tn_factory_labour_01.jpg 50
+opening check: th_water_1.jpg 65, th_water_3.jpg 50, th_water_4.jpg 79, th_water_2.jpg 88
 image match check unavailable: 'list' object has no attribute 'get'
-images made: 3 (0 from the library) for 'Mysterious luxury wooden boat washes ash'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-2100","first":"RN-1553"}
+image match: True The image clearly shows a petition addressed to the Namakkal Collectorate regarding '7 months of Unpaid Wages', matching
+images made: 3 (1 from the library) for 'Over 35 contract water testing workers i'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-0040","first":"RN-1554"}
 posting job started at once
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261229-0040","first":"RN-1555"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 5 news waiting in the queue (written in priority order)
-candidate filter: already filed=3, collected=2
-to write: 1 Rasipuram + 1 other district candidates (max 200 + 200 stories)
-daily maximum 45: 17 written today - this round writes at most 1 + 27
-candidates waiting: 1 Rasipuram, 1 Namakkal; time left 29 min
-try (R) manual=False: கடலூர் புதுச்சத்திரம் அருகே கரை ஒதுங்கிய 'மர்ம' படகு
-try (N) manual=False: ஆலாம்பாளையத்தில் கொசு ஒழிப்பு பணி
-auto images: 0 of 1 stories ({})
+write round: 3 news waiting in the queue (written in priority order)
+candidate filter: collected=2, already filed=1
+to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)
+daily maximum 45: 0 written today - this round writes at most 0 + 45
+candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min
+try (N) manual=False: நாமக்கல்: 7 மாதங்களாக வழங்கப்படாத ஊதியம்; குமுறும் குடிநீர் 
+try (N) manual=False: பருத்தி நூல் விலை கடும் உயர்வு இந்திய ஜவுளி உற்பத்தி 30% சரி
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
 posting job started at once
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
-posting job started at once
-candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 1}, done={'R': 1, 'N': 1}, time left 8 min
+auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 2}, time left 28 min
 carousel for 0 of 2 stories, the rest reel only
-filed: 1 Rasipuram + 1 Namakkal (targets 200 + 200)
+filed: 0 Rasipuram + 2 Namakkal (targets 200 + 200)
 queue: 0 news waiting to be written
 All News sheet: {"ok":true,"added":2,"updated":0} 
 stories: 2
