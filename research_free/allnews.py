@@ -403,6 +403,10 @@ def collect(log):
         for q in SITE_QUERIES:
             add(from_google, f"{q} site:{dom}", label=f"google {name} '{q}'")
             add(from_bing, f"{q} site:{dom}", label=f"bing {name} '{q}'")
+    def from_sitemaps():      # owner 28 Dec: the papers' own news sitemaps (every news of two days, with its headline)
+        import sitemaps
+        return sitemaps.items(lambda title, url: has_place(title) and not other_district(title), log)
+    add(from_sitemaps, label="news sitemaps")
     try:
         for cfg in json.loads((HERE / "sources.json").read_text(encoding="utf-8")):
             add(from_listing, cfg, label=cfg["name"])

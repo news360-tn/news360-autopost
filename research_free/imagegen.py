@@ -147,9 +147,9 @@ def _wh(w, h, fal=False):
     return {"width": w, "height": h}
 
 
-def generate(prompt, seed=0, key=None, cheap=False):
-    """cheap=True: a scene after the cover - FLUX schnell first, FLUX dev only when schnell fails"""
-    return to_story_size(_generate(prompt, seed, key, cheap))
+def generate(prompt, seed=0, key=None, cheap=False, free_only=False):
+    """cheap=True: a scene after the cover - FLUX schnell first, FLUX dev only when schnell fails. free_only=True (a poster's picture): never FAL"""
+    return to_story_size(_generate(prompt, seed, key, cheap, free_only))
 
 
 # ---- owner 30 Oct: more FREE picture services, tried after Cloudflare and before NVIDIA / paid FAL.
@@ -213,7 +213,7 @@ def _extra_free(prompt, seed):
     return None, last
 
 
-def _generate(prompt, seed=0, key=None, cheap=False):
+def _generate(prompt, seed=0, key=None, cheap=False, free_only=False):
     """owner 29 Oct: FREE first - Cloudflare Workers AI FLUX schnell, then NVIDIA FLUX (free credits); only when both fail, fal.ai
     (cover: FLUX dev; scenes 2-3: FLUX schnell, dev as backup). Cloudinary only stores the picture."""
     tok, acct = os.environ.get("CLOUDFLARE_API_TOKEN"), os.environ.get("CLOUDFLARE_ACCOUNT_ID")
@@ -244,7 +244,7 @@ def _generate(prompt, seed=0, key=None, cheap=False):
             last = e
     fkey = os.environ.get("FAL_KEY")
     for fm in ([FAL_SCENE_MODEL, FAL_MODEL] if cheap and FAL_SCENE_MODEL != FAL_MODEL else [FAL_MODEL]):
-        if not fkey or fm in DEAD:
+        if not fkey or free_only or fm in DEAD:
             continue
         for k in range(2):
             try:
