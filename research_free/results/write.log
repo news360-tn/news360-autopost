@@ -1,4 +1,4 @@
-writing [N]: ப.வேலூர் வாரச்சந்தையில் நாட்டுக்கோழி விலை உயர்வு
+writing [N]: மாநகராட்சியில் பாதாள சாக்கடை இணைப்பு பெறணும் வடிகாலில் கழிவு
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -16,252 +16,54 @@ fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
     "code": 429,
     "message": "You exceeded your current quota, plea
 dead for this round: gemini/gemini-3-flash-preview
-writing [N]: நாமக்கல் உழவர் சந்தையில் 51 டன் காய்கறி விற்பனை
-writing [N]: கருப்பட்டிபாளையம் ஏரியில் 1,000 மரக்கன்று நடும் பசுமை திருவி
+ok gemini/gemini-3.1-flash-lite (15s)
+attempt 1 gemini/gemini-3.1-flash-lite: 5 problems
+  hl2 is 38 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  hl1 (the first headline on screen) must name the place 'நாமக்கல் மாநகராட்சி', e.g. 'நாமக்கல் மாநகராட்சி: ...' or 'நாமக்கல் மாநகராட்சி-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 18 ('நாமக்கல் மாநகராட்சிக்குட்பட்ட, 39 வார்டுகளில், ஏற்கனவே, 18 வ')
 fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.1-flash-lite (23s)
-ok gemini/gemini-3.1-flash-lite (19s)
-attempt 1 gemini/gemini-3.1-flash-lite: 3 problemsattempt 1 gemini/gemini-3.1-flash-lite: 3 problems
-  
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article bodyreel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 24800
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 5 ('இங்கு, தினமும் அதிகாலை, 5:00 முதல், 10:00 மணி வரை, நாமக்கல் '); 10 ('இங்கு, தினமும் அதிகாலை, 5:00 முதல், 10:00 மணி வரை, நாமக்கல் '); 800 ('அதன் மூலம், 24 லட்சத்து, 800 ரூபாய்க்கு விற்பனையானது.')
-
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 shortened at a natural break: 'வடிகாலில் கழிவுநீர்: நடவடிக்கை' -> 'வடிகாலில் நடவடிக்கை'
+repair 1 gemini/gemini-3.1-flash-lite: 5 -> 2 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('ஏற்கனவே, பாதாள சாக்கடை வசதி ஏற்படுத்தப்பட்டுள்ள, 20 வார்டுகள')
 ok gemini/gemini-3.1-flash-lite (7s)
-attempt 1 gemini/gemini-3.1-flash-lite: 3 problems
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (3s)
+hl2 shortened at a natural break: 'கழிவுநீர் விட்டால் கடும் நடவடிக்கை' -> 'கழிவுநீர் கடும் நடவடிக்கை'
+attempt 2 gemini/gemini-3.1-flash-lite: 4 problems
+  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  hl1 (the first headline on screen) must name the place 'நாமக்கல் மாநகராட்சி', e.g. 'நாமக்கல் மாநகராட்சி: ...' or 'நாமக்கல் மாநகராட்சி-இல் ...' - viewers share news of their own area
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 18 ('நாமக்கல் மாநகராட்சிக்குட்பட்ட, 39 வார்டுகளில், ஏற்கனவே, 18 வ')
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
   reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  hl1 (the first headline on screen) must name the place 'நாமக்கல்', e.g. 'நாமக்கல்: ...' or 'நாமக்கல்-இல் ...' - viewers share news of their own area
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 30 ('நாமக்கல் மாவட்டம் உருவாகி, 30-வது ஆண்டை கொண்டாடும் வேளையில்,')
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('ஏற்கனவே, பாதாள சாக்கடை வசதி ஏற்படுத்தப்பட்டுள்ள, 20 வார்டுகள')
 ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 1 problems
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 42,555 ('வார விடுமுறை நாட்களான சனி, ஞாயிற்றுக்கிழமைகளில், அதிகளவில் ப'); 8,570 ('வார விடுமுறை நாட்களான சனி, ஞாயிற்றுக்கிழமைகளில், அதிகளவில் ப'); 40 ('வார விடுமுறை நாட்களான சனி, ஞாயிற்றுக்கிழமைகளில், அதிகளவில் ப')
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 shortened at a natural break: 'பரமத்தி வேலூரில் நாட்டுக்கோழி விலை உயர்வு' -> 'பரமத்தி வேலூரில் விலை உயர்வு'
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (2 problems)
-  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  numbers not found in the article: 2400800
-viral: caption - நாமக்கல் உழவர் சந்தையில் ஒரே நாளில் 51 டன் காய்கறிகள் விற்பனை: ரூ.24 லட்சம் வருவ
-ok gemini/gemini-3.1-flash-lite (3s)
-hl1 shortened at a natural break: 'பரமத்தி வேலூரில் நாட்டுக்கோழி விலை உயர்வு' -> 'பரமத்தி வேலூரில் விலை உயர்வு'
-attempt 2 gemini/gemini-3.1-flash-lite: 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-ok gemini/gemini-3.1-flash-lite (2s)
-ok gemini/gemini-3.1-flash-lite (4s)
-hl1 shortened at a natural break: 'பரமத்தி வேலூரில் நாட்டுக்கோழி விலை உயர்வு' -> 'பரமத்தி வேலூரில் விலை உயர்வு'
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-ok gemini/gemini-3.1-flash-lite (1s)
-hl1 shortened at a natural break: 'பரமத்தி வேலூரில் நாட்டுக்கோழி விலை உயர்வு' -> 'பரமத்தி வேலூரில் விலை உயர்வு'
-repair 2 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
+fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 429: {
   "error": {
-    "code": 503,
-    "message": "This model is currently experiencing h
-switching away from gemini/gemini-3.1-flash-lite for 1 min
-ok gemini/gemini-3.1-flash-lite (45s)
-hl1 shortened at a natural break: 'பரமத்தி வேலூரில் நாட்டுக்கோழி விலை உயர்வு' -> 'பரமத்தி வேலூரில் விலை உயர்வு'
-attempt 3 gemini/gemini-3.1-flash-lite: 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-ok gemini/gemini-3.5-flash-lite (2s)
-ok gemini/gemini-3.5-flash-lite (0s)
-repair 1 gemini/gemini-3.5-flash-lite: 2 -> 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-imagegen (wide): cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
-imagegen (wide): pollinations 402
-ok gemini/gemini-3.5-flash-lite (0s)
-repair 2 gemini/gemini-3.5-flash-lite: 2 -> 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-imagegen (wide): black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen (wide): black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-image match: True The image shows an Uzhavar Sandhai (farmers' market) in India, featuring stalls with large quantities of various vegetab
-ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 3567, cached 0, cache write 0, out 1872)
-claude repair 1 anthropic/claude-haiku-5-5: 2 -> 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-carousel news: one wide picture made for 'Namakkal Uzhavar Sandhai records 51 tonn'
-fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0813","first":"RN-1544"}
-posting job started at once
-ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 1361, cached 0, cache write 22727, out 2143)
-hl1 shortened at a natural break: 'பரமத்தி வேலூர் சுல்தான்பேட்டையில் கோழி விலை உயர்வு' -> 'பரமத்தி வேலூர் விலை உயர்வு'
-claude rewrite anthropic/claude-haiku-5-5: 3 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  slide 1 line 1 longer than 60 characters
-ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 3567, cached 0, cache write 0, out 554)
-claude repair 1 anthropic/claude-haiku-5-5: 2 -> 2 problems
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-writing [R]: மாமா பைக்கை எரித்த மைத்துனருக்கு காப்பு
+    "code": 429,
+    "message": "You exceeded your current quota, pleas
 ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: caption - நாமக்கல் கருப்பட்டிபாளையம் ஏரியில் 1,000 மரக்கன்றுகள் நடும் பசுமை திருவிழா: கலெக
-ok gemini/gemini-3.5-flash-lite (1s)
-proofread rejected (3 problems)
-  event place wrong (இடம் தவறு) in tamil_headline: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  event place wrong (இடம் தவறு) in reel_script: 'பரமத்தி' opens it but the article never names it - open with the place the event HAPPENED, from the article body
-  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-viral: caption - பரமத்தி வேலூர் சுல்தான்பேட்டை வாரச்சந்தையில் நாட்டுக்கோழி விலை கிலோவுக்கு ரூ.100
-ok gemini/gemini-3.5-flash-lite (1s)
-ok gemini/gemini-3.5-flash-lite (2s)
-attempt 1 gemini/gemini-3.5-flash-lite: 4 problems
-  reel_script has 87 words; need 46-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  hl1 (the first headline on screen) must name the place 'அரியாகவுண்டம்பட்டி', e.g. 'அரியாகவுண்டம்பட்டி: ...' or 'அரியாகவுண்டம்பட்டி-இல் ...' - viewers share news of their own area
-  copied sentences: the caption repeats 10 words in a row of the article - tell the same facts in your own short sentences
-imagegen (wide): pollinations 402
-imagegen (wide): black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-ok gemini/gemini-3.5-flash-lite (2s)
-imagegen (wide): black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-ok gemini/gemini-3.5-flash-lite (1s)
-hl1 shortened at a natural break: 'அரியாகவுண்டம்பட்டி: பைக்கை எரித்த மைத்துனர்' -> 'அரியாகவுண்டம்பட்டி எரித்த மைத்துனர்'
-ok gemini/gemini-3.5-flash-lite (0s)
-factcheck by gemini/gemini-3.5-flash-lite: 0 problems
-repair 1 gemini/gemini-3.5-flash-lite: 4 -> 0 problems
-ok gemini/gemini-3.5-flash-lite (2s)
-proofread rejected (1 problems)
-  hl1 (the first headline on screen) must name the place 'அரியாகவுண்டம்பட்டி', e.g. 'அரியாகவுண்டம்பட்டி: ...' or 'அரியாகவுண்டம்பட்டி-இல் ...' - viewers share news of their own area
-viral: caption - ராசிபுரம் அருகே காதலியை மணந்த மாமா பைக்கை எரித்த மைத்துனர் கைது
-image match: True The image shows a group of people planting saplings in an open terrain, which fits the context of a green festival and t
-carousel news: one wide picture made for '1,000 saplings planted at Karuppattipala'
-ok gemini/gemini-3.5-flash-lite (2s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0813","first":"RN-1545"}
-imagegen (wide): pollinations 402
-imagegen (wide): black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen (wide): black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-writing [N]: மார்கழி சங்கடஹர சதுர்த்தி விநாயகருக்கு சிறப்பு வழிபாடு
-image match: False The image shows a rural market scene with people and chickens in baskets, but there is no specific visual evidence or te
-imagegen (wide): pollinations 402
-imagegen (wide): black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen (wide): black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-second wide try not made for 'Country chicken price increases by Rs. 1' (the first one is used): no wide picture made: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This
-ok gemini/gemini-3.5-flash-lite (2s)
-attempt 1 gemini/gemini-3.5-flash-lite: 3 problems
-  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 72 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-carousel news: one wide picture made for 'Country chicken price increases by Rs. 1'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0813","first":"RN-1546"}
-picture library: the private copy is used
-ok gemini/gemini-3.5-flash-lite (1s)
-ok gemini/gemini-3.5-flash-lite (0s)
-factcheck by gemini/gemini-3.5-flash-lite: 0 problems
-repair 1 gemini/gemini-3.5-flash-lite: 3 -> 0 problems
-ok gemini/gemini-3.5-flash-lite (1s)
-proofread rejected (1 problems)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - சேந்தமங்கலம் விநாயகர் கோவில்களில் மார்கழி சங்கடஹர சதுர்த்தி சிறப்பு வழிபாடு
-library check, gemini-3.1-flash-lite: ReadTimeout HTTPSConnectionPool(host='generativelang
-library check: lib_arrest_escort_2.jpg 50, lib_handcuffs_table_1.jpg 45, tn_bike_accident_01.jpg 40
-ok gemini/gemini-3.5-flash-lite (2s)
-opening check: th_arrest_6.jpg 75, th_crime_1.jpg 80, th_crime_2.jpg 82, th_crime_3.jpg 82, th_crime_4.jpg 76, th_crime_5.jpg 75, th_crime_6.jpg 82, th_crime_7.jpg 80
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-image match: False The image shows a motorcycle engine, but there is no visual evidence of a fire, a specific location in Ariyagoundampatti
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-image match: False The image shows a police officer walking down a dirt road in a village, but there is no visible fire, destroyed Yamaha b
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-image match: False The image shows a motorcycle parked on dirt, but there is no visual evidence of it being set on fire or any context rela
-image match: False The image shows a police officer walking down a dirt road in a village, but it does not depict a Yamaha bike fire or any
-images made: 3 (1 from the library) for 'Man's Yamaha bike set on fire over love '
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0814","first":"RN-1547"}
-imagegen (wide): black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen (wide): black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-writing [N]: மார்கழி ஞாயிறையொட்டி திருவிளக்கு ஏந்தி ஊர்வலம்
-image match: False The image shows a Hindu temple interior with a central deity (appearing to be a goddess like Lakshmi or Durga) and worsh
-imagegen (wide): black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen (wide): black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-second wide try not made for 'Special pujas and abhishekams held at Vi' (the first one is used): no wide picture made: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This
-ok gemini/gemini-3.5-flash-lite (3s)
-attempt 1 gemini/gemini-3.5-flash-lite: 3 problems
-  reel_script has 95 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 20 ('அதையொட்டி, கடந்த 20ல், வைகுண்ட ஏகாதசி முன்னிட்டு, அரங்கநாதர்')
-  copied sentences: the caption repeats 14 words in a row of the article - tell the same facts in your own short sentences
-carousel news: one wide picture made for 'Special pujas and abhishekams held at Vi'
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 3 -> 0 problems
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0815","first":"RN-1548"}
-ok gemini/gemini-3.1-flash-lite (2s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
 ok gemini/gemini-3.1-flash-lite (3s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: caption - நாமக்கல்லில் மார்கழி ஞாயிறையொட்டி கையில் திருவிளக்கு ஏந்தி பக்தர்கள் ஊர்வலம்
-ok gemini/gemini-3.1-flash-lite (33s)
-library check: tn_temple_01.jpg 40
+proofread rejected (1 problems)
+  hl2 is 34 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+viral: caption - நாமக்கல் மாநகராட்சியில் பாதாள சாக்கடை இணைப்பு கட்டாயம்: வடிகாலில் கழிவுநீர் விட்
+ok gemini/gemini-3.1-flash-lite (1s)
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+library check: nkl_namakkal_town_street_1.jpg 15, tn_council_tax_01.jpg 20, tn_garbage_01.jpg 95, tn_sewage_01.jpg 88
+opening check: th_civic_1.jpg 82, th_civic_2.jpg 85, th_civic_3.jpg 88, th_civic_4.jpg 35
+imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
 imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
 
 imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
@@ -270,86 +72,39 @@ imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone"
 
 imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
 
-image match: True The image depicts a crowd of devotees carrying lamps in a street procession during what appears to be an evening or earl
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen:imagegen:  black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-
-imagegen:imagegen:  black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-
-imagegen:imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
- black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-
-image match: False The image shows a single person holding a lamp in their hand on a street with blurred background figures, rather than a 
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-image match: False The image shows a large crowd walking down a street toward a large temple tower during daylight, but there are no visibl
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-schnell 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-imagegen: black-forest-labs/flux.1-dev 410: {"type":"about:blank","title":"Gone","status":410,"detail":"This endpoint has reached its end of life on 2026-12-06T00:00:00Z and is no longer available."}
-
-image match: False The image shows a single person holding a lamp with a temple in the background, not a procession of devotees carrying la
-image match: False The image shows a large crowd of people walking on a street toward a large temple tower (gopuram), but there are no lamp
-images made: 3 (0 from the library) for 'Devotees carry lamps in procession throu'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0816","first":"RN-1549"}
+image match: True The image shows a street with open construction work, likely related to drainage or utility systems, and a construction 
+images made: 3 (2 from the library) for 'Namakkal Corporation mandates undergroun'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261228-0846","first":"RN-1550"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 20 news waiting in the queue (written in priority order)
-candidate filter: collected=12, already filed=8
-to write: 2 Rasipuram + 10 other district candidates (max 200 + 200 stories)
-daily maximum 30: 9 written today - this round writes at most 2 + 19
-candidates waiting: 2 Rasipuram, 10 Namakkal; time left 29 min
-try (N) manual=False: 344 கிலோ குட்கா பறிமுதல் 2 பேர் கைது; 2 கார் பறிமுதல்
-try (N) manual=False: டூவீலர் திருடிய 2 பேர் கைது 17 வாகனங்கள் பறிமுதல்
+write round: 11 news waiting in the queue (written in priority order)
+candidate filter: collected=8, already filed=3
+to write: 1 Rasipuram + 7 other district candidates (max 200 + 200 stories)
+daily maximum 30: 15 written today - this round writes at most 1 + 14
+candidates waiting: 1 Rasipuram, 7 Namakkal; time left 29 min
 try (R) manual=False: பள்ளத்தில் காா் கவிழ்ந்து விபத்து:
 ஓட்டுநரிடம் விசாரணை
+try (N) manual=False: சுற்றுலா பயணிகள் படையெடுப்பு கொல்லிமலையில் கடும் நெரிசல்
+try (N) manual=False: மாநகராட்சியில் பாதாள சாக்கடை இணைப்பு பெறணும் வடிகாலில் கழிவு
 skip (R) similar to a filed story: பள்ளத்தில் காா் கவிழ்ந்து விபத்து:
 ஓட்டுநரிடம் விச
-try (N) manual=False: ப.வேலூர் வாரச்சந்தையில் நாட்டுக்கோழி விலை உயர்வு
+try (N) manual=False: டூவீலர் திருடிய 2 பேர் கைது 17 வாகனங்கள் பறிமுதல்
 skip (N) similar to a filed story: டூவீலர் திருடிய 2 பேர் கைது 17 வாகனங்கள் பறிமுதல்
+try (N) manual=False: 344 கிலோ குட்கா பறிமுதல் 2 பேர் கைது; 2 கார் பறிமுதல்
+skip (N) similar to a filed story: சுற்றுலா பயணிகள் படையெடுப்பு கொல்லிமலையில் கடும் ந
 try (N) manual=False: சுகாதார விழிப்புணர்வு முகாம் 1,100 கால்நடைகளுக்கு சிகிச்சை
 skip (N) similar to a filed story: 344 கிலோ குட்கா பறிமுதல் 2 பேர் கைது; 2 கார் பறிமு
-try (N) manual=False: நாமக்கல் உழவர் சந்தையில் 51 டன் காய்கறி விற்பனை
+try (N) manual=False: ஜன. 4 இல் நாமக்கல் அரசு மாதிரிப் பள்ளி திறப்பு! 600 மாணவா்கள
+skip (N) similar to a filed story: ஜன. 4 இல் நாமக்கல் அரசு மாதிரிப் பள்ளி திறப்பு! 60
+try (N) manual=False: நாமக்கல் மாவட்டம் 30ம் ஆண்டு நிறைவு விழா வரலாற்று பயணத்தை து
 skip (N) similar to a filed story: சுகாதார விழிப்புணர்வு முகாம் 1,100 கால்நடைகளுக்கு 
-try (N) manual=False: கருப்பட்டிபாளையம் ஏரியில் 1,000 மரக்கன்று நடும் பசுமை திருவி
-carousel news (low-interest): wide picture for 'Namakkal Uzhavar Sandhai records 51 tonn'
+skip (N) similar to a filed story: நாமக்கல் மாவட்டம் 30ம் ஆண்டு நிறைவு விழா வரலாற்று 
 auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 1})
 posting job started at once
-try (R) manual=False: மாமா பைக்கை எரித்த மைத்துனருக்கு காப்பு
-carousel news (low-interest): wide picture for '1,000 saplings planted at Karuppattipala'
-auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})
-try (N) manual=False: மார்கழி சங்கடஹர சதுர்த்தி விநாயகருக்கு சிறப்பு வழிபாடு
-carousel news (low-interest): wide picture for 'Country chicken price increases by Rs. 1'
-auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 3})
-auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 7})
-try (N) manual=False: மார்கழி ஞாயிறையொட்டி திருவிளக்கு ஏந்தி ஊர்வலம்
-try (N) manual=False: ஜன. 4 இல் நாமக்கல் அரசு மாதிரிப் பள்ளி திறப்பு! 600 மாணவா்கள
-carousel news (low-interest): wide picture for 'Special pujas and abhishekams held at Vi'
-auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 8})
-try (N) manual=False: நாமக்கல் மாவட்டம் 30ம் ஆண்டு நிறைவு விழா வரலாற்று பயணத்தை து
-skip (N) similar to a filed story: ஜன. 4 இல் நாமக்கல் அரசு மாதிரிப் பள்ளி திறப்பு! 60
-skip (N) similar to a filed story: நாமக்கல் மாவட்டம் 30ம் ஆண்டு நிறைவு விழா வரலாற்று 
-auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 12, 'fal-ai/flux/dev': 1})
-candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 10}, done={'R': 1, 'N': 5}, time left 22 min
-carousel for 0 of 6 stories, the rest reel only
-filed: 1 Rasipuram + 5 Namakkal (targets 200 + 200)
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 7}, done={'R': 0, 'N': 1}, time left 24 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
 queue: 0 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":6} 
-stories: 6
+All News sheet: {"ok":true,"added":0,"updated":1} 
+stories: 1
