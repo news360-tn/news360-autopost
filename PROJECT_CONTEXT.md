@@ -89,6 +89,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `41dca31` | Posters: one page for a simple news, 2 or 3 airy pages for the rest, big letters, no detail left out or cut; list numbers stay with their line; heads in the photo are never cut; drawing 5 times faster |
+| 2026-12-29 | `3aec817` | autofix: corrected held news |
+| 2026-12-29 | `f824fee` | stories shared / Instagram pause |
 | 2026-12-29 | `c17f62e` | An adult listed before a boy of 17 is not taken for the child; a book review already in the Sheet is held |
 | 2026-12-29 | `778875e` | stories shared / Instagram pause |
 | 2026-12-29 | `66ad6c4` | powercut: daily report |
@@ -116,7 +119,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-29 | `ccd9ba1` | stories shared / Instagram pause |
 | 2026-12-29 | `ee6d6e4` | autofix: corrected held news |
 | 2026-12-29 | `6c31317` | stories shared / Instagram pause |
-| 2026-12-29 | `a142398` | Website: news posted as a poster is sent to the website too (only reels were sent since the posters began on 28 Dec) |
-| 2026-12-29 | `91e6724` | Names, streets and how to apply: an accused person's home street is left out, nobody under 18 is named in sad news, an adult accused may be named, official portal / phone / e-mail of job and scheme news reach the caption |
-| 2026-12-29 | `88c0dfa` | Pictures: NVIDIA prompt cut to 800 characters, one timeout or a too-long prompt no longer switches the model off, plainer second try after its content filter |
 <!-- recent-changes:end -->
