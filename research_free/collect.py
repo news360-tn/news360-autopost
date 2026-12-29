@@ -5,7 +5,7 @@ from pathlib import Path
 import requests
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import llm, run, allnews, topicmix
+import legal, llm, run, allnews, reviews, topicmix
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 BRIDGE_URL, BRIDGE_KEY = os.environ.get("BRIDGE_URL", ""), os.environ.get("BRIDGE_KEY", "")
@@ -813,7 +813,7 @@ def verify_candidates(items, state, log):
             if why:
                 n["status"], stt["s"] = why, "notdistrict"; kept["notdistrict"] += 1
                 continue
-            why = "" if n.get("manual") else never_written(art["title"], art["text"])
+            why = "" if n.get("manual") else never_written(art["title"], art["text"], art.get("url") or "")
             if why:
                 n["status"], stt["s"] = why, "notdistrict"; kept["notdistrict"] += 1
                 continue
@@ -1296,14 +1296,19 @@ ATTEMPT_PROTEST = re.compile(r"(தீக்குளி(க்க|ப்பு)
 DEATH_WORDS = re.compile(r"உயிரிழ|பலி|சாவு|மரணம்|இறந்த|காலமான|மறைவு")
 
 
-def never_written(title, text=""):
+def never_written(title, text="", url=""):
     """'' or why this article is never written (shop offer, suicide, another district's news) - owner 1 Nov"""
     t = title or ""
     if topicmix.dropped(t, (text or "")[:220]):      # owner 21 Dec: political news is dropped (research_free/topicmix.py)
         return "politics - dropped"
     if SHOP.search(t) and OFFER.search(t) or re.search(r"(?:சேலை|புடவை|சட்டை|வேட்டி)\s*(?:ஒன்று|ஒரு)?\s*ரூ\.?\s*\d+\s*க்கு", t):
         return "shop offer / advertisement - not news"
+    rv = reviews.why(t, url, text)      # 29 Dec: a novel's review was written as a real event
+    if rv:
+        return rv
     if (SUICIDE.search(t) or SUICIDE.search((text or "")[:200])) and not (ATTEMPT_PROTEST.search(t) and not DEATH_WORDS.search(t)):
+        return "suicide - not posted"
+    if legal.suicide_article(t, text, url):      # 29 Dec: a suicide told without the word (விஷம் குடித்த தொழிலாளி உயிரிழப்பு)
         return "suicide - not posted"
     head = f"{t} {(text or '')[:300]}"
     if not allnews.has_place(t) and allnews.other_district(head):
@@ -1315,7 +1320,7 @@ def never_written(title, text=""):
 # event, a duplicate cannot change. One more try: the place / 'not news' verdicts depend on the model's wording. A model failure
 # ('all free models failed', 'bad draft') is always tried again.
 REFUSED_FINAL = (("stale:", "old"), ("old event", "old"), ("duplicate", "dup"))
-REFUSED_ONCE_MORE = (("not Namakkal district news", "notdistrict"), ("not news:", "notext"), ("shop offer", "notdistrict"), ("suicide", "notdistrict"))
+REFUSED_ONCE_MORE = (("not Namakkal district news", "notdistrict"), ("not news:", "notext"), ("shop offer", "notdistrict"), ("suicide", "notdistrict"), ("feature / review", "notdistrict"))
 
 
 def refusal_verdict(why, st):
@@ -1732,7 +1737,7 @@ def main():
         why = "" if n.get("manual") or lay else _body_district(art)      # owner 14 Dec: judged by the article body, not the paper's section
         if why:
             return {"skip": why, "s": "notdistrict", "log": f"skip ({area}) {why}: {art['title'][:50]}"}
-        why = "" if n.get("manual") else never_written(art["title"], art["text"])
+        why = "" if n.get("manual") else never_written(art["title"], art["text"], art.get("url") or "")
         if why:
             return {"skip": why, "s": "notdistrict", "log": f"skip ({area}) {why}: {art['title'][:50]}"}
         if not n.get("manual") and not lay and any(_fr().similar(r.get("headline_ta", ""), art["title"], 0.55, r.get("researched"))
