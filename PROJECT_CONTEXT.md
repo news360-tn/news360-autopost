@@ -89,6 +89,14 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `d7d19ef` | Suicide news recognised without the word (method held, helpline added, article text checked before the pick); reviews of books, films and stories are never written |
+| 2026-12-29 | `dbe0917` | stories shared / Instagram pause |
+| 2026-12-29 | `86988e3` | powercut: notices written |
+| 2026-12-29 | `fa48723` | stories shared / Instagram pause |
+| 2026-12-29 | `c636da5` | stories shared / Instagram pause |
+| 2026-12-29 | `ccd9ba1` | stories shared / Instagram pause |
+| 2026-12-29 | `ee6d6e4` | autofix: corrected held news |
+| 2026-12-29 | `6c31317` | stories shared / Instagram pause |
 | 2026-12-29 | `a142398` | Website: news posted as a poster is sent to the website too (only reels were sent since the posters began on 28 Dec) |
 | 2026-12-29 | `91e6724` | Names, streets and how to apply: an accused person's home street is left out, nobody under 18 is named in sad news, an adult accused may be named, official portal / phone / e-mail of job and scheme news reach the caption |
 | 2026-12-29 | `88c0dfa` | Pictures: NVIDIA prompt cut to 800 characters, one timeout or a too-long prompt no longer switches the model off, plainer second try after its content filter |
@@ -111,12 +119,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-29 | `0574685` | stories shared / Instagram pause |
 | 2026-12-29 | `b7481ea` | stories shared / Instagram pause |
 | 2026-12-29 | `614d712` | powercut: notices written |
-| 2026-12-29 | `24a8188` | stories shared / Instagram pause |
-| 2026-12-29 | `7b79693` | stories shared / Instagram pause |
-| 2026-12-29 | `3ce5b30` | autofix: corrected held news |
-| 2026-12-29 | `b5dff0d` | stories shared / Instagram pause |
-| 2026-12-29 | `59ebb7a` | stories shared / Instagram pause |
-| 2026-12-29 | `63eee46` | stories shared / Instagram pause |
-| 2026-12-29 | `2ffeed6` | stories shared / Instagram pause |
-| 2026-12-29 | `f3688ea` | powercut: notices written |
 <!-- recent-changes:end -->
