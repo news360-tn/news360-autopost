@@ -1198,6 +1198,11 @@ def validate(d, article, today_digits=("2026",), published=None):
     if not (d["post_to"].startswith("Namakkal 360")):
         p.append("post_to must start with 'Namakkal 360'")
     blob = json.dumps(d, ensure_ascii=False).lower()
+    try:      # owner 29 Dec: the official portal of a job / scheme / exam news is told - only an address that stands in the article
+        import viral
+        blob = viral.without_portals(blob, article)
+    except Exception as e:
+        print("official portals not checked:", str(e)[:100])
     hits = [o for o in OUTLETS if (re.search(r"ஆதாரம்\s*[:\-\u2013\u2014]", blob) if o == "ஆதாரம்" else o.lower() in blob)]      # owner 29 Nov: "ஆதாரம்" also means EVIDENCE - only its use as a source label is a problem
     if hits:
         p.append("source/outlet name or link appears: " + ", ".join(hits[:3]))
