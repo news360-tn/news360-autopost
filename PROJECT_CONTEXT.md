@@ -93,6 +93,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `55cfe5f` | By-election, Prime Minister and court news that names our own town is local news again, not dropped as state-wide |
+| 2026-12-29 | `848ed26` | stories shared / Instagram pause |
+| 2026-12-29 | `b4eabb1` | stories shared / Instagram pause |
+| 2026-12-29 | `3cf7ab1` | stories shared / Instagram pause |
 | 2026-12-29 | `655ff08` | Every post is compared with its source article: right dates for evening uploads, no claim, office, case or other district the article does not give, day words and doubled dates put right, send lines that fit the news |
 | 2026-12-29 | `44596f9` | stories shared / Instagram pause |
 | 2026-12-29 | `aa3c78b` | stories shared / Instagram pause |
@@ -119,8 +123,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-29 | `440d15b` | stories shared / Instagram pause |
 | 2026-12-29 | `28b8d02` | A January date read in December is next year's: job camps and power cuts of January are no longer refused as over |
 | 2026-12-29 | `2f611a6` | stories shared / Instagram pause |
-| 2026-12-29 | `bbfbe76` | powercut: notices written |
-| 2026-12-29 | `be96020` | stories shared / Instagram pause |
-| 2026-12-29 | `6590df0` | Posters without a news picture get a suiting topic picture instead of the drawn scene (60 pictures, posters only) |
-| 2026-12-29 | `a5e0a73` | posted RN-1576 |
 <!-- recent-changes:end -->
