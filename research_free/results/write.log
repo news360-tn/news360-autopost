@@ -1,12 +1,81 @@
+writing [N]: இந்திய தேசிய காங்கிரஸ் நிறுவன தின விழா: காந்தி சிலைக்கு மாலை
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+writing [N]: அமைச்சர் மீதான வழக்கு விசாரணை சிறப்பு கோர்ட்டை நாட அறிவுறுத்
+writing [N]: மயான பிரச்னையால் 2 கிராமங்களுக்கு 144 தடை
+ok gemini/gemini-3.6-flash (28s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+ok gemini/gemini-3.6-flash (30s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 12 ('இது தொடர்பாக, கடந்த, 12ல், நாமக்கல் கலெக்டர் அலுவலகத்தில், ட'); 3 ('தொடர்ந்து, மதியம், 3:00 மணிக்கு, நாமக்கல் ஏ.டி.எஸ்.பி., பாலச')
+ok gemini/gemini-3.6-flash (33s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  copied sentences: the caption repeats 14 words in a row of the article - tell the same facts in your own short sentences
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  reel_script leaves out the headline's key number(s) 2, 28 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  reel_script has 73 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (2s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (3s)
+proofread by gemini/gemini-3.1-flash-lite: 1 problems
+viral: caption - பரமத்தி வேலூர் அருகே மயானப் பிரச்னை: 2 கிராமங்களில் பிப்ரவரி 28 வரை 144 தடை
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (32 letters): 'சிறப்பு நீதிமன்றத்தை நாட உத்தரவு'
+proofread rejected (1 problems)
+  hl1 (the first headline on screen) must name the place 'திருச்செங்கோடு', e.g. 'திருச்செங்கோடு: ...' or 'திருச்செங்கோடு-இல் ...' - viewers share news of their own area
+viral: caption - திருச்செங்கோட்டில் அமைச்சர் அருண்ராஜ் வழக்கு: எம்.பி., எம்.எல்.ஏ.க்கள் சிறப்பு ந
+ok gemini/gemini-3.1-flash-lite (2s)
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+ok gemini/gemini-3.1-flash-lite (2s)
+library check: tn_council_tax_01.jpg 35, tn_seed_shop_01.jpg 20
+image match: True The illustration depicts Indian police officers on a dirt road with a police vehicle, which suits the context of a news 
+image match: True The scene shows a rural road barricaded with a gate, which fits the context of a local dispute and restriction of moveme
+image match: True The illustration depicts a rural Indian village setting with police presence, which matches the context of a local news 
+images made: 3 (0 from the library) for 'Graveyard dispute near Paramathi Velur: '
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261230-0040","first":"RN-1577"}
+posting job started at once
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-0041","first":"RN-1578"}
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (7s)
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (0s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - நாமக்கல்லில் காங்கிரஸ் நிறுவன தின விழா: காந்தி சிலைக்கு மாலை அணிவித்து மரியாதை
+ok gemini/gemini-3.1-flash-lite (2s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261230-0041","first":"RN-1579"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 5 news waiting in the queue (written in priority order)
-candidate filter: already filed=5
-to write: 0 Rasipuram + 0 other district candidates (max 200 + 200 stories)
-daily maximum 45: 23 written today - this round writes at most 0 + 22
-candidates waiting: 0 Rasipuram, 0 Namakkal; time left 29 min
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+write round: 6 news waiting in the queue (written in priority order)
+candidate filter: already filed=3, collected=3
+to write: 0 Rasipuram + 3 other district candidates (max 200 + 200 stories)
+daily maximum 45: 0 written today - this round writes at most 0 + 45
+candidates waiting: 0 Rasipuram, 3 Namakkal; time left 29 min
+try (N) manual=False: அமைச்சர் மீதான வழக்கு விசாரணை சிறப்பு கோர்ட்டை நாட அறிவுறுத்
+try (N) manual=False: மயான பிரச்னையால் 2 கிராமங்களுக்கு 144 தடை
+try (N) manual=False: இந்திய தேசிய காங்கிரஸ் நிறுவன தின விழா: காந்தி சிலைக்கு மாலை
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+posting job started at once
+auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 3}, done={'R': 0, 'N': 3}, time left 27 min
+carousel for 0 of 3 stories, the rest reel only
+filed: 0 Rasipuram + 3 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":3} 
+stories: 3
