@@ -1,20 +1,185 @@
+writing [N]: ஓய்வு டி.எஸ்.பி.,யிடம் ரூ.25 லட்சம் மோசடி
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+writing [N]: பன்னீர் கரும்பு நேரடி கொள்முதலுக்கு ஆன்லைனில் பதிவு செய்ய அழ
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+writing [N]: Arappaleeswarar Temple : Arappaleeswarar Arappaleeswarar Tem
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.6-flash (51s)
+attempt 1 gemini/gemini-3.6-flash: 4 problems
+  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
+  copied sentences: the caption repeats 17 words in a row of the article - tell the same facts in your own short sentences
+ok gemini/gemini-3.6-flash (54s)
+attempt 1 gemini/gemini-3.6-flash: 2 problems
+  hl2 is 32 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  hl1 (the first headline on screen) must name the place 'நாமக்கல்', e.g. 'நாமக்கல்: ...' or 'நாமக்கல்-இல் ...' - viewers share news of their own area
+ok gemini/gemini-3.6-flash (59s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+ok groq/openai/gpt-oss-120b (1s)
+repair not done: the repair changed nothing
+ok groq/openai/gpt-oss-120b (1s)
+repair not done: the repair changed nothing
+hl2 shortened at a natural break: 'புரோக்கர் மீது எஸ்பியிடம் புகார்' -> 'புரோக்கர் எஸ்பியிடம் புகார்'
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_gener
+ok groq/qwen/qwen3.8-27b (3s)
+proofread rejected (2 problems)
+  hl2 is 40 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  hl1 (the first headline on screen) must name the place 'நாமக்கல்', e.g. 'நாமக்கல்: ...' or 'நாமக்கல்-இல் ...' - viewers share news of their own area
+viral: caption - நாமக்கல்லில் ஓய்வு பெற்ற டி.எஸ்.பி.யிடம் ரூ.25 லட்சம் மோசடி: புரோக்கர் மீது எஸ்ப
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+ok groq/openai/gpt-oss-120b (2s)
+fail groq/openai/gpt-oss-120b: groq openai/gpt-oss-120b 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `o
+switching away from groq/openai/gpt-oss-120b for 3 min
+fail groq/qwen/qwen3.8-27b: groq qwen/qwen3.8-27b 429: {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m5
+too large for groq/qwen/qwen3.8-27b - skipped for 30 min
+picture library: the private copy is used
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+library check: lib_police_petition_1.jpg 35, tn_money_fraud_01.jpg 78, tn_police_general_01.jpg 62
+library check, gemini-3.1-flash-lite: RuntimeError 503
+opening check: th_fraud_1.jpg 75, th_fraud_2.jpg 40, th_fraud_3.jpg 80, th_fraud_4.jpg 50
+imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+imagegen: cloudflare black-forest-labs/flux-1-schnell 429: {"errors":[{"message":"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like 
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: pollinations 402: {"success":false,"error":{"message":"This request needs $0.0020 available. One balance must cover it. Complete a Quest (https://enter.pollinations.ai/quests?ref=agent_low_balance_quests) or top up (ht
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+ok gemini/gemini-3.1-flash-lite (0s)
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+image match: True The scene shows an SP office building with a police jeep and personnel, which fits the news story about a complaint lodg
+image match: True The scene depicts a complaint form being filled out, which is relevant to the story. However, the text on the form is ga
+image match: refused - garbled letters on a board
+ok gemini/gemini-3.5-flash-lite (12s)
+repair 2 gemini/gemini-3.5-flash-lite: 1 -> 3 problems
+  reel_script has 46 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 20 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  reel_script sentence 1 has 20 words (more than 16): the hook is heard in the first 3-5 seconds - state the main fact (who, what, where, when) in one short sentence and move the other details to sentence 2
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+image match: True The scene depicts a complaint form at a police office, which suits the story. However, the text on the complaint form an
+image match: refused - garbled letters on a board
+images made: 3 (1 from the library) for 'Retired DSP cheated of Rs 25 lakh in mai'
+ok gemini/gemini-3.5-flash-lite (8s)
+proofread rejected (3 problems)
+  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  hl1 (the first headline on screen) must name the place 'கொல்லிமலை', e.g. 'கொல்லிமலை: ...' or 'கொல்லிமலை-இல் ...' - viewers share news of their own area
+  known issue foreign_script: script has letters of another script (ی) - rewrite so it does not happen again
+viral: caption - கொல்லிமலை அறப்பளீஸ்வரர் கோயில்: ஒரே இடத்தில் நின்று 4 தெய்வ தரிசனம் பெறும் சிறப்
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.5-flash-lite (5s)
+bridge: 200 <!DOCTYPE html><html><head><script nonce="cljDTrmg8dDV2BXLwlDrrA">window['ppConfig'] = {productName: '26981ed0d57bbad37e728ff58134270c', deleteIsEnforced:  false , sealIsEnforced:  false , heartbeatRate:  0.5 , periodicReportingRateMillis:  60000.0 , disableAllReporting:  false };(function(){'use st
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-2043","first":"RN-1573"}
+posting job started at once
+writing [N]: மனு எழுதத் தெரியலையா.? இனி பேசினாலே போதும்… மனு ரெடி.! நாமக்
+ok gemini/gemini-3-flash-preview (44s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 1 gemini/gemini-3-flash-preview: 4 -> 0 problems
+library check: lib_temple_gopuram_1.jpg 50, tn_temple_01.jpg 50
+opening check: th_temple_2.jpg 85, th_temple_3.jpg 80, th_temple_4.jpg 82
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ..., 'finishReason': 'CONTENT_FILTERED'}]}
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ...
+imagegen: black-forest-labs/flux.2-klein-4b no image (CONTENT_FILTERED): {'artifacts': [{'base64': ..., 'finishReason': 'CONTENT_FILTERED'}]}
+image match: True The illustration appropriately depicts a South Indian temple setting with devotees, fitting the news story about the Kol
+ok gemini/gemini-3.6-flash (46s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+ok gemini/gemini-3.5-flash-lite (3s)
+repair 1 gemini/gemini-3.5-flash-lite: 1 -> 1 problems
+  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+fail gemini/gemini-3.5-flash-lite: gemini gemini-3.5-flash-lite 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing h
+fail groq/openai/gpt-oss-20b: groq openai/gpt-oss-20b 400: {"error":{"message":"Failed to validate JSON. Please adjust your prompt. See 'failed_genera
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+image match check unavailable: gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout
+images made: 3 (1 from the library) for 'Kollimalai Arappaleeswarar Temple: A uni'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20261229-2045","first":"RN-1574"}
+ok gemini/gemini-3.6-flash (42s)
+ok gemini/gemini-3.6-flash (23s)
+factcheck by gemini/gemini-3.6-flash: 0 problems
+repair 2 gemini/gemini-3.6-flash: 1 -> 0 problems
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (3s)
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - நாமக்கல்லில் பன்னீர் கரும்பு நேரடி கொள்முதல்: ஆன்லைனில் பதிவு செய்ய கலெக்டர் மது
+ok gemini/gemini-3.1-flash-lite (2s)
+viral: caption - நாமக்கல்லில் பன்னீர் கரும்பு நேரடி கொள்முதல்: ஆன்லைனில் பதிவு செய்ய கலெக்டர் மது
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261229-2045","first":"RN-1575"}
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - நாமக்கல் ஆட்சியர் அலுவலகத்தில் 'வெற்றி குரல்' வசதி அறிமுகம்: இனி பேசினாலே மனு தய
+ok gemini/gemini-3.1-flash-lite (2s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261229-2046","first":"RN-1576"}
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 8 news waiting in the queue (written in priority order)
-candidate filter: already filed=4, collected=4
-to write: 1 Rasipuram + 3 other district candidates (max 200 + 200 stories)
-daily maximum 45: 19 written today - this round writes at most 1 + 25
-candidates waiting: 1 Rasipuram, 3 Namakkal; time left 29 min
-try (N) manual=False: சுகாதார விழிப்புணர்வு முகாம் 1,100 கால்நடைகளுக்கு சிகிச்சை
+write round: 11 news waiting in the queue (written in priority order)
+candidate filter: collected=6, already filed=5
+to write: 0 Rasipuram + 6 other district candidates (max 200 + 200 stories)
+daily maximum 45: 19 written today - this round writes at most 0 + 26
+candidates waiting: 0 Rasipuram, 6 Namakkal; time left 29 min
+topic mix not applied: can't subtract offset-naive and offset-aware datetimes
+try (N) manual=False: ஓய்வு டி.எஸ்.பி.,யிடம் ரூ.25 லட்சம் மோசடி
+try (N) manual=False: மக்காசோளம் வாங்கி ரூ. 25 லட்சம் மோசடி: புரோக்கர் மீது ஓய்வுப
 try (N) manual=False: 48 ஆண்டுகளுக்கு முன் படித்த முன்னாள் மாணவர் சந்திப்பு
-try (R) manual=False: தடை பிளாஸ்டிக் கடைகளில் சோதனை
+skip (N) aggregator link: https://tamilmaninewstoday.com/tamilnadu/232276/
+try (N) manual=False: பன்னீர் கரும்பு நேரடி கொள்முதலுக்கு ஆன்லைனில் பதிவு செய்ய அழ
 skip (N) similar to a filed story: 48 ஆண்டுகளுக்கு முன் படித்த முன்னாள் மாணவர் சந்திப
-try (N) manual=False: கருப்பண்ண சுவாமி கோவில் திருவிழாவில் பால்குட ஊர்வலம்
-skip (R) similar to a filed story: தடை பிளாஸ்டிக் கடைகளில் சோதனை
-skip (N) similar to a filed story: சுகாதார விழிப்புணர்வு முகாம் 1,100 கால்நடைகளுக்கு 
-skip (N) similar to a filed story: கருப்பண்ண சுவாமி கோவில் திருவிழாவில் பால்குட ஊர்வல
-candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 3}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 0 news waiting to be written 
-stories: 0
+try (N) manual=False: Arappaleeswarar Temple : Arappaleeswarar Arappaleeswarar Tem
+auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 3})
+posting job started at once
+try (N) manual=False: மனு எழுதத் தெரியலையா.? இனி பேசினாலே போதும்… மனு ரெடி.! நாமக்
+auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 5})
+auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 5})
+auto images: 0 of 1 stories ({'fal-ai/flux/schnell': 5})
+candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 6}, done={'R': 0, 'N': 4}, time left 21 min
+carousel for 0 of 4 stories, the rest reel only
+filed: 0 Rasipuram + 4 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":5,"updated":0} 
+stories: 4
