@@ -247,6 +247,13 @@ def has_place(text):
 def written_elsewhere(headline, script):
     """a written story whose headline names no Namakkal-district place and whose first two sentences name another district / town /
     the whole state is not Namakkal news (29 Oct RN-195: Erode onion prices at Punjai Puliyampatti; earlier Sankagiri, Attur, Pollachi)"""
+    try:      # owner 29 Dec: a town name two districts share (Narasingapuram, Puduchatram, Kolathur) - the first lines say whose it is
+        import samename
+        why = samename.elsewhere(headline or "", script or "")
+        if why:
+            return why
+    except Exception:
+        pass
     if has_place(headline or ""):
         return ""
     body = re.sub(r"மேலும் செய்திகளுக்கு.*$", "", script or "")
