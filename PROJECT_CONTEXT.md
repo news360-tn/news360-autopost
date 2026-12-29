@@ -90,6 +90,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `33b202f` | Posters: every news gets its own design - colours by subject, layout by kind of news and amount of text, never the look of the page's last posters; a name's initial stays with the name; a verb is not said twice |
+| 2026-12-29 | `9c5fe9f` | autofix: corrected held news |
+| 2026-12-29 | `fa3332d` | stories shared / Instagram pause |
+| 2026-12-29 | `5afa4e3` | stories shared / Instagram pause |
 | 2026-12-29 | `7583d39` | A date without a year is read near the day the news was published: a notice of last January is never taken for next January |
 | 2026-12-29 | `9cf2891` | stories shared / Instagram pause |
 | 2026-12-29 | `7625743` | posted RN-1575 |
@@ -116,8 +120,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-29 | `463171c` | stories shared / Instagram pause |
 | 2026-12-29 | `7e3c36b` | stories shared / Instagram pause |
 | 2026-12-29 | `e9b0614` | stories shared / Instagram pause |
-| 2026-12-29 | `adc50c5` | stories shared / Instagram pause |
-| 2026-12-29 | `65c2ade` | stories shared / Instagram pause |
-| 2026-12-29 | `4d747a1` | stories shared / Instagram pause |
-| 2026-12-29 | `4676c63` | powercut: notices written |
 <!-- recent-changes:end -->
