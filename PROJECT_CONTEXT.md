@@ -90,6 +90,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `28b8d02` | A January date read in December is next year's: job camps and power cuts of January are no longer refused as over |
+| 2026-12-29 | `2f611a6` | stories shared / Instagram pause |
+| 2026-12-29 | `bbfbe76` | powercut: notices written |
+| 2026-12-29 | `be96020` | stories shared / Instagram pause |
 | 2026-12-29 | `6590df0` | Posters without a news picture get a suiting topic picture instead of the drawn scene (60 pictures, posters only) |
 | 2026-12-29 | `a5e0a73` | posted RN-1576 |
 | 2026-12-29 | `7ed4d71` | Political news is posted again like any other district news (neutral words, gossip columns stay out); poster look for news360.tn |
@@ -116,8 +120,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-29 | `dfb483c` | stories shared / Instagram pause |
 | 2026-12-29 | `82971b0` | stories shared / Instagram pause |
 | 2026-12-29 | `ef03177` | stories shared / Instagram pause |
-| 2026-12-29 | `d2d3f87` | stories shared / Instagram pause |
-| 2026-12-29 | `d7d19ef` | Suicide news recognised without the word (method held, helpline added, article text checked before the pick); reviews of books, films and stories are never written |
-| 2026-12-29 | `dbe0917` | stories shared / Instagram pause |
-| 2026-12-29 | `86988e3` | powercut: notices written |
 <!-- recent-changes:end -->
