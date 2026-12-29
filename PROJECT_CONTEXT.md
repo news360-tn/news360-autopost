@@ -93,6 +93,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `79afbb9` | A leader's name (எடப்பாடி பழனிசாமி) is not read as a town, so news about the leader is not refused as another district's |
+| 2026-12-29 | `cf9e333` | stories shared / Instagram pause |
+| 2026-12-29 | `abbce32` | stories shared / Instagram pause |
 | 2026-12-30 | `e429d29` | A readers' question and answer column is not news, and news about something sent to or from another state stays with the place it happened |
 | 2026-12-29 | `624e3cf` | posted RN-1565 |
 | 2026-12-29 | `57db722` | stories shared / Instagram pause |
@@ -120,7 +123,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-29 | `d658b3b` | autofix: corrected held news |
 | 2026-12-29 | `e3e8633` | stories shared / Instagram pause |
 | 2026-12-29 | `f550d52` | stories shared / Instagram pause |
-| 2026-12-29 | `c9a1741` | stories shared / Instagram pause |
-| 2026-12-29 | `c8411c6` | stories shared / Instagram pause |
-| 2026-12-29 | `55cfe5f` | By-election, Prime Minister and court news that names our own town is local news again, not dropped as state-wide |
 <!-- recent-changes:end -->
