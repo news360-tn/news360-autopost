@@ -163,7 +163,10 @@ def other_district(title):
 
 # these headlines are never Namakkal-district news, even when Namakkal is one name in a long list
 ALWAYS_OUTSIDE = ["மாவட்டங்களில்", "மாவட்டங்களுக்கு", "மாவட்டங்கள்", "தமிழகத்தில்", "தமிழ்நாட்டில்", "தமிழகம் முழுவதும்", "மாநிலம் முழுவதும்",
-                  "மத்தியப் பிரதேச", "மத்திய பிரதேச", "ராஜ்யசபா", "மாநிலங்களவை", "பிரதமர்", "இடைத்தேர்தல்", "தேர்தல் ஆணையம்", "உச்ச நீதிமன்றம்"]
+                  "மத்தியப் பிரதேச", "மத்திய பிரதேச"]
+# national and election politics: outside only when the headline names no place of ours - a by-election in our own constituency, the Prime
+# Minister's visit or a court order about our town is local news (owner 29 Dec: political news is posted too, none is missed)
+POLITICS_OUTSIDE = ["ராஜ்யசபா", "மாநிலங்களவை", "பிரதமர்", "இடைத்தேர்தல்", "தேர்தல் ஆணையம்", "உச்ச நீதிமன்றம்"]
 # weather forecasts / alerts are not local reporting
 WEATHER_FORECAST = ["மழை எச்சரிக்கை", "மஞ்சள் எச்சரிக்கை", "ஆரஞ்சு எச்சரிக்கை", "சிவப்பு எச்சரிக்கை", "வானிலை", "ரெட் அலர்ட்", "ஆரஞ்சு அலர்ட்", "மஞ்சள் அலர்ட்", "மழைக்கு வாய்ப்பு", "மழை பெய்ய வாய்ப்பு",
                     "கனமழை பெய்யும்", "கனமழைக்கு வாய்ப்பு", "காற்றழுத்த", "புயல் உருவாக", "வளிமண்டல", "பள்ளிகளுக்கு விடுமுறை"]
@@ -275,6 +278,8 @@ def outside_district(text, via=""):
     that names another place and none of ours. A headline that names no place at all is KEPT (many local reports omit it) - the article itself
     is checked for a Namakkal place before anything is written (collect.py)."""
     text = text or ""
+    if any(w in text for w in POLITICS_OUTSIDE) and not has_place(text):
+        return True
     if any(w in text for w in ALWAYS_OUTSIDE) or any(w in text for w in WEATHER_FORECAST):
         return True
     if has_place(text):
