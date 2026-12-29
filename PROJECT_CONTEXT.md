@@ -90,6 +90,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-29 | `6590df0` | Posters without a news picture get a suiting topic picture instead of the drawn scene (60 pictures, posters only) |
+| 2026-12-29 | `a5e0a73` | posted RN-1576 |
 | 2026-12-29 | `7ed4d71` | Political news is posted again like any other district news (neutral words, gossip columns stay out); poster look for news360.tn |
 | 2026-12-29 | `11a7606` | stories shared / Instagram pause |
 | 2026-12-29 | `0a06935` | stories shared / Instagram pause |
@@ -118,6 +120,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-29 | `d7d19ef` | Suicide news recognised without the word (method held, helpline added, article text checked before the pick); reviews of books, films and stories are never written |
 | 2026-12-29 | `dbe0917` | stories shared / Instagram pause |
 | 2026-12-29 | `86988e3` | powercut: notices written |
-| 2026-12-29 | `fa48723` | stories shared / Instagram pause |
-| 2026-12-29 | `c636da5` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
