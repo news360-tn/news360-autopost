@@ -61,7 +61,7 @@ def cut_day(headline, published):
     for 'நாளை', else the day it was published"""
     pub = pub_date(published)
     ref = pub or datetime.datetime.now(IST).date()
-    ds = [d for d in dates_in(headline or "", ref.year) + _num_dates(headline) if abs((d - ref).days) < 300]
+    ds = [d for d in dates_in(headline or "", ref) + _num_dates(headline) if abs((d - ref).days) < 300]
     ds = ds or _cutdate().day_only_dates(headline, ref)      # owner 11 Dec: '11ம் தேதி' / '11ல்' with no month = the next 11th
     if ds:
         return max(ds), True
