@@ -1,51 +1,50 @@
-writing [N]: 7 மாத சம்பளம் நிலுவையை பெற்றுத்தரக்கோரி நீர் பரிசோதனை ஆய்வக 
+writing [N]: மக்களுக்கு இலவசமாக மனுக்களை அச்சிட்டு தரும் கருவி!
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.6-flash
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, plea
-dead for this round: gemini/gemini-3-flash-preview
-ok gemini/gemini-3.1-flash-lite (2s)
-attempt 1 gemini/gemini-3.1-flash-lite: 2 problems
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.6-flash (34s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  reel_script must tell how the story ENDED, as the article's last lines say ('மக்களுக்கு இலவசமாக மனுக்களை அச்சிட்டு தரும் கருவி!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
 ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script has 80 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
+  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('மக்களுக்கு இலவசமாக மனுக்களை அச்சிட்டு தரும் கருவி!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 5578, cached 0, cache write 0, out 379)
+claude repair 1 anthropic/claude-haiku-5-5: 1 -> 2 problems
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('மக்களுக்கு இலவசமாக மனுக்களை அச்சிட்டு தரும் கருவி!') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
 ok gemini/gemini-3.1-flash-lite (2s)
 proofread rejected (2 problems)
-  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  sentence 1 (one-line story) has 14 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - நாமக்கல் நீர் பரிசோதனை ஆய்வக வேதியலாளர்களுக்கு 7 மாத சம்பளம் நிலுவை: கலெக்டரிடம்
-ok gemini/gemini-3.1-flash-lite (1s)
+  hl2 is 32 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  reel_script has 80 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+viral: caption - தமிழகத்திலேயே முதன்முறையாக நாமக்கல் ஆட்சியர் அலுவலகத்தில் இலவச மனு அச்சிடும் கரு
+fail gemini/gemini-3.1-flash-lite: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3.1-flash-lite (2s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20261229-1001","first":"RN-1571"}
+posting job started at once
 earlier stories still waiting for images: []
 instagram check: 100 recent posts read from both pages
-write round: 1 news waiting in the queue (written in priority order)
-candidate filter: collected=1
-to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)
-daily maximum 45: 17 written today - this round writes at most 0 + 28
-candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min
-try (N) manual=False: 7 மாத சம்பளம் நிலுவையை பெற்றுத்தரக்கோரி நீர் பரிசோதனை ஆய்வக 
-NOT filed (N) 7 மாத சம்பளம் நிலுவையை பெற்றுத்தரக்கோரி நீர் பரிசோ: duplicate after write
-candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 1 news waiting to be written
-All News sheet: <!DOCTYPE html><html><head><script nonce="SkUGt9tmOqJ8MPkg6X04HA">window['ppConfig'] = {productName: 
-stories: 0
+write round: 9 news waiting in the queue (written in priority order)
+candidate filter: collected=5, already filed=4
+to write: 1 Rasipuram + 4 other district candidates (max 200 + 200 stories)
+daily maximum 45: 17 written today - this round writes at most 1 + 27
+candidates waiting: 1 Rasipuram, 4 Namakkal; time left 29 min
+try (N) manual=False: தடுப்பு சுவரில் மோதி டூவீலரில் சென்றவர் பலி
+try (N) manual=False: டூவீலர் திருடிய 2 பேர் கைது 17 வாகனங்கள் பறிமுதல்
+try (N) manual=False: மக்களுக்கு இலவசமாக மனுக்களை அச்சிட்டு தரும் கருவி!
+skip (N) similar to a filed story: தடுப்பு சுவரில் மோதி டூவீலரில் சென்றவர் பலி
+try (N) manual=False: கருப்பண்ண சுவாமி கோவில் திருவிழாவில் பால்குட ஊர்வலம்
+skip (N) similar to a filed story: டூவீலர் திருடிய 2 பேர் கைது 17 வாகனங்கள் பறிமுதல்
+try (R) manual=False: தடை பிளாஸ்டிக் கடைகளில் சோதனை
+skip (N) similar to a filed story: கருப்பண்ண சுவாமி கோவில் திருவிழாவில் பால்குட ஊர்வல
+skip (R) similar to a filed story: தடை பிளாஸ்டிக் கடைகளில் சோதனை
+auto images: 0 of 1 stories ({})
+posting job started at once
+candidate loop ended: left R=0 N=0, tried={'R': 1, 'N': 4}, done={'R': 0, 'N': 1}, time left 27 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 0 news waiting to be written
+All News sheet: {"ok":true,"added":0,"updated":1} 
+stories: 1
