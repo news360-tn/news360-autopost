@@ -839,7 +839,7 @@ class InsightsBeforeEveryRound(unittest.TestCase):
 
     def test_one_call_per_reel(self):
         src = (ROOT / "poster" / "insights.py").read_text(encoding="utf-8")
-        self.assertIn('metric=",".join(MET)', src)
+        self.assertIn('metric=",".join(ms)', src)      # owner 29 Dec: one call (the old metric set in one call if the skip rate is refused)
 
 
 
