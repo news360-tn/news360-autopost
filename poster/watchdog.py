@@ -217,6 +217,12 @@ def dashboard_due(now, dash_runs):
     return dash_runs is not None and not busy(dash_runs, now, DASH_EVERY)
 
 
+def writer_due(now, wr_runs, waiting):
+    """owner 30 Dec: collected news wait in research_free/archive/queue.json and no writer run is queued / running or started in the last 25 minutes (21 news waited for
+    hours: the check in post.yml runs only on GitHub's own timer)"""
+    return bool(waiting) and wr_runs is not None and not busy(wr_runs, now, 25)
+
+
 LOWCAR_SLOTS = ((9, 0), (18, 0))      # owner 11 Dec: the news carousels (lowcar.yml) - GitHub started neither schedule on any page today
 
 
@@ -292,6 +298,13 @@ def main():
         todo.append("autofix.yml")
     if dashboard_due(now, runs("dashboard.yml")):
         todo.append("dashboard.yml")
+    if round_wf == "research_free.yml":      # this page has no picker: its writer takes the queue
+        try:
+            waiting = len(json.loads(raw("research_free/archive/queue.json") or "[]"))
+        except ValueError:
+            waiting = 0
+        if waiting and writer_due(now, runs("write_stories.yml"), waiting):
+            todo.append("write_stories.yml")
     rep_runs = runs("posted_report.yml")      # owner 12 Dec: only news360 has it (None elsewhere)
     if rep_runs is not None:
         try:
