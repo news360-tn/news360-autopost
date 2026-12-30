@@ -97,34 +97,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-30 | `04b7418` | One news of two papers goes out once: an automatically picked news is compared with the news already on the page; a misprinted total is refused |
-| 2026-12-30 | `bf8bb96` | stories shared / Instagram pause |
-| 2026-12-30 | `cf90a40` | powercut: notices written |
-| 2026-12-30 | `283de10` | stories shared / Instagram pause |
-| 2026-12-30 | `2d37c03` | stories shared / Instagram pause |
-| 2026-12-30 | `a10623b` | stories shared / Instagram pause |
-| 2026-12-30 | `3d540cb` | comments: normal comments recorded (not e-mailed) |
-| 2026-12-30 | `0a4a1d5` | posted RN-1593 |
-| 2026-12-30 | `a64962d` | stories shared / Instagram pause |
-| 2026-12-30 | `34cb551` | autofix: corrected held news |
-| 2026-12-30 | `d1460b7` | stories shared / Instagram pause |
-| 2026-12-30 | `40404eb` | autofix: corrected held news |
-| 2026-12-30 | `a98c5fa` | stories shared / Instagram pause |
-| 2026-12-30 | `be63210` | powercut: notices written |
-| 2026-12-30 | `678b3a1` | stories shared / Instagram pause |
-| 2026-12-30 | `f1a4564` | stories shared / Instagram pause |
-| 2026-12-30 | `7c91ec1` | facebook RN-1590 |
-| 2026-12-30 | `ccc561b` | posted RN-1590 |
-| 2026-12-30 | `154c5a4` | collab RN-1590 |
-| 2026-12-30 | `6d3fae9` | stories shared / Instagram pause |
-| 2026-12-30 | `e46c958` | stories shared / Instagram pause |
-| 2026-12-30 | `f35834f` | powercut: notices written |
-| 2026-12-30 | `e124515` | facebook RN-1589 |
-| 2026-12-30 | `8740f8c` | posted RN-1589 |
-| 2026-12-30 | `c9a3361` | Poster section, colours and topic picture also from words with a case ending (கோவிலில், ரயிலுக்கு); a poster picture of another faith or a wrong mood is refused |
-| 2026-12-30 | `54169e0` | stories shared / Instagram pause |
-| 2026-12-30 | `be7332a` | stories shared / Instagram pause |
-| 2026-12-30 | `f1fa9cc` | autofix: corrected held news |
-| 2026-12-30 | `2ca666e` | stories shared / Instagram pause |
-| 2026-12-30 | `3db091f` | A court news has the court label on its poster |
+| 2026-12-30 | `81a0db8` | A town of ours that is another district's by the story's place line (Athur, Chengalpattu) is refused before posting |
+| 2026-12-30 | `affccb0` | posted RN-1591 |
+| 2026-12-30 | `bf47ca7` | stories shared / Instagram pause |
+| 2026-12-30 | `92f6e1c` | stories shared / Instagram pause |
+| 2026-12-30 | `907413f` | stories shared / Instagram pause |
+| 2026-12-30 | `534a700` | powercut: notices written |
+| 2026-12-30 | `4e218b2` | stories shared / Instagram pause |
+| 2026-12-30 | `9af42fa` | stories shared / Instagram pause |
+| 2026-12-30 | `3e1c76a` | stories shared / Instagram pause |
+| 2026-12-30 | `409d432` | autofix: corrected held news |
+| 2026-12-30 | `7b81749` | stories shared / Instagram pause |
+| 2026-12-30 | `84123a3` | stories shared / Instagram pause |
+| 2026-12-30 | `2c2d1e1` | powercut: notices written |
+| 2026-12-30 | `7922e2c` | stories shared / Instagram pause |
+| 2026-12-30 | `33871cd` | stories shared / Instagram pause |
+| 2026-12-30 | `02009cf` | stories shared / Instagram pause |
+| 2026-12-30 | `2ae9950` | stories shared / Instagram pause |
+| 2026-12-30 | `aabe9ab` | stories shared / Instagram pause |
+| 2026-12-30 | `f52f21b` | stories shared / Instagram pause |
+| 2026-12-30 | `1e8d381` | powercut: notices written |
+| 2026-12-30 | `66d5a2f` | stories shared / Instagram pause |
+| 2026-12-30 | `fa5a754` | autofix: corrected held news |
+| 2026-12-30 | `161020a` | stories shared / Instagram pause |
+| 2026-12-30 | `71e72e0` | stories shared / Instagram pause |
+| 2026-12-30 | `41dbad5` | stories shared / Instagram pause |
+| 2026-12-30 | `0868f57` | stories shared / Instagram pause |
+| 2026-12-30 | `0605254` | stories shared / Instagram pause |
+| 2026-12-30 | `32018b3` | powercut: notices written |
+| 2026-12-30 | `11ca6e3` | stories shared / Instagram pause |
+| 2026-12-30 | `8989d69` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
