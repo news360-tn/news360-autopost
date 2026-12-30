@@ -117,6 +117,14 @@ class GroqFit(unittest.TestCase):
         self.assertEqual(name, "groq/big")
         self.assertNotIn(("groq", "small"), llm.DEAD)
 
+    def test_the_frequent_autofix_job_has_a_small_paid_cap(self):
+        """owner 30 Dec: the paid key is a backup only - autofix runs all day, so its cap is 12 calls a run, not the general 120"""
+        import re
+        from pathlib import Path
+        y = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "autofix.yml").read_text(encoding="utf-8")
+        self.assertIn("ANTHROPIC_API_KEY", y)
+        self.assertLessEqual(int(re.search(r'CLAUDE_MAX_CALLS: "(\d+)"', y).group(1)), 12)
+
 
 if __name__ == "__main__":
     unittest.main()
