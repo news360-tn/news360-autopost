@@ -99,6 +99,10 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `bf1c4b9` | Autofix: at most 12 paid backup calls a run, as on the other pages |
+| 2026-12-30 | `1dd244d` | stories shared / Instagram pause |
+| 2026-12-30 | `4e14891` | posted RN-1599 |
+| 2026-12-30 | `daede84` | stories shared / Instagram pause |
 | 2026-12-30 | `147ec55` | A page tells only its own district's news: no story without a place of ours, towns of the sister districts are known, a leader's name is no town, the article is read once more before posting; an MP's seat the article does not give is left out |
 | 2026-12-30 | `dd6fc51` | stories shared / Instagram pause |
 | 2026-12-30 | `49a36c2` | stories shared / Instagram pause |
@@ -125,8 +129,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-30 | `534a700` | powercut: notices written |
 | 2026-12-30 | `4e218b2` | stories shared / Instagram pause |
 | 2026-12-30 | `9af42fa` | stories shared / Instagram pause |
-| 2026-12-30 | `3e1c76a` | stories shared / Instagram pause |
-| 2026-12-30 | `409d432` | autofix: corrected held news |
-| 2026-12-30 | `7b81749` | stories shared / Instagram pause |
-| 2026-12-30 | `84123a3` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
