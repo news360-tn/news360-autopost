@@ -95,34 +95,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-30 | `eff0029` | The same step of a running case from a second paper is not posted twice; towns of far districts are known on every page; child-protection news leaves out the neighbourhood |
-| 2026-12-30 | `9b6acfb` | powercut: notices written |
-| 2026-12-30 | `890c937` | stories shared / Instagram pause |
-| 2026-12-30 | `9bf75f1` | stories shared / Instagram pause |
-| 2026-12-30 | `492b6d4` | stories shared / Instagram pause |
-| 2026-12-30 | `6d3acc9` | stories shared / Instagram pause |
-| 2026-12-30 | `8b32c35` | stories shared / Instagram pause |
-| 2026-12-30 | `b697241` | autofix: corrected held news |
-| 2026-12-30 | `4fbf371` | stories shared / Instagram pause |
-| 2026-12-30 | `06d1701` | powercut: notices written |
-| 2026-12-30 | `2a2ca71` | stories shared / Instagram pause |
-| 2026-12-30 | `f951db7` | stories shared / Instagram pause |
-| 2026-12-30 | `8ad7cf9` | stories shared / Instagram pause |
-| 2026-12-30 | `610df49` | stories shared / Instagram pause |
-| 2026-12-30 | `0729d4e` | stories shared / Instagram pause |
-| 2026-12-30 | `5143fed` | stories shared / Instagram pause |
-| 2026-12-30 | `c4da968` | powercut: notices written |
-| 2026-12-30 | `b1abb4d` | stories shared / Instagram pause |
-| 2026-12-30 | `d3a569e` | stories shared / Instagram pause |
-| 2026-12-30 | `4bfd273` | autofix: corrected held news |
-| 2026-12-30 | `13b7010` | stories shared / Instagram pause |
-| 2026-12-30 | `3c87688` | stories shared / Instagram pause |
-| 2026-12-30 | `0556e82` | stories shared / Instagram pause |
-| 2026-12-30 | `695f3df` | posted RN-1583 |
-| 2026-12-30 | `bfbd2fa` | stories shared / Instagram pause |
-| 2026-12-30 | `911ed75` | powercut: notices written |
-| 2026-12-30 | `c5c79da` | stories shared / Instagram pause |
-| 2026-12-30 | `e967a2f` | stories shared / Instagram pause |
-| 2026-12-30 | `1cb9bdc` | stories shared / Instagram pause |
-| 2026-12-30 | `cefa61b` | posted RN-1579 |
+| 2026-12-30 | `f6e56bc` | The writer always reads the newest queue and is started when news wait; 'ரூ.6-ஆக' is no date in August |
+| 2026-12-30 | `799ad07` | autofix: corrected held news |
+| 2026-12-30 | `e1da505` | facebook RN-1584 |
+| 2026-12-30 | `93a23d2` | posted RN-1584 |
+| 2026-12-30 | `77addc8` | collab RN-1584 |
+| 2026-12-30 | `7301097` | stories shared / Instagram pause |
+| 2026-12-30 | `0fd833b` | powercut: notices written |
+| 2026-12-30 | `747fd5d` | stories shared / Instagram pause |
+| 2026-12-30 | `9aee78a` | goldrate posted |
+| 2026-12-30 | `9b1ea5f` | stories shared / Instagram pause |
+| 2026-12-30 | `4cbf7d2` | stories shared / Instagram pause |
+| 2026-12-30 | `8b46770` | stories shared / Instagram pause |
+| 2026-12-30 | `2264d35` | stories shared / Instagram pause |
+| 2026-12-30 | `78310d4` | stories shared / Instagram pause |
+| 2026-12-30 | `34a6287` | stories shared / Instagram pause |
+| 2026-12-30 | `990eb67` | powercut: notices written |
+| 2026-12-30 | `6c4efa9` | stories shared / Instagram pause |
+| 2026-12-30 | `f00bc45` | autofix: corrected held news |
+| 2026-12-30 | `5f46d27` | stories shared / Instagram pause |
+| 2026-12-30 | `a9062d3` | stories shared / Instagram pause |
+| 2026-12-30 | `d52550a` | stories shared / Instagram pause |
+| 2026-12-30 | `b319091` | autofix: corrected held news |
+| 2026-12-30 | `ddd6a57` | stories shared / Instagram pause |
+| 2026-12-30 | `52b88da` | powercut: notices written |
+| 2026-12-30 | `a152095` | stories shared / Instagram pause |
+| 2026-12-30 | `e4b97ee` | stories shared / Instagram pause |
+| 2026-12-30 | `6b59368` | stories shared / Instagram pause |
+| 2026-12-30 | `30a7632` | stories shared / Instagram pause |
+| 2026-12-30 | `d5972f3` | stories shared / Instagram pause |
+| 2026-12-30 | `f0ea641` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
