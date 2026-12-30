@@ -95,6 +95,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `c9a3361` | Poster section, colours and topic picture also from words with a case ending (கோவிலில், ரயிலுக்கு); a poster picture of another faith or a wrong mood is refused |
+| 2026-12-30 | `54169e0` | stories shared / Instagram pause |
+| 2026-12-30 | `be7332a` | stories shared / Instagram pause |
+| 2026-12-30 | `f1fa9cc` | autofix: corrected held news |
+| 2026-12-30 | `2ca666e` | stories shared / Instagram pause |
 | 2026-12-30 | `3db091f` | A court news has the court label on its poster |
 | 2026-12-30 | `e9fed75` | stories shared / Instagram pause |
 | 2026-12-30 | `baa9ede` | stories shared / Instagram pause |
@@ -120,9 +125,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-30 | `636d65b` | stories shared / Instagram pause |
 | 2026-12-30 | `f6e56bc` | The writer always reads the newest queue and is started when news wait; 'ரூ.6-ஆக' is no date in August |
 | 2026-12-30 | `799ad07` | autofix: corrected held news |
-| 2026-12-30 | `e1da505` | facebook RN-1584 |
-| 2026-12-30 | `93a23d2` | posted RN-1584 |
-| 2026-12-30 | `77addc8` | collab RN-1584 |
-| 2026-12-30 | `7301097` | stories shared / Instagram pause |
-| 2026-12-30 | `0fd833b` | powercut: notices written |
 <!-- recent-changes:end -->
