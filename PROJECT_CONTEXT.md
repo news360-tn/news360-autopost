@@ -99,6 +99,24 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `147ec55` | A page tells only its own district's news: no story without a place of ours, towns of the sister districts are known, a leader's name is no town, the article is read once more before posting; an MP's seat the article does not give is left out |
+| 2026-12-30 | `dd6fc51` | stories shared / Instagram pause |
+| 2026-12-30 | `49a36c2` | stories shared / Instagram pause |
+| 2026-12-30 | `9b1af3b` | autofix: corrected held news |
+| 2026-12-30 | `274f69b` | stories shared / Instagram pause |
+| 2026-12-30 | `7d2ac37` | powercut: notices written |
+| 2026-12-30 | `9c0c5a0` | stories shared / Instagram pause |
+| 2026-12-30 | `7ce578a` | stories shared / Instagram pause |
+| 2026-12-30 | `034b41d` | stories shared / Instagram pause |
+| 2026-12-30 | `fb063d6` | stories shared / Instagram pause |
+| 2026-12-30 | `3d61732` | stories shared / Instagram pause |
+| 2026-12-30 | `15e4097` | stories shared / Instagram pause |
+| 2026-12-30 | `64b0ae7` | posted RN-1598 |
+| 2026-12-30 | `e6206f4` | stories shared / Instagram pause |
+| 2026-12-30 | `554e587` | powercut: notices written |
+| 2026-12-30 | `b808ff8` | stories shared / Instagram pause |
+| 2026-12-30 | `18f0327` | autofix: corrected held news |
+| 2026-12-30 | `5beaf30` | stories shared / Instagram pause |
 | 2026-12-30 | `81a0db8` | A town of ours that is another district's by the story's place line (Athur, Chengalpattu) is refused before posting |
 | 2026-12-30 | `affccb0` | posted RN-1591 |
 | 2026-12-30 | `bf47ca7` | stories shared / Instagram pause |
@@ -111,22 +129,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-30 | `409d432` | autofix: corrected held news |
 | 2026-12-30 | `7b81749` | stories shared / Instagram pause |
 | 2026-12-30 | `84123a3` | stories shared / Instagram pause |
-| 2026-12-30 | `2c2d1e1` | powercut: notices written |
-| 2026-12-30 | `7922e2c` | stories shared / Instagram pause |
-| 2026-12-30 | `33871cd` | stories shared / Instagram pause |
-| 2026-12-30 | `02009cf` | stories shared / Instagram pause |
-| 2026-12-30 | `2ae9950` | stories shared / Instagram pause |
-| 2026-12-30 | `aabe9ab` | stories shared / Instagram pause |
-| 2026-12-30 | `f52f21b` | stories shared / Instagram pause |
-| 2026-12-30 | `1e8d381` | powercut: notices written |
-| 2026-12-30 | `66d5a2f` | stories shared / Instagram pause |
-| 2026-12-30 | `fa5a754` | autofix: corrected held news |
-| 2026-12-30 | `161020a` | stories shared / Instagram pause |
-| 2026-12-30 | `71e72e0` | stories shared / Instagram pause |
-| 2026-12-30 | `41dbad5` | stories shared / Instagram pause |
-| 2026-12-30 | `0868f57` | stories shared / Instagram pause |
-| 2026-12-30 | `0605254` | stories shared / Instagram pause |
-| 2026-12-30 | `32018b3` | powercut: notices written |
-| 2026-12-30 | `11ca6e3` | stories shared / Instagram pause |
-| 2026-12-30 | `8989d69` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
