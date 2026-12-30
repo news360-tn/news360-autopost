@@ -95,6 +95,19 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `761aa51` | Posters look like news posters: brush-stroke headlines, colours and layout from the news; reel or poster decided by the kind of news and its score; the under-18 guard reads a bare age |
+| 2026-12-30 | `1e17bee` | stories shared / Instagram pause |
+| 2026-12-30 | `62274dd` | stories shared / Instagram pause |
+| 2026-12-30 | `5d69c30` | stories shared / Instagram pause |
+| 2026-12-30 | `4718feb` | stories shared / Instagram pause |
+| 2026-12-30 | `9472fd7` | facebook RN-1585 |
+| 2026-12-30 | `948def8` | posted RN-1585 |
+| 2026-12-30 | `772ffff` | collab RN-1585 |
+| 2026-12-30 | `e52cc43` | facebook RN-1586 |
+| 2026-12-30 | `903f90c` | posted RN-1586 |
+| 2026-12-30 | `93d5ad3` | posted RN-1587 |
+| 2026-12-30 | `9b3935d` | posted RN-1590 |
+| 2026-12-30 | `636d65b` | stories shared / Instagram pause |
 | 2026-12-30 | `f6e56bc` | The writer always reads the newest queue and is started when news wait; 'ரூ.6-ஆக' is no date in August |
 | 2026-12-30 | `799ad07` | autofix: corrected held news |
 | 2026-12-30 | `e1da505` | facebook RN-1584 |
@@ -112,17 +125,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-30 | `34a6287` | stories shared / Instagram pause |
 | 2026-12-30 | `990eb67` | powercut: notices written |
 | 2026-12-30 | `6c4efa9` | stories shared / Instagram pause |
-| 2026-12-30 | `f00bc45` | autofix: corrected held news |
-| 2026-12-30 | `5f46d27` | stories shared / Instagram pause |
-| 2026-12-30 | `a9062d3` | stories shared / Instagram pause |
-| 2026-12-30 | `d52550a` | stories shared / Instagram pause |
-| 2026-12-30 | `b319091` | autofix: corrected held news |
-| 2026-12-30 | `ddd6a57` | stories shared / Instagram pause |
-| 2026-12-30 | `52b88da` | powercut: notices written |
-| 2026-12-30 | `a152095` | stories shared / Instagram pause |
-| 2026-12-30 | `e4b97ee` | stories shared / Instagram pause |
-| 2026-12-30 | `6b59368` | stories shared / Instagram pause |
-| 2026-12-30 | `30a7632` | stories shared / Instagram pause |
-| 2026-12-30 | `d5972f3` | stories shared / Instagram pause |
-| 2026-12-30 | `f0ea641` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
