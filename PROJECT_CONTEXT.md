@@ -97,34 +97,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-30 | `04b7418` | One news of two papers goes out once: an automatically picked news is compared with the news already on the page; a misprinted total is refused |
+| 2026-12-30 | `bf8bb96` | stories shared / Instagram pause |
+| 2026-12-30 | `cf90a40` | powercut: notices written |
+| 2026-12-30 | `283de10` | stories shared / Instagram pause |
+| 2026-12-30 | `2d37c03` | stories shared / Instagram pause |
+| 2026-12-30 | `a10623b` | stories shared / Instagram pause |
+| 2026-12-30 | `3d540cb` | comments: normal comments recorded (not e-mailed) |
+| 2026-12-30 | `0a4a1d5` | posted RN-1593 |
+| 2026-12-30 | `a64962d` | stories shared / Instagram pause |
+| 2026-12-30 | `34cb551` | autofix: corrected held news |
+| 2026-12-30 | `d1460b7` | stories shared / Instagram pause |
+| 2026-12-30 | `40404eb` | autofix: corrected held news |
+| 2026-12-30 | `a98c5fa` | stories shared / Instagram pause |
+| 2026-12-30 | `be63210` | powercut: notices written |
+| 2026-12-30 | `678b3a1` | stories shared / Instagram pause |
+| 2026-12-30 | `f1a4564` | stories shared / Instagram pause |
+| 2026-12-30 | `7c91ec1` | facebook RN-1590 |
+| 2026-12-30 | `ccc561b` | posted RN-1590 |
+| 2026-12-30 | `154c5a4` | collab RN-1590 |
+| 2026-12-30 | `6d3fae9` | stories shared / Instagram pause |
+| 2026-12-30 | `e46c958` | stories shared / Instagram pause |
+| 2026-12-30 | `f35834f` | powercut: notices written |
+| 2026-12-30 | `e124515` | facebook RN-1589 |
+| 2026-12-30 | `8740f8c` | posted RN-1589 |
 | 2026-12-30 | `c9a3361` | Poster section, colours and topic picture also from words with a case ending (கோவிலில், ரயிலுக்கு); a poster picture of another faith or a wrong mood is refused |
 | 2026-12-30 | `54169e0` | stories shared / Instagram pause |
 | 2026-12-30 | `be7332a` | stories shared / Instagram pause |
 | 2026-12-30 | `f1fa9cc` | autofix: corrected held news |
 | 2026-12-30 | `2ca666e` | stories shared / Instagram pause |
 | 2026-12-30 | `3db091f` | A court news has the court label on its poster |
-| 2026-12-30 | `e9fed75` | stories shared / Instagram pause |
-| 2026-12-30 | `baa9ede` | stories shared / Instagram pause |
-| 2026-12-30 | `ad1e26e` | facebook RN-1592 |
-| 2026-12-30 | `99e0152` | posted RN-1592 |
-| 2026-12-30 | `81267d5` | facebook RN-1587 |
-| 2026-12-30 | `e3f42c5` | posted RN-1587 |
-| 2026-12-30 | `f38fe09` | collab RN-1587 |
-| 2026-12-30 | `fc80079` | stories shared / Instagram pause |
-| 2026-12-30 | `2c7ff4d` | powercut: notices written |
-| 2026-12-30 | `761aa51` | Posters look like news posters: brush-stroke headlines, colours and layout from the news; reel or poster decided by the kind of news and its score; the under-18 guard reads a bare age |
-| 2026-12-30 | `1e17bee` | stories shared / Instagram pause |
-| 2026-12-30 | `62274dd` | stories shared / Instagram pause |
-| 2026-12-30 | `5d69c30` | stories shared / Instagram pause |
-| 2026-12-30 | `4718feb` | stories shared / Instagram pause |
-| 2026-12-30 | `9472fd7` | facebook RN-1585 |
-| 2026-12-30 | `948def8` | posted RN-1585 |
-| 2026-12-30 | `772ffff` | collab RN-1585 |
-| 2026-12-30 | `e52cc43` | facebook RN-1586 |
-| 2026-12-30 | `903f90c` | posted RN-1586 |
-| 2026-12-30 | `93d5ad3` | posted RN-1587 |
-| 2026-12-30 | `9b3935d` | posted RN-1590 |
-| 2026-12-30 | `636d65b` | stories shared / Instagram pause |
-| 2026-12-30 | `f6e56bc` | The writer always reads the newest queue and is started when news wait; 'ரூ.6-ஆக' is no date in August |
-| 2026-12-30 | `799ad07` | autofix: corrected held news |
 <!-- recent-changes:end -->
