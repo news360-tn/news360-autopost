@@ -3616,6 +3616,10 @@ def tries_clear(sid):
         _tries_save({k: v for k, v in st.items() if not k.startswith(f"{sid}:")})
 
 
+# owner 30 Dec (Trichy RN-774): a news our own check refuses says nothing about Instagram - only this news waits, the page goes on with the next one
+NEWS_ONLY = re.compile(r"^\s*(?:Fact check:|Reel check failed)|caption was too long", re.I)
+
+
 def report_failure(row, kind, e):
     """owner 27 Nov: a news that could not be posted is tried again 10 minutes later, 5 times, then once more 1 hour later; only after
     that last try it goes on Hold (the sheet puts a story on Hold at its 3rd error report)"""
@@ -3630,7 +3634,7 @@ def report_failure(row, kind, e):
         wait = RETRY_PLAN_MIN[n - 1]
         until_min = CUT_RETRY_MIN if wait > 10 and is_power_cut(row) and not power_cut_day_passed(row) else wait      # owner 21 Dec: a power cut whose day is not over waits 10 minutes, not 1 hour
         v.update(last=datetime.now(timezone.utc).isoformat(timespec="seconds"), error=str(e)[:300])
-        story_only = PAGE == "rasipuram" and bool(STORY_ONLY.match(str(e)))      # 27 Dec: this news alone waits, never the page
+        story_only = bool(PAGE == "rasipuram" and STORY_ONLY.match(str(e)) or NEWS_ONLY.search(str(e)))      # 27 Dec: this news alone waits, never the page
         if wait > 10 or story_only:      # owner 27 Nov: the 1-hour wait is for THIS news only (retry_waits) - the page goes on posting other news
             v["until"] = (datetime.now(timezone.utc) + timedelta(minutes=until_min)).isoformat(timespec="seconds")
         st[key] = v
