@@ -1738,12 +1738,18 @@ def main():
     if plan:
         hands = {a_: sum(1 for q in queues[a_] if q.get("manual")) for a_ in ("R", "N")}
         normal = [h for h in FILED_TODAY if _topic_key(h) != "power_cut"]
-        open_ = dayplan.places(plan, datetime.datetime.now(IST).hour, len(normal))
+        try:      # owner 31 Dec, night: posted today + ready and waiting, so a news that is written is out at once
+            used_ = dayplan.taken(bridge("queue").get("rows", []), "namakkal") if BRIDGE_URL else None
+        except Exception as e:
+            log.append(f"day plan: the queue was not readable: {str(e)[:120]}")
+            used_ = None
+        used_ = len(normal) if used_ is None else used_
+        open_ = dayplan.places(plan, datetime.datetime.now(IST).hour, used_)
         crime_room = dayplan.crime_left(plan, sum(map(dayplan.is_crime, normal)))
         crime_room = None if crime_room is None else min(2, crime_room)
         r_ = min(target["R"], open_, sum(1 for q in queues["R"] if not q.get("manual")))
         target = {"R": r_ + hands["R"], "N": min(target["N"], open_ - r_) + hands["N"]}
-        log.append(f"day plan: {len(normal)} news written today - this round writes at most {target['R']} + {target['N']}, crime news at most {crime_room}")
+        log.append(f"day plan: {len(normal)} news written today, {used_} of the day's places used - this round writes at most {target['R']} + {target['N']}, crime news at most {crime_room}")
     if TODAY[0] >= DAILY_CAP:
         log.append(f"daily cap: {TODAY[0]} stories already written today (cap {DAILY_CAP}) - only main / important news is written now")
     if os.environ.get("WRITE_STORIES", "1") == "0" or TODAY[0] >= DAILY_CAP:      # archive-only round: collect and store everything, write nothing, send no email
@@ -1909,7 +1915,7 @@ def main():
     def next_item():
         """the highest-priority waiting news of either page; the same event already filed this round is never written again"""
         while True:
-            open_ = [a for a in ("R", "N") if queues[a] and done[a] < target[a] and tried[a] < tries_cap[a]]
+            open_ = [a for a in ("R", "N") if queues[a] and done[a] + (busy[a] if plan else 0) < target[a] and tried[a] < tries_cap[a]]      # owner 31 Dec: the news being written count too (two more than planned were written)
             if not open_:
                 return None
             area = max(open_, key=lambda a: (queues[a][0].get("manual", False), bool(queues[a][0].get("verified")), queues[a][0].get("score", 0)))
@@ -1926,7 +1932,7 @@ def main():
     workers = max(1, int(os.environ.get("WRITE_WORKERS", "3")))      # stories written at the same time (the models answer in parallel)
     reserve = int(os.environ.get("RESERVE_MIN", "6")) * 60           # no new story is started this close to the deadline
     filed_titles, unsent = [], []
-    running = {}
+    running, busy = {}, {"R": 0, "N": 0}
     pool = ThreadPoolExecutor(max_workers=workers)
     while True:
         while len(running) < workers and time.time() < DEADLINE - reserve:
@@ -1939,12 +1945,14 @@ def main():
             stt = state.setdefault(n["key"], {"n": 0})
             stt["n"] = stt.get("n", 0) + 1
             stt["t"] = datetime.datetime.now(IST).isoformat()
-            running[pool.submit(prepare, n, area)] = (n, stt)
+            running[pool.submit(prepare, n, area)] = (n, stt, area)
+            busy[area] += 1
         if not running or time.time() > DEADLINE + 240:
             break
         fin, _ = wait(list(running), timeout=30, return_when=FIRST_COMPLETED)
         for f in fin:
-            n, stt = running.pop(f)
+            n, stt, area = running.pop(f)
+            busy[area] -= 1
             r = f.result()
             if r.get("skip"):
                 n["status"] = r["skip"]

@@ -56,9 +56,9 @@ class SourceCommentOnEveryReel(unittest.TestCase):
         self.assertIn(LINK, got[0])
         self.assertTrue(post.is_source_comment(got[0]))
 
-    def test_tried_again_once(self):
+    def test_not_tried_again_at_once(self):      # owner 31 Dec: after an error nothing is sent again at once
         got, calls = self.sent(ROW, ["Instagram m/comments: {'is_transient': True, 'code': 2}"])
-        self.assertEqual((len(got), calls), (1, 2))
+        self.assertEqual((len(got), calls), (0, 1))
         got, calls = self.sent(ROW, ["Instagram m/comments: (#10) permission denied"])      # a real refusal: not repeated
         self.assertEqual((len(got), calls), (0, 1))
 
