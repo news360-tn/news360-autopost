@@ -2,176 +2,94 @@
  "log": [
   "earlier stories still waiting for images: []",
   "instagram check: 100 recent posts read from both pages",
-  "write round: 12 news waiting in the queue (written in priority order)",
-  "candidate filter: collected=8, already filed=4",
-  "to write: 2 Rasipuram + 6 other district candidates (max 200 + 200 stories)",
-  "daily maximum 45: 25 written today - this round writes at most 2 + 18",
-  "candidates waiting: 2 Rasipuram, 6 Namakkal; time left 29 min",
-  "try (N) manual=False: விபத்தில் மூதாட்டி பலி",
-  "try (N) manual=False: போலீஸ் ஸ்டேஷனில் 420 வழக்குகள் பதிவு",
-  "try (N) manual=False: பள்ளி கல்வித்துறை சார்பில் 12 மாணவருக்கு ரூ.9 லட்சத்தில் வைப",
-  "skip (N) similar to a filed story: போலீஸ் ஸ்டேஷனில் 420 வழக்குகள் பதிவு",
-  "try (N) manual=False: செங்கப்பள்ளியில் வேளாண் கண்காட்சி",
-  "skip (N) same event as RN-1602: விபத்தில் மூதாட்டி பலி",
+  "write round: 1 news waiting in the queue (written in priority order)",
+  "candidate filter: collected=1",
+  "to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)",
+  "daily maximum 45: 27 written today - this round writes at most 0 + 18",
+  "candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min",
   "try (N) manual=False: குடிநீரை சிக்கனமாக பயன்படுத்த வேண்டுகோள்",
-  "skip (N) similar to a filed story: செங்கப்பள்ளியில் வேளாண் கண்காட்சி",
-  "try (N) manual=False: மேகதாது அணை திட்டத்திற்கு எதிராக ப.வேலூரில் விவசாயிகள் ஆர்ப்",
-  "skip (N) similar to a filed story: மேகதாது அணை திட்டத்திற்கு எதிராக ப.வேலூரில் விவசாய",
-  "try (R) manual=False: காய்ந்து கருகி வரும் நிலக்கடலை செடிகள் - Dinakaran",
-  "skip (R) similar to a filed story: காய்ந்து கருகி வரும் நிலக்கடலை செடிகள் - Dinakaran",
-  "try (R) manual=False: பைரவர் கோவிலில் அஷ்டமி வழிபாடு",
-  "NOT filed (N) குடிநீரை சிக்கனமாக பயன்படுத்த வேண்டுகோள்: duplicate after write",
-  "auto images: 1 of 1 stories ({'fal-ai/flux/dev': 1, 'fal-ai/flux/schnell': 2})",
+  "auto images: 1 of 1 stories ({'fal-ai/flux/schnell': 2})",
   "posting job started at once",
-  "auto images: 1 of 1 stories ({'fal-ai/flux/dev': 1, 'fal-ai/flux/schnell': 5})",
-  "candidate loop ended: left R=0 N=0, tried={'R': 2, 'N': 6}, done={'R': 1, 'N': 1}, time left 27 min",
-  "carousel for 0 of 2 stories, the rest reel only",
-  "filed: 1 Rasipuram + 1 Namakkal (targets 200 + 200)",
-  "queue: 1 news waiting to be written",
-  "write_stories.yml started",
-  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":3}"
+  "candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 1}, time left 24 min",
+  "carousel for 0 of 1 stories, the rest reel only",
+  "filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)",
+  "queue: 0 news waiting to be written",
+  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":1}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
-  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "no connection to gemini/gemini-3.6-flash after 3 tries - skipped for 3 min",
   "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
   "dead for this round: gemini/gemini-3.5-flash",
-  "fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, plea",
-  "dead for this round: gemini/gemini-3-flash-preview",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)",
+  "ok gemini/gemini-3-flash-preview (11s)",
   "ok gemini/gemini-3.1-flash-lite (0s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
   "ok gemini/gemini-3.1-flash-lite (0s)",
   "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)",
-  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
-  "ok gemini/gemini-3.6-flash (40s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)"
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
  ],
  "stories": [
   {
-   "tamil_headline": "மல்லசமுத்திரம் மோர்பாளையம் பைரவர் கோவிலில் தேய்பிறை அஷ்டமி சிறப்பு வழிபாடு",
-   "english_headline": "Special prayers held at Bhairavanathamoorthy temple in Morpalayam, Mallasamudram for Theipirai Ashtami",
-   "category": "Temples & Events",
-   "location": "Morpalayam, Mallasamudram",
+   "tamil_headline": "குமாரபாளையத்தில் குடிநீர் தட்டுப்பாடு அபாயம்: மோட்டார் பயன்படுத்தினால் இணைப்பு துண்டிப்பு",
+   "english_headline": "Kumarapalayam Municipality warns of water shortage; water connections to be cut for using electric motors",
+   "category": "Civic Issues",
+   "location": "Kumarapalayam town, Namakkal district",
    "importance": "Medium",
    "scope": "local",
-   "post_to": "Rasipuram 360 (collab: Namakkal 360)",
+   "post_to": "Namakkal 360",
    "slides_spec": {
     "v": 3,
-    "cat": "கோவில் விழா",
-    "loc": "மல்லசமுத்திரம்",
-    "hl1": "மல்லசமுத்திரம்: பைரவர் கோவிலில் வழிபாடு",
-    "hl2": "தேய்பிறை அஷ்டமி சிறப்பு",
+    "cat": "குடிநீர் எச்சரிக்கை",
+    "loc": "குமாரபாளையம்",
+    "hl1": "குமாரபாளையத்தில் குடிநீர் சிக்கனம்",
+    "hl2": "மோட்டார் வைத்தால் இணைப்பு துண்டிப்பு",
     "slides": [
      {
-      "title": "சிறப்பு வழிபாடு",
+      "title": "என்ன காரணம்?",
       "lines": [
-       "மல்லசமுத்திரம் மோர்பாளையத்தில் வழிபாடு",
-       "தேய்பிறை அஷ்டமியையொட்டி சிறப்பு பூஜைகள்",
-       "மதியம் 12 மணிக்கு மூலவருக்கு அபிஷேகம்"
+       "நகராட்சியின் 33 வார்டுகளுக்கும் காவிரி நீர் விநியோகம்",
+       "பருவமழை குறைந்ததால் கோடையில் தட்டுப்பாடு வர வாய்ப்பு",
+       "குடிநீரை சிக்கனமாக பயன்படுத்த ஆணையர் வேண்டுகோள்"
       ]
      },
      {
-      "title": "முக்கிய நிகழ்வுகள்",
+      "title": "தடை செய்யப்பட்டவை",
       "lines": [
-       "மூலிகைகளால் சிறப்பு அபிஷேகம்",
-       "வண்ண மலர்களால் சுவாமிக்கு அலங்காரம்",
-       "திருமணம் வேண்டி ஜாதகங்கள் வைத்து வழிபாடு"
+       "வாகனங்கள் கழுவ குடிநீரை பயன்படுத்தக் கூடாது",
+       "செடிகளுக்கு நீர் பாய்ச்ச குடிநீரை தவிர்க்க வேண்டும்",
+       "மின் மோட்டார் மூலம் நீர் உறிஞ்சுவதை தவிர்க்கவும்"
       ]
      },
      {
-      "title": "பக்தர்கள் தரிசனம்",
+      "title": "கடுமையான நடவடிக்கை",
       "lines": [
-       "மதியம் 1 மணிக்கு உற்சவர் திருவீதி உலா",
-       "பெண்கள் வெண் பூசணியால் தீபம் ஏற்றி வழிபாடு",
-       "பக்தர்களுக்கு அன்னதானம் வழங்கப்பட்டது"
+       "மோட்டார் பயன்படுத்தினால் குடிநீர் இணைப்பு துண்டிக்கப்படும்",
+       "விதிமீறலில் ஈடுபட்டால் அபராதம் விதிக்கப்படும்",
+       "ஆழ்துளை கிணற்று நீரையும் சிக்கனமாக பயன்படுத்த அறிவுறுத்தல்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "மல்லசமுத்திரம் மோர்பாளையத்தில் பைரவர் கோவிலில் தேய்பிறை அஷ்டமி வழிபாடு நடைபெற்றது. மூலவருக்கு மூலிகை அபிஷேகம் மற்றும் ஆராதனைகள் மதியம் 12 மணிக்கு நடந்தன. மலர் அலங்காரத்தில் சுவாமி அருள்பாலித்தார். திருமணத் தடை நீங்க ஜாதகங்கள் வைத்து பக்தர்கள் வேண்டினர். மதியம் 1 மணிக்கு உற்சவர் திருவீதி உலா நடந்தது. பெண்கள் வெண் பூசணி தீபம் ஏற்றி வழிபட்டனர். மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🙏 மல்லசமுத்திரம் மோர்பாளையம் பைரவர் கோவிலில் தேய்பிறை அஷ்டமி சிறப்பு வழிபாடு\n📍 இடம்: மோர்பாளையம், மல்லசமுத்திரம்\n\n📰 முழு விவரம்:\nமல்லசமுத்திரம் அருகே மோர்பாளையத்தில் உள்ள பழமை வாய்ந்த பைரவநாதமூர்த்தி கோவிலில் தேய்பிறை அஷ்டமி விழா நடந்தது. மூலவருக்கு மதியம் 12 மணிக்கு பல்வேறு மூலிகைகளைக் கொண்டு அபிஷேகம் மற்றும் ஆராதனைகள் செய்யப்பட்டன. வண்ண மலர்களால் அலங்கரிக்கப்பட்ட சுவாமி பக்தர்களுக்கு அருள்பாலித்தார்.\n\nதிருமணம் ஆகாத ஆண், பெண்கள் ஜாதகங்களை மூலவர் பாதத்தில் வைத்து பிரார்த்தனை செய்தனர். மதியம் 1 மணிக்கு உற்சவர் திருவீதி உலா நடைபெற்றது. பெண்கள் வெண் பூசணி தீபம் ஏற்றி வழிபட்டனர். தொடர்ந்து பக்தர்களுக்கு அன்னதானம் வழங்கப்பட்டது. பல்வேறு மாவட்டங்களில் இருந்து வந்த பக்தர்கள் நீண்ட வரிசையில் காத்திருந்து சுவாமி தரிசனம் செய்தனர்.\nSpecial prayers at Bhairavanathamoorthy temple | Namakkal news\n📍 மோர்பாளையம், மல்லசமுத்திரம் | 31 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Namakkal360 #Namakkal #Mallasamudram #BhairavarTemple #நாமக்கல்",
-   "prompts": "The main deity of Bhairavanathamoorthy temple is decorated with colorful flowers and herbal offerings during the Theipirai Ashtami special prayers. The temple is an ancient stone structure with traditional Dravidian architecture located in Morpalayam. Devotees are seen from behind, standing in a long queue inside the temple courtyard, wearing traditional sarees and shirts. The scene is captured at noon under bright, natural sunlight. The camera angle is eye-level, 35mm lens, focusing on the sanctum area. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot of white pumpkin lamps lit by women devotees placed on the stone floor of the temple corridor. The scene highlights the ritualistic offerings made during the Theipirai Ashtami event at the Bhairavanathamoorthy temple. No faces are visible, only the glowing flames of the lamps and the textured stone surface of the temple floor. The lighting is warm and soft, reflecting the afternoon sun. The camera angle is a low-angle close-up, 35mm lens. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nThe Utsavar deity is carried in a procession around the Bhairavanathamoorthy temple premises in Morpalayam. The temple complex features traditional stone pillars and a courtyard filled with a crowd of devotees seen from behind, dressed in colorful traditional attire. The background shows the ancient temple walls and surrounding neem trees typical of the Mallasamudram region. The time is 1:00 PM with bright, clear daylight. The camera is positioned at a wide angle, 35mm, capturing the movement of the procession. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-namakkal/ashtami-worship-at-bhairava-temple/4418050",
-   "published": "2026-12-31T01:53:00+05:30",
-   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
-   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
-   "post_time": "right after your reply, same day",
-   "_area": "R",
-   "_score": 1.8279999999999998,
-   "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261231/320ab9d707e9101e.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261231/da5e813b281a2cc6.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261231/6bdb0e83bb0c0f45.jpg#ai"
-   ]
-  },
-  {
-   "tamil_headline": "நாமக்கல்லில் 12 மாணவர்களுக்கு ரூ.9 லட்சத்திற்கான வைப்புநிதி பத்திரங்களை கலெக்டர் மதுபாலன் வழங்கினார்",
-   "english_headline": "Namakkal Collector distributes Rs 9 lakh fixed deposit bonds to 12 students, honours 30 headmasters and silver medalists",
-   "category": "Education",
-   "location": "நாமக்கல்",
-   "importance": "Medium",
-   "scope": "district",
-   "post_to": "Namakkal 360 (collab: Rasipuram 360)",
-   "slides_spec": {
-    "v": 3,
-    "cat": "கல்வித் துறை",
-    "loc": "நாமக்கல்",
-    "hl1": "நாமக்கல்: 12 மாணவர்களுக்கு வைப்புநிதி",
-    "hl2": "கலெக்டர் மதுபாலன் வழங்கினார்",
-    "slides": [
-     {
-      "title": "ரூ.9 லட்சம் நிதி",
-      "lines": [
-       "நாமக்கல் ஆட்சியர் அலுவலகத்தில் வைப்புநிதி பத்திரம் வழங்கும்",
-       "12 மாணவ, மாணவியருக்கு தலா ரூ.75,000 வீதம் வழங்கல்",
-       "கலெக்டர் மதுபாலன் பத்திரங்களை வழங்கினார்"
-      ]
-     },
-     {
-      "title": "யாருக்கு நிதி?",
-      "lines": [
-       "அரசு மற்றும் அரசு உதவிபெறும் பள்ளி மாணவர்களுக்கு திட்டம்",
-       "வருவாய் ஈட்டும் பெற்றோர் விபத்தில் உயிரிழந்தால் நிதியுதவி",
-       "நிரந்தர முடக்கம் அடைந்த பெற்றோரின் குழந்தைகளுக்கும் உதவி"
-      ]
-     },
-     {
-      "title": "பாராட்டுகள்",
-      "lines": [
-       "சிறப்பாக செயல்பட்ட 10 உயர்நிலை, 10 மேல்நிலைப்பள்ளிகள்",
-       "தூய்மை, பசுமை, மேலாண்மையில் சிறந்த 10 பள்ளிகள்",
-       "தேசிய வாள் சண்டையில் வெள்ளி வென்ற 2 மாணவர்களுக்கு வாழ்த்து"
-      ]
-     }
-    ],
-    "carousel": false
-   },
-   "reel_script": "நாமக்கல்லில் 12 மாணவர்களுக்கு ரூ.9 லட்சத்திற்கான வைப்புநிதி பத்திரங்களை கலெக்டர் மதுபாலன் வழங்கினார். வருவாய் ஈட்டும் பெற்றோர் விபத்தில் இறந்த அல்லது முடக்கம் அடைந்த அரசு பள்ளி மாணவர்களுக்கு தலா ரூ.75,000 வீதம் வழங்கப்பட்டது. உயர்கல்வி வழிகாட்டல், தூய்மை, பள்ளி மேலாண்மையில் சிறப்பாக செயல்பட்ட 30 தலைமையாசிரியர்களுக்கு சான்றிதழ் வழங்கப்பட்டது. வாள் சண்டையில் வெள்ளி வென்ற 2 மாணவர்களுக்கு வாழ்த்து தெரிவிக்கப்பட்டது. உதவி எண்கள் விவரப்பகுதியில் உள்ளன. மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🎓 நாமக்கல்லில் 12 மாணவர்களுக்கு ரூ.9 லட்சத்திற்கான வைப்புநிதி பத்திரங்களை கலெக்டர் மதுபாலன் வழங்கினார்\n📌 பெற்றோர் உயிரிழந்த அல்லது பாதிக்கப்பட்ட அரசுப் பள்ளி மாணவர்களுக்கு நிதி உதவி\n📍 இடம்: நாமக்கல் மாவட்ட ஆட்சியர் அலுவலகம்\n🗓️ நாள்: 31 டிசம்பர் 2026\n🔖 இந்த விவரங்களை Save செய்து வைத்துக்கொள்ளுங்கள்.\n\n📰 முழு விவரம்:\nநாமக்கல் மாவட்டத்தில் பள்ளி கல்வித்துறை சார்பில் அரசு மற்றும் அரசு நிதி உதவி பெறும் பள்ளி மாணவர்களுக்கு நிதியுதவி வழங்கும் திட்டம் செயல்படுத்தப்படுகிறது. 1 முதல் 12-ஆம் வகுப்பு வரை பயிலும் மாணவர்களின் வருவாய் ஈட்டும் பெற்றோர் விபத்தில் இறந்தாலோ அல்லது நிரந்தர முடக்கம் அடைந்தாலோ இந்த உதவி வழங்கப்படுகிறது.\n\nநாமக்கல் ஆட்சியர் அலுவலகத்தில் நடந்த நிகழ்ச்சியில் கலெக்டர் மதுபாலன் தலைமை வகித்து 12 மாணவ, மாணவியருக்கு தலா ரூ.75,000 வீதம் மொத்தம் ரூ.9 லட்சத்திற்கான வைப்புநிதி பத்திரங்களை வழங்கினார்.\nதொடர்ந்து உயர்கல்வி வழிகாட்டலில் சிறப்பாக செயல்பட்ட 10 அரசு உயர்நிலைப்பள்ளிகள், 10 அரசு மேல்நிலைப்பள்ளிகள், தூய்மை, பசுமை பள்ளிகள் திட்டத்தில் சிறப்பாக செயல்பட்ட 8 அரசு பள்ளிகள், பள்ளி மேலாண் குழுவில் சிறப்பாக செயல்பட்ட 2 அரசு பள்ளிகள் என மொத்தம் 30 அரசு பள்ளி தலைமையாசிரியர்களுக்கு பாராட்டுச் சான்றிதழ்கள் வழங்கப்பட்டன. தேசிய அளவிலான வாள் சண்டைப் போட்டியில் வெள்ளிப் பதக்கம் பெற்ற 2 மாணவர்களுக்கு கலெக்டர் வாழ்த்து தெரிவித்தார்.\nமேலும் இந்தியன் ரெட் கிராஸ் சொசைட்டி சார்பில் குழந்தைகள் உதவி எண் 1098, மகளிர் உதவி எண் 181, சிங்கப்பெண் அதிரடிப்படை எண் 1091, மனநல ஆலோசனை எண் 14416, போதைப்பொருள் தடுப்பு எண் 10581, சைபர் கிரைம் 1930, முதியோர் உதவி எண் 14567, மாவட்ட மனநல உதவி எண் 89030-79233 ஆகிய எண்கள் வெளியிடப்பட்டன.\n👤 தலைமை: மாவட்ட ஆட்சியர் மதுபாலன்\nNamakkal Collector distributes Rs 9 lakh deposit bonds to 12 students | Namakkal news\n📍 நாமக்கல், நாமக்கல் மாவட்டம் | 31 டிசம்பர் 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Namakkal360 #Namakkal #NamakkalNews #நாமக்கல் #கல்வி",
-   "prompts": "The Namakkal Collector stands at a wooden podium inside the Collectorate hall, handing over a folder containing a fixed deposit bond to a student who is seen from behind. The setting is a formal government office hall with high ceilings and white walls. The Collector wears a formal shirt and trousers, while the student is dressed in a standard Tamil Nadu government school uniform. Several other officials in formal attire stand in the background, slightly out of focus. The scene is captured in bright, natural daylight streaming through large windows. Shot with a 35mm lens, eye-level angle. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a stack of official fixed deposit bond documents and appreciation certificates resting on a polished wooden table. The documents are crisp and clean, reflecting the official nature of the event. In the background, the blurred silhouettes of school headmasters can be seen waiting to receive their awards. The lighting is soft and even, highlighting the texture of the paper and the official seals. Shot with a 35mm lens, close-up, shallow depth of field. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide-angle shot of the Namakkal Collectorate assembly hall showing the event in progress. The Collector is positioned at the front, with a row of 30 headmasters seated in chairs, viewed from the side and back. The hall features traditional government architecture with pillars and a formal seating arrangement. The atmosphere is professional and orderly, with government officials standing near the stage. The scene is illuminated by bright overhead lights and daylight. Shot with a 35mm lens, wide angle from the back of the room. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-namakkal/school-education-department-issues-deposit-bond-to-12-students-for-rs9-lakh/4418056",
-   "published": "2026-12-31T01:56:00+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
-   "note": "free-model draft gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "குமாரபாளையத்தில் மின் மோட்டார் மூலம் குடிநீர் உறிஞ்சினால் இணைப்பு துண்டிக்கப்படும் என நகராட்சி எச்சரித்துள்ளது. நகராட்சியில் உள்ள 33 வார்டுகளுக்கும் காவிரி ஆற்றில் இருந்து குடிநீர் விநியோகம் செய்யப்படுகிறது. இந்நிலையில், கடந்த ஆண்டு பருவமழை குறைந்ததால் வரும் கோடையில் குடிநீர் தட்டுப்பாடு ஏற்பட வாய்ப்பு உள்ளது. இதனால் குடிநீரை சிக்கனமாக பயன்படுத்துமாறு ஆணையர் கேட்டுக்கொண்டுள்ளார். மேலும், வாகனங்கள் கழுவவும் செடிகளுக்கு ஊற்றவும் குடிநீரை பயன்படுத்தக் கூடாது. இதையடுத்து, மின் மோட்டார் பயன்படுத்தினால் அபராதம் விதிக்கப்படும். ஆழ்துளை கிணற்று நீரையும் சிக்கனமாக பயன்படுத்த அறிவுறுத்தப்பட்டுள்ளது. மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚰 குமாரபாளையத்தில் குடிநீர் தட்டுப்பாடு அபாயம்: மோட்டார் பயன்படுத்தினால் இணைப்பு துண்டிப்பு\n📍 இடம்: குமாரபாளையம் நகராட்சி, நாமக்கல் மாவட்டம்.\nℹ️ மக்கள் கவனத்திற்கு: குடிநீர் சிக்கனம் தேவை. மின் மோட்டார் பயன்படுத்துவதை தவிர்க்கவும்.\n\n📰 முழு விவரம்:\nகுமாரபாளையம் நகராட்சி ஆணையர் குடிநீர் சிக்கனம் குறித்து அறிக்கை வெளியிட்டுள்ளார். நகராட்சிக்கு உட்பட்ட 33 வார்டுகளுக்கும் காவிரி ஆற்றில் இருந்து குடிநீர் விநியோகம் செய்யப்படுகிறது. கடந்த ஆண்டு வடகிழக்கு பருவமழை எதிர்பார்த்த அளவு பெய்யாததால், வரும் கோடை காலத்தில் குடிநீர் தட்டுப்பாடு ஏற்பட வாய்ப்பு உள்ளது. இதனால் பொதுமக்கள் குடிநீரை சிக்கனமாக பயன்படுத்த வேண்டும் என கேட்டுக்கொள்ளப்பட்டுள்ளது.\n\n🚫 நகராட்சி குடிநீரை வாகனங்கள் கழுவவும், செடிகளுக்கு ஊற்றவும் பயன்படுத்தக் கூடாது. மின் மோட்டார் மூலம் நீர் உறிஞ்சுவதை முற்றிலும் தவிர்க்க வேண்டும். மீறினால் குடிநீர் இணைப்பு துண்டிக்கப்பட்டு அபராதம் விதிக்கப்படும். வீடுகளில் உள்ள ஆழ்துளை கிணற்று நீரையும் சிக்கனமாக பயன்படுத்த நகராட்சி அறிவுறுத்தியுள்ளது.\nKumarapalayam water shortage warning | Namakkal news\n📍 Kumarapalayam, Namakkal | 31 December 2026\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Namakkal360 #Namakkal #Kumarapalayam #CivicIssues #நாமக்கல்",
+   "prompts": "A municipal worker in a reflective vest stands near a residential water connection pipe in Kumarapalayam, pointing towards a motor pump setup to warn a resident. The scene is set in a typical residential street with concrete houses and a narrow tar road. The worker is seen from behind, wearing a khaki-colored uniform or municipal vest. An electric motor is attached to the water pipe near the ground. The weather is bright and sunny, typical of a dry Namakkal afternoon. The camera angle is at eye level, 35mm lens, capturing the tension of the municipal warning. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a residential water tap connected to a small electric motor pump installed on a concrete floor. The motor is clearly visible with its wiring, showing the illegal connection to the municipal water line. No faces are visible in the frame. The background shows the dry, red-brown soil typical of the Kumarapalayam region. The lighting is harsh, midday sunlight casting sharp shadows on the ground. The camera is positioned at a low angle, 35mm lens, highlighting the specific object mentioned in the municipal warning. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot of a residential street in Kumarapalayam showing the exterior of several concrete houses with water pipes running along the walls. A municipal official is seen in the distance, walking along the road while holding a notice, with residents standing near their doorways in the background. The scene includes typical Tamil Nadu features like a neem tree and a parked two-wheeler on the side of the narrow road. The lighting is bright, indicating a clear, hot day. The camera is positioned at a wide angle, 35mm lens, capturing the scale of the municipality's jurisdiction and the residential setting. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-namakkal/appeal-for-judicious-use-of-drinking-water/4418059",
+   "published": "2026-12-31T01:58:00+05:30",
+   "verification": "DRAFT (gemini/gemini-3-flash-preview + proofread gemini/gemini-3.1-flash-lite) - fact-check: no problems found",
+   "note": "free-model draft gemini/gemini-3-flash-preview + proofread gemini/gemini-3.1-flash-lite, 1 attempt(s), 0 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
-   "_score": 3.4960000000000004,
+   "_score": 2.588,
    "images": [
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261231/d8b16d9bcc0c2813.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261231/ad6988732119171e.jpg#ai",
-    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261231/9265ee439c11040f.jpg#ai"
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261231/5652db8a7b5827eb.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261231/41ad752fb23aea7d.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20261231/9680596e5fd11ba9.jpg#ai"
    ]
   }
  ]
