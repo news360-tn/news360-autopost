@@ -167,12 +167,12 @@ DAILY_FROM, DAILY_TO = 40, 12 * 60      # owner 12 Dec: the daily posted-news su
 
 
 def evening_due(now, runs_, state):
-    """owner 31 Dec: the 5 PM mails (evening.yml): 17:00-20:00 IST when a page's mail of today is not sent and no run is busy or started in the last 15 min.
+    """owner 31 Dec: the 4 PM mails (evening.yml): 16:00-20:00 IST when a page's mail of today is not sent and no run is busy or started in the last 15 min.
     runs_ None (this repository has no evening.yml): never"""
     if runs_ is None:
         return False
     ist = now.astimezone(IST)
-    return 17 <= ist.hour < 20 and (state or {}).get("namakkal") != ist.strftime("%Y-%m-%d") and not busy(runs_, now, 15)
+    return 16 <= ist.hour < 20 and (state or {}).get("namakkal") != ist.strftime("%Y-%m-%d") and not busy(runs_, now, 15)
 
 
 def daily_report_due(now, rep_runs, sent_day):
@@ -225,15 +225,6 @@ def autofix_due(now, af_runs):
     ist = now.astimezone(IST)
     hm = ist.hour * 60 + ist.minute
     return AF_FROM <= hm < AF_TO and not busy(af_runs, now, AF_EVERY)
-
-
-DASH_EVERY = 60
-
-
-def dashboard_due(now, dash_runs):
-    """owner 23 Dec: the backend's hourly numbers (dashboard.yml, only in news360) - GitHub started it only 3 times a day, so "today" was
-    up to 8 hours old. True when no run is queued / running or started in the last 60 minutes, at any hour; the run takes about a minute"""
-    return dash_runs is not None and not busy(dash_runs, now, DASH_EVERY)
 
 
 def writer_due(now, wr_runs, waiting):
@@ -319,8 +310,6 @@ def main():
         todo.append("lowcar.yml")
     if autofix_due(now, runs("autofix.yml")):      # owner 13 Dec: held news are fixed every 40 min, not when GitHub's timer fires
         todo.append("autofix.yml")
-    if dashboard_due(now, runs("dashboard.yml")):
-        todo.append("dashboard.yml")
     if round_wf == "research_free.yml":      # this page has no picker: its writer takes the queue
         try:
             waiting = len(json.loads(raw("research_free/archive/queue.json") or "[]"))
@@ -336,7 +325,7 @@ def main():
             sent_day = ""
         if daily_report_due(now, rep_runs, sent_day):
             todo.append("posted_report.yml day")
-    ev_runs = runs("evening.yml")      # owner 31 Dec: the 5 PM mail of each page; only news360 has it (None elsewhere)
+    ev_runs = runs("evening.yml")      # owner 31 Dec: the 4 PM mail of each page; only news360 has it (None elsewhere)
     try:
         ev_state = json.loads(raw("poster/evening_state.json") or "{}")
     except ValueError:
@@ -369,8 +358,6 @@ def main():
         elif wf == "lowcar.yml":
             start(wf, "dry=0")
         elif wf == "autofix.yml":
-            start(wf)
-        elif wf == "dashboard.yml":
             start(wf)
         elif wf == "evening.yml":
             start(wf)

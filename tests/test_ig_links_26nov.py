@@ -1,4 +1,4 @@
-"""owner 26 Nov: the insights job keeps each Instagram post's own link (permalink) so the team dashboard can open the post."""
+"""owner 26 Nov: the insights job keeps each Instagram post's own link (permalink)."""
 import sys
 import unittest
 from pathlib import Path

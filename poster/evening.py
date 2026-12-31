@@ -1,7 +1,8 @@
-"""owner 31 Dec: every day at 5 PM one e-mail for EACH page (its own mail, never all together):
-  1. what was posted automatically since yesterday 5 PM (time, headline, link)
+"""owner 31 Dec: every day at 4 PM (in the mailbox by 4:15) one e-mail for EACH page (its own mail, never all together):
+  1. what was posted automatically since yesterday 4 PM (time, headline, link)
   2. what waits in the automatic queue (the owner does not make these)
-  3. what was found but NOT posted, by category, each with its paper and link
+  3. what was found but NOT posted, the news most likely to go far first (the score learned from the posts of all 7 pages), each with its category, paper and link
+  4. a video or poster that was made but did not go out (the day's 15 were full): its download link, caption and first comment, so that the owner posts it as it is
   and a document (.md) with the same list and a prompt: the owner gives it to his own AI tool, names the numbers he wants, and gets poster pages, a
   caption and a first comment made with this page's own design and rules (poster/make_by_hand.py). He posts them himself.
 It reads only the public files of the 7 repositories: poster/posted, research_free/archive/day_list.json and the month's archive. A page Instagram
@@ -26,7 +27,9 @@ import posted_report as pr  # noqa: E402
 
 IST, E = pr.IST, html.escape
 STATE = HERE / "evening_state.json"
-HOUR = 17
+HOUR = 16
+TOP = 10      # the first ones of the list, marked in the mail
+DAY_MAX = 15      # news a day on a page (news_poster.day_max of every page)
 NEW_PAGES = {"madurai": "Madurai 360", "ranipet": "Ranipet 360", "kallakurichi": "Kallakurichi 360", "news360tn": "news360.tn"}
 LABEL = {**pr.LABEL, **NEW_PAGES}
 PAGES = [(repo, p) for repo, ps in pr.REPOS for p in ps] + [("trichy360-autopost", p) for p in NEW_PAGES]
@@ -62,9 +65,22 @@ def _json(repo, path, empty):
 def topic(title):
     try:
         import learned
-        return learned.topic(title)
+        k = learned.topic(title)
+        return "accident" if k == "other" and re.search(r"accident|விபத்", title, re.I) else k      # a headline that says it in English
     except Exception:
         return "other"
+
+
+def score(title):
+    """how far this news is likely to go: the same score the automatic pick uses; a suicide news (never posted) comes last"""
+    if SUICIDE.search(title):
+        return -99.0
+    try:
+        import learned
+        s = learned.pick_score(title)[0]
+        return -9.0 if s is None else float(s)
+    except Exception:
+        return -9.0
 
 
 def care(title):
@@ -107,8 +123,71 @@ def filed_rows(repo, since, until):
     return out
 
 
+def _made(url):
+    """when a stored file was made: from its address (Cloudinary: /v<seconds>/, R2: /YYYYMMDD/)"""
+    m = re.search(r"/v(\d{10})/", str(url or ""))
+    if m:
+        return datetime.fromtimestamp(int(m.group(1)), timezone.utc)
+    m = re.search(r"/(20\d{6})/", str(url or ""))
+    return datetime.strptime(m.group(1), "%Y%m%d").replace(hour=12, tzinfo=IST) if m else None
+
+
+def _alive(url):
+    import requests
+    try:
+        return requests.head(url, timeout=20, allow_redirects=True).status_code == 200
+    except Exception:
+        return False
+
+
+def made_not_posted(repo, page, since, until, filed):
+    """[{t, u, files, caption}] - videos / posters made in the window (poster/prebuilt/RN-<n>.json holds their address) that no post has used; never raises"""
+    try:
+        main = next(ps[0] for r, ps in pr.REPOS if r == repo)
+        tail = "" if page == main else f"_{page}"
+        names = [str(x.get("path")) for x in (pr.api(f"repos/{pr.OWNER}/{repo}/git/trees/main:poster/prebuilt") or {}).get("tree") or []]
+        used = {m.group(1) for x in (pr.api(f"repos/{pr.OWNER}/{repo}/git/trees/main:poster/posted") or {}).get("tree") or [] for m in [re.search(rf"-{page}-RN-(\d+)", str(x.get("path")))] if m}      # the tree: a folder listing stops at 1,000 files
+        nums = sorted((int(m.group(1)) for n in names for m in [re.fullmatch(rf"RN-(\d+){tail}\.json", n)] if m), reverse=True)
+        out = []
+        for n in nums[:40]:
+            if str(n) in used:
+                continue
+            d = _json(repo, f"poster/prebuilt/RN-{n}{tail}.json", {})
+            pages = d.get("carousel") if isinstance(d.get("carousel"), list) else []
+            files = [str(u) for u in [d.get("reel"), *pages] if str(u or "").startswith("http")]
+            at = _made(files[0]) if files else None
+            if not at or not since - timedelta(hours=12) <= at < until + timedelta(hours=12) or not _alive(files[0]):
+                continue
+            cap = str(d.get("caption") or "").strip()
+            head = re.sub(r"^[^\w\u0B80-\u0BFF]+", "", cap.split("\n")[0]).strip()
+            link = next((u for u, h in filed if same(head, h)), "")
+            if head:
+                out.append({"t": head, "u": link, "files": files, "video": bool(d.get("reel")), "caption": cap, "at": at.isoformat()})
+        return out
+    except Exception as e:
+        pr.log(page, "made but not posted: not read -", str(e)[:120])
+        return []
+
+
+def paper(name):
+    """"dinamalar.com" -> "தினமலர்" (the list of post.py); any other name stays"""
+    import ast
+    src = (HERE / "post.py").read_text(encoding="utf-8")
+    m = re.search(r"^SOURCE_NAMES = (\[.*?\n?\])$", src, re.M | re.S)
+    return next((ta for dom, ta in (ast.literal_eval(m.group(1)) if m else []) if dom in str(name or "").lower()), str(name or ""))
+
+
+def first_comment(v):
+    """the first comment for a post the owner makes by hand: the same lines as the automatic one, with the number that lets a LINK comment find its news"""
+    import daylist
+    src = (HERE / "post.py").read_text(encoding="utf-8")
+    line = lambda k: next(iter(re.findall(rf'^{k} = "(.*?)"', src, re.M)), "")      # noqa: E731
+    paper = f"📰 {v['s']} இணையதளச் செய்தியின் அடிப்படையில் இந்த நியூஸ் உருவாக்கப்பட்டது." if v.get("s") else ""
+    return "\n\n".join(x for x in (paper, line("LINK_LINE") if v.get("u") else "", line("FIX_LINE"), f"Ref: {daylist.key_of(v['u'])[:8]}" if v.get("u") else "") if x)
+
+
 def day_of(repo, page, since, until):
-    """{posted, waiting, left} of one page"""
+    """{posted, waiting, left, ready} of one page"""
     if page in NEW_PAGES:
         st = _json(repo, f"poster/pcpages_state/{page}.json", {})
         posted = [dict(at=r.get("at"), headline=r.get("headline"), link=r.get("ig") or r.get("fb"), source=r.get("source")) for r in (st.get("posted") or []) + (st.get("news") or [])
@@ -128,15 +207,29 @@ def day_of(repo, page, since, until):
             continue
         if any(same(v["t"], x["t"]) for x in left):      # the same news from a second paper
             continue
-        if code(v["u"]) in filed_codes:
-            waiting.append(v)
-        else:
-            left.append(dict(v, topic=topic(v["t"]), care=care(v["t"])))
-    order = list(TOPIC)
-    left.sort(key=lambda v: (order.index(v["topic"]) if v["topic"] in order else 99, str(v.get("at"))))
+        written = code(v["u"]) in filed_codes
+        (waiting if written else left).append(dict(v, topic=topic(v["t"]), care=care(v["t"]), score=score(v["t"]), written=written))
+    # the automatic posting still has this many places today: the best written news go there, the other written ones are in the list too (a news the
+    # owner posts by hand is not posted a second time: post.ig_duplicate reads the page)
+    day = until.astimezone(IST).date()
+    free = max(0, DAY_MAX - sum(1 for r in posted if (_time(r.get("at")) or since).astimezone(IST).date() == day))
+    waiting.sort(key=lambda v: (-v["score"], str(v.get("at"))))
+    waiting, more = waiting[:free], waiting[free:]
+    left += [v for v in more if not any(same(v["t"], x["t"]) for x in left)]
+    ready = []
+    for v in made_not_posted(repo, page, since, until, filed) if page not in NEW_PAGES else []:
+        if any(same(v["t"], x) for x in heads) or any(same(v["t"], w["t"]) or (v["u"] and code(v["u"]) == code(w["u"])) for w in waiting):
+            continue      # posted, or it goes out by itself today
+        row = next((x for x in left if same(v["t"], x["t"]) or (v["u"] and code(v["u"]) == code(x["u"]))), None)
+        ready.append(dict(row or dict(topic=topic(v["t"]), care=care(v["t"]), score=score(v["t"]), s=""), **{k: v[k] for k in ("t", "files", "video", "caption")}, u=v["u"] or (row or {}).get("u", "")))
+        left = [x for x in left if x is not row]
+    ready.sort(key=lambda v: -v["score"])
+    for v in left + ready:
+        v["s"] = paper(v.get("s"))
+    left.sort(key=lambda v: (-v["score"], str(v.get("at"))))      # owner 31 Dec, evening: in the order of priority, the category beside each
     for i, v in enumerate(left, 1):
         v["no"] = i
-    return dict(posted=posted, waiting=waiting, left=left)
+    return dict(posted=posted, waiting=waiting, left=left, ready=ready)
 
 
 PROMPT = """நான் {label} Instagram page நடத்துகிறேன். கீழே உள்ள பட்டியலில் இருந்து இந்த எண் news-க்கு poster pages செய்து கொடு: ____ (எண்களை இங்கே எழுதவும்)
@@ -157,53 +250,91 @@ Work in ~/Music/Workspace/Personal/{repo}. Never commit, push or post anything: 
    A problem it names: correct the text and run it again. Never switch a check off.
 5. Look at every page picture (a cut word, a wrong number, an empty page) and show me the folder.
 
-நான் post செய்யும்போது: AI label ON; கடைசி post-க்குப் பின் 1 மணி நேரம் கழித்து; caption.txt-ஐ caption-ஆக, first_comment.txt-ஐ முதல் comment-ஆக."""
+நான் post செய்யும்போது: AI label ON; கடைசி post-க்குப் பின் 45 நிமிடம் கழித்து; caption.txt-ஐ caption-ஆக, first_comment.txt-ஐ முதல் comment-ஆக (கடைசி வரி 'Ref'-ஐ எடுக்க வேண்டாம்: LINK கேட்பவருக்கு link அனுப்ப அது வேண்டும்)."""
 
 
 def document(page, repo, d, until):
     day = until.astimezone(IST)
-    lines = [f"# {LABEL[page]}: நானே போடும் news ({day:%d-%m-%Y}, மாலை 5 மணி)", "", "## Prompt (இதை முழுவதும் copy செய்து, எண்களை எழுதி அனுப்பவும்)", "", "```text",
+    lines = [f"# {LABEL[page]}: நானே போடும் news ({day:%d-%m-%Y}, மாலை 4 மணி)", "", "## Prompt (இதை முழுவதும் copy செய்து, எண்களை எழுதி அனுப்பவும்)", "", "```text",
              PROMPT.format(label=LABEL[page], repo=repo, page=page, day=f"{day:%Y-%m-%d}"), "```", "", f"## Post ஆகாத news ({len(d['left'])})"]
-    last = None
+    lines += ["", "அதிகம் போகும் வாய்ப்பு உள்ளது முதலில்.", ""]
     for v in d["left"]:
-        if v["topic"] != last:
-            last = v["topic"]
-            lines += ["", f"### {TOPIC.get(last, last)}", ""]
-        lines.append(f"{v['no']}. {v['t']}" + (f"\n   - ⚠️ {v['care']}" if v["care"] else "") + f"\n   - {v.get('s') or 'Source'}: {v['u']}")
+        lines.append(f"{v['no']}. [{TOPIC.get(v['topic'], v['topic'])}] {v['t']}" + (f"\n   - ⚠️ {v['care']}" if v["care"] else "") + f"\n   - {v.get('s') or 'Source'}: {v['u']}")
     return "\n".join(lines) + "\n"
 
 
+RED, GREY = "#D7191F", "#5a6270"
+
+
+def _chip(v):
+    hot = v["topic"] in ("crime", "accident")
+    return (f"<span style='background:{'#fde7e9' if hot else '#e8f0fe'};color:{'#b3141a' if hot else '#1a4fa3'};border-radius:4px;padding:2px 7px;font-size:12px'>"
+            f"{E(TOPIC.get(v['topic'], v['topic']))}</span>")
+
+
+def _button(label, url, color=RED):
+    return f"<a href='{E(url)}' style='display:inline-block;background:{color};color:#fff;text-decoration:none;border-radius:6px;padding:7px 14px;font-size:14px;margin:6px 8px 0 0'>{E(label)}</a>"
+
+
+def _part(title, note, rows):
+    return (f"<tr><td style='padding:22px 20px 0'><div style='font-size:18px;font-weight:bold'>{title}</div>"
+            + (f"<div style='font-size:13px;color:{GREY};margin-top:2px'>{note}</div>" if note else "")
+            + f"<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='margin-top:8px'>{''.join(rows)}</table></td></tr>")
+
+
+def _row(no, body):
+    return (f"<tr><td width='30' valign='top' style='padding:10px 0;border-top:1px solid #e8eaee;color:{GREY};font-size:14px'>{no}</td>"
+            f"<td valign='top' style='padding:10px 0;border-top:1px solid #e8eaee;font-size:15px;line-height:1.5'>{body}</td></tr>")
+
+
 def email(page, d, until):
-    day, n, m = until.astimezone(IST), len(d["posted"]), len(d["left"])
-    subject = f"[{LABEL[page]}] {day:%d %b} 5 PM: {n} posted, {m} not posted"
-    text = [subject, "", f"நேற்று மாலை 5 முதல் இன்று மாலை 5 வரை. Post ஆனவை {n}, வரிசையில் {len(d['waiting'])}, post ஆகாதவை {m}.", "", "POST ஆனவை"]
-    h = [f"<div style='font-family:Arial,sans-serif;font-size:15px;line-height:1.5'><h2 style='margin:0'>{E(LABEL[page])}</h2>"
-         f"<p>நேற்று மாலை 5 முதல் இன்று மாலை 5 வரை: <b>{n}</b> post ஆனது, <b>{len(d['waiting'])}</b> வரிசையில், <b>{m}</b> post ஆகவில்லை.</p><h3>✅ Post ஆனவை ({n})</h3><ol>"]
-    for r in d["posted"]:
-        t = pr.ist_time(r.get("at") or "")
-        text.append(f"  {t}  {r.get('headline') or r.get('story')}  {r.get('link') or ''}")
-        h.append(f"<li>{E(t)} - {E(str(r.get('headline') or r.get('story') or ''))}" + (f" - <a href='{E(r['link'])}'>Instagram</a>" if r.get("link") else "") + "</li>")
-    h.append("</ol>")
-    if d["waiting"]:
-        text += ["", "வரிசையில் (தானாக post ஆகும், நீங்கள் செய்ய வேண்டாம்)"] + [f"  {v['t']}" for v in d["waiting"]]
-        h.append(f"<h3>🕒 வரிசையில் ({len(d['waiting'])}): தானாக post ஆகும், நீங்கள் செய்ய வேண்டாம்</h3><ul>" + "".join(f"<li>{E(v['t'])}</li>" for v in d["waiting"]) + "</ul>")
-    text += ["", "POST ஆகாதவை"]
-    h.append(f"<h3>📝 Post ஆகாதவை ({m})</h3>")
-    last = None
+    """(subject, plain text, html): what the owner can do comes first (ready to post, then the list by priority), what is done comes last"""
+    day, n, m, w, k = until.astimezone(IST), len(d["posted"]), len(d["left"]), len(d["waiting"]), len(d["ready"])
+    subject = f"[{LABEL[page]}] {day:%d %b} 4 PM: {n} posted, {m} not posted" + (f", {k} ready to download" if k else "")
+    text = [subject, "", f"நேற்று மாலை 4 முதல் இன்று மாலை 4 வரை. Post ஆனவை {n}, தானாக போகும் {w}, ரெடி {k}, post ஆகாதவை {m}."]
+    box = lambda num, name, col: (f"<td width='25%' align='center' style='padding:12px 4px;border:1px solid #e8eaee'><div style='font-size:24px;font-weight:bold;color:{col}'>{num}</div>"      # noqa: E731
+                                  f"<div style='font-size:12px;color:{GREY}'>{name}</div></td>")
+    h = [f"<div style='background:#f4f5f7;padding:12px 0'><table role='presentation' align='center' width='100%' cellpadding='0' cellspacing='0' style='max-width:640px;margin:0 auto;background:#fff;"
+         f"color:#15181d;font-family:Arial,\"Noto Sans Tamil\",sans-serif'><tr><td style='background:{RED};color:#fff;padding:16px 20px'><div style='font-size:22px;font-weight:bold'>{E(LABEL[page])}</div>"
+         f"<div style='font-size:14px'>{day:%d-%m-%Y}: நேற்று மாலை 4 முதல் இன்று மாலை 4 வரை</div></td></tr><tr><td style='padding:16px 20px 0'>"
+         f"<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='border-collapse:collapse'><tr>{box(n, 'Post ஆனது', '#1c7c3c')}{box(w, 'தானாக போகும்', '#1a4fa3')}"
+         f"{box(k, 'ரெடி, post ஆகல', RED)}{box(m, 'Post ஆகாதது', '#b26a00')}</tr></table></td></tr>"]
+    if k:
+        text += ["", "ரெடி: DOWNLOAD செய்து அப்படியே போடலாம்"]
+        rows = []
+        for i, v in enumerate(d["ready"], 1):
+            names = ["Video"] if v["video"] and len(v["files"]) == 1 else [("Video" if v["video"] and not x else f"Page {x + (0 if v['video'] else 1)}") for x in range(len(v["files"]))]
+            com = first_comment(v)
+            text += [f"  {i}. [{TOPIC.get(v['topic'], v['topic'])}] {v['t']}"] + [f"     {a}: {u}" for a, u in zip(names, v["files"])] + ["     --- Caption ---", v["caption"], "     --- First comment ---", com, ""]
+            pre = "white-space:pre-wrap;background:#f6f7f9;border-radius:6px;padding:10px;margin-top:4px;font-size:13px"
+            rows.append(_row(i, f"{_chip(v)} <b>{E(v['t'])}</b><br>" + "".join(_button(f"⬇ {a} download", u) for a, u in zip(names, v["files"]))
+                             + f"<div style='font-size:13px;color:{GREY};margin-top:10px'>Caption (copy)</div><div style='{pre}'>{E(v['caption'])}</div>"
+                             + f"<div style='font-size:13px;color:{GREY};margin-top:10px'>First comment (copy)</div><div style='{pre}'>{E(com)}</div>"
+                             + (f"<div style='color:#c62828;font-size:13px;margin-top:6px'>⚠️ {E(v['care'])}</div>" if v["care"] else "")))
+        h.append(_part("🎬 ரெடி: download செய்து அப்படியே போடலாம்", "இன்றைய 15 முடிந்ததால் தானாக போகாது. AI label ON; கடைசி post-க்குப் பின் 45 நிமிடம். Download link 2 நாள் மட்டும் இருக்கும்.", rows))
+    text += ["", "POST ஆகாதவை (அதிகம் போகும் வாய்ப்பு உள்ளது முதலில்)"]
+    rows = []
     for v in d["left"]:
-        if v["topic"] != last:
-            last = v["topic"]
-            text.append(f" {TOPIC.get(last, last)}")
-            h.append(f"<h4 style='margin:14px 0 4px'>{E(TOPIC.get(last, last))}</h4>")
-        text.append(f"  {v['no']}. {v['t']}{' (' + v['care'] + ')' if v['care'] else ''}  {v.get('s') or ''} {v['u']}")
-        h.append(f"<p style='margin:4px 0'>{v['no']}. {E(v['t'])} - <a href='{E(v['u'])}'>{E(v.get('s') or 'Source')}</a>"
-                 + (f"<br><span style='color:#c62828;font-size:13px'>⚠️ {E(v['care'])}</span>" if v["care"] else "") + "</p>")
-    h.append("<p style='color:#555'>இணைப்பில் உள்ள document-ல் prompt இருக்கு: அதை copy செய்து, வேண்டிய எண்களை எழுதினால் poster pages, caption, முதல் comment கிடைக்கும்.</p></div>")
+        hot = "🔥 " if v["no"] <= TOP and v["score"] > -9 else ""
+        text.append(f"  {v['no']}. {hot}[{TOPIC.get(v['topic'], v['topic'])}] {v['t']}{' (' + v['care'] + ')' if v['care'] else ''}  {v.get('s') or ''} {v['u']}")
+        rows.append(_row(v["no"], f"{hot}{_chip(v)} {E(v['t'])}<br><a href='{E(v['u'])}' style='font-size:14px;color:#1a4fa3'>{E(v.get('s') or 'Source')} - news link</a>"
+                         + (f"<div style='color:#c62828;font-size:13px'>⚠️ {E(v['care'])}</div>" if v["care"] else "")))
+    h.append(_part(f"📝 Post ஆகாதவை ({m})", f"அதிகம் போகும் வாய்ப்பு உள்ளது முதலில். 🔥 = முதல் {TOP}. Poster செய்ய: இணைப்பில் உள்ள document-ல் prompt இருக்கு, அதை copy செய்து வேண்டிய எண்களை எழுதுங்கள்.", rows))
+    if w:
+        text += ["", "தானாக போகும் (நீங்கள் செய்ய வேண்டாம்)"] + [f"  {v['t']}" for v in d["waiting"]]
+        h.append(_part(f"🕒 தானாக போகும் ({w})", "நீங்கள் செய்ய வேண்டாம்.", [_row(i, E(v["t"])) for i, v in enumerate(d["waiting"], 1)]))
+    text += ["", "POST ஆனவை"]
+    rows = []
+    for i, r in enumerate(d["posted"], 1):
+        at, head = pr.ist_time(r.get("at") or ""), str(r.get("headline") or r.get("story") or "")
+        text.append(f"  {at}  {head}  {r.get('link') or ''}")
+        rows.append(_row(i, f"<span style='color:{GREY};font-size:13px'>{E(at)}</span> {E(head)}" + (f" <a href='{E(r['link'])}' style='color:#1a4fa3'>Instagram</a>" if r.get("link") else "")))
+    h.append(_part(f"✅ Post ஆனவை ({n})", "", rows) + "<tr><td style='padding:20px'></td></tr></table></div>")
     return subject, "\n".join(text), "".join(h)
 
 
 def window(now):
-    """(yesterday 5 PM, today 5 PM) IST for a run after 5 PM; a run before 5 PM: until now"""
+    """(yesterday 4 PM, today 4 PM) IST for a run after 4 PM; a run before 4 PM: until now"""
     end = now.astimezone(IST).replace(hour=HOUR, minute=0, second=0, microsecond=0)
     if now < end:
         return end - timedelta(days=1), now
@@ -248,13 +379,13 @@ def main(argv):
                 return 1
             promo.hub_post("digest", {"subject": subject, "text": text, "html": body, "attachment": {
                 "name": f"{page}_{today}.md", "type": "text/markdown", "data": base64.b64encode(doc.encode("utf-8")).decode()}})
-            if now.astimezone(IST).hour >= HOUR:      # a mail started by hand earlier does not replace the 5 PM one
+            if now.astimezone(IST).hour >= HOUR:      # a mail started by hand earlier does not replace the 4 PM one
                 st[page] = today
             STATE.write_text(json.dumps(st, indent=1, sort_keys=True), encoding="utf-8")
             pr.log("sent:", subject)
         except Exception as e:      # one page never stops the other mails
             failed = 1
-            print(f"::error title=5 PM mail::{page}: {type(e).__name__}: {str(e)[:200]}", flush=True)
+            print(f"::error title=4 PM mail::{page}: {type(e).__name__}: {str(e)[:200]}", flush=True)
     return failed
 
 

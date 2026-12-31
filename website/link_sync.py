@@ -7,7 +7,7 @@ READ-ONLY towards posting: it only reads the records the pages already keep in t
 and sends  [{"id": "<website story id>", "fb_url": ..., "yt_url": ...}]  to the website's protected /api/links door
 (WEBSITE_INGEST_KEY, the same secret the pages already use to send news). The website changes only those two columns.
 The Instagram link is sent with the story itself, so it is not handled here.
-A problem here never turns the run red and never touches posting: it logs and exits 0.   python dashboard/link_sync.py [--days 3] [--dry]
+A problem here never turns the run red and never touches posting: it logs and exits 0.   python website/link_sync.py [--days 3] [--dry]
 Never prints a key."""
 import os
 import re
@@ -20,7 +20,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import dash_collect as dc      # noqa: E402  (raw / listing helpers and the repo list)
+import repos as dc      # noqa: E402  (raw / listing helpers)
 
 URL = (os.environ.get("WEBSITE_URL") or "https://www.namakkal360.workers.dev").rstrip("/")
 # website story id = <district code>-<story id>; Namakkal (the first site) has no code (website geo.ts rowId)

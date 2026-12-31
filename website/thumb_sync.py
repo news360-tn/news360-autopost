@@ -5,7 +5,7 @@ its picture the next day. This job runs every 2 hours: it asks the website which
 downloads their pictures while the links still work, makes each one small (720 px WebP, about 40 KB) and sends it to the website's
 protected /api/thumbs door (WEBSITE_INGEST_KEY, the secret the pages already use). Free: nothing is generated, only resized.
 
-READ-ONLY towards posting; never turns the run red; never prints a key.      python dashboard/thumb_sync.py [--max 40] [--dry]"""
+READ-ONLY towards posting; never turns the run red; never prints a key.      python website/thumb_sync.py [--max 40] [--dry]"""
 import base64
 import io
 import os

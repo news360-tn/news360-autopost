@@ -27,6 +27,6 @@ jobs:
       - run: pip install -q requests==2.32.5 pillow
       - env:
           IN_DAYS: ${{ github.event.inputs.days || '3' }}
-        run: python dashboard/link_sync.py --days "$IN_DAYS"
+        run: python website/link_sync.py --days "$IN_DAYS"
       # owner 26 Nov: the website keeps its own small copy of each story's pictures (the R2 links are deleted after 24 hours)
-      - run: python dashboard/thumb_sync.py
+      - run: python website/thumb_sync.py

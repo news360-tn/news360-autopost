@@ -1,6 +1,6 @@
 """owner 14 Dec: Promo Hub (apps_script_hub/PromoHub.gs) - action=file only for a promotion's own picture, the page repos can never
 set "approved", only the owner's own reply approves, ?setup=1 only for the owner and never an HtmlService page, key compared in
-constant time (body or URL). Posting timer (apps_script_timer/Timer.gs) - backend_news.yml started every 30 minutes on every repo.
+constant time (body or URL). Posting timer (apps_script_timer/Timer.gs) - it starts post.yml and nothing else (owner 31 Dec: the News360 Backend is gone).
 Runs the real .gs files in node with stand-ins for Google."""
 import json
 import shutil
@@ -81,27 +81,18 @@ const ctx = {
 };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(process.argv[1], 'utf8'), ctx);
-const backend = () => calls.filter(r => r.method === 'post' && /backend_news\.yml\/dispatches$/.test(r.url));
+const other = () => calls.filter(r => r.method === 'post' && !/post\.yml\/dispatches$/.test(r.url));
 const posts = () => calls.filter(r => r.method === 'post' && /post\.yml\/dispatches$/.test(r.url));
 const out = {};
 const t0 = Date.UTC(2026, 11, 14, 5, 0);      // 10:30 IST
 ctx.tick_(new Date(t0));
-out.first = {backend: backend().length, post: posts().length, body: JSON.parse(backend()[0].payload), url: backend()[0].url};
+out.first = {other: other().length, post: posts().length};
 calls = [];
-ctx.tick_(new Date(t0 + 5 * 60000));
-out.after5 = {backend: backend().length, post: posts().length};
-calls = [];
-for (let m = 10; m <= 25; m += 5) ctx.tick_(new Date(t0 + m * 60000));
-out.upto25 = backend().length;
-calls = [];
-ctx.tick_(new Date(t0 + 30 * 60000));
-out.at30 = backend().length;
-props.ROLE = 'backup'; calls = []; props.BACKEND_LAST = '0';
-ctx.tick_(new Date(t0 + 90 * 60000));
-out.backup = backend().length;
-delete props.ROLE; props.TIMER_OFF = '1'; calls = []; props.BACKEND_LAST = '0';
+for (let m = 5; m <= 60; m += 5) ctx.tick_(new Date(t0 + m * 60000));
+out.hour = {other: other().length, post: posts().length};
+props.TIMER_OFF = '1'; calls = [];
 ctx.tick_(new Date(t0 + 120 * 60000));
-out.off = backend().length;
+out.off = calls.length;
 process.stdout.write(JSON.stringify(out));
 """
 
@@ -146,23 +137,16 @@ class PromoHub(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")
-class TimerBackendNews(unittest.TestCase):
+class TimerStartsOnlyThePosting(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.o = run(TIMER_HARNESS, TIMER)
 
-    def test_backend_news_every_30_minutes_on_every_repo(self):
-        self.assertEqual(7, self.o["first"]["backend"])
-        self.assertEqual(7, self.o["first"]["post"])      # the posting runs are unchanged
-        self.assertEqual({"ref": "main"}, self.o["first"]["body"])
-        self.assertIn("/actions/workflows/backend_news.yml/dispatches", self.o["first"]["url"])
-        self.assertEqual(0, self.o["after5"]["backend"])
-        self.assertEqual(7, self.o["after5"]["post"])
-        self.assertEqual(0, self.o["upto25"])
-        self.assertEqual(7, self.o["at30"])
+    def test_only_post_yml_on_every_repo(self):
+        self.assertEqual({"other": 0, "post": 7}, self.o["first"])
+        self.assertEqual({"other": 0, "post": 7 * 12}, self.o["hour"])
 
-    def test_not_from_the_backup_or_when_off(self):
-        self.assertEqual(0, self.o["backup"])
+    def test_off(self):
         self.assertEqual(0, self.o["off"])
 
 
