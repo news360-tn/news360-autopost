@@ -63,6 +63,8 @@ CATEGORY GUIDE: accident = the vehicles after the crash on that road, police and
  school or exam = students in Tamil Nadu school uniform from behind; temple festival = the temple gopuram, chariot, devotees;
  seized goods (liquor, gutka, ganja, sand) = the goods laid out on a table or a lorry with police in khaki behind; civic problem = the problem
  itself (garbage heap, pothole with rain water, overflowing drain, broken street light, people waiting with water pots, workers fixing it).
+CRIME, ACCIDENT, DEATH (31 Dec): never the event happening (no attack, theft, crash, chase or arrest being acted), never the victim or the accused - only the
+ place or an object AFTER it.
 NEVER: readable text, letters, numbers, signboards, logos, brand or company names, product labels, watermarks, a recognisable face of any real person or politician, blood, injuries,
  dead bodies, weapons pointed at people, collages or split frames. People only from behind, far away or slightly blurred.
 Return ONLY JSON: {"facts": "...", "scenes": ["cover scene", "detail scene", "wide scene"]}"""
@@ -75,6 +77,37 @@ IMG_TEMPLATE = ("{scene} "
                 "no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple "
                 "(road, wall, ground, sky).")      # owner 11 Dec: Kovai Minnal's realistic news-photo style - the 6 Dec stock look (palm trees,
 #  TNSTC buses, warm saturated colours, a named board) looked dull and the same in every reel; same scene, same free service, compared side by side
+
+# 31 Dec (India's IT rules of Feb 2026, the Press Council's norms, Meta's AI rule): a made picture must never look like a photo of a real crime, accident or
+# death. Sensitive news gets a picture that is clearly DRAWN and shows the place or a thing after the event, never the event itself.
+ART_TEMPLATE = ("Hand-painted editorial illustration with visible brush strokes, clearly a drawing. {scene} "
+                "Painted news illustration set in Tamil Nadu, India: strong simple shapes, bold rich colours, dramatic but respectful light. The painting "
+                "fills the whole tall 9:16 picture from edge to edge (no border, no paper margin, no panels), the main subject large in the centre. Only the place or an object after the event - no attack, no theft, "
+                "no crash happening, no victim, no accused person, no blood. No text, no letters, no numbers, no signboards, no logos, no watermarks, "
+                "no brand names, no recognisable faces. Keep the lower third visually simple.")
+_CAMERA = re.compile(r"[^.!?]*\b(?:DSLR|camera|lens|\d+\s*mm|depth of field|photo\w*)\b[^.!?]*[.!?]?", re.I)
+
+
+def drawn(headline):
+    """True when this news gets a drawn picture (config picture.sensitive_drawn): a crime, an accident, a death"""
+    try:
+        if not (json.loads((HERE.parent / "poster" / "config.json").read_text(encoding="utf-8")).get("picture") or {}).get("sensitive_drawn"):
+            return False
+        sys.path.insert(0, str(HERE.parent / "poster"))
+        import calmnews
+        return bool(calmnews.sensitive(str(headline or "")))
+    except Exception as e:
+        print("sensitive news not checked - a drawn picture:", str(e)[:80], flush=True)
+        return True
+
+
+def scene_prompt(scene, headline=""):
+    """the full picture prompt of a scene: the photo style, for sensitive news the drawn style"""
+    scene = str(scene or "").strip()
+    if not drawn(headline):
+        return IMG_TEMPLATE.format(scene=scene)
+    art = " ".join(_CAMERA.sub(" ", scene).split())
+    return ART_TEMPLATE.format(scene=art if len(art) > 40 else scene)
 
 
 _STOP = {"the", "a", "an", "of", "in", "on", "at", "to", "for", "and", "with", "near", "by", "from", "as", "is", "are", "was", "were", "after",
@@ -577,7 +610,7 @@ def score(n):
         s += learned.mix_adj(learned.topic(n.get("title", "")))      # owner 21 Dec (topic mix): boost topics up, weak topics down
         e = None
         try:      # owner 11 Dec (Kovai Minnal's engine): + topic / area / headline words Namakkal's viewers watched (learned.engine_score)
-            e = learned.engine_score(n.get("title", ""))[0]
+            e = learned.pick_score(n.get("title", ""))[0]
         except Exception:
             pass
         if e is None:      # the engine not ready: the fixed keyword score + the topic's measured weight (as before)
@@ -1107,6 +1140,14 @@ def make_images(group, log=None):
         log.append(f"auto images: {sum(1 for x in group if x.get('images'))} of {len(group)} stories ({imagegen.USED})")
 
 
+def _topic_key(head):
+    try:
+        import learned
+        return learned.topic(head)
+    except Exception:
+        return ""
+
+
 def pending_ids(max_hours=2):
     """stories of earlier rounds still waiting for the owner's images (not older than a day): they are listed again in this round's e-mail"""
     if not BRIDGE_URL or DRY:
@@ -1119,12 +1160,15 @@ def pending_ids(max_hours=2):
     out, now = [], datetime.datetime.now(IST)
     TODAY[0] = 0
     TODAY_TOPICS.clear()
+    FILED_TODAY.clear()
     mon = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
     for r in rows:
         m = re.search(r"(\d{1,2}) (\w{3}) (\d{4}), (\d{1,2}):(\d{2})", str(r.get("researched", "")))
         if not m or m.group(2).lower() not in mon:
             continue
         t = datetime.datetime(int(m.group(3)), mon.index(m.group(2).lower()) + 1, int(m.group(1)), int(m.group(4)), int(m.group(5)), tzinfo=IST)
+        if t.date() == now.date() and not str(r.get("post_status", "")).lower().startswith("skipped"):
+            FILED_TODAY.append(str(r.get("headline_ta") or ""))
         if t.date() == now.date() and not str(r.get("post_status", "")).lower().startswith("skipped") and not _published_before(r, now):
             TODAY[0] += 1
             TODAY_TOPICS.append(str(r.get("headline_ta") or ""))          # stories written today (each one is one reel per page it goes to)
@@ -1137,6 +1181,7 @@ def pending_ids(max_hours=2):
 
 REOFFER = []
 TODAY = [0]
+FILED_TODAY = []      # owner 31 Dec: the headlines of every news written today, also of news published yesterday evening (dayplan.py)
 TODAY_TOPICS = []      # owner 21 Dec (topic mix): the Tamil headlines of the news written today
 
 
@@ -1489,7 +1534,7 @@ def file_story(art, res, errors_log, recent, scenes=None):
         except Exception as e:
             print("image brief failed, using the writer's scenes:", str(e)[:120], flush=True)
             scenes = d["scenes"]
-    prompts = "\n---\n".join(IMG_TEMPLATE.format(scene=s.strip()) for s in scenes[:pictures_per_reel()])      # owner 30 Oct: 2 pictures per reel
+    prompts = "\n---\n".join(scene_prompt(s, d.get("tamil_headline", "")) for s in scenes[:pictures_per_reel()])      # owner 30 Oct: 2 pictures per reel
     # owner 3 Nov: the writer still gives "<district> district" alone sometimes (RN-160 / RN-163 held). The town comes from the
     # article itself: the first town / village of the district the article names is put in front. No town in the article -> left as it is.
     if re.fullmatch(r"[^,]*\b(district|மாவட்டம்)\.?", str(d.get("location") or "").strip(), re.I):
@@ -1564,6 +1609,21 @@ def instagram_recent(log=None):
     if log is not None:
         log.append(f"instagram check: {len(rows)} recent posts read from both pages")
     return rows
+
+
+def posting_stopped():
+    """owner 31 Dec: nothing is collected or written while posting is stopped on every page, or while this repository's pages are all off (poster/guard.py)"""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "poster"))
+        import guard
+        import post
+        why = guard.stopped() or ("" if any(not guard.is_off(p) for p in post.PAGES) else "every page of this repository is off")
+    except Exception as e:
+        print("stop check not done:", str(e)[:120], flush=True)
+        return False
+    if why:
+        print("nothing is collected or written -", why, flush=True)
+    return bool(why)
 
 
 def main():
@@ -1672,6 +1732,18 @@ def main():
         target["R"] = min(target["R"], room, len(queues["R"]))
         target["N"] = min(target["N"], max(0, room - target["R"]))
         log.append(f"daily maximum {DAILY_CAP}: {TODAY[0]} written today - this round writes at most {target['R']} + {target['N']}")
+    import dayplan      # owner 31 Dec: 15 posts a day, at most 3 crime news - the rounds share the day
+    plan = {} if PICK_ONLY or MODE == "collect" else dayplan.plan()
+    crime_room = None
+    if plan:
+        hands = {a_: sum(1 for q in queues[a_] if q.get("manual")) for a_ in ("R", "N")}
+        normal = [h for h in FILED_TODAY if _topic_key(h) != "power_cut"]
+        open_ = dayplan.places(plan, datetime.datetime.now(IST).hour, len(normal))
+        crime_room = dayplan.crime_left(plan, sum(map(dayplan.is_crime, normal)))
+        crime_room = None if crime_room is None else min(2, crime_room)
+        r_ = min(target["R"], open_, sum(1 for q in queues["R"] if not q.get("manual")))
+        target = {"R": r_ + hands["R"], "N": min(target["N"], open_ - r_) + hands["N"]}
+        log.append(f"day plan: {len(normal)} news written today - this round writes at most {target['R']} + {target['N']}, crime news at most {crime_room}")
     if TODAY[0] >= DAILY_CAP:
         log.append(f"daily cap: {TODAY[0]} stories already written today (cap {DAILY_CAP}) - only main / important news is written now")
     if os.environ.get("WRITE_STORIES", "1") == "0" or TODAY[0] >= DAILY_CAP:      # archive-only round: collect and store everything, write nothing, send no email
@@ -1842,6 +1914,9 @@ def main():
                 return None
             area = max(open_, key=lambda a: (queues[a][0].get("manual", False), bool(queues[a][0].get("verified")), queues[a][0].get("score", 0)))
             q = queues[area].pop(0)
+            if crime_room is not None and not q.get("manual") and dayplan.is_crime(q["title"]):      # owner 31 Dec: over the day's crime news - it waits in the queue
+                if sum(map(dayplan.is_crime, filed_titles)) + sum(dayplan.is_crime(x[0].get("title")) for x in running.values()) >= crime_room:
+                    continue
             if q["title"] and any(difflib.SequenceMatcher(None, q["title"], t).ratio() > 0.8 for t in filed_titles):      # owner 25 Oct: only the same event
                 q["status"] = "duplicate of a story filed this round"
                 continue
@@ -1955,6 +2030,8 @@ def main():
     news = [n for n in news if not str(n["status"]).startswith(NOT_ELIGIBLE)]
     rows = [{"source": ", ".join(n["outlets"])[:80], "area": "Rasipuram" if n["area"] == "R" else "Namakkal district", "url": n["url"], "title": n["title"],
              "published": n["published"][:16].replace("T", " "), "mentions": n["mentions"], "score": n["score"], "status": n["status"], "story": n["story"]} for n in news]
+    import daylist
+    daylist.add(rows)      # owner 31 Dec: the 5 PM mail lists what was found and not posted
     try:
         import csv
         ARCHIVE.mkdir(exist_ok=True)
@@ -2001,4 +2078,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if posting_stopped():
+        sys.exit(0)
     main()

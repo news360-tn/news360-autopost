@@ -175,6 +175,7 @@ function carouselOff_(r) {
 function token_(page) {
   // owner 14 Dec: only a plain page name (the posting jobs still need the token; never any other Script property)
   if (!/^[A-Za-z0-9_]{1,40}$/.test(String(page || ''))) throw new Error('bad page');
+  if (['RASIPURAM', 'TIRUPUR'].indexOf(String(page).toUpperCase()) >= 0) throw new Error(page + ' is off (suspended by Instagram)');      // owner 31 Dec: no post, no reply
   var t = props_().getProperty('IG_TOKEN_' + String(page).toUpperCase());
   if (!t) throw new Error('No Instagram token saved for ' + page);
   return t;
@@ -182,6 +183,7 @@ function token_(page) {
 /** Runs weekly (trigger made by setup): keeps the 60-day Instagram tokens alive. */
 function refreshTokens() {
   ['RASIPURAM', 'NAMAKKAL'].forEach(function (p) {
+    if (['RASIPURAM', 'TIRUPUR'].indexOf(p) >= 0) return;      // owner 31 Dec: suspended by Instagram - nothing is asked for it
     var key = 'IG_TOKEN_' + p, t = props_().getProperty(key);
     if (!t) return;
     var res = UrlFetchApp.fetch('https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=' +

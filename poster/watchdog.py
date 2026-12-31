@@ -108,6 +108,16 @@ def page_names():
     return ("namakkal",) if name.startswith("news360") else (name.split("360")[0],)      # owner 23 Nov: Rasipuram 360 posts only as collaborator
 
 
+def daily_on(what):
+    """owner 31 Dec: config "daily_posts" - the rasipalan and the gold rate are off until the owner wants them again"""
+    if os.environ.get("DAILY_POSTS_ON") == "1":      # the older tests
+        return True
+    try:
+        return bool((json.loads((d_path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8")).get("daily_posts") or {}).get(what, True))
+    except Exception:
+        return False
+
+
 def all_paused(now):
     """owner 21 Nov: True when every page of this repo has its Instagram posting paused (a block / limit) - no rasipalan / gold restart"""
     pages = page_names()
@@ -154,6 +164,15 @@ def report_due(now, rep_runs):
 
 
 DAILY_FROM, DAILY_TO = 40, 12 * 60      # owner 12 Dec: the daily posted-news summary (00:10 IST) - GitHub sent 11 Dec's at 3:25 PM
+
+
+def evening_due(now, runs_, state):
+    """owner 31 Dec: the 5 PM mails (evening.yml): 17:00-20:00 IST when a page's mail of today is not sent and no run is busy or started in the last 15 min.
+    runs_ None (this repository has no evening.yml): never"""
+    if runs_ is None:
+        return False
+    ist = now.astimezone(IST)
+    return 17 <= ist.hour < 20 and (state or {}).get("namakkal") != ist.strftime("%Y-%m-%d") and not busy(runs_, now, 15)
 
 
 def daily_report_due(now, rep_runs, sent_day):
@@ -258,6 +277,10 @@ def decide(now, rasi, gold, rasi_runs, gold_runs, round_wf, round_runs, pm=None,
     ist = now.astimezone(IST)
     hm = ist.hour * 60 + ist.minute
     todo = []
+    if not daily_on("rasipalan"):      # owner 31 Dec: both are off (config daily_posts)
+        rasi = None
+    if not daily_on("gold"):
+        gold = pm = None
     if paused:      # owner 21 Nov: Instagram paused this page - no rasipalan / gold try now (it would make the limit longer)
         rasi = gold = pm = None
     if rasi is False and 2 * 60 + 20 <= hm < 8 * 60 + 40 and not busy(rasi_runs, now, 40):      # owner 19 Nov: before 9 AM only; owner 14 Dec night: built from 02:20, posted at 5:00
@@ -313,6 +336,13 @@ def main():
             sent_day = ""
         if daily_report_due(now, rep_runs, sent_day):
             todo.append("posted_report.yml day")
+    ev_runs = runs("evening.yml")      # owner 31 Dec: the 5 PM mail of each page; only news360 has it (None elsewhere)
+    try:
+        ev_state = json.loads(raw("poster/evening_state.json") or "{}")
+    except ValueError:
+        ev_state = {}
+    if evening_due(now, ev_runs, ev_state):
+        todo.append("evening.yml")
     print(f"watchdog {now.astimezone(IST):%H:%M} IST: rasipalan posted={rasi} gold posted={gold} afternoon check={pm} round={round_wf}"
           f" -> {todo or 'nothing due'}")
     for wf in todo:
@@ -341,6 +371,8 @@ def main():
         elif wf == "autofix.yml":
             start(wf)
         elif wf == "dashboard.yml":
+            start(wf)
+        elif wf == "evening.yml":
             start(wf)
 
 

@@ -74,10 +74,11 @@ env:
   PAUSED: ${{ vars.PAUSED }}
   DIRECT_UPLOAD: "auto"      # owner 21 Nov ("do not use Cloudinary"): reels and stories go to Instagram / Facebook as FILES once the page's Facebook token (FB_PAGE_ID_* / FB_TOKEN_*, with instagram_basic + instagram_content_publish) is set - until then the Cloudinary link as before. "0" switches it off.
   DAILY_FB: "1"      # owner 24 Dec: the daily rasipalan and the morning gold rate go to Facebook again (a failed one is tried again here)
-  FB_GAP_MIN: "5"      # owner 23 Nov: Facebook like Instagram - the next news 5 minutes after the last (owner chose this knowing the Meta 368 risk; was 60)
-  DAILY_CAP: "24"      # owner 24 Dec: 24 normal news a day on every district page (was 16-24 per page from 22 Dec; 21, owner 21 Dec; poster/config.json time_shape block caps add up to the same number), then up to DAILY_MAX only a power cut or a news our insights rate viral
-  DAILY_MAX: "25"      # owner 24 Dec: the same on every page. owner 12 Dec: at most 25 news a day (after that only a power cut)
-  FB_TOP_PER_DAY: "20"      # owner 3 Dec: 20 Facebook news a day; urgent news posts after the limit too
+  FB_GAP_MIN: "60"      # owner 31 Dec: one hour, as on Instagram. owner 23 Nov: Facebook like Instagram - the next news 5 minutes after the last (owner chose this knowing the Meta 368 risk; was 60)
+  FB_URGENT_GAP_MIN: "60"      # owner 31 Dec: urgent news and power cuts keep one hour on Facebook too
+  DAILY_CAP: "15"      # owner 31 Dec: 15 posts a day on a page, all kinds together (poster/config.json news_poster.day_max); only a power cut may go above
+  DAILY_MAX: "15"
+  FB_TOP_PER_DAY: "8"      # owner 31 Dec: 8 a day on every page. owner 3 Dec: 20 Facebook news a day; urgent news posts after the limit too
 
 jobs:
   check:
@@ -123,7 +124,7 @@ jobs:
           git config user.name "news360-bot"; git config user.email "news360-bot@users.noreply.github.com"
           if grep -q "ready to post: [1-9]" .last_check 2>/dev/null || [ "$(date -u +%M)" -lt 5 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then git add -f .last_check && git commit -qm "check log" || true; fi
           # owner 1 Nov: the list of posts already shared to the story (never twice) is saved after every check
-          [ -f research_free/archive/library_used.json ] && git add -f research_free/archive/library_used.json; [ -f poster/story_shared.json ] && git add -f poster/story_shared.json; for f in poster/prebuilt/_ig_paused_*.json poster/prebuilt/_direct_*.json; do [ -f "$f" ] && git add -f "$f"; done; [ -d poster/fb_posted ] && git add -f poster/fb_posted; [ -d poster/expired ] && git add -f poster/expired; [ -f poster/manual_sent.json ] && git add -f poster/manual_sent.json; [ -f poster/dashboard_status.json ] && git add -f poster/dashboard_status.json; [ -d poster/yt_uploaded ] && git add -f poster/yt_uploaded; [ -d poster/prebuilt/_autoimg ] && git add -f poster/prebuilt/_autoimg; [ -f poster/prebuilt/_cloudinary_full.json ] && git add -f poster/prebuilt/_cloudinary_full.json; [ -d poster/collab_state ] && git add -f poster/collab_state; git diff --cached --quiet || git commit -qm "stories shared / Instagram pause" || true      # owner 21 Nov: a pause made by the story catch-up is kept too
+          [ -f research_free/archive/library_used.json ] && git add -f research_free/archive/library_used.json; [ -f poster/story_shared.json ] && git add -f poster/story_shared.json; for f in poster/prebuilt/_stop_all.json poster/prebuilt/_ig_paused_*.json poster/prebuilt/_direct_*.json; do [ -f "$f" ] && git add -f "$f"; done; [ -d poster/fb_posted ] && git add -f poster/fb_posted; [ -d poster/expired ] && git add -f poster/expired; [ -f poster/manual_sent.json ] && git add -f poster/manual_sent.json; [ -f poster/dashboard_status.json ] && git add -f poster/dashboard_status.json; [ -d poster/yt_uploaded ] && git add -f poster/yt_uploaded; [ -d poster/prebuilt/_autoimg ] && git add -f poster/prebuilt/_autoimg; [ -f poster/prebuilt/_cloudinary_full.json ] && git add -f poster/prebuilt/_cloudinary_full.json; [ -d poster/collab_state ] && git add -f poster/collab_state; git diff --cached --quiet || git commit -qm "stories shared / Instagram pause" || true      # owner 21 Nov: a pause made by the story catch-up is kept too
           bash tools/push_state.sh || true
       - name: Facebook - try failed reels again (at most 2 more times, within 24 h)
         if: always() && env.BRIDGE_URL != '' && env.DRY_RUN == ''

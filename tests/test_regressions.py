@@ -724,7 +724,7 @@ class SpacedPostingMatrix(unittest.TestCase):
 
     def test_no_gap_every_ready_news_at_once(self):      # owner 19 Nov: spacing_min 0 - no gap, no stagger (kept working when set)
         from unittest import mock
-        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["posting"]["spacing_min"], 5)      # owner 21 Nov
+        self.assertEqual(json.loads((ROOT / "poster" / "config.json").read_text(encoding="utf-8"))["posting"]["spacing_min"], 60)      # owner 31 Dec
         with mock.patch.dict(post.CONFIG, {"posting": {"spacing_min": 0}}):
             self.no_gap()
 

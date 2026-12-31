@@ -228,7 +228,11 @@ var MSG_FIELDS = 'id,created_time,from,to,message';
 
 function has_(o, k) { return Object.prototype.hasOwnProperty.call(o || {}, k); }
 function vKey_(page, pl) { return page + '-' + pl; }
-function vToken_(page, pl) { return pl === 'youtube' ? prop_('YT_API_KEY') : prop_((pl === 'instagram' ? 'IG_TOKEN_' : 'FB_TOKEN_') + page.toUpperCase()); }
+// owner 31 Dec: the pages Instagram suspended - their Instagram and Facebook are not asked at all (no reading, no reply, no token renewal). The same
+// list as poster/pages_off.json; take a page out when Instagram has given it back, then save and deploy a new version
+var PAGES_OFF = ['rasipuram', 'tirupur', 'madurai', 'ranipet', 'kallakurichi', 'news360tn'];
+function pageOff_(page) { return PAGES_OFF.indexOf(String(page || '').toLowerCase()) >= 0; }
+function vToken_(page, pl) { return pl === 'youtube' ? prop_('YT_API_KEY') : pageOff_(page) ? '' : prop_((pl === 'instagram' ? 'IG_TOKEN_' : 'FB_TOKEN_') + page.toUpperCase()); }
 function isoT_(t) { var d = new Date(String(t || '').replace(/\+0000$/, 'Z')); return isNaN(d.getTime()) ? '' : d.toISOString(); }
 function qs_(o) { return Object.keys(o).filter(function (k) { return o[k] !== undefined && o[k] !== null && o[k] !== ''; }).map(function (k) { return k + '=' + encodeURIComponent(o[k]); }).join('&'); }
 function first_(s, n) { return clip_(String(s || '').split('\n')[0], n); }
@@ -603,7 +607,7 @@ function vTokens_() {
   try { last = JSON.parse(prop_('VIEW_RENEWED') || '{}'); } catch (e) { }
   INBOX_PAGES.forEach(function (p) {
     var k = 'IG_TOKEN_' + p.toUpperCase(), t = prop_(k);
-    if (!t || Date.now() - (last[p] || 0) < 7 * 86400000) return;
+    if (!t || pageOff_(p) || Date.now() - (last[p] || 0) < 7 * 86400000) return;
     last[p] = Date.now() - 6 * 86400000;      // a refused renewal is tried again after a day (Instagram renews a token only when it is 24 hours old)
     try {
       var d = JSON.parse(UrlFetchApp.fetch(IG_API + 'refresh_access_token?' + qs_({ grant_type: 'ig_refresh_token', access_token: t }), { muteHttpExceptions: true }).getContentText());
