@@ -103,34 +103,34 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
-| 2026-12-30 | `5155b4b` | Cinema news only when it happens in our district |
-| 2026-12-30 | `5c904e0` | stories shared / Instagram pause |
-| 2026-12-30 | `58bc544` | powercut: notices written |
-| 2026-12-30 | `6f20818` | stories shared / Instagram pause |
-| 2026-12-30 | `c3d2f2c` | stories shared / Instagram pause |
-| 2026-12-30 | `41d4d01` | stories shared / Instagram pause |
-| 2026-12-30 | `0f3ce5f` | Website: the backfill sends only posted news the site does not have, without news of another district |
-| 2026-12-30 | `8867630` | stories shared / Instagram pause |
-| 2026-12-30 | `4544dda` | stories shared / Instagram pause |
-| 2026-12-30 | `29642dc` | autofix: corrected held news |
-| 2026-12-30 | `3a0dfcc` | stories shared / Instagram pause |
-| 2026-12-30 | `4101b59` | powercut: notices written |
-| 2026-12-30 | `acd7a6b` | stories shared / Instagram pause |
-| 2026-12-30 | `3dc46a9` | stories shared / Instagram pause |
-| 2026-12-30 | `f3daccf` | A town name that exists twice is read by its article; a news our own check refuses never stops the page; the fact check uses only the article |
-| 2026-12-30 | `249409a` | stories shared / Instagram pause |
-| 2026-12-30 | `9d6d352` | stories shared / Instagram pause |
-| 2026-12-30 | `6724640` | stories shared / Instagram pause |
-| 2026-12-30 | `5eed431` | stories shared / Instagram pause |
-| 2026-12-30 | `98e27ec` | powercut: notices written |
-| 2026-12-30 | `7c3512b` | powercut: notices written |
-| 2026-12-30 | `1e7e4dd` | stories shared / Instagram pause |
-| 2026-12-30 | `5aeb87a` | stories shared / Instagram pause |
-| 2026-12-30 | `602399f` | autofix: corrected held news |
-| 2026-12-30 | `6712b1d` | stories shared / Instagram pause |
-| 2026-12-30 | `d8dcf64` | stories shared / Instagram pause |
-| 2026-12-30 | `677714f` | stories shared / Instagram pause |
-| 2026-12-30 | `4427a21` | powercut: notices written |
-| 2026-12-30 | `02986d9` | stories shared / Instagram pause |
-| 2026-12-30 | `bf1c4b9` | Autofix: at most 12 paid backup calls a run, as on the other pages |
+| 2026-12-31 | `20efe3d` | A thief's home town does not make a theft our news; the day in a dateline is read |
+| 2026-12-31 | `6d804f2` | stories shared / Instagram pause |
+| 2026-12-31 | `34f203d` | facebook RN-1611 |
+| 2026-12-31 | `08b47cb` | posted RN-1611 |
+| 2026-12-31 | `9bebd49` | stories shared / Instagram pause |
+| 2026-12-31 | `f47ad48` | powercut: notices written |
+| 2026-12-31 | `5c2de39` | autofix: corrected held news |
+| 2026-12-31 | `00ad430` | stories shared / Instagram pause |
+| 2026-12-31 | `34436e3` | stories shared / Instagram pause |
+| 2026-12-31 | `bfdd136` | stories shared / Instagram pause |
+| 2026-12-31 | `ecf3d56` | stories shared / Instagram pause |
+| 2026-12-31 | `45cab16` | stories shared / Instagram pause |
+| 2026-12-31 | `218b64d` | stories shared / Instagram pause |
+| 2026-12-31 | `29336d2` | powercut: notices written |
+| 2026-12-31 | `d95ce0d` | stories shared / Instagram pause |
+| 2026-12-31 | `35cd94d` | stories shared / Instagram pause |
+| 2026-12-31 | `b01c6c2` | posted RN-1608 |
+| 2026-12-31 | `7bdf01d` | stories shared / Instagram pause |
+| 2026-12-31 | `855ed45` | autofix: corrected held news |
+| 2026-12-31 | `4ca663c` | stories shared / Instagram pause |
+| 2026-12-31 | `2299d51` | stories shared / Instagram pause |
+| 2026-12-31 | `075d580` | stories shared / Instagram pause |
+| 2026-12-31 | `a3a026e` | goldrate posted |
+| 2026-12-31 | `b975f57` | powercut: notices written |
+| 2026-12-31 | `16ee9da` | facebook RN-1609 |
+| 2026-12-31 | `8135084` | posted RN-1609 |
+| 2026-12-31 | `4658019` | stories shared / Instagram pause |
+| 2026-12-31 | `495191a` | stories shared / Instagram pause |
+| 2026-12-31 | `9fdbe9c` | stories shared / Instagram pause |
+| 2026-12-31 | `7e2c174` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
