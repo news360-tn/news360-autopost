@@ -115,6 +115,26 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-31 | `d32921c` | autofix: corrected held news |
+| 2026-12-31 | `a8ee6a0` | Posts 15 minutes apart, a try again after 15 minutes, 15 news a day; Facebook and YouTube at most 10 a day with the power cuts |
+| 2026-12-31 | `9e6ecfe` | stories shared / Instagram pause |
+| 2026-12-31 | `2a7047f` | link messages |
+| 2026-12-31 | `0547599` | powercut: notices written |
+| 2026-12-31 | `910cfb3` | autofix: corrected held news |
+| 2026-12-31 | `da741ee` | powercut: notices written |
+| 2026-12-31 | `fe2586e` | stories shared / Instagram pause |
+| 2026-12-31 | `a349df0` | autofix: corrected held news |
+| 2026-12-31 | `ef28b2b` | link messages |
+| 2026-12-31 | `8dbb0ad` | powercut: daily report |
+| 2026-12-31 | `fbb58bd` | powercut: notices written |
+| 2026-12-31 | `1227429` | stories shared / Instagram pause |
+| 2026-12-31 | `ec1e568` | posting started again by the owner |
+| 2026-12-31 | `6308a37` | stories shared / Instagram pause |
+| 2026-12-31 | `b67c579` | stories shared / Instagram pause |
+| 2026-12-31 | `6e0155e` | autofix: corrected held news |
+| 2026-12-31 | `7d46d6d` | stories shared / Instagram pause |
+| 2026-12-31 | `412c6e8` | stories shared / Instagram pause |
+| 2026-12-31 | `f011dcb` | stories shared / Instagram pause |
 | 2026-12-31 | `377e0c1` | Power cuts: a stopped page gives an empty list, not a failed run |
 | 2026-12-31 | `3780c92` | evening mail sent |
 | 2026-12-31 | `8a72f29` | powercut: notices written |
@@ -125,24 +145,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-31 | `2cdef4d` | 15 news a day with the power cuts on top, 45 minutes between posts (20 for urgent news); who comments LINK gets paper, date, link and our video by message; new end card; 4 PM mail with the news that was not posted and finished videos to download; the News360 Backend is removed |
 | 2026-12-31 | `445c379` | Test: a whole Namakkal round with the day plan |
 | 2026-12-31 | `66455bb` | Safe posting: at most 15 a day one hour apart, spread over the day; best news first, 3 crime news at most; sensitive news on Instagram only; suspended pages off; nothing goes out until the owner starts |
-| 2026-12-31 | `c8cf5c6` | facebook RN-1628 |
-| 2026-12-31 | `4c5bb05` | posted RN-1628 |
-| 2026-12-31 | `f295a7d` | Crime news is told in general: no private person's name, only role and town; tests follow the new rule |
-| 2026-12-31 | `9c1ce12` | stories shared / Instagram pause |
-| 2026-12-31 | `219a8d0` | stories shared / Instagram pause |
-| 2026-12-31 | `219b517` | link messages |
-| 2026-12-31 | `95bcb3b` | stories shared / Instagram pause |
-| 2026-12-31 | `035178d` | A LINK comment gets the full news link as a private message; the reel's voice, end card, caption and first comment say so |
-| 2026-12-31 | `65b6a2d` | facebook RN-1613 |
-| 2026-12-31 | `e06b063` | posted RN-1613 |
-| 2026-12-31 | `c020e0c` | stories shared / Instagram pause |
-| 2026-12-31 | `9ab8405` | powercut: notices written |
-| 2026-12-31 | `a57529f` | stories shared / Instagram pause |
-| 2026-12-31 | `47af79c` | link messages |
-| 2026-12-31 | `6d0d377` | autofix: corrected held news |
-| 2026-12-31 | `671ca59` | stories shared / Instagram pause |
-| 2026-12-31 | `1a0fa9f` | A LINK comment can be answered with one private message (by hand: check, count, answer) |
-| 2026-12-31 | `9b8e7b6` | stories shared / Instagram pause |
-| 2026-12-31 | `875298d` | Check whether a page may answer a LINK comment with a message (nothing is sent) |
-| 2026-12-31 | `4c88052` | posted RN-1614 |
 <!-- recent-changes:end -->
