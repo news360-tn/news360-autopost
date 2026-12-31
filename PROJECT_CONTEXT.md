@@ -104,6 +104,14 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2026-12-31 | `035178d` | A LINK comment gets the full news link as a private message; the reel's voice, end card, caption and first comment say so |
+| 2026-12-31 | `65b6a2d` | facebook RN-1613 |
+| 2026-12-31 | `e06b063` | posted RN-1613 |
+| 2026-12-31 | `c020e0c` | stories shared / Instagram pause |
+| 2026-12-31 | `9ab8405` | powercut: notices written |
+| 2026-12-31 | `a57529f` | stories shared / Instagram pause |
+| 2026-12-31 | `47af79c` | link messages |
+| 2026-12-31 | `6d0d377` | autofix: corrected held news |
 | 2026-12-31 | `671ca59` | stories shared / Instagram pause |
 | 2026-12-31 | `1a0fa9f` | A LINK comment can be answered with one private message (by hand: check, count, answer) |
 | 2026-12-31 | `9b8e7b6` | stories shared / Instagram pause |
@@ -126,12 +134,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2026-12-31 | `5118798` | posted RN-1615 |
 | 2026-12-31 | `db59b8e` | stories shared / Instagram pause |
 | 2026-12-31 | `3c10627` | stories shared / Instagram pause |
-| 2026-12-31 | `384966d` | stories shared / Instagram pause |
-| 2026-12-31 | `20efe3d` | A thief's home town does not make a theft our news; the day in a dateline is read |
-| 2026-12-31 | `6d804f2` | stories shared / Instagram pause |
-| 2026-12-31 | `34f203d` | facebook RN-1611 |
-| 2026-12-31 | `08b47cb` | posted RN-1611 |
-| 2026-12-31 | `9bebd49` | stories shared / Instagram pause |
-| 2026-12-31 | `f47ad48` | powercut: notices written |
-| 2026-12-31 | `5c2de39` | autofix: corrected held news |
 <!-- recent-changes:end -->
