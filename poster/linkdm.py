@@ -97,6 +97,13 @@ def remember_links(page, st):
         if r.get("media_id") and r.get("source"):
             st["links"][str(r["media_id"])] = {"u": r["source"], "d": str(r.get("at") or "")[:10], **({"a": r["apply"]} if r.get("apply") else {})}
 
+    try:      # Madurai, Ranipet, Kallakurichi, news360.tn keep their posts in one file
+        for r in json.loads((HERE / "pcpages_state" / f"{page}.json").read_text(encoding="utf-8")).get("news") or []:
+            if r.get("media_id") and r.get("lk") and r.get("source"):
+                st["links"][str(r["media_id"])] = {"u": r["source"], "d": str(r.get("at") or "")[:10], **({"a": r["apply"]} if r.get("apply") else {})}
+    except Exception:
+        pass
+
 
 def own_link(comments, name):
     """a post from before this rule: the link in the page's own first comment"""
