@@ -1954,6 +1954,12 @@ def search_line(row, body=""):
         return ""
     parts = []
     en = re.sub(r"\s+", " ", str(row.get("headline_en") or "")).strip()
+    try:      # owner 31 Dec: an English headline of a crime news can carry a name - only the search words stay
+        sys.path.insert(0, str(ROOT / "research_free"))
+        import noname
+        en = "" if noname.is_crime(str(row.get("headline_ta") or "")) else en
+    except ImportError:
+        pass
     if en:
         parts.append(en if len(en) <= 90 else en[:90].rsplit(" ", 1)[0].rstrip(" ,;:-"))      # never cut a word in the middle
     dist = re.sub(r"\s*news$", "", suffix, flags=re.I).strip()
@@ -4463,9 +4469,9 @@ def run_story_page(row, page):
     try:      # owner 30 Oct: repairable known issues (card cut mid-phrase, a sentence said twice, a sentence about 'the article') are fixed, not lost
         import known_issues
         rep = known_issues.repair(row)
-        if any(rep.get(k) != row.get(k) for k in ("reel_script", "caption", "slides_spec")):
+        if any(rep.get(k) != row.get(k) for k in ("headline_ta", "reel_script", "caption", "slides_spec")):
             log("known issues repaired before posting")
-        row.update({k: rep[k] for k in ("reel_script", "caption", "slides_spec") if rep.get(k)})
+        row.update({k: rep[k] for k in ("headline_ta", "reel_script", "caption", "slides_spec") if rep.get(k)})      # owner 31 Dec: the headline too (a name in it)
     except Exception as e:
         log("known-issue repair skipped:", e)
     spec = json.loads(row["slides_spec"])

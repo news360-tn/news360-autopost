@@ -1601,8 +1601,9 @@ class ReachPlan29Oct(unittest.TestCase):
 
     def test_english_search_line_added_whole_words(self):
         out, _ = self.tags("#Namakkal360")
-        self.assertIn("Youth arrested for bike thefts in Rasipuram | Namakkal news", out)
-        row = dict(self.ROW, headline_en="Rasipuram substation maintenance: today's power cut shortened to 9 AM-2 PM instead of the usual full day schedule")
+        self.assertIn("\nNamakkal news | ", out)      # owner 31 Dec: a crime news keeps its search words only - its English headline can carry a name
+        self.assertNotIn("Youth arrested", out)
+        row = dict(self.ROW, headline_ta="ராசிபுரம் பஸ் நிலையத்தில் புதிய நேர அட்டவணை", headline_en="Rasipuram substation maintenance: today's power cut shortened to 9 AM-2 PM instead of the usual full day schedule")
         line = next(l for l in post.final_caption(row).split("\n") if "| Namakkal news" in l)      # owner 22 Dec: town / topic keywords may follow
         self.assertTrue(line.split(" | ")[0].split()[-1].isalpha() or line.split(" | ")[0][-1].isdigit(), line)
 

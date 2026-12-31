@@ -1,5 +1,6 @@
 """owner 31 Dec: no public article link; who comments LINK gets it as one private message (poster/linkdm.py). The caption, the first comment, the reel's voice
 (before the follow line) and its end card say so."""
+import shutil
 import json
 import re
 import sys
@@ -73,6 +74,7 @@ def test_reel_says_it_before_the_follow_line_on_the_end_card():
     assert '"link_say": LINK_SAY if link_ask(row) else ""' in (ROOT / "poster" / "post.py").read_text(encoding="utf-8")
 
 
+@pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="no ffmpeg on this machine")
 def test_speak_joins_the_link_line_and_the_follow_line(monkeypatch, tmp_path):
     import subprocess
     import reel4
