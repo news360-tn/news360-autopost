@@ -68,7 +68,7 @@ jobs:
       - name: Find new power-cut notices
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] && [ ! -f research_free/ENABLED ]; then echo "collection paused (no research_free/ENABLED)"; : > /dev/null; echo "N=0" >> "$GITHUB_ENV"; echo "POWERCUT_DRY=1" >> "$GITHUB_ENV"; exit 0; fi
-          mkdir -p research_free/results
+          mkdir -p research_free/results; touch research_free/results/powercut_urls.txt      # posting stopped = nothing is looked for: an empty list, not a red run
           set -o pipefail
           python -u research_free/powercut.py find 2>&1 | tee research_free/results/powercut.log
           echo "N=$(grep -c . research_free/results/powercut_urls.txt || true)" >> "$GITHUB_ENV"
