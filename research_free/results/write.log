@@ -1,7 +1,6 @@
-writing [N]: மண்புழு உரக்கூடம் அமைக்க மானியம் விவசாயிகள் விண்ணப்பிக்க அழை
+writing [N]: முட்டை கொள்முதல் விலை 30 காசுகள் சரிவு..!
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-writing [N]: கடவுப்பாதையில் மேம்பாலம் இல்லாததால் சேந்தமங்கலத்தில் தினமும்
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
   "error": {
     "code": 503,
@@ -11,98 +10,57 @@ fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
     "code": 503,
     "message": "This model is currently experiencing high d
 switching away from gemini/gemini-3.6-flash for 3 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
+fail gemini/gemini-3.5-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
   "error": {
     "code": 503,
     "message": "This model is currently experiencing high d
 switching away from gemini/gemini-3.5-flash for 3 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.5-flash for 3 min
-ok gemini/gemini-3-flash-preview (10s)
-attempt 1 gemini/gemini-3-flash-preview: 5 problems
-  hl1 is 42 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 31 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 82 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-  copied sentences: the caption repeats 13 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (30 letters): 'நாமக்கல் விவசாயிகள் விண்ணப்பம்'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 5 -> 0 problems
-hl2 stays whole (30 letters): 'நாமக்கல் விவசாயிகள் விண்ணப்பம்'
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (30 letters): 'நாமக்கல் விவசாயிகள் விண்ணப்பம்'
-proofread rejected (2 problems)
-  slide 4 title longer than 18 characters
-  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-viral: voice send line, caption - நாமக்கல்லில் மண்புழு உரக்கூடம் அமைக்க ரூ.50,000 மானியம்: விவசாயிகள் விண்ணப்பிக்க
-ok gemini/gemini-3.1-flash-lite (1s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270101-2040","first":"RN-1640"}
-posting job started at once
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3-flash-preview (19s)
+ok gemini/gemini-3-flash-preview (9s)
 attempt 1 gemini/gemini-3-flash-preview: 4 problems
-  hl1 is 43 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
-  hl2 is 30 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script must tell how the story ENDED, as the article's last lines say ('கடவுப்பாதையில் மேம்பாலம் இல்லாததால் சேந்தமங்கலத்தில் தினமும் கடும் நெரிசல்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  copied sentences: the caption repeats 13 words in a row of the article - tell the same facts in your own short sentences
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 4 -> 3 problems
-  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script must tell how the story ENDED, as the article's last lines say ('கடவுப்பாதையில் மேம்பாலம் இல்லாததால் சேந்தமங்கலத்தில் தினமும் கடும் நெரிசல்') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
-  caption misses facts of the article (put every one in 📰 முழு விவரம்): 41 ('காஞ்சிபுரம் – அரக்கோணம் – திருத்தணி இடையே உள்ள 41 கி.மீ., இர')
+  hl1 is 41 characters (max 40) - write a SHORTER COMPLETE phrase with fewer words that still ends with its key word (what happened: e.g. 'X அருகே வீட்டில் கொள்ளை'); never stop a phrase in the middle
+  reel_script has 82 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 1000
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 8 ('இங்கு சுமார் 8 கோடி முட்டைக் கோழிகள் வளர்க்கப்பட்டு வருகின்ற')
 ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 2 gemini/gemini-3.1-flash-lite: 3 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-hl1 stays whole (43 letters): 'சேந்தமங்கலத்தில் கடும் போக்குவரத்து நெரிசல்'
-hl2 stays whole (35 letters): '2 கி.மீ. தூரம் வாகனங்கள் அணிவகுப்பு'
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: caption - சேந்தமங்கலம் ரயில்வே கேட்டில் 2 கி.மீ. தூரத்திற்கு போக்குவரத்து நெரிசல்: மேம்பால
-ok gemini/gemini-3.1-flash-lite (2s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270101-2041","first":"RN-1641"}
+hl1 stays whole (41 letters): 'நாமக்கல்லில் முட்டை விலை 30 காசுகள் சரிவு'
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 2 problems
+  reel_script has 57 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('இங்கு உற்பத்தியாகும் முட்டைகள் தமிழகத்தின் பல்வேறு மாவட்டங்க')
+ok gemini/gemini-3.1-flash-lite (1s)
+hl1 stays whole (41 letters): 'நாமக்கல்லில் முட்டை விலை 30 காசுகள் சரிவு'
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('இங்கு உற்பத்தியாகும் முட்டைகள் தமிழகத்தின் பல்வேறு மாவட்டங்க')
+hl1 stays whole (41 letters): 'நாமக்கல்லில் முட்டை விலை 30 காசுகள் சரிவு'
+hl1 stays whole (41 letters): 'நாமக்கல்லில் முட்டை விலை 30 காசுகள் சரிவு'
+ok gemini/gemini-3.1-flash-lite (1s)
+hl1 stays whole (41 letters): 'நாமக்கல்லில் முட்டை விலை 30 காசுகள் சரிவு'
+proofread rejected (2 problems)
+  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 6 ('இங்கு உற்பத்தியாகும் முட்டைகள் தமிழகத்தின் பல்வேறு மாவட்டங்க')
+viral: caption - நாமக்கல்: முட்டை கொள்முதல் விலை 30 காசுகள் சரிவு - இன்றைய விலை ரூ.5.70
+ok gemini/gemini-3.1-flash-lite (1s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270101-2043","first":"RN-1642"}
+posting job started at once
 write_stories.yml started
 earlier stories still waiting for images: []
 instagram check rasipuram failed: rasipuram is off (suspended by Instagram on 31 Dec 2026) - nothing is tried
 instagram check: 50 recent posts read from both pages
-write round: 22 news waiting in the queue (written in priority order)
-candidate filter: collected=20, already filed=2
-to write: 0 Rasipuram + 20 other district candidates (max 200 + 200 stories)
-daily maximum 21: 11 written today - this round writes at most 0 + 10
-day plan: 11 news written today, 14 of the day's places used - this round writes at most 0 + 2, crime news at most 1
-candidates waiting: 0 Rasipuram, 20 Namakkal; time left 29 min
-try (N) manual=False: ஸ்பீடு ரேடார் கருவி மூலம் அபராதம்
-try (N) manual=False: மண்புழு உரக்கூடம் அமைக்க மானியம் விவசாயிகள் விண்ணப்பிக்க அழை
-skip (N) similar to a filed story: ஸ்பீடு ரேடார் கருவி மூலம் அபராதம்
-try (N) manual=False: கடவுப்பாதையில் மேம்பாலம் இல்லாததால் சேந்தமங்கலத்தில் தினமும்
+write round: 17 news waiting in the queue (written in priority order)
+candidate filter: collected=17
+to write: 0 Rasipuram + 17 other district candidates (max 200 + 200 stories)
+daily maximum 21: 13 written today - this round writes at most 0 + 8
+day plan: 13 news written today, 15 of the day's places used - this round writes at most 0 + 1, crime news at most 1
+candidates waiting: 0 Rasipuram, 17 Namakkal; time left 29 min
+try (N) manual=False: ஆங்கிலப் புத்தாண்டை முன்னிட்டு ஆஞ்சநேயருக்கு 2 டன் எடையுள்ள 
+skip (N) aggregator link: https://tamilmaninewstoday.com/tamilnadu/232296/
+try (N) manual=False: முட்டை கொள்முதல் விலை 30 காசுகள் சரிவு..!
 auto images: 0 of 1 stories ({})
 posting job started at once
-auto images: 0 of 1 stories ({})
-candidate loop ended: left R=0 N=17, tried={'R': 0, 'N': 3}, done={'R': 0, 'N': 2}, time left 27 min
-carousel for 0 of 2 stories, the rest reel only
-filed: 0 Rasipuram + 2 Namakkal (targets 200 + 200)
-queue: 17 news waiting to be written
+candidate loop ended: left R=0 N=15, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 1}, time left 28 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 15 news waiting to be written
 write_stories.yml started
-All News sheet: {"ok":true,"added":0,"updated":19} 
-stories: 2
+All News sheet: {"ok":true,"added":0,"updated":17} 
+stories: 1
