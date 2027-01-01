@@ -1,4 +1,4 @@
-writing [N]: நாமக்கல் மாவட்டம் நாமக்கல்லில் உள்ள 18 அடி உயர ஆஞ்சநேயர் சாந
+writing [N]: அகரம் கிராமத்தில் வேளாண் கண்காட்சி
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
 fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
@@ -6,48 +6,58 @@ fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
 fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
   "error": {
     "code": 429,
     "message": "You exceeded your current quota, please che
 dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3-flash-preview (10s)
+ok gemini/gemini-3-flash-preview (12s)
 attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  reel_script has 83 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  reel_script leaves out the headline's key number(s) 31 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  caption needs 5 hashtags (Instagram max), has 6
 ok gemini/gemini-3.1-flash-lite (1s)
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  reel_script writes ages as newspaper shorthand (திறக்கப்பட்டு, 1,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  reel_script leaves out the headline's key number(s) 31 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  reel_script has 44 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
 ok gemini/gemini-3.1-flash-lite (0s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 1 problems
+  The article does not mention the date of the event, so claiming it happened on December 31 is an invented detail.
 repair 2 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
-  reel_script writes ages as newspaper shorthand (திறக்கப்பட்டு, 1,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  fact-check: The article does not mention the date of the event, so claiming it happened on December 31 is an invented detail.
 ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (4 problems)
-  reel_script has the day word 'நேற்று' with no date - write the day as an explicit date (e.g. 'டிசம்பர் 15'), counted from the article's PUBLISHED day
-  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  reel_script writes ages as newspaper shorthand (திறக்கப்பட்டு, 1,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - நாமக்கல் ஆஞ்சநேயருக்கு 2 டன் மலர்களால் புஷ்பாஞ்சலி: புத்தாண்டு தினத்தில் ஆயிரக்க
-ok gemini/gemini-3.1-flash-lite (2s)
-bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-0427","first":"RN-1650"}
+proofread rejected (6 problems)
+  slide 1 must have 2-3 lines
+  slide 1 line 3 is cut off mid-phrase ('ண் அனுபவப் பயிற்சித்') - write a complete short phrase
+  slide 2 must have 2-3 lines
+  slide 3 must have 2-3 lines
+  reel_script leaves out the headline's key number(s) 31 (date / time / count / amount) - say them; shorten by dropping repetition and side details instead
+  known issue card_cut_mid_phrase: card cut off mid-phrase ('வேளாண் அனுபவப் பயிற்சித்') - rewrite so it does not happen again
+viral: caption - எலச்சிபாளையம் அகரம் கிராமத்தில் டிசம்பர் 31 வேளாண் கண்காட்சி: கல்லூரி மாணவர்கள் 
+ok gemini/gemini-3.1-flash-lite (1s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-0428","first":"RN-1651"}
 posting job started at once
 write_stories.yml started
 earlier stories still waiting for images: []
 instagram check rasipuram failed: rasipuram is off (suspended by Instagram on 31 Dec 2026) - nothing is tried
 instagram check: 50 recent posts read from both pages
-write round: 5 news waiting in the queue (written in priority order)
-candidate filter: collected=4, checked earlier=1
-to write: 0 Rasipuram + 4 other district candidates (max 200 + 200 stories)
-daily maximum 21: 6 written today - this round writes at most 0 + 15
-day plan: 6 news written today, 6 of the day's places used - this round writes at most 0 + 1, crime news at most 2
-candidates waiting: 0 Rasipuram, 4 Namakkal; time left 29 min
-try (N) manual=False: நாமக்கல் மாவட்டம் நாமக்கல்லில் உள்ள 18 அடி உயர ஆஞ்சநேயர் சாந
+write round: 3 news waiting in the queue (written in priority order)
+candidate filter: collected=3
+to write: 0 Rasipuram + 3 other district candidates (max 200 + 200 stories)
+daily maximum 21: 7 written today - this round writes at most 0 + 14
+day plan: 7 news written today, 6 of the day's places used - this round writes at most 0 + 1, crime news at most 2
+candidates waiting: 0 Rasipuram, 3 Namakkal; time left 29 min
+try (N) manual=False: அகரம் கிராமத்தில் வேளாண் கண்காட்சி
 auto images: 0 of 1 stories ({})
 posting job started at once
-candidate loop ended: left R=0 N=3, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 1}, time left 29 min
+candidate loop ended: left R=0 N=2, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 1}, time left 29 min
 carousel for 0 of 1 stories, the rest reel only
 filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
-queue: 3 news waiting to be written
+queue: 2 news waiting to be written
 write_stories.yml started
-All News sheet: {"ok":true,"added":0,"updated":4} 
+All News sheet: {"ok":true,"added":0,"updated":3} 
 stories: 1
