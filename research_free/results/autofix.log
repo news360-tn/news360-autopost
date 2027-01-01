@@ -1,1 +1,53 @@
-03:41:52 0 held news to fix: []
+05:03:18 1 held news to fix: ['RN-1648']
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok gemini/gemini-3-flash-preview (15s)
+attempt 1 gemini/gemini-3-flash-preview: 4 problems
+  month 'நவம்பர்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 128865, 20
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 28 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப'); 865 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 3 problems
+  month 'நவம்பர்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  reel_script has 36 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 128865
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 4 -> 3 problems
+  month 'நவம்பர்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  reel_script has 40 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 128865
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+fail gemini/gemini-3-flash-preview: gemini gemini-3-flash-preview 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, plea
+dead for this round: gemini/gemini-3-flash-preview
+ok gemini/gemini-3.1-flash-lite (2s)
+attempt 2 gemini/gemini-3.1-flash-lite: 2 problems
+  reel_script has 47 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 28 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப'); 865 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (0s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - நாமக்கல் உழவர் சந்தையில் 2026-ல் ரூ.53.96 கோடிக்கு காய்கறி, பழங்கள் விற்பனை
+05:05:57 RN-1648 FIXED - posts with the corrected text: நாமக்கல் உழவர் சந்தையில் 2026-ல் ரூ.53.96 கோடிக்கு காய்கறி, பழங்கள் விற்பனை
