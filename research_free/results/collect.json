@@ -3,86 +3,98 @@
   "earlier stories still waiting for images: []",
   "instagram check rasipuram failed: rasipuram is off (suspended by Instagram on 31 Dec 2026) - nothing is tried",
   "instagram check: 50 recent posts read from both pages",
-  "write round: 2 news waiting in the queue (written in priority order)",
-  "candidate filter: collected=2",
-  "to write: 0 Rasipuram + 2 other district candidates (max 200 + 200 stories)",
-  "daily maximum 21: 8 written today - this round writes at most 0 + 13",
-  "day plan: 8 news written today, 6 of the day's places used - this round writes at most 0 + 1, crime news at most 2",
-  "candidates waiting: 0 Rasipuram, 2 Namakkal; time left 29 min",
-  "try (N) manual=False: வறட்சி கணக்கெடுப்பு பணிக்கு விவசாயிகள் ஒத்துழைக்க வேண்டும்",
-  "auto images: 0 of 1 stories ({})",
+  "write round: 1 news waiting in the queue (written in priority order)",
+  "candidate filter: collected=1",
+  "to write: 0 Rasipuram + 1 other district candidates (max 200 + 200 stories)",
+  "daily maximum 21: 9 written today - this round writes at most 0 + 12",
+  "day plan: 9 news written today, 6 of the day's places used - this round writes at most 0 + 1, crime news at most 2",
+  "candidates waiting: 0 Rasipuram, 1 Namakkal; time left 29 min",
+  "try (N) manual=False: ஏற்கனவே உள்ள இடத்தில் மீண்டும் பூங்கா ரூ.9 லட்சம் ஒதுக்கியதற",
+  "auto images: 1 of 1 stories ({'fal-ai/flux/dev': 1, 'fal-ai/flux/schnell': 2})",
   "posting job started at once",
-  "candidate loop ended: left R=0 N=1, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 1}, time left 28 min",
+  "candidate loop ended: left R=0 N=0, tried={'R': 0, 'N': 1}, done={'R': 0, 'N': 1}, time left 28 min",
   "carousel for 0 of 1 stories, the rest reel only",
   "filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)",
-  "queue: 1 news waiting to be written",
-  "write_stories.yml started",
-  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":2}"
+  "queue: 0 news waiting to be written",
+  "All News sheet: {\"ok\":true,\"added\":0,\"updated\":1}"
  ],
  "llm": [
   "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite",
   "groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b",
-  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
-  "ok gemini/gemini-3.6-flash (27s)",
+  "fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.6-flash",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high d",
+  "fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please che",
+  "dead for this round: gemini/gemini-3.5-flash",
+  "ok gemini/gemini-3-flash-preview (8s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
   "ok gemini/gemini-3.1-flash-lite (1s)",
-  "ok gemini/gemini-3.1-flash-lite (2s)",
-  "ok gemini/gemini-3.1-flash-lite (1s)"
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "ok gemini/gemini-3.1-flash-lite (1s)",
+  "gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite"
  ],
  "stories": [
   {
-   "tamil_headline": "நாமக்கல்லில் இயல்பை விட குறைந்த மழை: வறட்சி கணக்கெடுப்பு பணிக்கு விவசாயிகள் ஒத்துழைக்க கலெக்டர் கோரிக்கை",
-   "english_headline": "Namakkal Collector requests farmers to cooperate with drought survey officers as rainfall drops to 279 mm against normal 716 mm",
-   "category": "Weather & Agriculture",
-   "location": "Namakkal town, Namakkal district",
-   "importance": "High",
-   "scope": "district",
-   "post_to": "Namakkal 360 (collab: Rasipuram 360)",
+   "tamil_headline": "பரமத்தி வேலூர்: ஏற்கனவே உள்ள பூங்காவிற்கு மீண்டும் ரூ.9 லட்சம் நிதி? கவுன்சிலர் புகார்",
+   "english_headline": "Paramathi Velur: Councilor protests ₹9 lakh allocation for a park that already exists in Ward 17",
+   "category": "Civic Issues",
+   "location": "பரமத்தி வேலூர்",
+   "importance": "Medium",
+   "scope": "local",
+   "post_to": "Namakkal 360",
    "slides_spec": {
     "v": 3,
-    "cat": "வறட்சி ஆய்வு",
-    "loc": "நாமக்கல்",
-    "hl1": "நாமக்கல்லில் வறட்சி கணக்கெடுப்பு",
-    "hl2": "விவசாயிகள் ஒத்துழைக்க வேண்டுகோள்",
+    "cat": "புகார்",
+    "loc": "பரமத்தி வேலூர்",
+    "hl1": "வேலூரில் பூங்கா அமைக்க ரூ.9 லட்சம் நிதி?",
+    "hl2": "ஏற்கனவே பூங்கா உள்ளதாக புகார்",
     "slides": [
      {
-      "title": "மழை அளவு விபரம்",
+      "title": "என்ன நடந்தது?",
       "lines": [
-       "ஆண்டு இயல்பு மழை அளவு: <b>716.54 மி.மீ</b>",
-       "தற்போது வரை பெறப்பட்டது: <b>279.21 மி.மீ</b> மட்டுமே",
-       "மாவட்ட கலெக்டர் மதுபாலன் தகவல்"
+       "பரமத்தி வேலூர் டவுன் பஞ்சாயத்து 17வது வார்டில்",
+       "மீண்டும் பூங்கா அமைக்க ரூ.9 லட்சம் ஒதுக்கீடு"
       ]
      },
      {
-      "title": "சாகுபடி பரப்பு",
+      "title": "கவுன்சிலர் புகார்",
       "lines": [
-       "வேளாண் பயிர்கள்: <b>1,00,705 ஹெக்டேர்</b> சாகுபடி",
-       "தோட்டக்கலை பயிர்கள்: <b>15,431 ஹெக்டேர்</b> சாகுபடி",
-       "நெல், சிறுதானியங்கள், மரவள்ளி, பருத்தி சாகுபடி"
+       "30 குடியிருப்புகளுக்கு இடையே 4 ஆண்டுகளுக்கு",
+       "முன்பே பூங்கா உள்ளதாக பாமக கவுன்சிலர் புகார்"
       ]
      },
      {
-      "title": "வறட்சி ஆய்வு",
+      "title": "புகாரில் உள்ளது",
       "lines": [
-       "வேளாண்மை, தோட்டக்கலை, வருவாய்த்துறை இணைந்து கணக்கெடுப்பு",
-       "அதிகாரிகள் கிராமங்களில் நேரடியாக ஆய்வு நடத்துகின்றனர்",
-       "கணக்கெடுப்பு பணிக்கு விவசாயிகள் ஒத்துழைக்க கோரிக்கை"
+       "பூங்கா இருப்பதை மறைத்து அனுமதி பெறப்பட்டது",
+       "அரசுப் பணம் வீணாவதைத் தடுக்க கோரிக்கை"
+      ]
+     },
+     {
+      "title": "அதிகாரி விளக்கம்",
+      "lines": [
+       "முந்தைய அதிகாரிகள் தயாரித்த தீர்மானம்",
+       "நேரில் ஆய்வு செய்து நடவடிக்கை எடுக்கப்படும்"
       ]
      }
     ],
     "carousel": false
    },
-   "reel_script": "நாமக்கல் மாவட்டத்தில் இயல்பான 716 மி.மீ மழையில் 279 மி.மீ மட்டுமே பெய்ததால் வறட்சி கணக்கெடுப்பு தொடங்கப்பட்டுள்ளது. விவசாயிகள் குறைதீர் கூட்டத்தில் மாவட்ட கலெக்டர் மதுபாலன் இதனைத் தெரிவித்தார். மாவட்டத்தில் 1 லட்சம் ஹெக்டேரில் வேளாண் பயிர்களும் 15 ஆயிரம் ஹெக்டேரில் தோட்டக்கலை பயிர்களும் சாகுபடி செய்யப்பட்டுள்ளன. வேளாண்மை, தோட்டக்கலை மற்றும் வருவாய்த்துறை அதிகாரிகள் மூலம் வறட்சி கணக்கெடுப்பு நடைபெறுகிறது. கணக்கெடுப்பு பணிக்கு விவசாயிகள் உரிய ஒத்துழைப்பு வழங்க வேண்டும் என கலெக்டர் கேட்டுக்கொண்டார். மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
-   "caption": "🌾 நாமக்கல்லில் 279.21 மி.மீ மட்டுமே மழை: வறட்சி கணக்கெடுப்பு பணிக்கு விவசாயிகள் ஒத்துழைக்க கோரிக்கை\n📍 இடம்: நாமக்கல் மாவட்டம்\nℹ️ மக்கள் கவனத்திற்கு: வறட்சி கணக்கெடுப்பு அலுவலர்களுக்கு விவசாயிகள் ஒத்துழைக்குமாறு கோரிக்கை\n\n📰 முழு விவரம்:\nநாமக்கல் மாவட்டத்தில் ஆண்டு இயல்பு மழை அளவு 716.54 மி.மீ ஆகும். ஆனால் தற்போது வரை 279.21 மி.மீ மழை மட்டுமே பெறப்பட்டுள்ளது. நாமக்கல்லில் நடைபெற்ற விவசாயிகள் குறைதீர் கூட்டத்தில் கலெக்டர் மதுபாலன் இது குறித்துப் பேசினார். மாவட்டத்தில் டிசம்பர் வரை நெல் 1,933 ஹெக்டேர், சிறுதானியங்கள் 60,460 ஹெக்டேர், பயறு வகைகள் 6,070 ஹெக்டேர், எண்ணெய் வித்துக்கள் 21,882 ஹெக்டேர், பருத்தி 1,555 ஹெக்டேர், கரும்பு 8,805 ஹெக்டேர் என மொத்தம் 1,00,705 ஹெக்டேர் வேளாண் பயிர்களும், 15,431 ஹெக்டேர் பரப்பில் தோட்டக்கலை பயிர்களும் சாகுபடி செய்யப்பட்டுள்ளன. தற்போது வேளாண்மை, தோட்டக்கலை மற்றும் வருவாய் அலுவலர்கள் மூலம் மாவட்டத்தில் வறட்சி கணக்கெடுப்பு பணிகள் மேற்கொள்ளப்பட்டு வருகின்றன. இக்கணக்கெடுப்பு பணிக்கு விவசாயிகள் அனைவரும் முழு ஒத்துழைப்பு அளிக்க வேண்டும் என கலெக்டர் கேட்டுக்கொண்டார்.\n\n🌧️ பெறப்பட்ட மழை: 279.21 மி.மீ (இயல்பு: 716.54 மி.மீ)\n🌾 பயிர் சாகுபடி: வேளாண் பயிர் 1,00,705 ஹெக்டேர், தோட்டக்கலை பயிர் 15,431 ஹெக்டேர்\nNamakkal drought survey rainfall statistics Collector Madhubalan | Namakkal news\n📍 நாமக்கல் | 01 January 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Namakkal360 #Namakkal #NamakkalNews #விவசாயம் #நாமக்கல்",
-   "prompts": "The Namakkal District Collector addresses a group of farmers during the grievance meeting to discuss the ongoing drought survey. The scene is set inside the formal Namakkal Collectorate meeting hall with high ceilings and rows of wooden chairs. The Collector stands at a podium while farmers in traditional white shirts and veshtis sit in rows, listening attentively from behind. Several government officials in formal attire are seated at a long table covered with a green cloth. The lighting is bright and natural, coming through large windows. The camera uses a 35mm lens from a medium distance, capturing the serious atmosphere of the administrative meeting. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA close-up shot focuses on a stack of official survey documents and a pen resting on the wooden table during the drought assessment meeting. The documents contain charts and tables related to crop cultivation areas like paddy, millets, and pulses in Namakkal district. The background is slightly blurred, showing the edge of a government official's desk and a water glass. The setting is the Namakkal Collectorate office, characterized by its functional, institutional architecture. The light is soft, highlighting the texture of the paper and the wooden surface. The camera uses a 35mm lens with a shallow depth of field to emphasize the administrative nature of the survey. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nA wide shot captures the interior of the Namakkal Collectorate meeting hall, showing the interaction between the government officials and the farmers. The hall features simple, sturdy furniture and administrative decor typical of Tamil Nadu government offices. Farmers are seen from behind, seated in rows, while officials stand near the front to explain the drought survey process. The scene conveys the scale of the meeting and the collaborative effort between the district administration and the agricultural community. The lighting is bright, reflecting the daytime hours. The camera uses a 35mm wide-angle lens to include the entire assembly of people and the structural features of the hall. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
-   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-namakkal/farmers-should-cooperate-in-the-task-of-drought-survey/4418937",
-   "published": "2027-01-01T02:27:00+05:30",
-   "verification": "DRAFT (gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: caption misses facts of the article (put every one in 📰 முழு விவரம்): 587 ('நடப்பாண்டில் டிசம்பர் வரை நெல், 1,933 ெஹக்டர், சிறுதானியங்கள'); 348, ('நடப்பாண்டில் டிசம்பர் வரை நெல், 1,933 ெஹக்டர், சிறுதானியங்கள'); 274, ('நடப்பாண்டில் டிசம்பர் வரை நெல், 1,933 ெஹக்டர், சிறுதானியங்கள'); 105, ('நடப்பாண்டில் டிசம்பர் வரை நெல், 1,933 ெஹக்டர், சிறுதானியங்கள'); 3,452, ('நடப்பாண்டில் டிசம்பர் வரை நெல், 1,933 ெஹக்டர், சிறுதானியங்கள'); 6,165 ('நடப்பாண்டில் டிசம்பர் வரை நெல், 1,933 ெஹக்டர், சிறுதானியங்கள')",
-   "note": "free-model draft gemini/gemini-3.6-flash + repair gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
+   "reel_script": "பரமத்தி வேலூரில் ஏற்கனவே உள்ள பூங்காவிற்கு மீண்டும் ரூ.9 லட்சம் ஒதுக்கீடு செய்யப்படுவதாகப் புகார் எழுந்துள்ளது. 17வது வார்டு ஆர்.கே. ரெசிடென்சியில் 4 ஆண்டுகளுக்கு முன்பே பூங்கா உள்ள நிலையில், மீண்டும் பூங்கா அமைக்கத் தீர்மானம் கொண்டு வரப்பட்டது. இதற்குப் பாமக கவுன்சிலர் சுகந்தி எதிர்ப்பு தெரிவித்து செயல் அலுவலரிடம் புகார் அளித்தார். முந்தைய அதிகாரிகள் தயாரித்த தீர்மானம் குறித்து ஆய்வு செய்து நடவடிக்கை எடுக்கப்படும் என செயல் அலுவலர் தெரிவித்தார். மேலும் செய்திகளுக்கு நாமக்கல் த்ரீ சிக்ஸ்டி பக்கத்தை பின்தொடருங்கள்.",
+   "caption": "🚨 பரமத்தி வேலூரில் ஏற்கனவே உள்ள பூங்காவிற்கு மீண்டும் ரூ.9 லட்சம் நிதி? கவுன்சிலர் புகார்\n📍 இடம்: ஆர்.கே. ரெசிடென்சி, பரமத்தி வேலூர்\nℹ️ மக்கள் கவனத்திற்கு: வரும் ஜனவரி 6ஆம் தேதி மன்றக் கூட்டம் நடைபெற உள்ளது.\n\n📰 முழு விவரம்:\nபரமத்தி வேலூர் டவுன் பஞ்சாயத்தில் 18 வார்டுகள் உள்ளன. இதன் 17வது வார்டு ஆர்.கே. ரெசிடென்சியில் உள்ள 30 குடியிருப்புகளுக்கு இடையே, நான்கு ஆண்டுகளுக்கு முன்பே பூங்கா அமைக்கப்பட்டு மக்கள் பயன்பாட்டில் உள்ளது. அந்தப் பூங்காவை டவுன் பஞ்சாயத்து நிர்வாகமே பராமரித்து வருகிறது. இந்நிலையில், அதே இடத்தில் மீண்டும் பூங்கா அமைக்க ரூ.9 லட்சம் மதிப்பீடு செய்து மன்ற ஒப்புதல் கோரப்பட்டுள்ளது. இதற்கு எதிர்ப்பு தெரிவித்து பாமக கவுன்சிலர் சுகந்தி, செயல் அலுவலர் ராஜ விஜயகணேசனிடம் புகார் மனு அளித்தார். ஏற்கனவே பூங்கா இருப்பதை மறைத்து அனுமதி பெறப்பட்டுள்ளதாகவும், இது அரசுப் பணத்தை வீணடிக்கும் செயல் என்றும் புகாரில் கூறப்பட்டுள்ளது. இது குறித்து ஆய்வு செய்து நடவடிக்கை எடுக்கப்படும் என செயல் அலுவலர் தெரிவித்துள்ளார்.\n\nParamathi Velur park fund controversy | Namakkal news\n📍 பரமத்தி வேலூர், நாமக்கல் | 02 January 2027\nஉள்ளூர் செய்திகளுக்கு Follow செய்யுங்கள் 🙏\n\n#Namakkal360 #Namakkal #ParamathiVelur #புகார் #நாமக்கல்",
+   "prompts": "COVER: A female councilor in a traditional saree stands from behind, handing over a white paper petition to a male official in a formal shirt across a wooden desk inside the Paramathi Velur Town Panchayat office. The office features government-style wooden furniture, ceiling fans, and stacks of files on shelves in the background. The scene captures the moment of the official complaint submission regarding the 9 lakh rupee park allocation. The lighting is bright, coming from the office windows. Shot from a medium distance, 35mm lens. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nDETAIL: A close-up shot of the existing park in Ward 17, showing a weathered metal swing set and a small concrete walkway surrounded by dry red-brown soil and a few small trees. The park is clearly already established and in use, with no people visible in the frame. The focus is on the aging infrastructure to highlight the redundancy of the proposed new 9 lakh rupee project. The scene is set in the late morning with harsh sunlight casting sharp shadows on the ground. 35mm lens, eye-level angle. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).\n---\nWIDE: A wide-angle view of the Paramathi Velur Town Panchayat office building exterior, showing the concrete structure with its typical government office architecture, including a veranda and a tiled roof section. A few two-wheelers are parked in the dusty courtyard. The scene establishes the location where the administrative decision for the park was made and where the protest was filed. The sky is clear and blue, typical of a dry afternoon in Namakkal district. Shot from across the street, 35mm lens. Photorealistic on-the-spot press photograph from Namakkal city, Tamil Nadu, India. One single continuous frame (no collage, no panels), tall vertical 9:16 composition, the main subject large and close in the centre, full-frame camera, sharp focus across the frame, natural light, true-to-life colours, documentary photojournalism. No text, no letters, no numbers, no signboards, no logos, no watermarks, no brand names, no company logos, no product labels, no recognisable faces. Keep the lower third visually simple (road, wall, ground, sky).",
+   "source": "https://www.dinamalar.com/news/tamil-nadu-district-news-namakkal/councillor-opposes-re-allotment-of-park-rs-9-lakh-at-existing-site/4418934",
+   "published": "2027-01-01T02:25:00+05:30",
+   "verification": "DRAFT (gemini/gemini-3.1-flash-lite) - NOT CLEAN, held from posting - problems: reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)",
+   "note": "free-model draft gemini/gemini-3.1-flash-lite, 1 attempt(s), 1 validator problem(s)",
    "post_time": "right after your reply, same day",
    "_area": "N",
-   "_score": -4.208,
-   "auto_images": true
+   "_score": -4.38,
+   "images": [
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20270101/939bc800d60e20ad.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20270101/d27983b649609b6d.jpg#ai",
+    "https://pub-ec316fa6a94f404c993596355ad19128.r2.dev/news360/20270101/7051a055238ea741.jpg#ai"
+   ]
   }
  ]
 }
