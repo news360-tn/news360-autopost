@@ -1,94 +1,15 @@
-writing [N]: ஸ்பீடு ரேடார் கருவி மூலம் அபராதம்
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
-writing [N]: டவுன் பஞ்., தூய்மை பணியாளர்கள் பணிக்கு செல்லாமல் புறக்கணிப்ப
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-switching away from gemini/gemini-3.6-flash for 3 min
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 503: {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high d
-fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please che
-dead for this round: gemini/gemini-3.5-flash
-ok gemini/gemini-3.6-flash (26s)
-attempt 1 gemini/gemini-3.6-flash: 1 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-ok gemini/gemini-3.1-flash-lite (2s)
-repair 1 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
-  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue person_named_in_crime: a private person is named in a crime news (அனுராஜ், சுப்பிரமணி, சேகர்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-ok gemini/gemini-3.1-flash-lite (1s)
-repair 2 gemini/gemini-3.1-flash-lite: 1 -> 2 problems
-  reel_script has 49 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-  known issue person_named_in_crime: a private person is named in a crime news (அனுராஜ், சுப்பிரமணி, சேகர்) - name nobody but officers and politicians: say 'ஒருவர்', '2 பேர்' or what the person does ('ஆம்புலன்ஸ் டிரைவர் ஒருவர்') from the town or district, for the victim 'பாதிக்கப்பட்டவர்'; no age, no family, no exact area of the person - rewrite so it does not happen again
-ok gemini/gemini-3.1-flash-lite (2s)
-hl2 stays whole (40 letters): 'தாக்குதல் நடத்தியவர் மீது கைது நடவடிக்கை'
-proofread rejected (2 problems)
-  slide 1 line 1 longer than 60 characters
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - பரமத்தி வேலூர் அருகே பொத்தனூரில் தூய்மைப் பணியாளர் மீது தாக்குதல்: தூய்மைப் பணிய
-ok gemini/gemini-3.1-flash-lite (2s)
-picture library: the private copy is used
-gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: lib_sanitation_workers_1.jpg 30, tn_assault_01.jpg 40
-opening check: th_crime_6.jpg 45, th_crime_7.jpg 40, th_crime_1.jpg 40, th_crime_2.jpg 45, th_crime_3.jpg 40, th_crime_4.jpg 40, th_crime_5.jpg 45
-image match: True The illustration depicts sanitation workers gathered in front of a town panchait office in India, which matches the subj
-image match: True The illustration depicts a gathering of people near vehicles, fitting the news story about a local dispute, and does not
-image match: True The illustration depicts sanitation or municipal workers with wheelbarrows, which suits a story about sanitation workers
-images made: 3 (0 from the library) for 'Sanitation workers boycott work in Potha'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-1240","first":"RN-1636"}
-posting job started at once
-fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3-flash-preview (11s)
-attempt 1 gemini/gemini-3-flash-preview: 2 problems
-  hl2 is 32 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
-  reel_script has 86 words; need 48-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
-ok gemini/gemini-3.1-flash-lite (1s)
-ok gemini/gemini-3.1-flash-lite (0s)
-factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
-ok gemini/gemini-3.1-flash-lite (2s)
-proofread rejected (1 problems)
-  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-viral: caption - நாமக்கல் - சேலம் தேசிய நெடுஞ்சாலையில் 100-க்கும் மேற்பட்ட வாகனங்களுக்கு அபராதம்:
-ok gemini/gemini-3.1-flash-lite (2s)
-library check: nothing fits
-opening check: th_road_1.jpg 15, th_road_3.jpg 85, th_road_4.jpg 80
-image match: True The illustration depicts a speed radar gun and paperwork by a highway, fitting the traffic violation news context. The t
-image match: True The scene depicts police officers on motorbikes on a highway with traffic, which is appropriate for a news story about t
-images made: 3 (1 from the library) for 'Over 100 vehicles fined on Namakkal-Sale'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-1241","first":"RN-1637"}
-write_stories.yml started
 earlier stories still waiting for images: []
 instagram check rasipuram failed: rasipuram is off (suspended by Instagram on 31 Dec 2026) - nothing is tried
 instagram check: 50 recent posts read from both pages
-write round: 22 news waiting in the queue (written in priority order)
-candidate filter: collected=20, already filed=2
-to write: 0 Rasipuram + 20 other district candidates (max 200 + 200 stories)
-daily maximum 21: 7 written today - this round writes at most 0 + 14
-day plan: 7 news written today, 10 of the day's places used - this round writes at most 0 + 2, crime news at most 2
-candidates waiting: 0 Rasipuram, 20 Namakkal; time left 29 min
-try (N) manual=False: விபத்தில் மூதாட்டி பலி
-try (N) manual=False: நாமக்கல் மாவட்டத்தில் கடந்த ஓராண்டில் 7,965 கிலோ குட்கா, புக
-skip (N) same event as RN-1632: நாமக்கல் மாவட்டத்தில் கடந்த ஓராண்டில் 7,965 கிலோ க
-try (N) manual=False: ஸ்பீடு ரேடார் கருவி மூலம் அபராதம்
-skip (N) same event as RN-1602: விபத்தில் மூதாட்டி பலி
-try (N) manual=False: டவுன் பஞ்., தூய்மை பணியாளர்கள் பணிக்கு செல்லாமல் புறக்கணிப்ப
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
-posting job started at once
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
-candidate loop ended: left R=0 N=16, tried={'R': 0, 'N': 4}, done={'R': 0, 'N': 2}, time left 26 min
-carousel for 0 of 2 stories, the rest reel only
-filed: 0 Rasipuram + 2 Namakkal (targets 200 + 200)
+write round: 16 news waiting in the queue (written in priority order)
+candidate filter: collected=16
+to write: 0 Rasipuram + 16 other district candidates (max 200 + 200 stories)
+daily maximum 21: 9 written today - this round writes at most 0 + 12
+day plan: 9 news written today, 12 of the day's places used - this round writes at most 0 + 0, crime news at most 2
+candidates waiting: 0 Rasipuram, 16 Namakkal; time left 29 min
+candidate loop ended: left R=0 N=16, tried={'R': 0, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
+carousel for 0 of 0 stories, the rest reel only
+filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
 queue: 16 news waiting to be written
-write_stories.yml started
-All News sheet: {"ok":true,"added":0,"updated":18} 
-stories: 2
+All News sheet: {"ok":true,"added":0,"updated":16} 
+stories: 0
