@@ -1,52 +1,131 @@
-writing [N]: முதியோரின் வீடுகளுக்கு சென்று ரேஷன் பொருட்கள் வினியோகம்
+writing [N]: சடலம் கொண்டு செல்ல வழியில்லாததால் பாதரையில் சாலை மறியல்
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
 groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+writing [N]: வீட்டில் விளையாடிய சிறுவன் காவிரி ஆற்றில் சடலமாக மீட்பு
 fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
 fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
-ok gemini/gemini-3.6-flash (33s)
-attempt 1 gemini/gemini-3.6-flash: 2 problems
-  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
-  slides_spec.loc 'நாமக்கல் மாவட்டம்' is only the district: write the town / village / area the article names (people share news of their own area)
-ok gemini/gemini-3.1-flash-lite (1s)
+fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)fail gemini/gemini-3.6-flash: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+
+ok gemini/gemini-3.6-flash (27s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  hl2 is 33 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+ok gemini/gemini-3.1-flash-lite (0s)
+hl2 stays whole (35 letters): 'போக்குவரத்து ஒரு மணி நேரம் பாதிப்பு'
 ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
-repair 1 gemini/gemini-3.1-flash-lite: 2 -> 0 problems
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+hl2 stays whole (35 letters): 'போக்குவரத்து ஒரு மணி நேரம் பாதிப்பு'
+ok gemini/gemini-3.6-flash (30s)
+attempt 1 gemini/gemini-3.6-flash: 3 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 48, ('ஜேடர்பாளையம் அருகே சின்ன வடுகபாளையத்தை சேர்ந்த மணிகண்டன் 48,')
 ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+  reel_script has 48 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (35 letters): 'ஒரு மணி நேரம் போக்குவரத்து பாதிப்பு'
 ok gemini/gemini-3.1-flash-lite (0s)
 factcheck by gemini/gemini-3.1-flash-lite: 0 problems
 proofread by gemini/gemini-3.1-flash-lite: 0 problems
-viral: caption - நாமக்கல்லில் முதியோர் வீடுகளுக்கே சென்று ரேஷன் விநியோகம்: ஜனவரி 3, 5-ல் ஆட்சியர்
+viral: caption - பள்ளிப்பாளையம் அருகே சடலம் கொண்டு செல்ல வழியின்றி 50 பேர் சாலை மறியல்: ஆக்கிரமிப
 ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 3 -> 4 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+  reel_script has 53 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('வீட்டில் விளையாடிய சிறுவன் காவிரி ஆற்றில் சடலமாக மீட்பு') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 48, ('ஜேடர்பாளையம் அருகே சின்ன வடுகபாளையத்தை சேர்ந்த மணிகண்டன் 48,')
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 503: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high d
+ok gemini/gemini-3.1-flash-lite (2s)
 picture library: the private copy is used
+library check: nothing fits
 gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
-library check: lib_ration_shop_1.jpg 85, tn_council_tax_01.jpg 65
-opening check: th_government_3.jpg 85, th_government_4.jpg 40, th_government_1.jpg 45, th_government_2.jpg 80
-image match: True The scene shows a delivery worker carrying a large sack of ration items on a village street, which well suits the story 
-image match: True The image shows stacked sacks of grain or ration items, which directly suits a story about doorstep delivery of ration i
-images made: 3 (1 from the library) for 'Doorstep delivery of ration items for se'
-bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-0854","first":"RN-1633"}
+image match: True The illustration depicts a police presence on a road as described in the story, and there are no large garbled text sign
+image match: True The illustration shows a pile of rubble and demolished bricks, which fits the news story about the demolition of an ille
+image match: True The illustration appropriately depicts a dusty South Asian village street with police presence, fitting the context of a
+images made: 3 (0 from the library) for 'Road blockade in Patharai near Pallipala'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-0858","first":"RN-1634"}
 posting job started at once
+ok gemini/gemini-3.6-flash (41s)
+attempt 2 gemini/gemini-3.6-flash: 4 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+  event place wrong (இடம் தவறு) in 📍 இடம்: 'வடுகபாளையம்' is where the people in the news live / were going ('அருகே சின்ன வடுகபாளையத்தை சேர்ந்த'); the article says it happened at வேலூர் / ஜேடர்பாளையம் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வடுகபாளையம்' only as 'X-ஐச் சேர்ந்த' in the story
+  slide 1 line 2 longer than 60 characters
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 48, ('ஜேடர்பாளையம் அருகே சின்ன வடுகபாளையத்தை சேர்ந்த மணிகண்டன் 48,'); 38 ('இவரது மனைவி உஷா, 38: இவர்களது ஒரே மகன் தர்னிஷ், 14, அப்பகுதி')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 3 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+  reel_script has 56 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 48, ('ஜேடர்பாளையம் அருகே சின்ன வடுகபாளையத்தை சேர்ந்த மணிகண்டன் 48,'); 38 ('இவரது மனைவி உஷா, 38: இவர்களது ஒரே மகன் தர்னிஷ், 14, அப்பகுதி')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 48, ('ஜேடர்பாளையம் அருகே சின்ன வடுகபாளையத்தை சேர்ந்த மணிகண்டன் 48,'); 38 ('இவரது மனைவி உஷா, 38: இவர்களது ஒரே மகன் தர்னிஷ், 14, அப்பகுதி')
+ok gemini/gemini-3.6-flash (24s)
+hl2 stays whole (29 letters): 'சிறுவன் ஆற்றில் சடலமாக மீட்பு'
+attempt 3 gemini/gemini-3.6-flash: 4 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+  event place wrong (இடம் தவறு) in 📍 இடம்: 'வடுகபாளையம்' is where the people in the news live / were going ('அருகே சின்ன வடுகபாளையத்தை சேர்ந்த'); the article says it happened at வேலூர் / ஜேடர்பாளையம் - write THAT place in the headline, hl1, slides_spec.loc and 📍 இடம், and 'வடுகபாளையம்' only as 'X-ஐச் சேர்ந்த' in the story
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 48, ('ஜேடர்பாளையம் அருகே சின்ன வடுகபாளையத்தை சேர்ந்த மணிகண்டன் 48,')
+ok gemini/gemini-3.1-flash-lite (1s)
+hl2 stays whole (29 letters): 'சிறுவன் ஆற்றில் சடலமாக மீட்பு'
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 4 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script must tell how the story ENDED, as the article's last lines say ('வீட்டில் விளையாடிய சிறுவன் காவிரி ஆற்றில் சடலமாக மீட்பு') - say what finally happened (complaint, action promised, released, arrested, case filed, how long it lasted); never write that details are unknown
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 48, ('ஜேடர்பாளையம் அருகே சின்ன வடுகபாளையத்தை சேர்ந்த மணிகண்டன் 48,')
+ok gemini/gemini-3.1-flash-lite (1s)
+hl2 stays whole (29 letters): 'சிறுவன் ஆற்றில் சடலமாக மீட்பு'
+repair 2 gemini/gemini-3.1-flash-lite: 4 -> 3 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 48, ('ஜேடர்பாளையம் அருகே சின்ன வடுகபாளையத்தை சேர்ந்த மணிகண்டன் 48,')
+ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 4024, cached 0, cache write 0, out 1416)
+claude repair 1 anthropic/claude-haiku-5-5: 2 -> 1 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 1616, cached 0, cache write 25581, out 2157)
+hl1 stays whole (45 letters): 'ஜேடர்பாளையத்தில் மாயமான சிறுவன் சடலமாக மீட்பு'
+claude rewrite anthropic/claude-haiku-5-5: 4 problems
+  Child named: a person under 18 is named (கொண்டிருந்த) in a crime / accident / death / missing news - never tell the name of a child in such a news (victim, accused, witness or relative); say only சிறுவன், சிறுமி, மாணவர், மாணவி, குழந்தை
+  reel_script has 76 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  known issue meta_article: caption talks about the article instead of the news ('தகவல் கிடைக்கவில்லை') - rewrite so it does not happen again
+ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 3888, cached 0, cache write 0, out 1421)
+claude repair not done: the repair changed nothing
+ok gemini/gemini-3.1-flash-lite (1s)
+proofread by gemini/gemini-3.1-flash-lite: 1 problems
+viral: caption - ஜேடர்பாளையம் அருகே மாயமான 14 வயது பள்ளி மாணவர் காவிரி ஆற்றில் சடலமாக மீட்பு
+ok gemini/gemini-3.1-flash-lite (1s)
+library check: lib_missing_person_1.jpg 35, tn_school_01.jpg 30
+opening check: th_missing_1.jpg 85, th_missing_3.jpg 40, th_missing_4.jpg 85, th_missing_2.jpg 80
+image match: True The illustration depicts vehicles, open terrain and water bodies that fit the context of a river search or recovery scen
+image match: True The illustration depicts a riverbank with dry, cracked earth, which is contextually relevant to a news story about an in
+images made: 3 (1 from the library) for 'Missing 14-year-old student found dead i'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270101-0900","first":"RN-1635"}
 write_stories.yml started
 earlier stories still waiting for images: []
 instagram check rasipuram failed: rasipuram is off (suspended by Instagram on 31 Dec 2026) - nothing is tried
 instagram check: 50 recent posts read from both pages
-write round: 27 news waiting in the queue (written in priority order)
-candidate filter: collected=25, already filed=2
-to write: 2 Rasipuram + 23 other district candidates (max 200 + 200 stories)
-daily maximum 21: 4 written today - this round writes at most 2 + 15
-day plan: 4 news written today, 7 of the day's places used - this round writes at most 2 + 1, crime news at most 2
-candidates waiting: 2 Rasipuram, 23 Namakkal; time left 29 min
-try (N) manual=False: முதியோரின் வீடுகளுக்கு சென்று ரேஷன் பொருட்கள் வினியோகம்
-try (R) manual=False: ராசிபுரம் அருகே சந்துகடையில் மது விற்பனை தடுக்க கோரிக்கை - D
-try (R) manual=False: மானிய விலையில் காய்கறி செடி வினியோகம்
-skip (R) similar to a filed story: ராசிபுரம் அருகே சந்துகடையில் மது விற்பனை தடுக்க கோ
-skip (R) similar to a filed story: மானிய விலையில் காய்கறி செடி வினியோகம்
-auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+write round: 22 news waiting in the queue (written in priority order)
+candidate filter: collected=22
+to write: 0 Rasipuram + 22 other district candidates (max 200 + 200 stories)
+daily maximum 21: 5 written today - this round writes at most 0 + 16
+day plan: 5 news written today, 8 of the day's places used - this round writes at most 0 + 2, crime news at most 2
+candidates waiting: 0 Rasipuram, 22 Namakkal; time left 29 min
+try (N) manual=False: சடலம் கொண்டு செல்ல வழியில்லாததால் பாதரையில் சாலை மறியல்
+try (N) manual=False: வீட்டில் விளையாடிய சிறுவன் காவிரி ஆற்றில் சடலமாக மீட்பு
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
 posting job started at once
-candidate loop ended: left R=0 N=22, tried={'R': 2, 'N': 1}, done={'R': 0, 'N': 1}, time left 26 min
-carousel for 0 of 1 stories, the rest reel only
-filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
-queue: 22 news waiting to be written
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 5})
+candidate loop ended: left R=0 N=20, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 2}, time left 24 min
+carousel for 0 of 2 stories, the rest reel only
+filed: 0 Rasipuram + 2 Namakkal (targets 200 + 200)
+queue: 20 news waiting to be written
 write_stories.yml started
-All News sheet: {"ok":true,"added":0,"updated":23} 
-stories: 1
+All News sheet: {"ok":true,"added":0,"updated":22} 
+stories: 2
