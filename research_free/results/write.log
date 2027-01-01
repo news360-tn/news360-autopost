@@ -1,3 +1,172 @@
+writing [N]: கிழக்கு தொட்டிபாளையம் பகுதியில் ரயில்வே சுரங்கப்பாதை அமைப்பு
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+writing [N]: புத்தாண்டை முன்னிட்டு குண்டு மல்லி விலை உயர்வு
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+writing [N]: நாமக்கல் உழவர் சந்தையில் ரூ.53.96 கோடிக்கு வர்த்தகம்
+ok gemini/gemini-3.6-flash (21s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  hl1 (the first headline on screen) must name the place 'கிழக்கு தொட்டிபாளையம்', e.g. 'கிழக்கு தொட்டிபாளையம்: ...' or 'கிழக்கு தொட்டிபாளையம்-இல் ...' - viewers share news of their own area
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script sentence 1 (heard in the first 3 seconds) must name the place 'கிழக்கு தொட்டிபாளையம்' and the news itself, e.g. 'கிழக்கு தொட்டிபாளையம்-இல் ... 3 பேர் கைது.' - viewers decide in 3 seconds whether the news is about their area
+ok gemini/gemini-3.1-flash-lite (0s)
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.6-flash (24s)
+attempt 1 gemini/gemini-3.6-flash: 4 problems
+  month 'நவம்பர்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  reel_script has 54 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 128865
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 28 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப'); 865 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப')
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread by gemini/gemini-3.1-flash-lite: 1 problems
+viral: caption - பள்ளிப்பாளையம் அருகே 5 மணி நேரத்தில் ரயில்வே சுரங்கப்பாதை அமைப்பு: 100 ஊழியர்கள்
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 4 -> 3 problems
+  month 'நவம்பர்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 128865
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 55 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 128865
+fail gemini/gemini-3.6-flash: gemini gemini-3.6-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.6-flash
+fail gemini/gemini-3.5-flash: gemini gemini-3.5-flash 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please che
+dead for this round: gemini/gemini-3.5-flash
+picture library: the private copy is used
+ok gemini/gemini-3.6-flash (30s)
+attempt 1 gemini/gemini-3.6-flash: 3 problems
+  hl2 is 29 characters (max 28) - write a SHORTER COMPLETE phrase that keeps its verb / key word at the end
+  numbers not found in the article: 1200
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): ராசிபுரம் ('பூக்களை பறித்து நாமக்கல், ராசிபுரம் மற்றும் சேலம் உள்ளிட்ட ச')
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (29 letters): 'புத்தாண்டு தேவையா விலை உயர்வு'
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 77 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 1,200 ('* நாமக்கல் பழைய பஸ் ஸ்டாண்டு வளாகத்தில் உள்ள பூ மார்க்கெட்டி')
+ok gemini/gemini-3.1-flash-lite (1s)
+hl2 stays whole (29 letters): 'புத்தாண்டு தேவையா விலை உயர்வு'
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 2 problems
+  reel_script has numbers without their meaning (800, 500, 160, 80); write what each number is: '15 வயது', '30 பாட்டில்கள்', 'அக்டோபர் 26ஆம் தேதி'
+  numbers not found in the article: 1200
+hl2 stays whole (29 letters): 'புத்தாண்டு தேவையா விலை உயர்வு'
+hl2 stays whole (29 letters): 'புத்தாண்டு தேவையா விலை உயர்வு'
+library check: tn_award_trophy_01.jpg 10, tn_school_01.jpg 30, tn_special_train_01.jpg 30
+ok gemini/gemini-3.1-flash-lite (2s)
+hl2 stays whole (29 letters): 'புத்தாண்டு தேவையா விலை உயர்வு'
+proofread by gemini/gemini-3.1-flash-lite: 2 problems
+viral: caption - சேந்தமங்கலத்தில் புத்தாண்டு தேவையை முன்னிட்டு குண்டு மல்லி கிலோ ரூ.1,400: பூக்கள
+ok gemini/gemini-3.1-flash-lite (1s)
+opening check: th_train_2.jpg 85, th_train_3.jpg 80, th_train_4.jpg 75, th_train_1.jpg 75
+ok gemini/gemini-3-flash-preview (15s)
+attempt 2 gemini/gemini-3-flash-preview: 3 problems
+  sentence 1 (one-line story) has 13 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 128865, 20, 28865
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 28 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப'); 865 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப')
+fail gemini/gemini-3.1-flash-lite: gemini gemini-3.1-flash-lite 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, pleas
+image match: True The illustration depicts a railway underpass construction site with railway tracks, cranes, and concrete blocks, which m
+image match: True The scene depicts precast concrete blocks near railway tracks, which directly suits a story about precast concrete block
+images made: 3 (1 from the library) for '5-hour railway underpass built at Kizhak'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-0423","first":"RN-1646"}
+posting job started at once
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 51 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 128865
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-0423","first":"RN-1647"}
+writing [N]: #BREAKING முட்டை விலை அதிரடி குறைவு
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 52 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 128865
+ok gemini/gemini-3-flash-preview (25s)
+attempt 3 gemini/gemini-3-flash-preview: 3 problems
+  month 'நவம்பர்' is not in the article (and is not the article's day +-3) - write only dates the article gives
+  numbers not found in the article: 128865, 20, 28865
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 3,164 ('தொடங்கிய நாள் முதல் இதுவரை, 3,164 நுகர்வோர் பயனடைந்துள்ளனர்.'); 28 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப'); 865 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப')
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 3 -> 2 problems
+  reel_script has 48 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 128865
+ok gemini/gemini-3.1-flash-lite (2s)
+repair 2 gemini/gemini-3.1-flash-lite: 2 -> 3 problems
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 12 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 128865
+ok anthropic/claude-haiku-5-5 (paid call 1 of this run: in 3723, cached 0, cache write 0, out 436)
+claude repair 1 anthropic/claude-haiku-5-5: 2 -> 2 problems
+  reel_script has 58 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  numbers not found in the article: 128865
+fail gemini/gemini-3-flash-preview: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)
+ok anthropic/claude-haiku-5-5 (paid call 2 of this run: in 1519, cached 0, cache write 25581, out 2372)
+claude rewrite anthropic/claude-haiku-5-5: 4 problems
+  reel_script has 74 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  sentence 1 (one-line story) has 15 words; make it 6-9 words (about 2-3 seconds), the details follow in the next sentences
+  numbers not found in the article: 128
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 28 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப'); 865 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப')
+ok anthropic/claude-haiku-5-5 (paid call 3 of this run: in 3752, cached 0, cache write 0, out 504)
+claude repair 1 anthropic/claude-haiku-5-5: 2 -> 1 problems
+  numbers not found in the article: 128865
+ok gemini/gemini-3.1-flash-lite (2s)
+proofread rejected (4 problems)
+  reel_script has 59 words; need 60-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+  reel_script writes ages as newspaper shorthand (நிலையில், 48,); say it as a news reader: '12 வயது மகன் ராஜா', 'கவுசிக் (14 வயது)' -> '14 வயதான கவுசிக்'
+  numbers not found in the article: 128865
+  caption misses facts of the article (put every one in 📰 முழு விவரம்): 28 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப'); 865 ('1 லட்சத்து, 28 ஆயிரத்து ,865 ரூபாய்க்கு இயற்கை காய்கறி விற்ப')
+viral: caption - நாமக்கல் உழவர் சந்தையில் 2026-ல் ரூ.53.96 கோடிக்கு காய்கறி விற்பனை: 24 லட்சம் பே
+ok gemini/gemini-3.1-flash-lite (1s)
+bridge: 200 {"ok":true,"added":1,"auto_queued":0,"emailed":0,"reoffered":0,"batch":"B20270102-0424","first":"RN-1648"}
+ok gemini/gemini-3-flash-preview (10s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+attempt 1 gemini/gemini-3-flash-preview: 0 problems
+ok gemini/gemini-3.1-flash-lite (2s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - நாமக்கல்: முட்டை விலை 30 காசுகள் குறைவு - இன்றைய விலை ரூ.5.70
+ok gemini/gemini-3.1-flash-lite (1s)
+writing [N]: முனியப்பன் கோவில் விழா மஞ்சள் நீராட்டுடன் பூஜை
+ok gemini/gemini-3-flash-preview (9s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 2 problems
+  The article does not state that the festival ended on January 1st, nor does it provide a date range for the festival, making the caption's date range 'டிசம்பர் 28 முதல் ஜனவரி 1 வரை' an invented detail.
+  The article does not mention that 'சுற்றுவட்டாரப் பகுதி மக்கள் திரளாகப் பங்கேற்பு' (people from surrounding areas participated in large numbers), making this an invented detail.
+attempt 1 gemini/gemini-3-flash-preview: 2 problems
+  fact-check: The article does not state that the festival ended on January 1st, nor does it provide a date range for the festival, making the caption's date range 'டிசம்பர் 28 முதல் ஜனவரி 1 வரை' an invented detail.
+  fact-check: The article does not mention that 'சுற்றுவட்டாரப் பகுதி மக்கள் திரளாகப் பங்கேற்பு' (people from surrounding areas participated in large numbers), making this an invented detail.
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 1 gemini/gemini-3.1-flash-lite: 2 -> 1 problems
+  reel_script has 43 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (0s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 0 problems
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 0 problems
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: caption - மோகனூர் அருகே மணப்பள்ளி முனியப்பன் கோவில் திருவிழா
+ok gemini/gemini-3.1-flash-lite (1s)
+library check: lib_temple_village_deity_1.jpg 85, tn_school_01.jpg 0, tn_temple_festival_01.jpg 92
+opening check: th_temple_2.jpg 95, th_temple_3.jpg 85, th_temple_4.jpg 85, th_temple_1.jpg 90
+image match: True The illustration depicts a temple festival scene with people walking on a road toward a temple in South India, matching 
+images made: 3 (2 from the library) for 'Manappalli Muniyappan Temple festival ne'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-0426","first":"RN-1649"}
+write_stories.yml started
 earlier stories still waiting for images: []
 instagram check rasipuram failed: rasipuram is off (suspended by Instagram on 31 Dec 2026) - nothing is tried
 instagram check: 50 recent posts read from both pages
@@ -5,11 +174,33 @@ write round: 14 news waiting in the queue (written in priority order)
 candidate filter: collected=14
 to write: 0 Rasipuram + 14 other district candidates (max 200 + 200 stories)
 daily maximum 21: 2 written today - this round writes at most 0 + 19
-day plan: 2 news written today, 3 of the day's places used - this round writes at most 0 + 0, crime news at most 2
+day plan: 2 news written today, 3 of the day's places used - this round writes at most 0 + 4, crime news at most 2
 candidates waiting: 0 Rasipuram, 14 Namakkal; time left 29 min
-candidate loop ended: left R=0 N=14, tried={'R': 0, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 14 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":14} 
-stories: 0
+try (N) manual=False: கிழக்கு தொட்டிபாளையம் பகுதியில் ரயில்வே சுரங்கப்பாதை அமைப்பு
+try (N) manual=False: குமாரபாளையத்தில் 14ம் தேதி ஜல்லிக்கட்டு
+try (N) manual=False: புத்தாண்டை முன்னிட்டு குண்டு மல்லி விலை உயர்வு
+skip (N) similar to a filed story: குமாரபாளையத்தில் 14ம் தேதி ஜல்லிக்கட்டு
+try (N) manual=False: முட்டை விலை ரூ. 6 ஆக நீடிப்பு
+skip (N) similar to a filed story: முட்டை விலை ரூ. 6 ஆக நீடிப்பு
+try (N) manual=False: நாமக்கல் உழவர் சந்தையில் ரூ.53.96 கோடிக்கு வர்த்தகம்
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+posting job started at once
+try (N) manual=False: 8 நாட்களுக்கு பிறகு சரிந்த முட்டை விலை: நாமக்கல்லில் ஒரே நாள
+auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+skip (N) similar to a filed story: 8 நாட்களுக்கு பிறகு சரிந்த முட்டை விலை: நாமக்கல்லி
+try (N) manual=False: #BREAKING முட்டை விலை அதிரடி குறைவு
+auto images: 0 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+NOT filed (N) #BREAKING முட்டை விலை அதிரடி குறைவு: stale: price news from 01 Jan, not today
+try (N) manual=False: மாரியம்மன் கோவில் திருவிழா பக்தர்கள் தீர்த்தக்குட ஊர்வலம்
+skip (N) similar to a filed story: மாரியம்மன் கோவில் திருவிழா பக்தர்கள் தீர்த்தக்குட 
+try (N) manual=False: நாமக்கல்: ஆங்கில புத்தாண்டையொட்டி, நாமக்கல் ஆஞ்சநேயர் சுவாமி
+skip (N) similar to a filed story: நாமக்கல்: ஆங்கில புத்தாண்டையொட்டி, நாமக்கல் ஆஞ்சநே
+try (N) manual=False: முனியப்பன் கோவில் விழா மஞ்சள் நீராட்டுடன் பூஜை
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 3})
+candidate loop ended: left R=0 N=4, tried={'R': 0, 'N': 10}, done={'R': 0, 'N': 4}, time left 26 min
+carousel for 0 of 4 stories, the rest reel only
+filed: 0 Rasipuram + 4 Namakkal (targets 200 + 200)
+queue: 5 news waiting to be written
+write_stories.yml started
+All News sheet: {"ok":true,"added":0,"updated":9} 
+stories: 4
