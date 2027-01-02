@@ -318,6 +318,55 @@ Work in ~/Music/Workspace/Personal/{repo}. Never commit, push or post anything: 
 நான் post செய்யும்போது: AI label ON; கடைசி post-க்குப் பின் 45 நிமிடம் கழித்து; caption.txt-ஐ caption-ஆக, first_comment.txt-ஐ முதல் comment-ஆக (கடைசி வரி 'Ref'-ஐ எடுக்க வேண்டாம்: LINK கேட்பவருக்கு link அனுப்ப அது வேண்டும்)."""
 
 
+def with_rules(d, repo, page, since, until):
+    """owner 2 Jan 2027: the news the rule gate held (poster/rulegate.py) go out of the other lists into their own, each with the rule in Tamil"""
+    try:
+        import rulegate
+        got = _json(repo, "poster/rule_held.json", {})
+        rule_of = {code(x["source"]): x["rule"] for x in got.values() if x.get("source") and x.get("rule") in rulegate.RULES and x.get("page") == page
+                   and since <= (_time(f"{x.get('day')}T{x.get('at')}") or since - timedelta(1)) < until}
+
+        def told(rule):
+            return rulegate.RULES[rule][0] + (". நீங்களும் போட வேண்டாம்" if rule in rulegate.SUBJECT + ("politics",) else ". இதை நீக்கி எழுதினால் மட்டும் போடலாம்")
+        out, seen = [], {code(r["source"]) for r in d["posted"] if r.get("source")}
+        for k in ("waiting", "left", "ready"):
+            stay = []
+            for v in d[k]:
+                c = code(v["u"]) if v.get("u") else ""
+                sub = re.match(r"rule (\w+)", rulegate.title(v["t"]))
+                rule = rule_of.pop(c, None) or (sub and sub.group(1))
+                (out.append(dict(t=v["t"], u=v.get("u") or "", ta=told(rule))) if rule else stay.append(v))
+            d[k] = stay
+        for i, v in enumerate(d["left"], 1):
+            v["no"] = i
+        heads = {code(u): h for u, h in filed_rows(repo, since, until)} if rule_of else {}
+        out += [dict(t=heads.get(c) or "(தலைப்பு இல்லை)", u=next((x["source"] for x in got.values() if x.get("source") and code(x["source"]) == c), ""), ta=told(r))
+                for c, r in rule_of.items() if c not in seen]      # rewritten and posted since: nothing to tell
+        d["held"] = out
+    except Exception as e:
+        pr.log("news held by a rule not listed:", str(e)[:120])
+        d["held"] = []
+    return d
+
+
+MONTHLY = ("மாதம் ஒருமுறை பாருங்கள்: Instagram app > Settings > Account Status. 'Unavailable in India' அல்லது சிவப்பு / மஞ்சள் குறி இருந்தால் screenshot எடுத்து வையுங்கள் (இதை code-ஆல் படிக்க முடியாது). "
+           "'AI-generated' profile label ON-ல் உள்ளதா என்றும் பாருங்கள்.")
+
+
+def rules_part(d, until):
+    """(text lines, html) of the news held by a rule, and once a month the two things only the owner can look at"""
+    text, h = [], ""
+    if until.astimezone(IST).day == 1:
+        text += ["", MONTHLY]
+        h += f"<tr><td style='padding:16px 20px 0'><div style='background:#fff6e5;border-radius:6px;padding:12px;font-size:14px;line-height:1.6'>{E(MONTHLY)}</div></td></tr>"
+    if d.get("held"):
+        text += ["", "விதிகளை மீறுவதால் POST செய்யாதவை"] + [f"  {v['t']} - {v['ta']}  {v['u']}" for v in d["held"]]
+        h += _part(f"⛔ விதிகளை மீறுவதால் post செய்யாதவை ({len(d['held'])})", "Meta, சட்டம், பத்திரிகை விதிகள்.",
+                   [_row(i, f"{E(v['t'])}<br><span style='color:#c62828;font-size:13px'>{E(v['ta'])}</span>" + (f"<br><a href='{E(v['u'])}' style='font-size:14px;color:#1a4fa3'>news link</a>" if v["u"] else ""))
+                    for i, v in enumerate(d["held"], 1)])
+    return text, h
+
+
 def document(page, repo, d, until):
     day = until.astimezone(IST)
     lines = [f"# {LABEL[page]}: நானே போடும் news ({day:%d-%m-%Y}, மாலை 4 மணி)", "", "## Prompt (இதை முழுவதும் copy செய்து, எண்களை எழுதி அனுப்பவும்)", "", "```text",
@@ -389,6 +438,9 @@ def email(page, d, until):
     if w:
         text += ["", "தானாக போகும் (நீங்கள் செய்ய வேண்டாம்)"] + [f"  {v['t']}" for v in d["waiting"]]
         h.append(_part(f"🕒 தானாக போகும் ({w})", "நீங்கள் செய்ய வேண்டாம்.", [_row(i, E(v["t"])) for i, v in enumerate(d["waiting"], 1)]))
+    more, part = rules_part(d, until)
+    text += more
+    h.append(part)
     text += ["", "POST ஆனவை"]
     rows = []
     for i, r in enumerate(d["posted"], 1):
@@ -426,7 +478,7 @@ def main(argv):
         if st.get(page) == today and not dry:
             continue
         try:
-            d = day_of(repo, page, since, until)
+            d = with_rules(day_of(repo, page, since, until), repo, page, since, until)
             if not dry and not any(d.values()):      # posting and collecting are stopped: an empty mail helps nobody
                 pr.log(page, "has nothing to tell - no mail")
                 continue
