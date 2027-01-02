@@ -326,7 +326,8 @@ def with_rules(d, repo, page, since, until):
     try:
         import rulegate
         got = _json(repo, "poster/rule_held.json", {})
-        rule_of = {code(x["source"]): x["rule"] for x in got.values() if x.get("source") and x.get("rule") in rulegate.RULES and x.get("page") == page
+        key = lambda x: x.get("mark") or (code(x["source"]) if x.get("source") else "")      # noqa: E731 - a private news has only its link's mark in the public file
+        rule_of = {key(x): x["rule"] for x in got.values() if key(x) and x.get("rule") in rulegate.RULES and x.get("page") == page
                    and since <= (_time(f"{x.get('day')}T{x.get('at')}") or since - timedelta(1)) < until}
 
         def told(rule):
@@ -342,8 +343,8 @@ def with_rules(d, repo, page, since, until):
             d[k] = stay
         for i, v in enumerate(d["left"], 1):
             v["no"] = i
-        heads = {code(u): h for u, h in filed_rows(repo, since, until)} if rule_of else {}
-        out += [dict(t=heads.get(c) or "(தலைப்பு இல்லை)", u=next((x["source"] for x in got.values() if x.get("source") and code(x["source"]) == c), ""), ta=told(r))
+        filed = {code(u): (h, u) for u, h in filed_rows(repo, since, until)} if rule_of else {}
+        out += [dict(t=filed.get(c, ("", ""))[0] or "(தலைப்பு இல்லை)", u=filed.get(c, ("", ""))[1] or next((x["source"] for x in got.values() if x.get("source") and key(x) == c), ""), ta=told(r))
                 for c, r in rule_of.items() if c not in seen]      # rewritten and posted since: nothing to tell
         d["held"] = out
     except Exception as e:

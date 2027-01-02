@@ -1466,7 +1466,7 @@ def never_written(title, text="", url=""):
 # event, a duplicate cannot change. One more try: the place / 'not news' verdicts depend on the model's wording. A model failure
 # ('all free models failed', 'bad draft') is always tried again.
 REFUSED_FINAL = (("stale:", "old"), ("old event", "old"), ("duplicate", "dup"))
-REFUSED_ONCE_MORE = (("not Namakkal district news", "notdistrict"), ("not news:", "notext"), ("shop offer", "notdistrict"), ("suicide", "notdistrict"), ("feature / review", "notdistrict"))
+REFUSED_ONCE_MORE = (("not postable:", "notdistrict"), ("not Namakkal district news", "notdistrict"), ("not news:", "notext"), ("shop offer", "notdistrict"), ("suicide", "notdistrict"), ("feature / review", "notdistrict"))
 
 
 def refusal_verdict(why, st):
@@ -1494,7 +1494,10 @@ def _body_district(art):
         sys.path.insert(0, str(HERE.parent / "poster"))
         import districtguard
         why = districtguard.article_problem(art.get("url"), art.get("title"), art.get("text"), tuple(getattr(allnews, "DISTRICT_SLUGS", ("namakkal",))))
-        return ("not this district's news: " + why) if why else ""
+        if why:
+            return "not this district's news: " + why
+        import willpost      # owner 2 Jan 2027 (Coimbatore RN-1753 / RN-1754, 'உடுமலை: ...'): what posting would refuse for its place is not written at all
+        return willpost.elsewhere(art.get("url"), art.get("title"), art.get("text"))
     except Exception:
         return ""
 
@@ -2077,6 +2080,11 @@ def main():
                     alt_ = cut_rescue(art, RuntimeError(why), area, recent)      # owner 21 Dec: a power cut the writer's text could not file is filed by code
                     if len(alt_) == 1:
                         story, why = file_story(art, alt_[0]["res"], log, recent, None)
+                if story and not (n.get("manual") and not PICK_ONLY):      # owner 2 Jan 2027: a place of the day only for a news posting will take (poster/willpost.py), else the next best one
+                    import willpost
+                    no_ = willpost.refused(dict(story, post_to=post_to_for(story, area)), recent)
+                    if no_:
+                        story, why = None, no_
                 if not story:
                     n["status"] = "not filed: " + why
                     v = refusal_verdict(why, stt)
