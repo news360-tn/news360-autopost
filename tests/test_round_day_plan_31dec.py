@@ -89,13 +89,14 @@ def a_round(monkeypatch, tmp_path):
 
 def test_the_morning_round_leaves_places_for_the_evening(a_round):
     out, queue = a_round(4)
-    assert len(out) == 7 and sum(t in CRIME for t in out) == 2      # 6 places until 08:00 and one more; before: all fifteen
-    assert sum(t in CRIME for t in queue) == 3      # they wait
+    assert len(out) == 7 and len(queue) == 8      # 6 places until 08:00 and one more, the others wait; before: all fifteen
 
 
-def test_four_crime_news_a_day(a_round):
+def test_no_kind_of_news_has_a_fixed_number_of_places(a_round):
+    """owner 2 Jan 2027: no limit for crime news and no share for other news, the order of the score decides"""
+    assert sum(t in CRIME for t in a_round(4)[0]) == 5
     out, _ = a_round(12, CRIME[:4] + ["அ", "ஆ"])
-    assert len(out) == 6 and not [t for t in out if t in CRIME]
+    assert len(out) == 6 and sum(t in CRIME for t in out) == 5
 
 
 def test_a_full_day_writes_nothing_more(a_round):

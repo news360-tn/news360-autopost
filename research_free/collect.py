@@ -1866,6 +1866,8 @@ def main():
         target = {"R": 1, "N": 2}
         for a_ in ("R", "N"):
             queues[a_] = [q for q in queues[a_] if (q["mentions"] >= 3 and not q.get("manual")) or any(w in q["title"] for w in PRIO)][:4]
+        if scored:      # owner 2 Jan 2027: no kind of news has places of its own, only a power cut is always written
+            queues = {a_: [q for q in v if _topic_key(q["title"]) == "power_cut"] for a_, v in queues.items()}
         PRIORITY_ONLY[0] = True
         log.append("archive round: priority scan only (urgent local news, if any)")
     if MODE == "collect":

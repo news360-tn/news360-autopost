@@ -1,34 +1,36 @@
 # News score: rasipuram
 
-Updated 2027-01-02T09:37 (UTC). Learned from 190 posts of this page. Usual views of a news here: 1,251.
-A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail. News people can use (schemes, subsidies, jobs, road, water, health) may have up to 8 points less.
-The score changes by itself with the views of this page (research_free/typescore.py). Political news is scored too, but never posted by itself (Instagram may block it in India).
+Updated 2027-01-02T09:57 (UTC). Learned from 190 posts of this page. Usual views of a news here: 1,249.
+The score comes only from the views of this page's own posts (research_free/typescore.py). The 15 highest scores of a day are posted; no kind of news has a fixed number of places.
+A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.
+Hot now = the posts of the last 3 days beside the usual views at the same age: points added or taken at once, they fade by themselves.
+Political news is scored too, but never posted by itself (Instagram may block it in India).
 
-| Rank | News type | Score | A week ago | Typical views | Posts here | Decided by this page's own posts |
-|---:|---|---:|---:|---:|---:|---:|
-| 1 | மின்தடை | 100 |  | 1,899 | 1 | fixed |
-| 2 | தாக்குதல், தகராறு | 71 |  | 2,856 | 7 | 68 % |
-| 3 | பிற கைது, வழக்கு | 68 |  | 2,551 | 5 | 71 % |
-| 4 | வாகனத் திருட்டு | 63 |  | 2,071 | 3 | 71 % |
-| 5 | வழிப்பறி | 61 |  | 1,907 | 3 | 69 % |
-| 6 | மது, சாராயம் | 60 |  | 1,841 | 4 | 49 % |
-| 7 | வீட்டில் திருட்டு | 59 |  | 1,821 | 3 | 73 % |
-| 8 | பிற செய்தி | 58 |  | 1,749 | 19 | 88 % |
-| 9 | பிற மோசடி | 55 |  | 1,525 | 3 | 50 % |
-| 10 | மழை, வானிலை | 53 |  | 1,436 | 5 | 35 % |
-| 11 | கோவில் திருவிழா | 53 |  | 1,391 | 6 | 65 % |
-| 12 | விழா, நிகழ்ச்சி, சினிமா | 52 |  | 1,365 | 4 | 63 % |
-| 13 | பஸ் சேவை | 52 |  | 1,342 | 3 | 46 % |
-| 14 | அரசு மருத்துவமனை | 51 |  | 1,304 | 5 | 53 % |
-| 15 | விலை, ஏலம், சந்தை | 51 |  | 1,285 | 5 | 69 % |
-| 16 | கோவில், வழிபாடு | 51 |  | 1,278 | 17 | 78 % |
-| 17 | பட்டா, வீட்டுமனை, வீடு | 49 |  | 1,212 | 3 | 52 % |
-| 18 | மாநகராட்சி, நகராட்சி | 48 |  | 1,142 | 3 | 72 % |
-| 19 | பள்ளி, கல்லூரி | 47 |  | 1,129 | 5 | 47 % |
-| 20 | விவசாயம், பயிர் | 47 |  | 1,090 | 3 | 64 % |
-| 21 | சாலை, பாலம் | 45 |  | 1,006 | 8 | 78 % |
-| 22 | குடிநீர் | 43 |  | 955 | 4 | 77 % |
-| 23 | போராட்டம், மறியல் | 43 |  | 954 | 8 | 71 % |
+| Rank | News type | Score | Times the usual views | Hot now | A week ago | Typical views | Posts here | Decided by this page's own posts |
+|---:|---|---:|---:|---|---:|---:|---:|---:|
+| 1 | மின்தடை | 100 | 1.5 |  |  | 1,896 | 1 | fixed |
+| 2 | தாக்குதல், தகராறு | 71 | 2.3 |  |  | 2,845 | 7 | 68 % |
+| 3 | பிற கைது, வழக்கு | 68 | 2.0 |  |  | 2,532 | 5 | 71 % |
+| 4 | வாகனத் திருட்டு | 63 | 1.7 |  |  | 2,069 | 3 | 70 % |
+| 5 | வழிப்பறி | 61 | 1.5 |  |  | 1,906 | 3 | 69 % |
+| 6 | மது, சாராயம் | 60 | 1.5 |  |  | 1,840 | 4 | 49 % |
+| 7 | வீட்டில் திருட்டு | 59 | 1.5 |  |  | 1,823 | 3 | 73 % |
+| 8 | பிற செய்தி | 58 | 1.4 |  |  | 1,740 | 19 | 88 % |
+| 9 | கோவில், வழிபாடு | 57 | 1.0 | 🔥 +6 (1 post with 3.6 times the usual views) |  | 1,275 | 17 | 78 % |
+| 10 | பிற மோசடி | 55 | 1.2 |  |  | 1,523 | 3 | 50 % |
+| 11 | மழை, வானிலை | 53 | 1.1 |  |  | 1,433 | 5 | 35 % |
+| 12 | கோவில் திருவிழா | 53 | 1.1 |  |  | 1,388 | 6 | 65 % |
+| 13 | விழா, நிகழ்ச்சி, சினிமா | 52 | 1.1 |  |  | 1,358 | 4 | 63 % |
+| 14 | பஸ் சேவை | 52 | 1.1 |  |  | 1,344 | 3 | 46 % |
+| 15 | அரசு மருத்துவமனை | 51 | 1.0 |  |  | 1,301 | 5 | 53 % |
+| 16 | விலை, ஏலம், சந்தை | 51 | 1.0 |  |  | 1,285 | 5 | 69 % |
+| 17 | பட்டா, வீட்டுமனை, வீடு | 49 | 1.0 |  |  | 1,209 | 3 | 52 % |
+| 18 | மாநகராட்சி, நகராட்சி | 48 | 0.9 |  |  | 1,139 | 3 | 72 % |
+| 19 | பள்ளி, கல்லூரி | 47 | 0.9 |  |  | 1,127 | 5 | 47 % |
+| 20 | விவசாயம், பயிர் | 47 | 0.9 |  |  | 1,087 | 3 | 64 % |
+| 21 | சாலை, பாலம் | 45 | 0.8 |  |  | 1,007 | 8 | 78 % |
+| 22 | போராட்டம், மறியல் | 43 | 0.8 |  |  | 957 | 8 | 71 % |
+| 23 | குடிநீர் | 43 | 0.8 |  |  | 954 | 4 | 77 % |
 
 Start values: fewer than 3 posts of the type on this page, so it takes the score of its group here until the page has its own posts.
 
@@ -42,15 +44,15 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | மர்ம நபர்கள், பரபரப்பு | 65 | பிற குற்றம் | 0 | 47 % |
 | சிறை, கைதி | 65 | பிற குற்றம் | 0 | 47 % |
 | காணவில்லை, மாயம் | 64 | உயிரிழப்பு | 1 | 7 % |
-| கொலை | 64 | கொலை, தாக்குதல் | 2 | 47 % |
 | கோவில் திருட்டு | 64 | திருட்டு | 1 | 59 % |
 | குழந்தை, மாணவர் உயிரிழப்பு | 63 | உயிரிழப்பு | 0 | 7 % |
 | மாரடைப்பு, திடீர் மரணம் | 63 | உயிரிழப்பு | 0 | 7 % |
+| கொலை | 63 | கொலை, தாக்குதல் | 2 | 47 % |
 | வருமான வரி, அதிகாரிகள் சோதனை | 63 | பிற குற்றம் | 0 | 47 % |
+| ரேஷன் அரிசி கடத்தல் | 63 | போதை, மது, கடத்தல் | 1 | 38 % |
 | கடை, நிறுவனத் திருட்டு | 63 | திருட்டு | 0 | 59 % |
 | பிற திருட்டு | 63 | திருட்டு | 2 | 59 % |
 | நீரில் மூழ்கி | 62 | விபத்து மரணம் | 2 | 9 % |
-| ரேஷன் அரிசி கடத்தல் | 62 | போதை, மது, கடத்தல் | 1 | 38 % |
 | பஸ் விபத்து | 61 | சாலை விபத்து | 1 | 48 % |
 | தவறி விழுந்து, பணியில் உயிரிழப்பு | 61 | பிற விபத்து | 1 | 15 % |
 | ஆடு, மாடு திருட்டு | 61 | திருட்டு | 0 | 59 % |
@@ -106,6 +108,7 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | ரேஷன் | 52 | நலத்திட்டம் | 1 | 37 % |
 | சுற்றுலா, பூங்கா | 52 | மனிதநேயம் | 1 | 13 % |
 | திருமணம், குடும்பம் | 52 | மனிதநேயம் | 0 | 13 % |
+| விமானம் | 51 | போக்குவரத்து | 0 | 27 % |
 | விழிப்புணர்வு, உறுதிமொழி | 51 | கூட்டம், நிகழ்ச்சி | 2 | 46 % |
 | தேனீ, குளவி | 51 | விலங்கு | 0 | 26 % |
 | யானை | 51 | விலங்கு | 0 | 26 % |
@@ -116,7 +119,6 @@ Start values: fewer than 3 posts of the type on this page, so it takes the score
 | அரசியல் | 51 | அரசியல் | 1 | 7 % |
 | விளையாட்டு | 51 | கூட்டம், நிகழ்ச்சி | 1 | 46 % |
 | போக்குவரத்து மாற்றம், அபராதம் | 51 | போக்குவரத்து | 0 | 27 % |
-| விமானம் | 50 | போக்குவரத்து | 0 | 27 % |
 | நோய், காய்ச்சல் | 50 | மருத்துவம் | 1 | 32 % |
 | தேர்வு, முடிவு, சேர்க்கை | 50 | கல்வி | 1 | 28 % |
 | மருத்துவ முகாம் | 50 | மருத்துவம் | 0 | 32 % |
