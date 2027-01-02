@@ -6148,7 +6148,7 @@ def rule_note(row, why):
     try:
         import rulegate
         got = rulegate.of(why)
-        if got and not DRY:
+        if got and not DRY and age_hours(row) <= 30:      # an old row of the queue is no news of today's mail
             rulegate.note(row, (pages_of(row) or [PAGE])[0], got)
     except Exception as e:
         log("held news not noted for the mail:", str(e)[:120])
@@ -6194,6 +6194,7 @@ def rule_stop(row, caption, page):
                 if not got and saved:
                     asked.write_text(json.dumps(dict(saved, rule_ok=1), ensure_ascii=False), encoding="utf-8")
     if not got:
+        log("rule gate:", sid, "passed")
         return False
     log("NOT POSTED -", sid, "rule gate:", got["rule"], "-", got["why"][:200])
     if not DRY:
