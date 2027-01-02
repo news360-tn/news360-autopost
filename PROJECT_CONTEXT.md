@@ -125,6 +125,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `64f75d4` | 4 PM mail: what goes out by itself in the evening and what was posted before is no longer told as not posted |
+| 2027-01-02 | `9d01afa` | autofix: corrected held news |
+| 2027-01-02 | `5464706` | link messages |
 | 2027-01-02 | `269f86c` | Crime told as an allegation until a court decides; the first sentence ends with the event; how-to columns are no news; every news in the 4 PM mail has its reason |
 | 2027-01-02 | `5268631` | powercut: notices written |
 | 2027-01-02 | `4f6485c` | stories shared / Instagram pause |
@@ -152,7 +155,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `0d86096` | Child check: the older, stricter messages come first; tests follow the new rules |
 | 2027-01-02 | `f02c6a2` | Fixes after the review of 2 January: no sensitive news without a judged answer, the home of an accused person only by town, pick offers only what will be posted |
 | 2027-01-02 | `15b851c` | powercut: notices written |
-| 2027-01-02 | `ef715dd` | autofix: corrected held news |
-| 2027-01-02 | `3740180` | News score: the type is decided by what happened, few posts do not take the top, useful news has a fair chance; politics rule corrected |
-| 2027-01-02 | `09d44c4` | link messages |
 <!-- recent-changes:end -->
