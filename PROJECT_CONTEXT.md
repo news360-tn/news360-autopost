@@ -119,6 +119,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `90dd493` | News score by type: every page learns its own table from its own views, the best news first; one event once; no political news; suicide news only with the police in the report |
+| 2027-01-02 | `c1f6b27` | link messages |
+| 2027-01-02 | `c8e2934` | powercut: notices written |
 | 2027-01-02 | `6ee4070` | Errors are cleaned before they are printed or saved; LINK answers only a new request, waits 15 minutes after any error, one failing request holds up nobody; news waiting for pictures count in the day's plan |
 | 2027-01-02 | `30bd85b` | stories shared / Instagram pause |
 | 2027-01-02 | `9593435` | autofix: corrected held news |
@@ -146,7 +149,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `30fcbf7` | autofix: corrected held news |
 | 2027-01-02 | `3cd1574` | stories shared / Instagram pause |
 | 2027-01-02 | `aa1c079` | stories shared / Instagram pause |
-| 2027-01-02 | `356e626` | powercut: notices written |
-| 2027-01-02 | `28d1fe6` | autofix: corrected held news |
-| 2027-01-02 | `2446310` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
