@@ -122,6 +122,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `1946f7e` | A village whose name ends in the name of another town is no other district (Karur RN-910) |
+| 2027-01-02 | `7ed666a` | autofix: corrected held news |
+| 2027-01-02 | `7b23f2b` | powercut: notices written |
+| 2027-01-02 | `d7fdc0a` | stories shared / Instagram pause |
+| 2027-01-02 | `4df50ed` | stories shared / Instagram pause |
 | 2027-01-02 | `9bb5a94` | Project notes: the fixes of the review of 2 January |
 | 2027-01-02 | `0d86096` | Child check: the older, stricter messages come first; tests follow the new rules |
 | 2027-01-02 | `f02c6a2` | Fixes after the review of 2 January: no sensitive news without a judged answer, the home of an accused person only by town, pick offers only what will be posted |
@@ -147,9 +152,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `dd11f27` | News score: the gas price is no fire, a cake that is cut is no stabbing |
 | 2027-01-02 | `6ce45a7` | Rule gate: a news that breaks a rule of Meta, the law or the press is not posted; last check on the final words, held news in the 4 PM mail |
 | 2027-01-02 | `01b2fd6` | First screen of a news: small place first, the whole matter in 5-6 words, how many people, the matter of a meeting, no hype; cover request shows the matter and its vehicle |
-| 2027-01-02 | `e3e3120` | News score: errors of the web are cleaned before they are printed |
-| 2027-01-02 | `90dd493` | News score by type: every page learns its own table from its own views, the best news first; one event once; no political news; suicide news only with the police in the report |
-| 2027-01-02 | `c1f6b27` | link messages |
-| 2027-01-02 | `c8e2934` | powercut: notices written |
-| 2027-01-02 | `6ee4070` | Errors are cleaned before they are printed or saved; LINK answers only a new request, waits 15 minutes after any error, one failing request holds up nobody; news waiting for pictures count in the day's plan |
 <!-- recent-changes:end -->
