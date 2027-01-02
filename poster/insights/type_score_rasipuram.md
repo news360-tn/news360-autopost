@@ -1,15 +1,15 @@
 # News score: rasipuram
 
-Updated 2027-01-02T08:38 (UTC). Learned from 190 posts of this page. Usual views of a news here: 1,251.
+Updated 2027-01-02T09:37 (UTC). Learned from 190 posts of this page. Usual views of a news here: 1,251.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail. News people can use (schemes, subsidies, jobs, road, water, health) may have up to 8 points less.
 The score changes by itself with the views of this page (research_free/typescore.py). Political news is scored too, but never posted by itself (Instagram may block it in India).
 
 | Rank | News type | Score | A week ago | Typical views | Posts here | Decided by this page's own posts |
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | மின்தடை | 100 |  | 1,899 | 1 | fixed |
-| 2 | தாக்குதல், தகராறு | 71 |  | 2,857 | 7 | 68 % |
+| 2 | தாக்குதல், தகராறு | 71 |  | 2,856 | 7 | 68 % |
 | 3 | பிற கைது, வழக்கு | 68 |  | 2,551 | 5 | 71 % |
-| 4 | வாகனத் திருட்டு | 63 |  | 2,072 | 3 | 71 % |
+| 4 | வாகனத் திருட்டு | 63 |  | 2,071 | 3 | 71 % |
 | 5 | வழிப்பறி | 61 |  | 1,907 | 3 | 69 % |
 | 6 | மது, சாராயம் | 60 |  | 1,841 | 4 | 49 % |
 | 7 | வீட்டில் திருட்டு | 59 |  | 1,821 | 3 | 73 % |
@@ -22,10 +22,10 @@ The score changes by itself with the views of this page (research_free/typescore
 | 14 | அரசு மருத்துவமனை | 51 |  | 1,304 | 5 | 53 % |
 | 15 | விலை, ஏலம், சந்தை | 51 |  | 1,285 | 5 | 69 % |
 | 16 | கோவில், வழிபாடு | 51 |  | 1,278 | 17 | 78 % |
-| 17 | பட்டா, வீட்டுமனை, வீடு | 49 |  | 1,211 | 3 | 53 % |
-| 18 | மாநகராட்சி, நகராட்சி | 48 |  | 1,142 | 3 | 73 % |
+| 17 | பட்டா, வீட்டுமனை, வீடு | 49 |  | 1,212 | 3 | 52 % |
+| 18 | மாநகராட்சி, நகராட்சி | 48 |  | 1,142 | 3 | 72 % |
 | 19 | பள்ளி, கல்லூரி | 47 |  | 1,129 | 5 | 47 % |
-| 20 | விவசாயம், பயிர் | 47 |  | 1,089 | 3 | 64 % |
+| 20 | விவசாயம், பயிர் | 47 |  | 1,090 | 3 | 64 % |
 | 21 | சாலை, பாலம் | 45 |  | 1,006 | 8 | 78 % |
 | 22 | குடிநீர் | 43 |  | 955 | 4 | 77 % |
 | 23 | போராட்டம், மறியல் | 43 |  | 954 | 8 | 71 % |
