@@ -120,6 +120,8 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `01b2fd6` | First screen of a news: small place first, the whole matter in 5-6 words, how many people, the matter of a meeting, no hype; cover request shows the matter and its vehicle |
+| 2027-01-02 | `e3e3120` | News score: errors of the web are cleaned before they are printed |
 | 2027-01-02 | `90dd493` | News score by type: every page learns its own table from its own views, the best news first; one event once; no political news; suicide news only with the police in the report |
 | 2027-01-02 | `c1f6b27` | link messages |
 | 2027-01-02 | `c8e2934` | powercut: notices written |
@@ -148,6 +150,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `6499637` | stories shared / Instagram pause |
 | 2027-01-02 | `d57ce8c` | powercut: notices written |
 | 2027-01-02 | `30fcbf7` | autofix: corrected held news |
-| 2027-01-02 | `3cd1574` | stories shared / Instagram pause |
-| 2027-01-02 | `aa1c079` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
