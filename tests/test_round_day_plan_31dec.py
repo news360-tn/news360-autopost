@@ -68,6 +68,8 @@ def a_round(monkeypatch, tmp_path):
     monkeypatch.setattr(C, "fresh", lambda *a: True)
     import daylist
     monkeypatch.setattr(daylist, "add", lambda *a, **k: None)
+    import willpost
+    monkeypatch.setattr(willpost, "refused", lambda *a, **k: "")      # the made-up news have no link and no text
 
     def go(hour, written=()):
         Now.hour_ = hour
