@@ -479,7 +479,8 @@ def test_the_mail_has_type_score_and_reason_in_the_order_of_the_score(monkeypatc
         return table if "type_score_" in path else found
     monkeypatch.setattr(evening, "_json", read)
     monkeypatch.setattr(evening, "filed_rows", lambda *a: [])
-    monkeypatch.setattr(evening.pr, "posted_records", lambda *a: ([], []))
+    full = [{"page": "salem", "story": f"RN-{i}", "at": "2027-01-05T09:00:00+05:30", "headline": f"Post {i}", "source": f"https://p.in/{i}"} for i in range(15)]      # the day is full: nothing goes out by itself
+    monkeypatch.setattr(evening.pr, "posted_records", lambda *a: (full, []))
     monkeypatch.setattr(topicmix, "cfg", lambda: dict(topicmix.DEFAULTS))
     d = evening.day_of("salem360-autopost", "salem", *evening.window(now))
     assert "poster/insights/type_score_salem.json" in seen      # the page's own table

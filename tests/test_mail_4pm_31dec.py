@@ -80,3 +80,45 @@ def test_the_mail_stays_small_enough_for_gmail(day):
 
 def test_a_paper_is_named_in_tamil():
     assert M.paper("dinamalar.com") == "தினமலர்" and M.paper("மாலைமலர் + தினமணி") == "மாலைமலர் + தினமணி" and M.paper("") == ""
+
+
+def mail_of(monkeypatch, found, posted, before=()):
+    monkeypatch.setattr(M.pr, "posted_records", lambda repo, since, until, day: ([r for r in posted if since <= M._time(r["at"]) < until], {}))
+    monkeypatch.setattr(M, "_json", lambda repo, path, empty: {} if "type_score" in path else {str(i): v for i, v in enumerate(found)})
+    monkeypatch.setattr(M, "filed_rows", lambda *a: [])
+    monkeypatch.setattr(M, "made_not_posted", lambda *a: [])
+    monkeypatch.setattr(M, "score", lambda t, data=None: 1.0)
+    monkeypatch.setattr(M, "same", lambda a, b: a == b)
+    return M.day_of("salem360-autopost", "salem", NOW - timedelta(days=1), NOW, before)
+
+
+def found(t, hours, **k):
+    return dict({"t": t, "u": f"https://www.dinamalar.com/{abs(hash(t))}", "s": "தினமலர்", "at": (NOW - timedelta(hours=hours)).isoformat()}, **k)
+
+
+def test_what_the_evening_takes_by_itself_is_not_told_as_not_posted(monkeypatch):
+    """owner 2 Jan 2027: six news of the mail went out between 16:09 and 16:46"""
+    a, b, c = found(HEADS[0], 8, k="accident", w="places"), found(HEADS[1], 8, k="market_price"), found(HEADS[2], 8, k="school_college", w="bar")
+    d = mail_of(monkeypatch, [a, b, c], [])
+    assert {v["t"] for v in d["waiting"]} == {HEADS[0], HEADS[1]} and [v["t"] for v in d["left"]] == [HEADS[2]]
+    full = [{"page": "salem", "story": f"RN-{i}", "at": (NOW - timedelta(hours=2)).isoformat(), "headline": f"Post {i}", "source": f"https://p.in/{i}"} for i in range(15)]
+    d = mail_of(monkeypatch, [a, b, c], full)      # the day is full: they are the owner's to make
+    assert not d["waiting"] and len(d["left"]) == 3
+
+
+def test_a_post_of_the_day_before_is_not_offered_again(monkeypatch):
+    v = found(HEADS[0], 3, k="accident", w="bar")
+    post = {"page": "salem", "story": "RN-1", "at": (NOW - timedelta(hours=40)).isoformat(), "headline": "வேறு தலைப்பு", "source": v["u"]}
+    d = mail_of(monkeypatch, [v], [post])
+    assert not d["left"] and not d["waiting"] and not d["posted"]      # and it is not counted as a post of the last 24 hours
+
+
+def test_what_did_not_go_out_by_itself_is_in_the_next_mail(monkeypatch):
+    v = found(HEADS[0], 30, k="accident", w="places")
+    assert not mail_of(monkeypatch, [v], [])["left"]
+    assert [x["t"] for x in mail_of(monkeypatch, [v], [], {M.code(v["u"])})["left"]] == [HEADS[0]]
+
+
+def test_second_reports_and_pages_without_news_are_left_out(monkeypatch):
+    d = mail_of(monkeypatch, [found(HEADS[0], 3, k="x", w="duplicate of a queued news"), found("2022 Hyundai Alcazar", 3), found(HEADS[1], 3, k="x", w="twice: RN-3")], [])
+    assert not d["left"] and not d["waiting"]

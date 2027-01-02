@@ -27,6 +27,10 @@ import posted_report as pr  # noqa: E402
 
 IST, E = pr.IST, html.escape
 STATE = HERE / "evening_state.json"
+WAITING = HERE / "evening_waiting.json"      # {page: the news the last mail told as "goes out by itself"}: what did not go out is in the next mail
+SPARE = 3      # the evening's rounds weigh the age too: so many more news than free places are not told as "not posted" yet (a full day has none)
+BACK_DAYS = 3      # a news is compared with the posts of these days too, not only with the last 24 hours
+NO_USE = re.compile(r"^(?:duplicate|twice|already|stale|not a Tamil|article has no text|only a headline|could not open|no title)", re.I)      # a second report, or nothing to make a post from
 HOUR = 16
 TOP = 10      # the first ones of the list, marked in the mail
 DAY_MAX = 15      # news a day on a page (news_poster.day_max of every page)
@@ -243,43 +247,59 @@ def first_comment(v):
     return "\n\n".join(x for x in (paper, line("LINK_LINE") if v.get("u") else "", line("FIX_LINE"), f"Ref: {daylist.key_of(v['u'])[:8]}" if v.get("u") else "") if x)
 
 
-def day_of(repo, page, since, until):
-    """{posted, waiting, left, ready} of one page"""
+def may_go(v):
+    """a news the evening's rounds can still take by themselves: taken already and being written, or a good one that waited for a free place. Owner 2 Jan 2027 (the mail
+    of that day told six news as not posted that went out between 16:09 and 16:46)"""
+    w = str(v.get("w") or "")
+    return not politics(v["t"]) and bool(v.get("written") or w.startswith("places") or (v.get("k") and not w))
+
+
+def day_of(repo, page, since, until, before=()):
+    """{posted, waiting, left, ready} of one page. before = the news of yesterday's mail that should have gone out by themselves"""
     if page in NEW_PAGES:
         st = _json(repo, f"poster/pcpages_state/{page}.json", {})
         posted = [dict(at=r.get("at"), headline=r.get("headline"), link=r.get("ig") or r.get("fb"), source=r.get("source")) for r in (st.get("posted") or []) + (st.get("news") or [])
                   if (r.get("ig") or r.get("fb")) and since <= (_time(r.get("at")) or since - timedelta(1)) < until]
-        found, filed = _json(repo, f"poster/pcpages_state/{page}_day.json", {}), []
+        found, filed, older = _json(repo, f"poster/pcpages_state/{page}_day.json", {}), [], []
     else:
-        posted = [r for r in pr.posted_records(repo, since, until, since)[0] if r.get("page") == page and not re.search(r"rasipalan|gold", str(r.get("story")), re.I)]
+        posted = [r for r in pr.posted_records(repo, since - timedelta(days=BACK_DAYS), until, since)[0] if r.get("page") == page and not re.search(r"rasipalan|gold", str(r.get("story")), re.I)]
+        older = [r for r in posted if (_time(r.get("at")) or since) < since]
+        posted = [r for r in posted if (_time(r.get("at")) or since) >= since]
         found, filed = _json(repo, "research_free/archive/day_list.json", {}), filed_rows(repo, since, until)
     data = _json(repo, f"poster/insights/type_score_{page}.json", {})      # owner 2 Jan 2027: the page's own scores
     posted.sort(key=lambda r: str(r.get("at")))
-    codes = {r.get("src") or (code(r["source"]) if r.get("source") else "") for r in posted} - {""}
-    heads = [str(r.get("headline") or "") for r in posted]
+    codes = {r.get("src") or (code(r["source"]) if r.get("source") else "") for r in posted + older} - {""}
+    heads = [str(r.get("headline") or "") for r in posted + older]
+    heads += [v["t"] for v in found.values() if code(v["u"]) in codes and v.get("t")]      # the paper's own headline of what was posted: a second paper's is nearer to it than ours
     waiting, left = [], []
     filed_codes = {code(u): h for u, h in filed}
     marks_ = {code(v["u"]): v.get("e") or {} for v in found.values()}      # owner 2 Jan 2027: what each report says of its event (research_free/samenews.py)
-    told = [{"t": h, "e": marks_.get(r.get("src") or (code(r["source"]) if r.get("source") else ""), {})} for r, h in zip(posted, heads)]
+    told = [{"t": h, "e": marks_.get(r.get("src") or (code(r["source"]) if r.get("source") else ""), {})} for r, h in zip(posted + older, heads)]
     for v in sorted(found.values(), key=lambda v: str(v.get("at"))):
         t = _time(v.get("at"))
-        if not t or not since <= t < until or code(v["u"]) in codes or any(same(v["t"], h) for h in heads):
+        late = code(v["u"]) in before and t and since - timedelta(days=1) <= t < since      # yesterday's mail said that it goes out by itself
+        if not t or not (late or since <= t < until) or code(v["u"]) in codes or any(same(v["t"], h) for h in heads):
+            continue
+        if NO_USE.search(str(v.get("w") or "")) or (not v.get("k") and not v.get("w") and not re.search(r"[\u0B80-\u0BFF]{3}", v["t"])):
             continue
         if str(v.get("w") or "").startswith("twice") or any(one_event(v, x) for x in told):      # a second report of an event that is posted or that is in this list
             continue
-        if any(same(v["t"], x["t"]) or one_event(v, x) for x in left):      # the same news from a second paper
+        if any(same(v["t"], x["t"]) or one_event(v, x) for x in left + waiting):      # the same news from a second paper
             continue
         written = code(v["u"]) in filed_codes
         r = rated(v["t"], data) or {}
         row = dict(v, topic=topic(v["t"]), care=care(v["t"], v), score=score(v["t"], data), written=written, type=r.get("name"), points=r.get("score"))
         row["why"] = why_not(row)
-        (waiting if written and not politics(v["t"]) else left).append(row)
-    # the automatic posting still has this many places today: the best written news go there, the other written ones are in the list too (a news the
+        (waiting if may_go(row) and not late else left).append(row)
+    # the automatic posting still has this many places today: the best news go there, the others are in the list (a news the
     # owner posts by hand is not posted a second time: post.ig_duplicate reads the page)
     day = until.astimezone(IST).date()
     free = max(0, DAY_MAX - sum(1 for r in posted if (_time(r.get("at")) or since).astimezone(IST).date() == day))
     waiting.sort(key=lambda v: (-v["score"], str(v.get("at"))))
-    waiting, more = waiting[:free], waiting[free:]
+    made, unmade = [v for v in waiting if v["written"]], [v for v in waiting if not v["written"]]      # what is written may be held by a rule: it does not take the place of the others
+    n = free + SPARE if free else 0
+    more = made[free:] + unmade[n:]
+    waiting = sorted(made[:free] + unmade[:n], key=lambda v: (-v["score"], str(v.get("at"))))
     left += [v for v in more if not any(same(v["t"], x["t"]) for x in left)]
     ready = []
     for v in made_not_posted(repo, page, since, until, filed) if page not in NEW_PAGES else []:
@@ -441,7 +461,7 @@ def email(page, d, until):
     h.append(_part(f"📝 Post ஆகாதவை ({m})", f"அதிகம் போகும் வாய்ப்பு உள்ளது முதலில். 🔥 = முதல் {TOP}. Poster செய்ய: இணைப்பில் உள்ள document-ல் prompt இருக்கு, அதை copy செய்து வேண்டிய எண்களை எழுதுங்கள்.", rows))
     if w:
         text += ["", "தானாக போகும் (நீங்கள் செய்ய வேண்டாம்)"] + [f"  {v['t']}" for v in d["waiting"]]
-        h.append(_part(f"🕒 தானாக போகும் ({w})", "நீங்கள் செய்ய வேண்டாம்.", [_row(i, E(v["t"])) for i, v in enumerate(d["waiting"], 1)]))
+        h.append(_part(f"🕒 தானாக போகும் ({w})", "நீங்கள் செய்ய வேண்டாம். போகாமல் நின்றால் நாளைய மெயிலில் 'Post ஆகாதவை' பட்டியலில் வரும்.", [_row(i, E(v["t"])) for i, v in enumerate(d["waiting"], 1)]))
     more, part = rules_part(d, until)
     text += more
     h.append(part)
@@ -472,6 +492,10 @@ def main(argv):
         st = json.loads(STATE.read_text(encoding="utf-8"))
     except Exception:
         st = {}
+    try:
+        auto = json.loads(WAITING.read_text(encoding="utf-8"))
+    except Exception:
+        auto = {}
     today, failed = f"{until.astimezone(IST):%Y-%m-%d}", 0
     for repo, page in PAGES:
         if args and page not in args:
@@ -482,7 +506,7 @@ def main(argv):
         if st.get(page) == today and not dry:
             continue
         try:
-            d = with_rules(day_of(repo, page, since, until), repo, page, since, until)
+            d = with_rules(day_of(repo, page, since, until, set(auto.get(page) or ())), repo, page, since, until)
             if not dry and not any(d.values()):      # posting and collecting are stopped: an empty mail helps nobody
                 pr.log(page, "has nothing to tell - no mail")
                 continue
@@ -502,7 +526,8 @@ def main(argv):
             promo.hub_post("digest", {"subject": subject, "text": text, "html": body, "attachment": {
                 "name": f"{page}_{today}.md", "type": "text/markdown", "data": base64.b64encode(doc.encode("utf-8")).decode()}})
             if now.astimezone(IST).hour >= HOUR:      # a mail started by hand earlier does not replace the 4 PM one
-                st[page] = today
+                st[page], auto[page] = today, sorted(code(v["u"]) for v in d["waiting"])
+                WAITING.write_text(json.dumps(auto, indent=1, sort_keys=True), encoding="utf-8")
             STATE.write_text(json.dumps(st, indent=1, sort_keys=True), encoding="utf-8")
             pr.log("sent:", subject)
         except Exception as e:      # one page never stops the other mails
