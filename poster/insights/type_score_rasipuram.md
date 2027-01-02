@@ -1,6 +1,6 @@
 # News score: rasipuram
 
-Updated 2027-01-02T06:39 (UTC). Learned from 190 posts of this page. Usual views of a news here: 1,251.
+Updated 2027-01-02T07:03 (UTC). Learned from 190 posts of this page. Usual views of a news here: 1,251.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.
 The score changes by itself with the views of this page (research_free/typescore.py). Political news is scored too, but never posted by itself (Instagram may block it in India).
 
@@ -8,14 +8,14 @@ The score changes by itself with the views of this page (research_free/typescore
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | மின்தடை | 100 |  | 2,125 | 1 | fixed |
 | 2 | காணவில்லை, மாயம் | 80 |  | 4,165 | 3 | 59 % |
-| 3 | தாக்குதல், தகராறு | 75 |  | 3,449 | 8 | 70 % |
+| 3 | தாக்குதல், தகராறு | 75 |  | 3,448 | 8 | 70 % |
 | 4 | பிற கைது, வழக்கு | 75 |  | 3,442 | 5 | 71 % |
 | 5 | வாகனத் திருட்டு | 66 |  | 2,332 | 3 | 66 % |
 | 6 | வழிப்பறி | 61 |  | 1,964 | 3 | 64 % |
 | 7 | வீட்டில் திருட்டு | 60 |  | 1,838 | 3 | 68 % |
 | 8 | மது, சாராயம் | 60 |  | 1,831 | 5 | 52 % |
 | 9 | பிற செய்தி | 58 |  | 1,740 | 19 | 88 % |
-| 10 | பிற மோசடி | 55 |  | 1,527 | 3 | 51 % |
+| 10 | பிற மோசடி | 55 |  | 1,527 | 3 | 50 % |
 | 11 | கோவில் திருவிழா | 53 |  | 1,389 | 7 | 69 % |
 | 12 | மழை, வானிலை | 52 |  | 1,379 | 7 | 58 % |
 | 13 | விலை, ஏலம், சந்தை | 51 |  | 1,307 | 8 | 75 % |
@@ -23,7 +23,7 @@ The score changes by itself with the views of this page (research_free/typescore
 | 15 | அரசு மருத்துவமனை | 48 |  | 1,175 | 5 | 54 % |
 | 16 | பட்டா, வீட்டுமனை, வீடு | 44 |  | 991 | 3 | 53 % |
 | 17 | பள்ளி, கல்லூரி | 44 |  | 972 | 5 | 48 % |
-| 18 | மாநகராட்சி, நகராட்சி | 44 |  | 970 | 4 | 72 % |
+| 18 | மாநகராட்சி, நகராட்சி | 44 |  | 971 | 4 | 72 % |
 | 19 | போராட்டம், மறியல் | 41 |  | 883 | 7 | 62 % |
 | 20 | சாலை, பாலம் | 39 |  | 811 | 6 | 76 % |
 | 21 | விவசாயம், பயிர் | 39 |  | 797 | 3 | 64 % |
