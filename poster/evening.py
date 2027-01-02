@@ -126,7 +126,7 @@ def why_not(v):
     if topicmix.FLAG.search(v["t"]):
         return "தேசியக் கொடி சட்டம்"
     w = "politics" if politics(v["t"]) else str(v.get("w") or "")
-    return next((ta for k, ta in WHY if w.startswith(k)), "தானாகத் தேர்வாகவில்லை" if w else "இன்றைய இடங்கள் முடிந்தன" if v.get("written") else "")
+    return next((ta for k, ta in WHY if w.startswith(k)), "தானாகத் தேர்வாகவில்லை" if w else "இன்றைய இடங்கள் முடிந்தன" if v.get("written") else "தானாகத் தேர்வாகவில்லை")
 
 
 def label(v):
@@ -318,7 +318,7 @@ Work in ~/Music/Workspace/Personal/{repo}. Never commit, push or post anything: 
    A problem it names: correct the text and run it again. Never switch a check off.
 5. Look at every page picture (a cut word, a wrong number, an empty page) and show me the folder.
 
-நான் post செய்யும்போது: AI label ON; கடைசி post-க்குப் பின் 45 நிமிடம் கழித்து; caption.txt-ஐ caption-ஆக, first_comment.txt-ஐ முதல் comment-ஆக (கடைசி வரி 'Ref'-ஐ எடுக்க வேண்டாம்: LINK கேட்பவருக்கு link அனுப்ப அது வேண்டும்)."""
+நான் post செய்யும்போது: AI label ON; கடைசி post-க்குப் பின் 15 நிமிடம் கழித்து; caption.txt-ஐ caption-ஆக, first_comment.txt-ஐ முதல் comment-ஆக (கடைசி வரி 'Ref'-ஐ எடுக்க வேண்டாம்: LINK கேட்பவருக்கு link அனுப்ப அது வேண்டும்)."""
 
 
 def with_rules(d, repo, page, since, until):
@@ -429,7 +429,7 @@ def email(page, d, until):
                              + f"<div style='font-size:13px;color:{GREY};margin-top:10px'>Caption (copy)</div><div style='{pre}'>{E(v['caption'])}</div>"
                              + f"<div style='font-size:13px;color:{GREY};margin-top:10px'>First comment (copy)</div><div style='{pre}'>{E(com)}</div>"
                              + (f"<div style='color:#c62828;font-size:13px;margin-top:6px'>⚠️ {E(v['care'])}</div>" if v["care"] else "")))
-        h.append(_part("🎬 ரெடி: download செய்து அப்படியே போடலாம்", "இன்றைய 15 முடிந்ததால் தானாக போகாது. AI label ON; கடைசி post-க்குப் பின் 45 நிமிடம். Download link 2 நாள் மட்டும் இருக்கும்.", rows))
+        h.append(_part("🎬 ரெடி: download செய்து அப்படியே போடலாம்", "இன்றைய 15 முடிந்ததால் தானாக போகாது. AI label ON; கடைசி post-க்குப் பின் 15 நிமிடம். Download link 2 நாள் மட்டும் இருக்கும்.", rows))
     text += ["", "POST ஆகாதவை (அதிகம் போகும் வாய்ப்பு உள்ளது முதலில்)"]
     rows = []
     for v in d["left"]:
