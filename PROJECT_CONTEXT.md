@@ -124,6 +124,21 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `269f86c` | Crime told as an allegation until a court decides; the first sentence ends with the event; how-to columns are no news; every news in the 4 PM mail has its reason |
+| 2027-01-02 | `5268631` | powercut: notices written |
+| 2027-01-02 | `4f6485c` | stories shared / Instagram pause |
+| 2027-01-02 | `7df4a9d` | link messages |
+| 2027-01-02 | `4e59498` | facebook RN-1656 |
+| 2027-01-02 | `54a7425` | posted RN-1656 |
+| 2027-01-02 | `090a1a7` | powercut: notices written |
+| 2027-01-02 | `7d763e6` | autofix: corrected held news |
+| 2027-01-02 | `0d28161` | link messages |
+| 2027-01-02 | `30746fc` | powercut: notices written |
+| 2027-01-02 | `2ff6b3d` | facebook RN-1655 |
+| 2027-01-02 | `1859c11` | posted RN-1655 |
+| 2027-01-02 | `99c256b` | evening mail sent |
+| 2027-01-02 | `e872128` | powercut: notices written |
+| 2027-01-02 | `4d12691` | autofix: corrected held news |
 | 2027-01-02 | `9f34f85` | News score: only the views decide, what goes far now counts at once |
 | 2027-01-02 | `b6097ea` | powercut: notices written |
 | 2027-01-02 | `393d721` | link messages |
@@ -139,19 +154,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `ef715dd` | autofix: corrected held news |
 | 2027-01-02 | `3740180` | News score: the type is decided by what happened, few posts do not take the top, useful news has a fair chance; politics rule corrected |
 | 2027-01-02 | `09d44c4` | link messages |
-| 2027-01-02 | `a9151ef` | link messages |
-| 2027-01-02 | `59e34f0` | powercut: notices written |
-| 2027-01-02 | `85a6a5a` | autofix: corrected held news |
-| 2027-01-02 | `b970a27` | powercut: notices written |
-| 2027-01-02 | `924d5ca` | stories shared / Instagram pause |
-| 2027-01-02 | `fcfb0ec` | link messages |
-| 2027-01-02 | `51c9316` | News score: a termite is no elephant, an accident of a liquor shop's worker is an accident |
-| 2027-01-02 | `c3366d6` | autofix: corrected held news |
-| 2027-01-02 | `9e6af2a` | powercut: notices written |
-| 2027-01-02 | `38e0a83` | stories shared / Instagram pause |
-| 2027-01-02 | `184d5f7` | facebook RN-1654 |
-| 2027-01-02 | `c39d910` | posted RN-1654 |
-| 2027-01-02 | `14e10b8` | News score: word rules corrected after the first live round (drug tablets, fire-walking festival, a collector's name); hanging is found in both spellings |
-| 2027-01-02 | `8d936ed` | Rule gate: an old row of the queue is not told in the 4 PM mail; the log says that a news passed |
-| 2027-01-02 | `db21299` | First screen: an opening line that ends in a bare accident, or has 4 very short words, is asked for the whole matter |
 <!-- recent-changes:end -->
