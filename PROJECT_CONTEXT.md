@@ -122,6 +122,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `9bb5a94` | Project notes: the fixes of the review of 2 January |
+| 2027-01-02 | `0d86096` | Child check: the older, stricter messages come first; tests follow the new rules |
+| 2027-01-02 | `f02c6a2` | Fixes after the review of 2 January: no sensitive news without a judged answer, the home of an accused person only by town, pick offers only what will be posted |
+| 2027-01-02 | `15b851c` | powercut: notices written |
+| 2027-01-02 | `ef715dd` | autofix: corrected held news |
 | 2027-01-02 | `3740180` | News score: the type is decided by what happened, few posts do not take the top, useful news has a fair chance; politics rule corrected |
 | 2027-01-02 | `09d44c4` | link messages |
 | 2027-01-02 | `a9151ef` | link messages |
@@ -147,9 +152,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `c1f6b27` | link messages |
 | 2027-01-02 | `c8e2934` | powercut: notices written |
 | 2027-01-02 | `6ee4070` | Errors are cleaned before they are printed or saved; LINK answers only a new request, waits 15 minutes after any error, one failing request holds up nobody; news waiting for pictures count in the day's plan |
-| 2027-01-02 | `30bd85b` | stories shared / Instagram pause |
-| 2027-01-02 | `9593435` | autofix: corrected held news |
-| 2027-01-02 | `d09d642` | powercut: notices written |
-| 2027-01-02 | `5a4bda4` | powercut: notices written |
-| 2027-01-02 | `bd39986` | Crime news: the accused person only by town, never the area, street or age; accident news without the driver's name |
 <!-- recent-changes:end -->
