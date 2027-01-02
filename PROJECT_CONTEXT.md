@@ -121,6 +121,14 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `3740180` | News score: the type is decided by what happened, few posts do not take the top, useful news has a fair chance; politics rule corrected |
+| 2027-01-02 | `09d44c4` | link messages |
+| 2027-01-02 | `a9151ef` | link messages |
+| 2027-01-02 | `59e34f0` | powercut: notices written |
+| 2027-01-02 | `85a6a5a` | autofix: corrected held news |
+| 2027-01-02 | `b970a27` | powercut: notices written |
+| 2027-01-02 | `924d5ca` | stories shared / Instagram pause |
+| 2027-01-02 | `fcfb0ec` | link messages |
 | 2027-01-02 | `51c9316` | News score: a termite is no elephant, an accident of a liquor shop's worker is an accident |
 | 2027-01-02 | `c3366d6` | autofix: corrected held news |
 | 2027-01-02 | `9e6af2a` | powercut: notices written |
@@ -143,12 +151,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `d09d642` | powercut: notices written |
 | 2027-01-02 | `5a4bda4` | powercut: notices written |
 | 2027-01-02 | `bd39986` | Crime news: the accused person only by town, never the area, street or age; accident news without the driver's name |
-| 2027-01-02 | `12f1fca` | link messages |
-| 2027-01-02 | `73a7abf` | autofix: corrected held news |
-| 2027-01-02 | `eb31b62` | autofix: corrected held news |
-| 2027-01-02 | `41c93f5` | link messages |
-| 2027-01-02 | `fe20109` | powercut: notices written |
-| 2027-01-02 | `354c68c` | Faults of 1 January fixed; LINK and SOURCE: one look in 15 minutes, one person every 5 minutes; closing line fits the news |
-| 2027-01-02 | `6e174b1` | powercut: notices written |
-| 2027-01-02 | `721aa19` | autofix: corrected held news |
 <!-- recent-changes:end -->
