@@ -118,6 +118,11 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `6ee4070` | Errors are cleaned before they are printed or saved; LINK answers only a new request, waits 15 minutes after any error, one failing request holds up nobody; news waiting for pictures count in the day's plan |
+| 2027-01-02 | `30bd85b` | stories shared / Instagram pause |
+| 2027-01-02 | `9593435` | autofix: corrected held news |
+| 2027-01-02 | `d09d642` | powercut: notices written |
+| 2027-01-02 | `5a4bda4` | powercut: notices written |
 | 2027-01-02 | `bd39986` | Crime news: the accused person only by town, never the area, street or age; accident news without the driver's name |
 | 2027-01-02 | `12f1fca` | link messages |
 | 2027-01-02 | `73a7abf` | autofix: corrected held news |
@@ -143,9 +148,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `356e626` | powercut: notices written |
 | 2027-01-02 | `28d1fe6` | autofix: corrected held news |
 | 2027-01-02 | `2446310` | stories shared / Instagram pause |
-| 2027-01-02 | `1439991` | powercut: notices written |
-| 2027-01-02 | `43027ec` | stories shared / Instagram pause |
-| 2027-01-02 | `f54f353` | link messages |
-| 2027-01-02 | `7cdaaf7` | autofix: corrected held news |
-| 2027-01-02 | `a039cd9` | stories shared / Instagram pause |
 <!-- recent-changes:end -->
