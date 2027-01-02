@@ -1,7 +1,7 @@
 """owner 31 Dec: every day at 4 PM (in the mailbox by 4:15) one e-mail for EACH page (its own mail, never all together):
   1. what was posted automatically since yesterday 4 PM (time, headline, link)
   2. what waits in the automatic queue (the owner does not make these)
-  3. what was found but NOT posted, the news most likely to go far first (the score learned from the posts of all 7 pages), each with its category, paper and link
+  3. what was found but NOT posted, in the order of the page's own news score (research_free/typescore.py), each with its type, score, paper, link and the reason
   4. a video or poster that was made but did not go out (the day's 15 were full): its download link, caption and first comment, so that the owner posts it as it is
   and a document (.md) with the same list and a prompt: the owner gives it to his own AI tool, names the numbers he wants, and gets poster pages, a
   caption and a first comment made with this page's own design and rules (poster/make_by_hand.py). He posts them himself.
@@ -71,22 +71,75 @@ def topic(title):
         return "other"
 
 
-def score(title):
-    """how far this news is likely to go: the same score the automatic pick uses; a suicide news (never posted) comes last"""
-    if SUICIDE.search(title):
-        return -99.0
+def rated(title, data):
+    """{"name" (the news type), "score", "order"} from the page's own table, None without one"""
+    try:
+        import typescore
+        return typescore.rate(title, data=data) if data and typescore.usable(data) else None
+    except Exception:
+        return None
+
+
+def score(title, data=None):
+    """how far this news is likely to go on this page: the score the automatic pick uses. data = the page's own table (poster/insights/type_score_<page>.json)"""
+    r = rated(title, data)
+    if r:
+        return float(r["order"])
     try:
         import learned
-        s = learned.pick_score(title)[0]
-        return -9.0 if s is None else float(s)
+        s = learned.news_score(title)[0]
+        return -9.0 if s is None else 50 + 25 * float(s)
     except Exception:
         return -9.0
 
 
-def care(title):
+def politics(title):
+    """Instagram may block it in India (topicmix): never posted by itself"""
+    try:
+        import topicmix
+        return topicmix.dropped(title)
+    except Exception:
+        return False
+
+
+def no_police(v):
+    """a suicide news whose report tells nothing of the police"""
+    return str(v.get("w") or "").startswith("suicide")
+
+
+WHY = (("bar", "மதிப்பெண் குறைவு"), ("places", "இன்றைய இடங்கள் முடிந்தன"), ("politics", "அரசியல் செய்தி"), ("suicide", "போலீஸ் வழக்கு / தகவல் செய்தியில் இல்லை"), ("obituary", "மறைவு செய்தி"),
+       ("ceremony", "விழா / ஷாப்பிங் செய்தி"), ("writer", "எழுதும்போது சரிபார்ப்பில் நின்றது"))
+
+
+def one_event(a, b):
+    """two papers tell one event in other words, judged by what their articles say"""
+    try:
+        import samenews
+        return bool(a.get("e") and b.get("e") and samenews.same(a, b))
+    except Exception:
+        return False
+
+
+def why_not(v):
+    """why it was not posted, in a few words"""
+    w = "politics" if politics(v["t"]) else str(v.get("w") or "")
+    return next((ta for k, ta in WHY if w.startswith(k)), "தானாகத் தேர்வாகவில்லை" if w else "இன்றைய இடங்கள் முடிந்தன" if v.get("written") else "")
+
+
+def label(v):
+    """the news type and its score ("வீட்டில் திருட்டு 77"); without a table the topic"""
+    return f"{v['type']} {v['points']}" if v.get("type") else TOPIC.get(v["topic"], v["topic"])
+
+
+def care(title, v=None):
     """what the owner must not do with this news ('' = nothing special)"""
+    if politics(title):
+        import topicmix
+        return topicmix.WARN
+    if no_police(v or {}):
+        return "தற்கொலை செய்தி: போலீஸ் வழக்கு / தகவல் இல்லை, போட வேண்டாம்"
     if SUICIDE.search(title):
-        return "தற்கொலை செய்தி: போட வேண்டாம்"
+        return "தற்கொலை செய்தி: போலீஸ் வழக்கு / தகவல் இருந்தால் மட்டும். எப்படி என்று, கடிதம், பெயர் வேண்டாம்; தலைப்பில் 'உயிரிழப்பு'; உதவி எண் 14416"
     if SEXUAL.search(title):
         return "பெயர், வயது, உறவு, பள்ளி, கிராமம் சொல்லக்கூடாது; மாவட்டம் / பெரிய ஊர் மட்டும்"
     try:
@@ -197,19 +250,27 @@ def day_of(repo, page, since, until):
     else:
         posted = [r for r in pr.posted_records(repo, since, until, since)[0] if r.get("page") == page and not re.search(r"rasipalan|gold", str(r.get("story")), re.I)]
         found, filed = _json(repo, "research_free/archive/day_list.json", {}), filed_rows(repo, since, until)
+    data = _json(repo, f"poster/insights/type_score_{page}.json", {})      # owner 2 Jan 2027: the page's own scores
     posted.sort(key=lambda r: str(r.get("at")))
     codes = {r.get("src") or (code(r["source"]) if r.get("source") else "") for r in posted} - {""}
     heads = [str(r.get("headline") or "") for r in posted]
     waiting, left = [], []
     filed_codes = {code(u): h for u, h in filed}
+    marks_ = {code(v["u"]): v.get("e") or {} for v in found.values()}      # owner 2 Jan 2027: what each report says of its event (research_free/samenews.py)
+    told = [{"t": h, "e": marks_.get(r.get("src") or (code(r["source"]) if r.get("source") else ""), {})} for r, h in zip(posted, heads)]
     for v in sorted(found.values(), key=lambda v: str(v.get("at"))):
         t = _time(v.get("at"))
         if not t or not since <= t < until or code(v["u"]) in codes or any(same(v["t"], h) for h in heads):
             continue
-        if any(same(v["t"], x["t"]) for x in left):      # the same news from a second paper
+        if str(v.get("w") or "").startswith("twice") or any(one_event(v, x) for x in told):      # a second report of an event that is posted or that is in this list
+            continue
+        if any(same(v["t"], x["t"]) or one_event(v, x) for x in left):      # the same news from a second paper
             continue
         written = code(v["u"]) in filed_codes
-        (waiting if written else left).append(dict(v, topic=topic(v["t"]), care=care(v["t"]), score=score(v["t"]), written=written))
+        r = rated(v["t"], data) or {}
+        row = dict(v, topic=topic(v["t"]), care=care(v["t"], v), score=score(v["t"], data), written=written, type=r.get("name"), points=r.get("score"))
+        row["why"] = why_not(row)
+        (waiting if written and not politics(v["t"]) else left).append(row)
     # the automatic posting still has this many places today: the best written news go there, the other written ones are in the list too (a news the
     # owner posts by hand is not posted a second time: post.ig_duplicate reads the page)
     day = until.astimezone(IST).date()
@@ -222,7 +283,8 @@ def day_of(repo, page, since, until):
         if any(same(v["t"], x) for x in heads) or any(same(v["t"], w["t"]) or (v["u"] and code(v["u"]) == code(w["u"])) for w in waiting):
             continue      # posted, or it goes out by itself today
         row = next((x for x in left if same(v["t"], x["t"]) or (v["u"] and code(v["u"]) == code(x["u"]))), None)
-        ready.append(dict(row or dict(topic=topic(v["t"]), care=care(v["t"]), score=score(v["t"]), s=""), **{k: v[k] for k in ("t", "files", "video", "caption")}, u=v["u"] or (row or {}).get("u", "")))
+        r = rated(v["t"], data) or {}
+        ready.append(dict(row or dict(topic=topic(v["t"]), care=care(v["t"]), score=score(v["t"], data), type=r.get("name"), points=r.get("score"), s=""), **{k: v[k] for k in ("t", "files", "video", "caption")}, u=v["u"] or (row or {}).get("u", "")))
         left = [x for x in left if x is not row]
     ready.sort(key=lambda v: -v["score"])
     for v in left + ready:
@@ -245,7 +307,9 @@ Work in ~/Music/Workspace/Personal/{repo}. Never commit, push or post anything: 
    - Own words, not the paper's sentences. Every number, date and place exactly as in the report.
    - Crime, court, fraud, fight: name nobody. The accused is only 'இந்த ஊரைச் சேர்ந்த ஒரு நபர்', with 'கூறப்படுகிறது' / 'போலீசார் தெரிவித்தனர்'.
    - A child under 18 is never named (only an honour or a prize may name a child). A sexual offence: only the district or the big town, no relation, school or village.
-   - Never a suicide news.
+   - A suicide news only when the report says that the police have a case, were informed or inquire: headline with உயிரிழப்பு, never how it happened, no note, no name,
+     and the line 'Tele-MANAS 14416'.
+   - No party politics and no name of a party or a leader (Instagram may block it in India).
 4. Run `python poster/make_by_hand.py <the json>` with the Python that has this repository's packages (~/.local/share/n360/venv/bin/python on my computer,
    with CHROME_PATH=/usr/bin/google-chrome). It checks the rules, draws 1 to 3 pages in this page's design and writes caption.txt and first_comment.txt.
    A problem it names: correct the text and run it again. Never switch a check off.
@@ -260,7 +324,7 @@ def document(page, repo, d, until):
              PROMPT.format(label=LABEL[page], repo=repo, page=page, day=f"{day:%Y-%m-%d}"), "```", "", f"## Post ஆகாத news ({len(d['left'])})"]
     lines += ["", "அதிகம் போகும் வாய்ப்பு உள்ளது முதலில்.", ""]
     for v in d["left"]:
-        lines.append(f"{v['no']}. [{TOPIC.get(v['topic'], v['topic'])}] {v['t']}" + (f"\n   - ⚠️ {v['care']}" if v["care"] else "") + f"\n   - {v.get('s') or 'Source'}: {v['u']}")
+        lines.append(f"{v['no']}. [{label(v)}] {v['t']}" + (f"\n   - {v['why']}" if v.get("why") else "") + (f"\n   - ⚠️ {v['care']}" if v["care"] else "") + f"\n   - {v.get('s') or 'Source'}: {v['u']}")
     return "\n".join(lines) + "\n"
 
 
@@ -270,7 +334,7 @@ RED, GREY = "#D7191F", "#5a6270"
 def _chip(v):
     hot = v["topic"] in ("crime", "accident")
     return (f"<span style='background:{'#fde7e9' if hot else '#e8f0fe'};color:{'#b3141a' if hot else '#1a4fa3'};border-radius:4px;padding:2px 7px;font-size:12px'>"
-            f"{E(TOPIC.get(v['topic'], v['topic']))}</span>")
+            f"{E(label(v))}</span>")
 
 
 def _button(label, url, color=RED):
@@ -306,7 +370,7 @@ def email(page, d, until):
         for i, v in enumerate(d["ready"], 1):
             names = ["Video"] if v["video"] and len(v["files"]) == 1 else [("Video" if v["video"] and not x else f"Page {x + (0 if v['video'] else 1)}") for x in range(len(v["files"]))]
             com = first_comment(v)
-            text += [f"  {i}. [{TOPIC.get(v['topic'], v['topic'])}] {v['t']}"] + [f"     {a}: {u}" for a, u in zip(names, v["files"])] + ["     --- Caption ---", v["caption"], "     --- First comment ---", com, ""]
+            text += [f"  {i}. [{label(v)}] {v['t']}"] + [f"     {a}: {u}" for a, u in zip(names, v["files"])] + ["     --- Caption ---", v["caption"], "     --- First comment ---", com, ""]
             pre = "white-space:pre-wrap;background:#f6f7f9;border-radius:6px;padding:10px;margin-top:4px;font-size:13px"
             rows.append(_row(i, f"{_chip(v)} <b>{E(v['t'])}</b><br>" + "".join(_button(f"⬇ {a} download", u) for a, u in zip(names, v["files"]))
                              + f"<div style='font-size:13px;color:{GREY};margin-top:10px'>Caption (copy)</div><div style='{pre}'>{E(v['caption'])}</div>"
@@ -317,8 +381,9 @@ def email(page, d, until):
     rows = []
     for v in d["left"]:
         hot = "🔥 " if v["no"] <= TOP and v["score"] > -9 else ""
-        text.append(f"  {v['no']}. {hot}[{TOPIC.get(v['topic'], v['topic'])}] {v['t']}{' (' + v['care'] + ')' if v['care'] else ''}  {v.get('s') or ''} {v['u']}")
+        text.append(f"  {v['no']}. {hot}[{label(v)}] {v['t']}{' - ' + v['why'] if v.get('why') else ''}{' (' + v['care'] + ')' if v['care'] else ''}  {v.get('s') or ''} {v['u']}")
         rows.append(_row(v["no"], f"{hot}{_chip(v)} {E(v['t'])}<br><a href='{E(v['u'])}' style='font-size:14px;color:#1a4fa3'>{E(v.get('s') or 'Source')} - news link</a>"
+                         + (f"<div style='color:{GREY};font-size:13px'>{E(v['why'])}</div>" if v.get("why") else "")
                          + (f"<div style='color:#c62828;font-size:13px'>⚠️ {E(v['care'])}</div>" if v["care"] else "")))
     h.append(_part(f"📝 Post ஆகாதவை ({m})", f"அதிகம் போகும் வாய்ப்பு உள்ளது முதலில். 🔥 = முதல் {TOP}. Poster செய்ய: இணைப்பில் உள்ள document-ல் prompt இருக்கு, அதை copy செய்து வேண்டிய எண்களை எழுதுங்கள்.", rows))
     if w:

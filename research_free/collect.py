@@ -603,8 +603,31 @@ def pick_weights():
         return 8.0, 0.5
 
 
+def news_rate(n):
+    """owner 2 Jan 2027: the news score (research_free/typescore.py), None while it is off or not ready"""
+    try:
+        import typescore
+        return typescore.rate(n.get("title"), n.get("snippet") or "")
+    except Exception:
+        return None
+
+
+def below_bar(n):
+    """True when this news has fewer points than the page's bar: it is not written, the 4 PM mail shows it"""
+    import typescore
+    r = news_rate(n)
+    return bool(r and r["kind"] != "power_cut" and r["score"] < typescore.bar())
+
+
 def score(n):
     """how likely readers are to open / share it: topic interest + how many outlets carry it + how fresh it is"""
+    r = news_rate(n)
+    if r:      # owner 2 Jan 2027: the score of its news type on this page + its headline (typescore.py), a little less for every 4 hours of age
+        try:
+            age_h = (datetime.datetime.now(IST) - datetime.datetime.fromisoformat(n["published"])).total_seconds() / 3600
+        except Exception:
+            age_h = 0.0
+        return round(r["order"] - min(7.5, 1.25 * int(max(0.0, age_h) // 4)), 2)
     kw = interest({"title": n.get("title", ""), "text": n.get("snippet", "")})
     s = kw
     m = n.get("mentions", 1)
@@ -640,7 +663,21 @@ PICK_REFUSED = ("not filed", "not written", "not Namakkal", "already filed", "ol
                 "checked earlier")
 PICK_ONLY = os.environ.get("PICK_ONLY", "") == "1"      # owner 1 Nov: write ONLY the MANUAL_URL links (power-cut fast lane, powercut.py) - nothing else is collected or queued
 QUEUE = ARCHIVE / "queue.json"
-QFIELDS = ("key", "url", "title", "source", "published", "via", "query", "snippet", "outlets", "alts", "mentions", "area", "score", "queued_at", "verified")
+QFIELDS = ("key", "url", "title", "source", "published", "via", "query", "snippet", "outlets", "alts", "mentions", "area", "score", "queued_at", "verified", "event")
+
+
+def why_left(status):
+    """the reason beside a news in the 4 PM mail, from its status in this run ('' = written or still waiting)"""
+    s = str(status or "")
+    if "politics" in s:
+        return "politics"
+    if "below the page's bar" in s:
+        return "bar"
+    if s.startswith("suicide"):
+        return s
+    if s.startswith("not filed"):
+        return "writer: " + s[10:].strip()
+    return "places" if s.startswith(("collected", "queued")) else "" if s.startswith("filed") else s
 
 
 def load_queue():
@@ -693,6 +730,30 @@ def same_news(a, b, filed=None, days=3):
 
 
 _EVENT_DF = {}
+_TAKEN, _TAKEN_LOCK = [], __import__("threading").Lock()      # the events this run is writing or has written
+
+
+def event_told(n, title, recent):
+    """owner 2 Jan 2027 (Salem RN-1218 / RN-1221 and RN-1232 / RN-1233): '' or which news already tells this event, told by another paper in other words: what was posted
+    in the last two days, what is filed, and what another writer of this run has in hand"""
+    try:
+        import post
+        import samenews
+        now_ = datetime.datetime.now(IST)
+        news = {"t": title, "e": n.get("event") or {}}
+        filed = []
+        for r in recent:
+            d = _fr().pub_date(r.get("researched"))
+            if d and (now_.date() - d).days <= 2 and r.get("headline_ta"):
+                filed.append((r.get("story_id") or "a filed news", samenews.event(r["headline_ta"], "", r.get("source")), datetime.datetime(d.year, d.month, d.day, 12, tzinfo=IST)))
+        with _TAKEN_LOCK:
+            why = samenews.told(news, samenews.posted(post.POSTED_DIR, post.PAGE, now_) + filed + _TAKEN, now_)
+            if not why:
+                _TAKEN.append((str(title)[:40], news, now_))
+        return why
+    except Exception as e:
+        print("same-event check skipped:", str(e)[:120], flush=True)
+        return ""
 
 
 def _filed_script(r):
@@ -789,6 +850,8 @@ def open_merged(n):
 def local_score(n, text=""):
     """priority: real local news first (Rasipuram, a district place in the headline), then topic interest, outlets and freshness"""
     s = score(n)
+    if news_rate(n):      # owner 2 Jan 2027: the score decides alone
+        return s
     if n.get("area") == "R":
         s += 4
     if allnews.has_place(n.get("title", "")):
@@ -863,15 +926,18 @@ def verify_candidates(items, state, log):
             if why:
                 n["status"], stt["s"] = why, "notdistrict"; kept["notdistrict"] += 1
                 continue
-            n.update(url=art["url"], title=art["title"], published=art["published"], verified=True)
+            import samenews
+            n.update(url=art["url"], title=art["title"], published=art["published"], verified=True, event=samenews.marks(art["title"], art["text"]))      # owner 2 Jan 2027: one event once
             n["area"] = allnews.area_of_story(art["title"], art["text"])
             n["score"] = local_score(n, art["text"])
             kept["ok"] += 1
     # the same event from several outlets = one item (the highest priority one; the outlets add to its priority)
+    import samenews
     good = sorted([n for n in items if n.get("verified") and str(n["status"]).startswith("collected")], key=lambda x: -x["score"])
     merged = []
     for n in good:
-        twin = next((m for m in merged if difflib.SequenceMatcher(None, m["title"], n["title"]).ratio() > 0.6), None)
+        twin = next((m for m in merged if difflib.SequenceMatcher(None, m["title"], n["title"]).ratio() > 0.6
+                     or samenews.same({"t": m["title"], "e": m.get("event")}, {"t": n["title"], "e": n.get("event")})), None)
         if twin:
             n["status"] = "duplicate of a queued news"
             twin["alts"] = list(dict.fromkeys(twin.get("alts", []) + [n["url"]] + n.get("alts", [])))
@@ -1364,10 +1430,10 @@ def never_written(title, text="", url=""):
     rv = reviews.why(t, url, text)      # 29 Dec: a novel's review was written as a real event
     if rv:
         return rv
-    if (SUICIDE.search(t) or SUICIDE.search((text or "")[:200])) and not (ATTEMPT_PROTEST.search(t) and not DEATH_WORDS.search(t)):
-        return "suicide - not posted"
-    if legal.suicide_article(t, text, url):      # 29 Dec: a suicide told without the word (விஷம் குடித்த தொழிலாளி உயிரிழப்பு)
-        return "suicide - not posted"
+    attempt = ATTEMPT_PROTEST.search(t) and not DEATH_WORDS.search(t)
+    if ((SUICIDE.search(t) or SUICIDE.search((text or "")[:200])) and not attempt) or legal.suicide_article(t, text, url):      # 29 Dec: a suicide told without the word too
+        if not legal.police_told(f"{t}. {text or ''}"):      # owner 2 Jan 2027: taken when the article says that the police have a case, were informed or inquire (before: never)
+            return "suicide - the article tells nothing of the police"
     head = f"{t} {(text or '')[:300]}"
     if not allnews.has_place(t) and allnews.other_district(head):
         return "not Namakkal district news (the article is about another district)"
@@ -1701,6 +1767,8 @@ def main():
         if n["status"] == "collected" and not n.get("manual") and topicmix.dropped(n["title"]):      # owner 21 Dec: political news is dropped before anything is opened
             n["status"] = "not written: politics (dropped)"
             continue
+        if n["status"] == "collected" and not n.get("manual") and n["title"] and below_bar(n):      # owner 2 Jan 2027: fewer points than the page's bar - the 4 PM mail shows it
+            n["low"] = True      # it stays in the queue: only the last round of the day writes it, when places are still free
         if n["status"] == "collected" and fresh(n["published"]):
             queues[n["area"]].append(n)
         elif n["status"] == "collected" and any(w in (n.get("source") or "") for w in ("தினமணி", "தினமலர்")) and rechecks < 60:
@@ -1709,12 +1777,17 @@ def main():
             queues[n["area"]].append(n)
         elif n["status"] == "collected":
             n["status"] = "old"
+    if MODE != "collect" and datetime.datetime.now(IST).hour < 20:      # owner 2 Jan 2027: the news below the bar fill the free places only in the last round (from 20:15)
+        for a_ in ("R", "N"):
+            queues[a_] = [q for q in queues[a_] if not q.get("low")]
     must_n = {"R": 0, "N": 0}
     try:      # owner 13 Dec: news of a MUST topic (most views on this page) goes first after links given by hand, on top of the round's count
         import learned as _lm
-        _mt = lambda q: (not q.get("manual")) and _lm.is_must(q.get("title") or "")
+        import typescore
+        scored = typescore.on()      # owner 2 Jan 2027: the score per news type decides alone: no must topics, no crime limit, no topic shares
+        _mt = lambda q: not scored and (not q.get("manual")) and _lm.is_must(q.get("title") or "")
     except Exception:
-        _mt = lambda q: False
+        scored, _mt = False, lambda q: False
     for a_ in ("R", "N"):      # links given by hand go first, before any time is used up
         must_n[a_] = sum(1 for q in queues[a_] if _mt(q))
         queues[a_] = ([q for q in queues[a_] if q.get("manual")] + [q for q in queues[a_] if _mt(q)]
@@ -1754,8 +1827,11 @@ def main():
         crime_room = dayplan.crime_left(plan, sum(map(dayplan.is_crime, normal)))
         crime_room = None if crime_room is None else min(2, crime_room)
         r_ = min(target["R"], open_, sum(1 for q in queues["R"] if not q.get("manual")))
+        if scored:      # the best news of both areas: Rasipuram has as many places as it has news among them
+            best_ = sorted((q for a_ in ("R", "N") for q in queues[a_] if not q.get("manual")), key=lambda q: -q.get("score", 0))[:open_]
+            r_ = min(target["R"], sum(1 for q in best_ if any(q is x for x in queues["R"])))
         target = {"R": r_ + hands["R"], "N": min(target["N"], open_ - r_) + hands["N"]}
-        log.append(f"day plan: {len(normal)} news written today, {used_} of the day's places used - this round writes at most {target['R']} + {target['N']}, crime news at most {crime_room}")
+        log.append(f"day plan: {len(normal)} news written today, {used_} of the day's places used - this round writes at most {target['R']} + {target['N']}" + ("" if crime_room is None else f", crime news at most {crime_room}"))
     if TODAY[0] >= DAILY_CAP:
         log.append(f"daily cap: {TODAY[0]} stories already written today (cap {DAILY_CAP}) - only main / important news is written now")
     if os.environ.get("WRITE_STORIES", "1") == "0" or TODAY[0] >= DAILY_CAP:      # archive-only round: collect and store everything, write nothing, send no email
@@ -1840,15 +1916,18 @@ def main():
         why = "" if n.get("manual") or lay else _body_district(art)      # owner 14 Dec: judged by the article body, not the paper's section
         if why:
             return {"skip": why, "s": "notdistrict", "log": f"skip ({area}) {why}: {art['title'][:50]}"}
-        why = "" if n.get("manual") else never_written(art["title"], art["text"], art.get("url") or "")
+        why = ("politics - dropped" if topicmix.dropped(art["title"], art["text"][:220]) else "") if n.get("manual") else never_written(art["title"], art["text"], art.get("url") or "")      # owner 2 Jan 2027: no political news by a link given by hand either
         if why:
+            n["title"] = n["title"] or art["title"]
             return {"skip": why, "s": "notdistrict", "log": f"skip ({area}) {why}: {art['title'][:50]}"}
         if not n.get("manual") and not lay and any(_fr().similar(r.get("headline_ta", ""), art["title"], 0.55, r.get("researched"))
                                        or same_news(r.get("headline_ta", ""), art["title"], r.get("researched")) for r in recent):      # already posted / written
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) similar to a filed story: {art['title'][:50]}"}
         if not n.get("manual") and any(_fr().same_day_recurring(r, {"headline_ta": art["title"]}) for r in recent):      # 29 Oct: one egg price a day
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) today's price is already filed: {art['title'][:50]}"}
-        dup = "" if n.get("manual") or lay else same_event_filed(art, recent)
+        import samenews
+        n["event"] = samenews.marks(art["title"], art["text"])      # owner 2 Jan 2027: one event once - kept beside the news in the day's list
+        dup = "" if n.get("manual") or lay else same_event_filed(art, recent) or event_told(n, art["title"], recent)
         if dup:      # 29 Oct (RN-193 = RN-168): the same event from another outlet under another headline is not written again
             return {"skip": "already filed", "s": "dup", "log": f"skip ({area}) same event as {dup}: {art['title'][:50]}"}
         area = allnews.area_of_story(art["title"], art["text"])      # Rasipuram page only for Rasipuram and the villages around it
@@ -1911,6 +1990,8 @@ def main():
             except Exception:
                 return None
         for a_ in ("R", "N"):
+            if scored:
+                break
             man_ = [q for q in queues[a_] if q.get("manual")]
             rest_ = [q for q in queues[a_] if not q.get("manual")]
             rest_, _w = topicmix.arrange(rest_, max(1, target[a_] - len(man_)), _done, lambda q: _lt.topic(q.get("title") or ""), _pub)
@@ -2030,6 +2111,8 @@ def main():
         # a writer round that could not write anything does not restart itself (no loop) - its 20-minute schedule tries again
         trigger_workflow("write_stories.yml", None, log)
     for n in news:
+        if n["status"] == "collected" and n.get("low"):
+            n["status"] = "not written: below the page's bar"
         if n["status"] == "collected":
             n["status"] = "queued for writing" if MODE == "collect" else "collected (not in this round's top)"
     if PICK_ONLY:      # owner 11 Nov: the power-cut check must know which notices the writer REFUSED (else 'not written' turns it red)
@@ -2043,9 +2126,11 @@ def main():
     NOT_ELIGIBLE = ("old", "not Namakkal", "already filed", "checked earlier", "duplicate of a story filed")
     news = [n for n in news if not str(n["status"]).startswith(NOT_ELIGIBLE)]
     rows = [{"source": ", ".join(n["outlets"])[:80], "area": "Rasipuram" if n["area"] == "R" else "Namakkal district", "url": n["url"], "title": n["title"],
-             "published": n["published"][:16].replace("T", " "), "mentions": n["mentions"], "score": n["score"], "status": n["status"], "story": n["story"]} for n in news]
-    import daylist
-    daylist.add(rows)      # owner 31 Dec: the 4 PM mail lists what was found and not posted
+             "published": n["published"][:16].replace("T", " "), "mentions": n["mentions"], "score": n["score"], "status": n["status"], "story": n["story"], "event": n.get("event")} for n in news]
+    import daylist, sitemaps, typescore
+    barred = [dict(x, status="not written: politics (dropped)") for x in sitemaps.DROPPED] if MODE != "write" and not PICK_ONLY else []
+    daylist.add(rows + barred)      # owner 31 Dec: the 4 PM mail lists what was found and not posted
+    typescore.note([dict(r, why=why_left(r["status"])) for r in rows + barred])      # owner 2 Jan 2027: with its type, its score and why it was not posted
     try:
         import csv
         ARCHIVE.mkdir(exist_ok=True)

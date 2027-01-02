@@ -22,7 +22,7 @@ def day(monkeypatch):
         monkeypatch.setattr(M, "_json", lambda *a: {str(i): {"t": h, "u": links[i], "s": "தினமலர்", "at": (NOW - timedelta(hours=5)).isoformat()} for i, h in enumerate(HEADS)})
         monkeypatch.setattr(M, "filed_rows", lambda *a: [(links[i], HEADS[i]) for i in written])
         monkeypatch.setattr(M, "same", lambda a, b: a == b)
-        monkeypatch.setattr(M, "score", lambda t: float(HEADS.index(t)))
+        monkeypatch.setattr(M, "score", lambda t, data=None: float(HEADS.index(t)))
         monkeypatch.setattr(M, "made_not_posted", lambda *a: [dict(t=HEADS[i], u=links[i], files=[f"https://res.cloudinary.com/x/video/upload/v1798700000/RN-{i}.mp4"], video=True, caption=f"{HEADS[i]}\n\nமுழு செய்தி") for i in made])
         return M.day_of("salem360-autopost", "salem", NOW - timedelta(days=1), NOW)
     return make
