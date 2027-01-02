@@ -117,6 +117,12 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `bd39986` | Crime news: the accused person only by town, never the area, street or age; accident news without the driver's name |
+| 2027-01-02 | `12f1fca` | link messages |
+| 2027-01-02 | `73a7abf` | autofix: corrected held news |
+| 2027-01-02 | `eb31b62` | autofix: corrected held news |
+| 2027-01-02 | `41c93f5` | link messages |
+| 2027-01-02 | `fe20109` | powercut: notices written |
 | 2027-01-02 | `354c68c` | Faults of 1 January fixed; LINK and SOURCE: one look in 15 minutes, one person every 5 minutes; closing line fits the news |
 | 2027-01-02 | `6e174b1` | powercut: notices written |
 | 2027-01-02 | `721aa19` | autofix: corrected held news |
@@ -141,10 +147,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `f54f353` | link messages |
 | 2027-01-02 | `7cdaaf7` | autofix: corrected held news |
 | 2027-01-02 | `a039cd9` | stories shared / Instagram pause |
-| 2027-01-02 | `14d8a19` | posted RN-1651 |
-| 2027-01-02 | `f75b67f` | link messages |
-| 2027-01-02 | `0532b95` | powercut: notices written |
-| 2027-01-02 | `572b760` | posted RN-1648 |
-| 2027-01-02 | `da57552` | stories shared / Instagram pause |
-| 2027-01-02 | `29cbd57` | link messages |
 <!-- recent-changes:end -->
