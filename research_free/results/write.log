@@ -1,15 +1,50 @@
+writing [N]: டூவீலர் மோதியதில் லோடுமேன் படுகாயம்
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+groq models: openai/gpt-oss-120b, qwen/qwen3.8-27b, openai/gpt-oss-20b
+ok gemini/gemini-3.6-flash (32s)
+attempt 1 gemini/gemini-3.6-flash: 1 problems
+  copied sentences: the caption repeats 24 words in a row of the article - tell the same facts in your own short sentences
+ok gemini/gemini-3.1-flash-lite (1s)
+ok gemini/gemini-3.1-flash-lite (0s)
+factcheck by gemini/gemini-3.1-flash-lite: 1 problems
+  The draft includes the name of the victim (Ashokkumar) in a crime/accident news, which is prohibited for private persons.
+repair 1 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  fact-check: The draft includes the name of the victim (Ashokkumar) in a crime/accident news, which is prohibited for private persons.
+ok gemini/gemini-3.1-flash-lite (1s)
+repair 2 gemini/gemini-3.1-flash-lite: 1 -> 1 problems
+  reel_script has 44 words; need 45-66 (the key facts once each, in about 40-45 seconds; every other detail goes in the caption's 📰 முழு விவரம் block)
+ok gemini/gemini-3.1-flash-lite (1s)
+proofread by gemini/gemini-3.1-flash-lite: 0 problems
+viral: voice send line, caption - குமாரபாளையம் அருகே பேட்டரி டூவீலர் மோதி லோடுமேன் படுகாயம்: தனியார் மருத்துவமனையி
+ok gemini/gemini-3.1-flash-lite (1s)
+picture library: the private copy is used
+gemini models: gemini-3.6-flash, gemini-3.5-flash, gemini-3-flash-preview, gemini-2.5-flash, gemini-flash-latest, gemini-3.5-flash-lite
+library check: lib_hospital_emergency_1.jpg 35, lib_bike_accident_1.jpg 85, mhs_private_hospital_1.jpg 30, tn_hospital_01.jpg 0
+opening check: th_accident_3.jpg 70, th_accident_5.jpg 50, th_accident_6.jpg 85, th_accident_7.jpg 60, th_accident_8.jpg 40, th_accident_1.jpg 80, th_accident_4.jpg 65, th_accident_2.jpg 55
+image match: True The illustration depicts a roadside scene with a road and a police presence, which suitably matches a news story about a
+image match: True The image shows a motorcycle involved in an accident, which fits the story context, and there are no large garbled text 
+images made: 3 (1 from the library) for 'Loadman severely injured after being hit'
+bridge: 200 {"ok":true,"added":1,"auto_queued":1,"emailed":0,"reoffered":0,"batch":"B20270102-1240","first":"RN-1654"}
+posting job started at once
+write_stories.yml started
 earlier stories still waiting for images: []
 instagram check rasipuram failed: rasipuram is off (suspended by Instagram on 31 Dec 2026) - nothing is tried
 instagram check: 50 recent posts read from both pages
 write round: 28 news waiting in the queue (written in priority order)
 candidate filter: collected=27, already filed=1
-to write: 8 Rasipuram + 19 other district candidates (max 200 + 200 stories)
-daily maximum 21: 10 written today - this round writes at most 8 + 3
-day plan: 10 news written today, 11 of the day's places used - this round writes at most 0 + 0, crime news at most 2
-candidates waiting: 8 Rasipuram, 19 Namakkal; time left 29 min
-candidate loop ended: left R=8 N=19, tried={'R': 0, 'N': 0}, done={'R': 0, 'N': 0}, time left 29 min
-carousel for 0 of 0 stories, the rest reel only
-filed: 0 Rasipuram + 0 Namakkal (targets 200 + 200)
-queue: 27 news waiting to be written
-All News sheet: {"ok":true,"added":0,"updated":27} 
-stories: 0
+to write: 2 Rasipuram + 6 other district candidates (max 200 + 200 stories)
+daily maximum 21: 10 written today - this round writes at most 2 + 9
+day plan: 10 news written today, 11 of the day's places used - this round writes at most 0 + 1
+candidates waiting: 2 Rasipuram, 6 Namakkal; time left 29 min
+try (N) manual=False: நின்றிருந்த டிப்பர் லாரி மீது மற்றொரு லாரி மோதி விபத்து
+skip (N) similar to a filed story: நின்றிருந்த டிப்பர் லாரி மீது மற்றொரு லாரி மோதி வி
+try (N) manual=False: டூவீலர் மோதியதில் லோடுமேன் படுகாயம்
+auto images: 1 of 1 stories ({'black-forest-labs/flux-1-schnell': 2})
+posting job started at once
+candidate loop ended: left R=2 N=4, tried={'R': 0, 'N': 2}, done={'R': 0, 'N': 1}, time left 28 min
+carousel for 0 of 1 stories, the rest reel only
+filed: 0 Rasipuram + 1 Namakkal (targets 200 + 200)
+queue: 25 news waiting to be written
+write_stories.yml started
+All News sheet: {"ok":true,"added":0,"updated":26} 
+stories: 1
