@@ -122,6 +122,9 @@ def one_event(a, b):
 
 def why_not(v):
     """why it was not posted, in a few words"""
+    import topicmix
+    if topicmix.FLAG.search(v["t"]):
+        return "தேசியக் கொடி சட்டம்"
     w = "politics" if politics(v["t"]) else str(v.get("w") or "")
     return next((ta for k, ta in WHY if w.startswith(k)), "தானாகத் தேர்வாகவில்லை" if w else "இன்றைய இடங்கள் முடிந்தன" if v.get("written") else "")
 
@@ -135,7 +138,7 @@ def care(title, v=None):
     """what the owner must not do with this news ('' = nothing special)"""
     if politics(title):
         import topicmix
-        return topicmix.WARN
+        return topicmix.FLAG_WARN if topicmix.FLAG.search(title) else topicmix.WARN
     if no_police(v or {}):
         return "தற்கொலை செய்தி: போலீஸ் வழக்கு / தகவல் இல்லை, போட வேண்டாம்"
     if SUICIDE.search(title):
