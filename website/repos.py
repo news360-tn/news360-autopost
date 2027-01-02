@@ -3,6 +3,10 @@ import os
 from datetime import datetime, timezone
 
 import requests
+from pathlib import Path as _Here      # noqa: E402
+from sys import path as _path      # noqa: E402
+_path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 
 OWNER = "news360-tn"
 

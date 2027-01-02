@@ -131,6 +131,10 @@ def run_page(page_key, day, dry, get=None, ask=None, out_root=None, allow_unconf
         if not dry and common.posted_today(LANE, page_key, day):
             return "already posted today"
         import requests
+        from pathlib import Path as _Here      # noqa: E402
+        from sys import path as _path      # noqa: E402
+        _path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+        import safeerr      # noqa: E402,F401 - errors without the token (public logs)
         get = get or requests.get
         ask = ask or default_ask()
         allow = allow_unconfirmed or (dry and os.environ.get("JOBS_ALLOW_UNCONFIRMED") == "1")

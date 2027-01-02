@@ -134,6 +134,7 @@ def _made(url):
 
 def _alive(url):
     import requests
+    import safeerr      # noqa: E402,F401 - errors without the token (public logs)
     try:
         return requests.head(url, timeout=20, allow_redirects=True).status_code == 200
     except Exception:

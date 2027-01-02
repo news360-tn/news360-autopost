@@ -178,6 +178,10 @@ def edge_lines(work, texts, voice="ta-IN-ValluvarNeural", rate="+8%", pitch="+0H
 def google_say(text, voice, lang, rate=None):
     """Google Cloud Text-to-Speech (Chirp 3 HD, human-like) -> mp3 bytes. Needs GOOGLE_TTS_API_KEY."""
     import base64, requests
+    from pathlib import Path as _Here      # noqa: E402
+    from sys import path as _path      # noqa: E402
+    _path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
+    import safeerr      # noqa: E402,F401 - errors without the token (public logs)
     key = os.environ.get("GOOGLE_TTS_API_KEY")
     if not key:
         raise RuntimeError("GOOGLE_TTS_API_KEY not set")
