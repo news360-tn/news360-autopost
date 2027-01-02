@@ -9,7 +9,7 @@ _path.append(str(_Here(__file__).resolve().parent.parent / "poster"))
 import safeerr      # noqa: E402,F401 - errors without the token (public logs)
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import legal, llm, run, allnews, reviews, topicmix
+import hooktext, legal, llm, run, allnews, reviews, topicmix
 
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 BRIDGE_URL, BRIDGE_KEY = os.environ.get("BRIDGE_URL", ""), os.environ.get("BRIDGE_KEY", "")
@@ -47,6 +47,7 @@ STEP 1 - "facts": read the article and list ONLY what a camera could see, copied
 STEP 2 - "scenes": 3 different photographs of THIS event, each 100-150 words of plain English (6 Dec: 3 pictures per reel; a reader who
  sees only the cover must already know WHICH news it is):
  1. COVER - the main event itself: the main action exactly as the article describes it, in its real place (this is the picture people see first).
+    A vehicle that is part of the news stands LARGE in the cover (owner 2 Jan: fewer people swipe away); after a crash only as it stands there.
  2. DETAIL - a close-up of the one object or sign of the event that tells the story (the damaged vehicle part, the seized goods, the egg trays,
     the water on the road, the paddy crop, the transformer, the closed shop shutter, the handed-over documents) - no faces; if the news has no
     such object, a WIDE shot of the real place with the event visible in it.
@@ -63,7 +64,8 @@ NAMED PLACES: when the article names a school, a government office (collectorate
 CATEGORY GUIDE: accident = the vehicles after the crash on that road, police and onlookers at a distance, no injured people; death or crime =
  the place only (house exterior, police vehicle, police station gate), never a body or weapon; power cut = substation / transformer / linemen /
  a dark street; rain or flood = water on that road or field, people wading; prices or market = the goods and the market stalls; protest = a crowd
- with flags or placards seen from behind; government scheme or meeting = officials at a table in a government hall, people queuing;
+ with flags or placards seen from behind; government scheme or meeting = the MATTER it is about,
+ in its own place (the dark street, the broken road, the water tank, the crop, the thing people receive), never a hall, a stage or a table;
  school or exam = students in Tamil Nadu school uniform from behind; temple festival = the temple gopuram, chariot, devotees;
  seized goods (liquor, gutka, ganja, sand) = the goods laid out on a table or a lorry with police in khaki behind; civic problem = the problem
  itself (garbage heap, pothole with rain water, overflowing drain, broken street light, people waiting with water pots, workers fixing it).
@@ -145,11 +147,13 @@ def image_scenes(art, d):
     """detailed image prompts built from the article itself (not a generic scene). owner 29 Oct: when the COVER scene is too short or does
     not name the main things of the headline, the plan is sent back once."""
     user = f"HEADLINE: {d.get('english_headline', '')}\nPLACE: {d.get('location', '')}\nCATEGORY: {d.get('category', '')}\nARTICLE:\n{(art.get('text') or '')[:3000]}"
-    best = []
+    best, asked = [], False
     for attempt in range(2):
         try:
             data, _ = llm.ask_json(BRIEF_SYSTEM, user, light=True)
         except Exception:
+            if asked:      # the first answer is good enough: never a paid call for the wording
+                return best
             if not llm.claude_available():
                 if best:
                     break
@@ -157,7 +161,13 @@ def image_scenes(art, d):
             data, _ = llm.ask_claude(BRIEF_SYSTEM, user, max_tokens=2500)
         sc = [s.strip() for s in (data.get("scenes") or []) if isinstance(s, str) and len(s.strip()) > 40][:pictures_per_reel()]
         if sc and scene_ok(sc[0], d.get("english_headline", "")):
-            return sc
+            why = hooktext.picture(sc[0], d)      # owner 2 Jan: the matter and its vehicle, no hall / stage / table - asked once, free
+            if not why or attempt:
+                return sc
+            print("picture request asked again:", why[:90], flush=True)
+            best, asked = sc, True
+            user += "\n\n" + why + " Write all scenes again in the same form."
+            continue
         best = best or sc
         user += ("\n\nYOUR COVER SCENE WAS TOO GENERIC OR TOO SHORT. Scene 1 must start with the main event of THIS headline and name its "
                  "place type, people, vehicles or objects; every scene 100-150 words.")
