@@ -122,6 +122,9 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `9f34f85` | News score: only the views decide, what goes far now counts at once |
+| 2027-01-02 | `b6097ea` | powercut: notices written |
+| 2027-01-02 | `393d721` | link messages |
 | 2027-01-02 | `1946f7e` | A village whose name ends in the name of another town is no other district (Karur RN-910) |
 | 2027-01-02 | `7ed666a` | autofix: corrected held news |
 | 2027-01-02 | `7b23f2b` | powercut: notices written |
@@ -149,7 +152,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `14e10b8` | News score: word rules corrected after the first live round (drug tablets, fire-walking festival, a collector's name); hanging is found in both spellings |
 | 2027-01-02 | `8d936ed` | Rule gate: an old row of the queue is not told in the 4 PM mail; the log says that a news passed |
 | 2027-01-02 | `db21299` | First screen: an opening line that ends in a bare accident, or has 4 very short words, is asked for the whole matter |
-| 2027-01-02 | `dd11f27` | News score: the gas price is no fire, a cake that is cut is no stabbing |
-| 2027-01-02 | `6ce45a7` | Rule gate: a news that breaks a rule of Meta, the law or the press is not posted; last check on the final words, held news in the 4 PM mail |
-| 2027-01-02 | `01b2fd6` | First screen of a news: small place first, the whole matter in 5-6 words, how many people, the matter of a meeting, no hype; cover request shows the matter and its vehicle |
 <!-- recent-changes:end -->
