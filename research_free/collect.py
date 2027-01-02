@@ -1740,6 +1740,8 @@ def main():
         normal = [h for h in FILED_TODAY if _topic_key(h) != "power_cut"]
         try:      # owner 31 Dec, night: posted today + ready and waiting, so a news that is written is out at once
             used_ = dayplan.taken(bridge("queue").get("rows", []), "namakkal") if BRIDGE_URL else None
+            if used_ is not None:      # owner 2 Jan 2027: the queue leaves out a news that still waits for its pictures - each writer run then wrote one more (3 too many on 2 January)
+                used_ += dayplan.no_pictures_yet(bridge("autoPending").get("rows", []), FILED_TODAY)
         except Exception as e:
             log.append(f"day plan: the queue was not readable: {str(e)[:120]}")
             used_ = None
