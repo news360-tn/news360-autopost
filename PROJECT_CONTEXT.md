@@ -121,6 +121,12 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 <!-- recent-changes:start (updated automatically by .github/workflows/context.yml - do not edit by hand) -->
 | Date | Commit | Change |
 |---|---|---|
+| 2027-01-02 | `51c9316` | News score: a termite is no elephant, an accident of a liquor shop's worker is an accident |
+| 2027-01-02 | `c3366d6` | autofix: corrected held news |
+| 2027-01-02 | `9e6af2a` | powercut: notices written |
+| 2027-01-02 | `38e0a83` | stories shared / Instagram pause |
+| 2027-01-02 | `184d5f7` | facebook RN-1654 |
+| 2027-01-02 | `c39d910` | posted RN-1654 |
 | 2027-01-02 | `14e10b8` | News score: word rules corrected after the first live round (drug tablets, fire-walking festival, a collector's name); hanging is found in both spellings |
 | 2027-01-02 | `8d936ed` | Rule gate: an old row of the queue is not told in the 4 PM mail; the log says that a news passed |
 | 2027-01-02 | `db21299` | First screen: an opening line that ends in a bare accident, or has 4 very short words, is asked for the whole matter |
@@ -145,10 +151,4 @@ python3 tools/repost.py RN-158                   # (Actions: repost) post a reel
 | 2027-01-02 | `354c68c` | Faults of 1 January fixed; LINK and SOURCE: one look in 15 minutes, one person every 5 minutes; closing line fits the news |
 | 2027-01-02 | `6e174b1` | powercut: notices written |
 | 2027-01-02 | `721aa19` | autofix: corrected held news |
-| 2027-01-02 | `82c520d` | powercut: notices written |
-| 2027-01-02 | `669acca` | stories shared / Instagram pause |
-| 2027-01-02 | `8ddd0d7` | stories shared / Instagram pause |
-| 2027-01-02 | `70cd502` | autofix: corrected held news |
-| 2027-01-02 | `0705f61` | stories shared / Instagram pause |
-| 2027-01-02 | `72b8ec0` | powercut: notices written |
 <!-- recent-changes:end -->
