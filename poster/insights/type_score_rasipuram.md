@@ -1,6 +1,6 @@
 # News score: rasipuram
 
-Updated 2027-01-02T09:57 (UTC). Learned from 190 posts of this page. Usual views of a news here: 1,249.
+Updated 2027-01-02T11:05 (UTC). Learned from 190 posts of this page. Usual views of a news here: 1,249.
 The score comes only from the views of this page's own posts (research_free/typescore.py). The 15 highest scores of a day are posted; no kind of news has a fixed number of places.
 A news needs 30 points to be posted by itself; in the last round of the day the next best ones fill the places that are still free, the others go to the 4 PM mail.
 Hot now = the posts of the last 3 days beside the usual views at the same age: points added or taken at once, they fade by themselves.
@@ -16,15 +16,15 @@ Political news is scored too, but never posted by itself (Instagram may block it
 | 6 | மது, சாராயம் | 60 | 1.5 |  |  | 1,840 | 4 | 49 % |
 | 7 | வீட்டில் திருட்டு | 59 | 1.5 |  |  | 1,823 | 3 | 73 % |
 | 8 | பிற செய்தி | 58 | 1.4 |  |  | 1,740 | 19 | 88 % |
-| 9 | கோவில், வழிபாடு | 57 | 1.0 | 🔥 +6 (1 post with 3.6 times the usual views) |  | 1,275 | 17 | 78 % |
-| 10 | பிற மோசடி | 55 | 1.2 |  |  | 1,523 | 3 | 50 % |
-| 11 | மழை, வானிலை | 53 | 1.1 |  |  | 1,433 | 5 | 35 % |
-| 12 | கோவில் திருவிழா | 53 | 1.1 |  |  | 1,388 | 6 | 65 % |
-| 13 | விழா, நிகழ்ச்சி, சினிமா | 52 | 1.1 |  |  | 1,358 | 4 | 63 % |
-| 14 | பஸ் சேவை | 52 | 1.1 |  |  | 1,344 | 3 | 46 % |
-| 15 | அரசு மருத்துவமனை | 51 | 1.0 |  |  | 1,301 | 5 | 53 % |
-| 16 | விலை, ஏலம், சந்தை | 51 | 1.0 |  |  | 1,285 | 5 | 69 % |
-| 17 | பட்டா, வீட்டுமனை, வீடு | 49 | 1.0 |  |  | 1,209 | 3 | 52 % |
+| 9 | பிற மோசடி | 55 | 1.2 |  |  | 1,523 | 3 | 50 % |
+| 10 | மழை, வானிலை | 53 | 1.1 |  |  | 1,433 | 5 | 35 % |
+| 11 | கோவில் திருவிழா | 53 | 1.1 |  |  | 1,388 | 6 | 65 % |
+| 12 | விழா, நிகழ்ச்சி, சினிமா | 52 | 1.1 |  |  | 1,358 | 4 | 63 % |
+| 13 | பஸ் சேவை | 52 | 1.1 |  |  | 1,344 | 3 | 46 % |
+| 14 | அரசு மருத்துவமனை | 51 | 1.0 |  |  | 1,302 | 5 | 53 % |
+| 15 | விலை, ஏலம், சந்தை | 51 | 1.0 |  |  | 1,285 | 5 | 69 % |
+| 16 | கோவில், வழிபாடு | 51 | 1.0 |  |  | 1,275 | 17 | 78 % |
+| 17 | பட்டா, வீட்டுமனை, வீடு | 49 | 1.0 |  |  | 1,210 | 3 | 52 % |
 | 18 | மாநகராட்சி, நகராட்சி | 48 | 0.9 |  |  | 1,139 | 3 | 72 % |
 | 19 | பள்ளி, கல்லூரி | 47 | 0.9 |  |  | 1,127 | 5 | 47 % |
 | 20 | விவசாயம், பயிர் | 47 | 0.9 |  |  | 1,087 | 3 | 64 % |
